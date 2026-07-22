@@ -1,0 +1,48 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: threeddx_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: threeddx
+      MYSQL_USER: threeddx
+      MYSQL_PASSWORD: threeddx
+    volumes:
+      - flairstech_db_data:/var/lib/mysql
+      - ./dumps:/docker-entrypoint-initdb.d:ro
+    networks:
+      - flairstech_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  wordpress:
+    image: wordpress:latest
+    container_name: threeddx_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: threeddx
+      WORDPRESS_DB_PASSWORD: threeddx
+      WORDPRESS_DB_NAME: threeddx
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - flairstech_wordpress_data:/var/www/html
+    networks:
+      - flairstech_network
+
+volumes:
+  flairstech_db_data:
+  flairstech_wordpress_data:
+
+networks:
+  flairstech_network:
+    driver: bridge
