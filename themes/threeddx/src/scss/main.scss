@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'base/fonts';
+@import 'base/typography';
+
+// One partial per shared component (button, card, accordion, tabs, timeline, quote, ...)
+// gets added here as each is built, per the shared-component list.
+@import 'components/marquee';
+@import 'components/faq';
+@import 'components/header-overlay';

@@ -1,0 +1,17 @@
+/*!
+Theme Name: threeddx
+Theme URI: https://3ddx.com
+Author: 3DDX
+Description: Custom 3DDX theme — Tailwind CSS + SCSS, ACF flexible-content page builder.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: threeddx
+
+Styles are compiled from src/scss via `npm run build` (Tailwind CSS + SCSS)
+into build/index.css, enqueued in inc/class-assets.php. This file exists only
+to satisfy WordPress' theme header requirement — do not add rules here.
+*/

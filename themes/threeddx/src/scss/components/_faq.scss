@@ -1,0 +1,6 @@
+// Subtle dot-grid texture behind the FAQ section — plain CSS, not a Tailwind
+// utility, so it isn't affected by content-based purging.
+.bg-dot-grid {
+	background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+	background-size: 16px 16px;
+}

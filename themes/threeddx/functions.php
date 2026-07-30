@@ -1,0 +1,21 @@
+<?php
+/**
+ * threeddx functions and definitions
+ *
+ * @package threeddx
+ */
+
+if ( ! defined( 'THREEDDX_VERSION' ) ) {
+	define( 'THREEDDX_VERSION', '1.0.0' );
+}
+
+require get_template_directory() . '/inc/class-theme-setup.php';
+require get_template_directory() . '/inc/class-assets.php';
+require get_template_directory() . '/inc/class-svg-support.php';
+require get_template_directory() . '/inc/class-acf-options.php';
+require get_template_directory() . '/inc/class-acf-fields.php';
+require get_template_directory() . '/inc/class-mega-menu.php';
+require get_template_directory() . '/inc/class-menu-defaults.php';
+require get_template_directory() . '/inc/class-flexible-content.php';
+require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/template-functions.php';

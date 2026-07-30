@@ -1,0 +1,8 @@
+// The header's main row is transparent and floats over the page's first
+// section (see template-parts/header/site-header.php) -- pull that first
+// section up behind it by exactly the transparent row's height. Targets
+// "whichever module rendered first" generically via the wrapper in
+// page.php, rather than editing every module template individually.
+.site-main > :first-child {
+	margin-top: -5rem;
+}
