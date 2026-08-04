@@ -201,7 +201,7 @@ docker-compose up -d --build
 | MySQL User | `threeddx` |
 | MySQL Password | `threeddx` |
 | MySQL Database | `threeddx` |
-| WordPress URL | http://localhost:8080 |
+| WordPress URL | http://localhost:8080/wp-admin |
 | WP User | threeddx |
 | WP Password | threeddx |
 
