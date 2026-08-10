@@ -685,6 +685,8 @@ video {
   width: 2rem;
 }.w-9 {
   width: 2.25rem;
+}.w-50 {
+  width: 50rem;
 }.w-auto {
   width: auto;
 }.w-full {
@@ -1032,6 +1034,10 @@ video {
 }.text-display-30 {
   font-size: 30px;
   line-height: 30px;
+}.xl-header {
+  font-size: 48px;
+  line-height: 120%;
+  font-weight: 700;
 }.text-h1 {
   font-size: 48px;
   line-height: 56px;
@@ -1045,8 +1051,8 @@ video {
   font-size: 1.125rem;
   line-height: 1.75rem;
 }.text-paragraph {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 20px;
+  line-height: 140%;
 }.text-sm {
   font-size: 0.875rem;
   line-height: 1.25rem;
