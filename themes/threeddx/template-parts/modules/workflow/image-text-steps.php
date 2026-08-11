@@ -5,13 +5,13 @@
  * @package threeddx
  */
 
-$badge = get_sub_field( 'badge' );
-$header = get_sub_field( 'header' );
-$description = get_sub_field( 'description' );
-$steps = get_sub_field( 'steps' );
-$image = get_sub_field( 'image' );
-$image_description = get_sub_field( 'image_description' );
-$corner_rounding = get_sub_field( 'corner_rounding' );
+$badge = get_sub_field( 'image_text_steps_badge' );
+$header = get_sub_field( 'image_text_steps_header' );
+$description = get_sub_field( 'image_text_steps_description' );
+$steps = get_sub_field( 'image_text_steps_steps' );
+$image = get_sub_field( 'image_text_steps_image' );
+$image_description = get_sub_field( 'image_text_steps_image_description' );
+$corner_rounding = get_sub_field( 'image_text_steps_corner_rounding' );
 $rounded_class = $corner_rounding ? 'rounded-' . $corner_rounding : 'rounded-none';
 ?>
 
@@ -44,12 +44,12 @@ $rounded_class = $corner_rounding ? 'rounded-' . $corner_rounding : 'rounded-non
 								<?php echo esc_html( $index + 1 ); ?>
 							</div>
 							<div>
-								<?php if ( ! empty( $step['title'] ) ) : ?>
+								<?php if ( ! empty( $step['image_text_steps_step_title'] ) ) : ?>
 									<h3 class="text-lg font-semibold text-slate-900">
-										<?php echo esc_html( $step['title'] ); ?>
+										<?php echo esc_html( $step['image_text_steps_step_title'] ); ?>
 									</h3>
 								<?php endif; ?>
-								<?php if ( ! empty( $step['description'] ) ) : ?>
+								<?php if ( ! empty( $step['image_text_steps_step_description'] ) ) : ?>
 									<p class="mt-1 text-sm leading-7 text-slate-600">
 										<?php echo esc_html( $step['description'] ); ?>
 									</p>

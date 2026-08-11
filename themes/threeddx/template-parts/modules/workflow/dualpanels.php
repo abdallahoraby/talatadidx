@@ -64,7 +64,7 @@ HELOOOOOO
 
 				<?php if ( $heading ) : ?>
 					<h2 class="mt-6 font-display text-display-30 uppercase text-white">
-					c
+						<?php echo esc_html( $heading ); ?>
 					</h2>
 				<?php endif; ?>
 
