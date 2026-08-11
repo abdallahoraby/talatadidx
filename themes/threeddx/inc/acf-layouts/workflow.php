@@ -406,7 +406,7 @@ return array(
 	// ),
 	array(
 		'key'        => 'layout_workflow_image_text_steps',
-		'name'       => 'image_text_steps',
+		'name'       => 'workflow_image_text_steps',
 		'label'      => 'Workflow: Image + Text + Steps',
 		'category'   => 'Workflow',
 		'display'    => 'block',
