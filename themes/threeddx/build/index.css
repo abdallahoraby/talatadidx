@@ -760,6 +760,8 @@ video {
   max-width: 72rem;
 }.max-w-7xl {
   max-width: 92rem;
+}.max-w-sm {
+  max-width: 24rem;
 }.max-w-xl {
   max-width: 36rem;
 }.flex-1 {
@@ -1725,11 +1727,6 @@ video {
   .md\:text-5xl {
     font-size: 3rem;
     line-height: 1;
-  }
-
-  .md\:text-base {
-    font-size: 1rem;
-    line-height: 1.5rem;
   }
 
   .md\:text-display-30 {

@@ -83,7 +83,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="max-w-2xl leading-relaxed md:text-base <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $has_bg ? 'text-white/90' : 'text-neutral-600'; ?>">
+				<p class="max-w-3xl text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $has_bg ? 'text-white/90' : 'text-neutral-600'; ?>">
 					<?php echo esc_html( $description ); ?>
 				</p>
 			<?php endif; ?>

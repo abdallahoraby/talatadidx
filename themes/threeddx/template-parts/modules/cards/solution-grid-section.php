@@ -12,7 +12,7 @@ $cards = get_sub_field('cards');
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
   <?php if (!empty($title)): ?>
-    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-10">
+    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-10">
       <?php echo $title; ?>
     </h2>
   <?php endif; ?>
@@ -47,7 +47,7 @@ $cards = get_sub_field('cards');
               </h3>
             <?php endif; ?>
 
-            <?php if (!empty($card['description'])): ?>
+            <?php if (!$is_wide && !empty($card['description'])): ?>
               <p class="text-neutral-500 text-base leading-relaxed">
                 <?php echo esc_html($card['description']); ?>
               </p>
@@ -55,12 +55,35 @@ $cards = get_sub_field('cards');
           </div>
         </div>
 
-        <?php if (!empty($card['link'])): ?>
-          <div class="footer-btn <?php echo $is_wide ? 'justify-end' : ''; ?>">
+        <?php if ($is_wide): ?>
+          <?php if (!empty($card['description']) || !empty($card['link'])): ?>
+            <div class="footer-btn items-end justify-between gap-6">
+              <?php if (!empty($card['description'])): ?>
+                <p class="max-w-sm text-neutral-500 text-base leading-relaxed">
+                  <?php echo esc_html($card['description']); ?>
+                </p>
+              <?php endif; ?>
+
+              <?php if (!empty($card['link'])): ?>
+                <a
+                  href="<?php echo esc_url($card['link']['url']); ?>"
+                  target="<?php echo esc_attr($card['link']['target'] ?: '_self'); ?>"
+                  class="bg-primary-500 text-white hover:bg-primary-600 py-2.5 px-4 rounded-lg flex flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors min-h-2rm group"
+                >
+                  <?php echo esc_html($card['link']['title'] ?: 'Explore more'); ?>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              <?php endif; ?>
+            </div>
+          <?php endif; ?>
+        <?php elseif (!empty($card['link'])): ?>
+          <div class="footer-btn">
             <a
               href="<?php echo esc_url($card['link']['url']); ?>"
               target="<?php echo esc_attr($card['link']['target'] ?: '_self'); ?>"
-              class="bg-primary-500 text-white hover:bg-primary-600 py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors min-h-2rm group <?php echo $is_wide ? 'flex-shrink-0 whitespace-nowrap' : 'w-full'; ?>"
+              class="bg-primary-500 text-white hover:bg-primary-600 w-full py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors min-h-2rm group"
             >
               <?php echo esc_html($card['link']['title'] ?: 'Explore more'); ?>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300">
