@@ -139,6 +139,9 @@ module.exports = {
 				medium: '500',
 				bold: '700',
 			},
+			maxWidth: {
+				'7xl': '92rem',
+			},
 			// "Gaps" scale from the design system — kept separate from the
 			// default spacing scale (which already matches "Item spacing").
 			gap: {

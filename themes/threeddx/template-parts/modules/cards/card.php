@@ -14,45 +14,77 @@ $button       = get_sub_field( 'button' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="overflow-hidden px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
-	<div class="mx-auto max-w-6xl">
-		<div class="flex gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
-			<div class="space-y-6">
-				<?php if ( $badge ) : ?>
-					<span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-caption text-neutral-700"><?php echo esc_html( $badge ); ?></span>
-				<?php endif; ?>
+<section class="overflow-hidden px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-16 lg:py-20 <?php echo esc_attr( $corner_class ); ?>">
 
-				<div class="space-y-4">
-					<?php if ( $heading ) : ?>
-						<h2 class="font-display uppercase text-h1  md:text-lg"><?php echo esc_html( $heading ); ?></h2>
-					<?php endif; ?>
+    <div class="mx-auto max-w-6xl">
 
-                    	<?php if ( $subheading ) : ?>
-						<h3 class="font-display uppercase text-primary-500 text-h1  md:text-lg"><?php echo esc_html( $subheading ); ?></h3>
-					<?php endif; ?>
-                    
-					<?php if ( $description ) : ?>
-						<p class="max-w-2xl text-paragraph text-neutral-700"><?php echo esc_html( $description ); ?></p>
-					<?php endif; ?>
-				</div>
+        <!-- Changed grid-cols-2 to grid-cols-1 md:grid-cols-2 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 sm:gap-10 lg:gap-16">
 
-				<?php if ( $button ) : ?>
-					<div class="mt-6"><?php threeddx_button( $button ); ?></div>
-				<?php endif; ?>
-			</div>
+            <!-- Text (Renders First) -->
+            <div class="min-w-0 space-y-4 sm:space-y-6">
 
-			<?php if ( $image ) : ?>
-				<?php $image_alt = ! empty( $image['alt'] ) ? $image['alt'] : $heading; ?>
-				<div class="overflow-hidden rounded-[32px] bg-neutral-100">
-                
-					<img
-						src="<?php echo esc_url( $image['url'] ); ?>"
-						alt="<?php echo esc_attr( $image_alt ); ?>"
-						class="min-h-[600px] max-w-3xl object-cover"
-						loading="lazy"
-					>
-				</div>
-			<?php endif; ?>
-		</div>
-	</div>
+                <?php if ( $badge ) : ?>
+                    <span class="inline-block rounded-full border border-neutral-300 px-2 py-1 text-[10px] text-neutral-700 sm:px-3 sm:py-1 sm:text-caption">
+                        <?php echo esc_html( $badge ); ?>
+                    </span>
+                <?php endif; ?>
+
+                <div class="sm:space-y-4">
+                    <?php if ( $heading ) : ?>
+                        <h2 class="mb-4 text-3xl md:text-5xl font-bold uppercase">
+                            <?php echo esc_html( $heading ); ?>
+                        </h2>
+                    <?php endif; ?>
+
+                    <?php if ( $subheading ) : ?>
+                        <h3 class="mb-4 text-3xl md:text-5xl font-bold text-primary-500">
+                            <?php echo esc_html( $subheading ); ?>
+                        </h3>
+                    <?php endif; ?>
+
+                    <?php if ( $description ) : ?>
+                        
+                            <p class="desc-margin text-paragraph text-neutral-500">
+                                <?php echo esc_html( $description ); ?>
+                            </p>
+                        
+                    <?php endif; ?>
+                </div>
+
+                <?php if ( $button ) : ?>
+                    <div class="pt-2">
+                        <?php threeddx_button( $button ); ?>
+                    </div>
+                <?php endif; ?>
+
+            </div>
+
+            <!-- Image (Renders Second/Underneath on mobile) -->
+            <?php if ( $image ) : ?>
+                <?php
+                $image_alt = ! empty( $image['alt'] )
+                    ? $image['alt']
+                    : $heading;
+                ?>
+
+                <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:rounded-[32px]">
+                    <img
+                        src="<?php echo esc_url( $image['url'] ); ?>"
+                        alt="<?php echo esc_attr( $image_alt ); ?>"
+                        class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-[600px]"
+                        loading="lazy"
+                    >
+                </div>
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
 </section>
+<style>
+    .desc-margin{
+        margin: 2rem 1rem 3rem;
+    }
+</style>

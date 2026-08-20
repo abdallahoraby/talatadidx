@@ -1,0 +1,104 @@
+<?php
+$title       = get_sub_field('title');
+$description = get_sub_field('description');
+$list_intro  = get_sub_field('list_intro');
+$items       = get_sub_field('items');
+$image       = get_sub_field('image');
+$quote       = get_sub_field('quote');
+$button      = get_sub_field('button');
+$corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
+?>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+  <div class="rounded-[2.5rem] bg-primary-50 border border-primary-100 p-6 md:p-16 <?php echo esc_attr($corner_class); ?>">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+
+      <!-- Text + Review Timeline -->
+      <div class="text-left">
+        <?php if (!empty($title)): ?>
+          <h2 class="mb-4 text-3xl font-bold leading-tight text-neutral-900 md:text-4xl lg:text-5xl">
+            <?php echo $title; ?>
+          </h2>
+        <?php endif; ?>
+
+        <?php if (!empty($description)): ?>
+          <p class="mb-4 text-neutral-600">
+            <?php echo esc_html($description); ?>
+          </p>
+        <?php endif; ?>
+
+        <?php if (!empty($list_intro)): ?>
+          <p class="mb-6 font-semibold text-neutral-900">
+            <?php echo esc_html($list_intro); ?>
+          </p>
+        <?php endif; ?>
+
+        <?php if (!empty($items)): ?>
+          <ul>
+            <?php foreach ($items as $index => $item):
+              $is_last = $index === count($items) - 1;
+            ?>
+              <li class="relative flex gap-4 <?php echo $is_last ? '' : 'pb-8'; ?>">
+                <?php if (!$is_last): ?>
+                  <span class="absolute left-7 top-14 bottom-0 -translate-x-1/2 border-l-2 border-dashed border-secondary-300"></span>
+                <?php endif; ?>
+
+                <span class="relative z-10 flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border-2 border-secondary-300 bg-primary-50">
+                  <?php if (!empty($item['icon'])): ?>
+                    <img
+                      src="<?php echo esc_url($item['icon']['url']); ?>"
+                      alt="<?php echo esc_attr($item['icon']['alt']); ?>"
+                      class="h-6 w-6 object-contain"
+                    />
+                  <?php endif; ?>
+                </span>
+
+                <p class="pt-3.5 text-neutral-700">
+                  <?php echo esc_html($item['text']); ?>
+                </p>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </div>
+
+      <!-- Image + Quote + CTA -->
+      <div>
+        <?php if (!empty($image)): ?>
+          <div class="overflow-hidden rounded-3xl bg-neutral-100">
+            <img
+              src="<?php echo esc_url($image['url']); ?>"
+              alt="<?php echo esc_attr($image['alt'] ?: $title); ?>"
+              class="h-[280px] w-full object-cover md:h-[380px]"
+              loading="lazy"
+            />
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($quote)): ?>
+          <div class="relative z-10 mt-6 rounded-2xl bg-white p-6 text-center shadow-lg">
+            <p class="flex items-start justify-center gap-2 text-lg font-medium leading-snug text-neutral-800">
+              <span class="font-serif text-3xl leading-none text-secondary-400" aria-hidden="true">&ldquo;</span>
+              <span><?php echo esc_html($quote); ?></span>
+              <span class="font-serif text-3xl leading-none text-secondary-400" aria-hidden="true">&rdquo;</span>
+            </p>
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($button['url'])): ?>
+          <a
+            href="<?php echo esc_url($button['url']); ?>"
+            target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
+            class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-500 px-6 py-4 text-sm font-semibold text-white shadow-md transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+          >
+            <?php echo esc_html($button['title'] ?: 'Book a Fine-Tuning Session'); ?>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+        <?php endif; ?>
+      </div>
+
+    </div>
+  </div>
+</section>

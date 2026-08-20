@@ -21,28 +21,28 @@ $cards            = get_sub_field( 'cards_workflow' );
 // 	);
 // }
 
-// $themes = array(
-// 	'primary'   => array(
-// 		'title'  => 'text-primary-400',
-// 		'icon'   => 'text-primary-400',
-// 		'button' => 'border-primary-400 hover:bg-primary-400',
-// 	),
-// 	'secondary' => array(
-// 		'title'  => 'text-secondary-400',
-// 		'icon'   => 'text-secondary-400',
-// 		'button' => 'border-secondary-400 hover:bg-secondary-400',
-// 	),
-// 	'success'   => array(
-// 		'title'  => 'text-green-400',
-// 		'icon'   => 'text-green-400',
-// 		'button' => 'border-green-400 hover:bg-green-400',
-// 	),
-// 	'purple'    => array(
-// 		'title'  => 'text-purple-400',
-// 		'icon'   => 'text-purple-400',
-// 		'button' => 'border-purple-400 hover:bg-purple-400',
-// 	),
-// );
+$themes = array(
+	'primary'   => array(
+		'title'  => 'text-primary-400',
+		'icon'   => 'text-primary-400',
+		'button' => 'border-primary-400 hover:bg-primary-400',
+	),
+	'secondary' => array(
+		'title'  => 'text-secondary-400',
+		'icon'   => 'text-secondary-400',
+		'button' => 'border-secondary-400 hover:bg-secondary-400',
+	),
+	'success'   => array(
+		'title'  => 'text-green-400',
+		'icon'   => 'text-green-400',
+		'button' => 'border-green-400 hover:bg-green-400',
+	),
+	'purple'    => array(
+		'title'  => 'text-purple-400',
+		'icon'   => 'text-purple-400',
+		'button' => 'border-purple-400 hover:bg-purple-400',
+	),
+);
 ?>
 
 <section class="relative overflow-hidden bg-primary-950 py-20">
@@ -75,7 +75,7 @@ HELOOOOOO
 				<?php endif; ?>
 
 				<?php if ( $description ) : ?>
-					<div class="mx-auto mt-6 max-w-2xl text-white/70">
+					<div class="mb-4 mt-6 mx-auto mt-6 max-w-2xl text-white/70">
 						<?php echo wp_kses_post( $description ); ?>
 					</div>
 				<?php endif; ?>
