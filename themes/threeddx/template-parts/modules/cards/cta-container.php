@@ -14,6 +14,7 @@ $badge_text       = get_sub_field( 'badge_text' );
 $title            = get_sub_field( 'title' );
 $subheading       = get_sub_field( 'subheading' );
 $description      = get_sub_field( 'description' );
+$text_color       = get_sub_field( 'text_color' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
 $bg_image         = get_sub_field( 'bg_image' );
@@ -23,20 +24,28 @@ $bg_url      = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $has_bg      = ! empty( $bg_url );
 $has_buttons = ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] );
 
-// Per-style button classes, aware of the light/dark variant. A closure (not a
-// named function) so this file stays safe to include more than once per page.
-$cta_button_class = function ( $style ) use ( $has_bg ) {
+// Text color is an explicit editorial choice, not inferred from whether a
+// background image is set — an image-less banner can still want light text
+// (e.g. over the section's own dark fallback), and vice versa. Rows saved
+// before this field existed have no value here, so they fall back to the
+// old has-background-image behavior to keep their current appearance.
+$is_light = empty( $text_color ) ? $has_bg : ( 'light' === $text_color );
+
+// Per-style button classes, aware of the light/dark text choice. A closure
+// (not a named function) so this file stays safe to include more than once
+// per page.
+$cta_button_class = function ( $style ) use ( $is_light ) {
 	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-colors duration-300';
 
 	switch ( $style ) {
 		case 'secondary':
 			return $base . ' bg-primary-500 text-white hover:bg-primary-600';
 		case 'outline':
-			return $has_bg
+			return $is_light
 				? $base . ' border border-white/70 text-white hover:bg-white/10'
 				: $base . ' border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white';
 		case 'text':
-			return $has_bg
+			return $is_light
 				? 'text-sm font-semibold text-white underline underline-offset-4'
 				: 'text-sm font-semibold text-primary-600 underline underline-offset-4';
 		case 'primary':
@@ -51,39 +60,39 @@ $arrows = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-24 font-sans">
 	<div
-		class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-16 text-center shadow-lg md:px-16 md:py-24 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ); ?>"
+		class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-24 text-center shadow-lg md:px-16 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $has_bg ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
 		<?php if ( $has_bg ) : ?>
-			<div class="absolute inset-0 bg-gradient-to-br from-[#071c26]/95 via-[#0a4458]/85 to-[#03141c]/95"></div>
+			<div class="absolute inset-0 "></div>
 		<?php endif; ?>
 
 		<div class="relative z-10 mx-auto flex flex-col items-center">
 
 			<?php if ( $badge_text ) : ?>
-				<span class="mb-6 inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium md:text-sm <?php echo $has_bg ? 'border-white/20 bg-white/10 text-white/90 backdrop-blur-md' : 'border-primary-200 bg-white text-primary-600'; ?>">
+				<span class="mb-6 inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium md:text-sm <?php echo $is_light ? 'border-white/20 bg-white/10 text-white/90 backdrop-blur-md' : 'border-primary-200 bg-white text-primary-600'; ?>">
 					<?php echo esc_html( $badge_text ); ?>
 				</span>
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-tight tracking-tight md:text-5xl <?php echo $has_bg ? 'text-white' : 'text-neutral-900'; ?>">
+				<h2 class="mb-4 text-3xl font-bold leading-tight tracking-tight md:text-5xl <?php echo $is_light ? 'text-white' : 'text-neutral-900'; ?>">
 					<?php echo $title; ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mb-4 text-xl font-bold md:text-2xl <?php echo $has_bg ? 'text-white' : 'text-neutral-900'; ?>">
+				<p class="mb-4 text-xl font-bold md:text-2xl <?php echo $is_light ? 'text-white' : 'text-neutral-900'; ?>">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="max-w-3xl text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $has_bg ? 'text-white/90' : 'text-neutral-600'; ?>">
+				<p class="text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $is_light ? 'text-white/90 max-w-3xl' : 'text-neutral-600 max-w-4xl'; ?>">
 					<?php echo esc_html( $description ); ?>
 				</p>
 			<?php endif; ?>

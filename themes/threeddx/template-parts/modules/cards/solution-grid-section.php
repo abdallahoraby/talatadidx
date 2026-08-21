@@ -10,9 +10,9 @@ $cards = get_sub_field('cards');
 ?>
 
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 mt-6 font-sans">
   <?php if (!empty($title)): ?>
-    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-10">
+    <h2 class="text-5xl md:text-5xl font-bold text-slate-900 mb-10">
       <?php echo $title; ?>
     </h2>
   <?php endif; ?>
@@ -35,40 +35,52 @@ $cards = get_sub_field('cards');
                 alt="<?php echo esc_attr($card['image']['alt']); ?>"
                 class="h-full w-full object-cover"
               />
-              <!-- Fades the photo into the card background instead of a hard edge -->
-              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-neutral-50 to-transparent"></div>
+              <?php if (!$is_wide): ?>
+                <!-- Fades the photo into the card background instead of a hard edge -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-neutral-50 to-transparent"></div>
+              <?php endif; ?>
             </div>
           <?php endif; ?>
 
-          <div class="px-6 pb-6">
-            <?php if (!empty($card['title'])): ?>
-              <h3 class="text-xl font-bold text-neutral-900 mb-2">
-                <?php echo esc_html($card['title']); ?>
-              </h3>
-            <?php endif; ?>
+          <?php if (!$is_wide): ?>
+            <div class="px-6 pb-6">
+              <?php if (!empty($card['title'])): ?>
+                <h3 class="text-lg font-bold text-neutral-900 mb-2">
+                  <?php echo esc_html($card['title']); ?>
+                </h3>
+              <?php endif; ?>
 
-            <?php if (!$is_wide && !empty($card['description'])): ?>
-              <p class="text-neutral-500 text-base leading-relaxed">
-                <?php echo esc_html($card['description']); ?>
-              </p>
-            <?php endif; ?>
-          </div>
-        </div>
-
-        <?php if ($is_wide): ?>
-          <?php if (!empty($card['description']) || !empty($card['link'])): ?>
-            <div class="footer-btn items-end justify-between gap-6">
               <?php if (!empty($card['description'])): ?>
-                <p class="max-w-sm text-neutral-500 text-base leading-relaxed">
+                <p class="margin-normal-txt text-neutral-500 text-xl leading-relaxed">
                   <?php echo esc_html($card['description']); ?>
                 </p>
               <?php endif; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+
+        <?php if ($is_wide): ?>
+          <?php if (!empty($card['title']) || !empty($card['description']) || !empty($card['link'])): ?>
+            <div class="footer-btn items-end justify-between gap-6">
+              <div>
+                <?php if (!empty($card['title'])): ?>
+                  <h3 class="text-lg font-bold text-neutral-900 mb-2">
+                    <?php echo esc_html($card['title']); ?>
+                  </h3>
+                <?php endif; ?>
+
+                <?php if (!empty($card['description'])): ?>
+                  <p class="margin-wide-txt max-w-sm text-neutral-500 text-xl leading-relaxed">
+                    <?php echo esc_html($card['description']); ?>
+                  </p>
+                <?php endif; ?>
+              </div>
 
               <?php if (!empty($card['link'])): ?>
                 <a
                   href="<?php echo esc_url($card['link']['url']); ?>"
                   target="<?php echo esc_attr($card['link']['target'] ?: '_self'); ?>"
-                  class="bg-primary-500 text-white hover:bg-primary-600 py-2.5 px-4 rounded-lg flex flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors min-h-2rm group"
+                  class="bg-primary-500 text-white hover:bg-primary-600 py-2.5 px-4 rounded-lg flex flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap transition-colors min-h-2rm group lg:w-1/2"
                 >
                   <?php echo esc_html($card['link']['title'] ?: 'Explore more'); ?>
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300">
@@ -113,5 +125,13 @@ $cards = get_sub_field('cards');
     display: flex;
     margin-top: auto;
     margin: 1rem;
+  }
+  .margin-wide-txt{
+    margin-top: 1.5rem;
+    margin-right: 2rem;
+  }
+  .margin-normal-txt{
+        margin-bottom: -1rem;
+        margin-top: 1.5rem;
   }
 </style>

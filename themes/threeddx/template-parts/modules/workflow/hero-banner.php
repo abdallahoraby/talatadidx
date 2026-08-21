@@ -21,7 +21,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $heading_tag = $is_h1 ? 'h1' : 'h2';
 ?>
 
-<section class="relative flex min-h-[560px] items-center overflow-hidden text-center md:min-h-[640px] <?php echo esc_attr( $corner_class ); ?>">
+<section class="relative flex items-center overflow-hidden text-center <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>
@@ -39,27 +39,27 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 		<div class="absolute inset-0 bg-gradient-to-br"></div>
 	</div>
 
-	<div class="relative z-10 mx-auto max-w-4xl px-6 py-16 md:px-16">
+	<div class="relative z-10 mx-auto max-w-4xl px-6 py-20 hero-mt-5">
 
 		<?php if ( $heading || $heading_accent ) : ?>
 			<<?php echo esc_html( $heading_tag ); ?> class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
 				<?php if ( $heading ) : ?>
-					<?php echo esc_html( $heading ); ?>
+					<span class="text-primary-500"><?php echo esc_html( $heading ); ?></span>
 				<?php endif; ?>
 				<?php if ( $heading_accent ) : ?>
-					<span class="text-primary-300"><?php echo esc_html( $heading_accent ); ?></span>
+					<?php echo esc_html( $heading_accent ); ?>
 				<?php endif; ?>
 			</<?php echo esc_html( $heading_tag ); ?>>
 		<?php endif; ?>
 
 		<?php if ( $subheading ) : ?>
-			<p class="mt-4 text-lg font-semibold text-white md:text-xl">
+			<p class="mt-4 text-lg font-normal text-white md:text-lg mb-8">
 				<?php echo esc_html( $subheading ); ?>
 			</p>
 		<?php endif; ?>
 
 		<?php if ( $description ) : ?>
-			<p class="mx-auto mt-4 max-w-3xl leading-relaxed text-white/80">
+			<p class="mx-auto mt-4 max-w-4xl text-xl leading-relaxed text-white/80">
 				<?php echo esc_html( $description ); ?>
 			</p>
 		<?php endif; ?>
@@ -73,3 +73,9 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 	</div>
 
 </section>
+
+<style>
+	.hero-mt-5{
+margin-top: 6rem;
+	}
+</style>

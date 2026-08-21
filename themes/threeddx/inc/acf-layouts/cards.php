@@ -578,6 +578,19 @@ return array(
                 'default_value' => 'Choose your coordinated system that brings digital precision and restorative excellency together in one connected pathway.',
             ),
             array(
+                'key'           => 'field_cta_text_color',
+                'label'         => 'Text Color',
+                'name'          => 'text_color',
+                'type'          => 'select',
+                'instructions'  => 'Controls the badge/title/subheading/description (and outline-button) color directly, independent of whether a background image is set.',
+                'choices'       => array(
+                    'light' => 'Light (white text, for dark backgrounds)',
+                    'dark'  => 'Dark (near-black text, for light backgrounds)',
+                ),
+                'default_value' => 'light',
+                'wrapper'       => array('width' => '50'),
+            ),
+            array(
                 'key'         => 'field_cta_button',
                 'label'       => 'Primary Button',
                 'name'        => 'button',

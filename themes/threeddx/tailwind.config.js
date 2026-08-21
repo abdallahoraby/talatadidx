@@ -110,6 +110,11 @@ module.exports = {
 				sans: [ '"Inter"', 'sans-serif' ],
 			},
 			fontSize: {
+				// Bumped so text-lg renders at a consistent, larger 1.5rem.
+				lg: [ '1.5rem', '1.75rem' ],
+				xl: [ '1.25rem', '1.75rem' ],
+				'6xl': [ '4rem', '1' ],
+
 				// Display / Bebas Neue — [font-size, line-height]
 				'display-80': [ '80px', '48px' ],
 				// Per Figma inspector on the hero H1: 64px/70px line-height, 1px letter-spacing
@@ -140,7 +145,7 @@ module.exports = {
 				bold: '700',
 			},
 			maxWidth: {
-				'7xl': '92rem',
+				'7xl': '100rem',
 			},
 			// "Gaps" scale from the design system — kept separate from the
 			// default spacing scale (which already matches "Item spacing").

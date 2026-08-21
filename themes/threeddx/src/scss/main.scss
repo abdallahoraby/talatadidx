@@ -10,3 +10,6 @@
 @import 'components/marquee';
 @import 'components/faq';
 @import 'components/header-overlay';
+
+// Imported last so these win over the Tailwind utilities of the same name.
+@import 'base/utility-overrides';

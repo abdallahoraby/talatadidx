@@ -1,0 +1,18 @@
+// One-off overrides for specific Tailwind utility classes, requested as
+// exact class-name tweaks rather than design-token changes — kept isolated
+// here (rather than in tailwind.config.js) so they don't ripple into every
+// other utility that shares the same underlying color/spacing scale value
+// (e.g. bg-neutral-600, w-24, gap-24, etc. are untouched).
+
+.text-neutral-600 {
+	color: rgba(3, 43, 60, 0.7); // #032B3C @ 70%
+}
+
+.text-neutral-700 {
+	color: rgba(3, 43, 60, 0.85); // #032B3C @ 85%
+}
+
+.py-24 {
+	padding-top: 3rem;
+	padding-bottom: 3rem;
+}
