@@ -51,7 +51,7 @@ $button_class = function ( $style ) {
 		<?php else : ?>
 			<div class="h-full w-full bg-[#071c26]"></div>
 		<?php endif; ?>
-		<div class="absolute inset-0 bg-gradient-to-br from-[#071c26]/95 via-[#0a4458]/85 to-[#03141c]/95"></div>
+		<div class="absolute inset-0 bg-gradient-to-br"></div>
 	</div>
 
 	<div class="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-16">
