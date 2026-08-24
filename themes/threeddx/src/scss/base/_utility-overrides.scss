@@ -16,3 +16,13 @@
 	padding-top: 3rem;
 	padding-bottom: 3rem;
 }
+
+// Scrollable panels that hide their scrollbar while keeping touch/wheel
+// scrolling — used by any component with a fixed-height scrolling list.
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}

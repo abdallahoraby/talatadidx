@@ -133,6 +133,9 @@ module.exports = {
 				h4: [ '22px', '30px' ],
 				h5: [ '18px', '26px' ],
 
+				'2xl-140': [ '2rem', '140%' ],
+				'1rem': [ '1rem', '140%' ],
+
 				// Body & Small / Inter
 				paragraph: [ '16px', '24px' ],
 				caption: [ '14px', '20px' ],

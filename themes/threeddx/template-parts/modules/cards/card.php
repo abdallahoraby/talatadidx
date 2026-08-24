@@ -1,6 +1,6 @@
 <?php
 /**
- * Cards: Card with Image layout (cards_card).
+ * Cards: Card with Video layout (cards_card).
  *
  * @package threeddx
  */
@@ -9,14 +9,15 @@ $badge        = get_sub_field( 'badge' );
 $heading      = get_sub_field( 'heading' );
 $subheading   = get_sub_field( 'subheading' );
 $description  = get_sub_field( 'description' );
-$image        = get_sub_field( 'image' );
+$video        = get_sub_field( 'video' );
+$video_poster = get_sub_field( 'video_poster' );
 $button       = get_sub_field( 'button' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
 <section class="overflow-hidden px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-16 lg:py-20 <?php echo esc_attr( $corner_class ); ?>">
 
-    <div class="mx-auto max-w-6xl">
+    <div class="mx-auto">
 
         <!-- Changed grid-cols-2 to grid-cols-1 md:grid-cols-2 -->
         <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 sm:gap-10 lg:gap-16">
@@ -45,7 +46,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
                     <?php if ( $description ) : ?>
                         
-                            <p class="desc-margin text-paragraph text-neutral-500">
+                            <p class="desc-margin text-xl text-neutral-500">
                                 <?php echo esc_html( $description ); ?>
                             </p>
                         
@@ -60,21 +61,19 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
             </div>
 
-            <!-- Image (Renders Second/Underneath on mobile) -->
-            <?php if ( $image ) : ?>
-                <?php
-                $image_alt = ! empty( $image['alt'] )
-                    ? $image['alt']
-                    : $heading;
-                ?>
-
+            <!-- Video (Renders Second/Underneath on mobile) -->
+            <?php if ( $video ) : ?>
                 <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:rounded-[32px]">
-                    <img
-                        src="<?php echo esc_url( $image['url'] ); ?>"
-                        alt="<?php echo esc_attr( $image_alt ); ?>"
+                    <video
                         class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-[600px]"
-                        loading="lazy"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        <?php echo $video_poster ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
                     >
+                        <source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">
+                    </video>
                 </div>
             <?php endif; ?>
 

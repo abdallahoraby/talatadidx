@@ -196,7 +196,7 @@ return array(
 	array(
 		'key'        => 'layout_workflow_steps',
 		'name'       => 'workflow_steps',
-		'label'      => 'Workflow: Steps with Image',
+		'label'      => 'Workflow: Steps with Video',
 		'category'   => 'Workflow',
 		'display'    => 'block',
 		'sub_fields' => array(
@@ -230,12 +230,22 @@ return array(
 				'default_value' => 'MagnetiX™ turns full-arch planning into a predictable, connected process — from prosthetically driven design through guided surgery to final restoration.',
 			),
 			array(
-				'key'           => 'field_workflow_steps_image',
-				'label'         => 'Image',
-				'name'          => 'image',
+				'key'           => 'field_workflow_steps_video',
+				'label'         => 'Video',
+				'name'          => 'video',
+				'type'          => 'file',
+				'return_format' => 'array',
+				'mime_types'    => 'mp4',
+				'instructions'  => 'MP4 file. Plays muted, looped, and inline in place of a static image.',
+			),
+			array(
+				'key'           => 'field_workflow_steps_video_poster',
+				'label'         => 'Poster Image',
+				'name'          => 'video_poster',
 				'type'          => 'image',
 				'return_format' => 'array',
 				'preview_size'  => 'medium',
+				'instructions'  => 'Optional. Shown while the video loads.',
 			),
 			array(
 				'key'          => 'field_workflow_steps_repeater',
@@ -274,21 +284,23 @@ return array(
 	array(
 		'key'        => 'layout_workflow_cards',
 		'name'       => 'workflow_cards',
-		'label'      => 'Workflow Cards',
+		'label'      => 'Workflow: Comparison Cards',
 		'category'   => 'Workflow',
 		'display'    => 'block',
 		'sub_fields' => array(
 			array(
-				'key'   => 'field_workflow_cards_badge',
-				'label' => 'Badge workflow',
-				'name'  => 'badge_workflow',
-				'type'  => 'text',
+				'key'           => 'field_workflow_cards_badge',
+				'label'         => 'Badge workflow',
+				'name'          => 'badge_workflow',
+				'type'          => 'text',
+				'default_value' => 'Two Pathways, One System',
 			),
 			array(
-				'key'   => 'field_workflow_cards_heading',
-				'label' => 'Heading workflow',
-				'name'  => 'heading_workflow',
-				'type'  => 'text',
+				'key'           => 'field_workflow_cards_heading',
+				'label'         => 'Heading workflow',
+				'name'          => 'heading_workflow',
+				'type'          => 'text',
+				'default_value' => 'Temporary Restoration Pathways',
 			),
 			array(
 				'key'   => 'field_workflow_cards_subheading',
@@ -346,7 +358,7 @@ return array(
 						'default_value' => 'primary',
 					),
 					array(
-						'key'           => 'field_card_image',
+						'key'           => 'field_workflow_compare_card_image',
 						'label'         => 'Image',
 						'name'          => 'image',
 						'type'          => 'image',
@@ -354,7 +366,7 @@ return array(
 						'preview_size'  => 'medium',
 					),
 					array(
-						'key'          => 'field_card_description',
+						'key'          => 'field_workflow_compare_card_description',
 						'label'        => 'Description',
 						'name'         => 'description',
 						'type'         => 'wysiwyg',
@@ -362,7 +374,7 @@ return array(
 						'media_upload' => 0,
 					),
 					array(
-						'key'   => 'field_card_button',
+						'key'   => 'field_workflow_compare_card_button',
 						'label' => 'Button',
 						'name'  => 'button',
 						'type'  => 'link',
@@ -394,6 +406,72 @@ return array(
 										'label' => 'Text',
 										'name'  => 'text',
 										'type'  => 'text',
+									),
+								),
+							),
+						),
+					),
+					'default_value' => array(
+						array(
+							'product_name'    => 'Prefabricated Temporaries (GFMR)',
+							'workflow_title'  => 'Guided full mouth Restoration',
+							'theme'           => 'primary',
+							'description'     => '<p>Stackable pickup restorations, designed before surgery and delivered immediately following implant placement</p>',
+							'sections'        => array(
+								array(
+									'heading' => 'Designed to Deliver',
+									'points'  => array(
+										array( 'text' => 'Same-day fixed restorations for immediate function' ),
+										array( 'text' => 'Restoratively driven workflows to reduce chairside adjustments' ),
+									),
+								),
+								array(
+									'heading' => 'Best For',
+									'points'  => array(
+										array( 'text' => 'Guided surgery for accurate implant placement' ),
+										array( 'text' => 'Same-day treatment protocols for full-arch rehabilitation' ),
+									),
+								),
+								array(
+									'heading' => 'Chairside Support Available',
+									'points'  => array(
+										array( 'text' => 'Temporary restoration pickup' ),
+										array( 'text' => 'Restoration refinement and finishing' ),
+										array( 'text' => 'Coordination to avoid hiccups during surgery' ),
+									),
+								),
+							),
+						),
+						array(
+							'product_name'    => 'Post-Fabricated Temporaries (GFMP & FMP)',
+							'workflow_title'  => 'Guided Full Mouth Photogrammetry & Full mouth Photogrammetry',
+							'theme'           => 'secondary',
+							'description'     => '<p>Screw-retained restorations, fabricated after surgery and implant placement using verified implant position capture. This works for guided or freehand surgeries.</p>',
+							'button'          => array(
+								'title'  => 'Explore Photogrammetry Workflows',
+								'url'    => '#',
+								'target' => '',
+							),
+							'sections'        => array(
+								array(
+									'heading' => 'Supported Technologies',
+									'points'  => array(
+										array( 'text' => 'Photogrammetry systems' ),
+										array( 'text' => 'Grammetry workflows' ),
+									),
+								),
+								array(
+									'heading' => 'Designed to Deliver',
+									'points'  => array(
+										array( 'text' => 'Micro-level accuracy for passive provisional fit' ),
+										array( 'text' => 'Restorative flexibility, for freehand or guided surgery' ),
+										array( 'text' => 'Predictable progression toward final restorations' ),
+									),
+								),
+								array(
+									'heading' => 'Chairside Photogrammetry Support Available',
+									'points'  => array(
+										array( 'text' => 'Helping clinicians to capture verified implant positions, accelerating provisionalization' ),
 									),
 								),
 							),
@@ -491,6 +569,29 @@ return array(
     'label' => 'Process Workflow Section',
     'display' => 'block',
     'sub_fields' => array(
+        // Intro Title (shown above the section's own title/button/steps)
+        array(
+            'key' => 'field_pw_intro_badge',
+            'label' => 'Intro: Badge',
+            'name' => 'intro_badge',
+            'type' => 'text',
+            'default_value' => 'Learn the Workflow',
+        ),
+        array(
+            'key' => 'field_pw_intro_heading',
+            'label' => 'Intro: Heading',
+            'name' => 'intro_heading',
+            'type' => 'text',
+            'default_value' => 'Watch <span class="text-primary-500">MagnetiX&trade; in Action</span>',
+            'instructions' => 'Supports standard text or HTML (e.g. <span> wrapper for highlighted text).',
+        ),
+        array(
+            'key' => 'field_pw_intro_subheading',
+            'label' => 'Intro: Subheading',
+            'name' => 'intro_subheading',
+            'type' => 'text',
+            'default_value' => 'Understand the complete MagnetiX&trade; workflow before implementation.',
+        ),
         // Section Title
         array(
             'key' => 'field_pw_title',

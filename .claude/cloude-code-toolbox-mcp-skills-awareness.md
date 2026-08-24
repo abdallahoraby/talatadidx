@@ -1,6 +1,6 @@
 # Cloude Code ToolBox — MCP & Skills awareness
 
-_Generated: 2026-08-19T14:08:35.682Z_
+_Generated: 2026-08-23T14:00:01.928Z_
 
 ## How to use this report
 
@@ -21,7 +21,7 @@ _No active workspace servers in mcp.json._
 
 ## MCP — user profile
 
-- **C:\Users\aia.mahmoud\.claude.json** — _File missing_
+- **C:\Users\aia.mahmoud\.claude.json** — _File exists — no servers defined_
 
 _No active user-scoped servers in mcp.json._
 

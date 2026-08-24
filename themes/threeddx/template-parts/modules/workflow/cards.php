@@ -1,204 +1,197 @@
 <?php
 /**
- * ACF Layout Name: workflow_cards
- * Workflow : Cards with Image layout (layout_workflow_cards).
+ * Workflow: Comparison Cards layout (workflow_cards).
+ *
+ * Dark two-column comparison banner (e.g. "Temporary Restoration Pathways" —
+ * prefabricated vs. post-fabricated), each side its own themed card with a
+ * colored title, image, and a stack of labeled checklist sections.
  *
  * @package threeddx
  */
-	 echo "HELLOOOOO"; 
+
 $badge            = get_sub_field( 'badge_workflow' );
 $heading          = get_sub_field( 'heading_workflow' );
 $subheading       = get_sub_field( 'subheading_workflow' );
 $description      = get_sub_field( 'description_workflow' );
 $background_image = get_sub_field( 'background_image_workflow' );
 $cards            = get_sub_field( 'cards_workflow' );
+$corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
-// $background_style = '';
-// if ( ! empty( $background_image['url'] ) ) {
-// 	$background_style = sprintf(
-// 		' style="background-image:url(%s)"',
-// 		esc_url( $background_image['url'] )
-// 	);
-// }
+$bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 
 $themes = array(
-	'primary'   => array(
-		'title'  => 'text-primary-400',
-		'icon'   => 'text-primary-400',
-		'button' => 'border-primary-400 hover:bg-primary-400',
-	),
-	'secondary' => array(
-		'title'  => 'text-secondary-400',
-		'icon'   => 'text-secondary-400',
-		'button' => 'border-secondary-400 hover:bg-secondary-400',
-	),
-	'success'   => array(
-		'title'  => 'text-green-400',
-		'icon'   => 'text-green-400',
-		'button' => 'border-green-400 hover:bg-green-400',
-	),
-	'purple'    => array(
-		'title'  => 'text-purple-400',
-		'icon'   => 'text-purple-400',
-		'button' => 'border-purple-400 hover:bg-purple-400',
-	),
+	'primary'   => array( 'title' => 'text-primary-300' ),
+	'secondary' => array( 'title' => 'text-secondary-400' ),
+	'success'   => array( 'title' => 'text-success-400' ),
+	'purple'    => array( 'title' => 'text-purple-400' ),
 );
 ?>
 
-<section class="relative overflow-hidden bg-primary-950 py-20">
-HELOOOOOO
-	<div class="absolute inset-0 bg-primary-950/80">
-		NEXT
-	</div>
-
-	<div class="relative z-10 mx-auto max-w-7xl px-6">
-
-		<?php if ( $badge || $heading || $subheading || $description ) : ?>
-			<div class="mx-auto mb-16 max-w-3xl text-center">
-
-				<?php if ( $badge ) : ?>
-					<span class="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-caption text-white">
-						<?php echo esc_html( $badge ); ?>
-					</span>
-				<?php endif; ?>
-
-				<?php if ( $heading ) : ?>
-					<h2 class="mt-6 font-display text-display-30 uppercase text-white">
-						<?php echo esc_html( $heading ); ?>
-					</h2>
-				<?php endif; ?>
-
-				<?php if ( $subheading ) : ?>
-					<p class="mt-4 text-xl text-white/80">
-						<?php echo esc_html( $subheading ); ?>
-					</p>
-				<?php endif; ?>
-
-				<?php if ( $description ) : ?>
-					<div class="mb-4 mt-6 mx-auto mt-6 max-w-2xl text-white/70">
-						<?php echo wp_kses_post( $description ); ?>
-					</div>
-				<?php endif; ?>
-
-			</div>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+	<div class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
+		<?php if ( $bg_url ) : ?>
+			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
+	>
+		<div class="absolute inset-0 bg-gradient-to-br from-[#071c26]/95 via-[#0a4458]/85 to-[#03141c]/95"></div>
 
-		<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
+		<div class="relative z-10">
 
-			<div class="grid gap-8 lg:grid-cols-2">
+			<?php if ( $badge || $heading || $subheading || $description ) : ?>
+				<div class="mx-auto mb-12 max-w-3xl text-center">
 
-				<?php foreach ( $cards as $card ) : ?>
-					<?php 
-						$card_theme_key = $card['theme'] ?? 'primary';
-						$theme          = $themes[ $card_theme_key ] ?? $themes['primary'];
-					?>
+					<?php if ( $badge ) : ?>
+						<span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md md:text-sm">
+							<?php echo esc_html( $badge ); ?>
+						</span>
+					<?php endif; ?>
 
-					<article class="flex h-full flex-col rounded-[32px] bg-[#0F4C63] p-8 shadow-xl">
+					<?php if ( $heading ) : ?>
+						<h2 class="mt-4 text-3xl font-bold leading-tight text-white md:text-5xl text-white">
+							<?php echo esc_html( $heading ); ?>
+						</h2>
+					<?php endif; ?>
 
-						<?php if ( ! empty( $card['image']['url'] ) ) : ?>
-							<img
-								src="<?php echo esc_url( $card['image']['url'] ); ?>"
-								alt="<?php echo esc_attr( $card['image']['alt'] ?? '' ); ?>"
-								class="mb-8 h-64 w-full rounded-2xl object-cover"
-							>
-						<?php endif; ?>
+					<?php if ( $subheading ) : ?>
+						<p class="mt-4 text-xl font-bold text-white md:text-2xl">
+							<?php echo esc_html( $subheading ); ?>
+						</p>
+					<?php endif; ?>
 
-						<div class="flex-1">
+					<?php if ( $description ) : ?>
+						<div class="mt-4 text-white/80">
+							<?php echo wp_kses_post( $description ); ?>
+						</div>
+					<?php endif; ?>
+
+				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
+
+				<div class="grid gap-6 text-left lg:grid-cols-2">
+
+					<?php foreach ( $cards as $card ) : ?>
+						<?php
+							$card_theme_key = $card['theme'] ?? 'primary';
+							$theme          = $themes[ $card_theme_key ] ?? $themes['primary'];
+						?>
+						<article class="flex flex-col rounded-[32px] border border-white/10 bg-white/5 p-8">
+
+						<div class="disc-min-h">
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
-								<h3 class="font-display text-4xl uppercase <?php echo esc_attr( $theme['title'] ); ?>">
+								<h2 class="text-2xl-140 font-bold <?php echo esc_attr( $theme['title'] ); ?>">
 									<?php echo esc_html( $card['product_name'] ); ?>
-								</h3>
+								</h2>
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['workflow_title'] ) ) : ?>
-								<p class="mt-2 text-xl font-semibold text-white">
+								<p class="mt-2 text-lg font-semibold text-white">
 									<?php echo esc_html( $card['workflow_title'] ); ?>
 								</p>
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<div class="mt-6 text-white/70">
+								<div class="mt-4 text-1rem leading-relaxed text-white">
 									<?php echo wp_kses_post( $card['description'] ); ?>
 								</div>
 							<?php endif; ?>
+							</div>
+							<?php if ( ! empty( $card['image']['url'] ) ) : ?>
+								<img
+									src="<?php echo esc_url( $card['image']['url'] ); ?>"
+									alt="<?php echo esc_attr( $card['image']['alt'] ?? '' ); ?>"
+									class="mt-6 h-56 w-full rounded-2xl object-cover"
+									loading="lazy"
+								>
+							<?php endif; ?>
 
-							<?php if ( ! empty( $card['sections'] ) && is_array( $card['sections'] ) ) : ?>
+							<div class="flex-1">
+								<?php if ( ! empty( $card['sections'] ) && is_array( $card['sections'] ) ) : ?>
 
-								<div class="mt-8 space-y-8">
+									<div class="mt-8 space-y-6">
 
-									<?php foreach ( $card['sections'] as $section ) : ?>
+										<?php foreach ( $card['sections'] as $section ) : ?>
 
-										<div>
-											<?php if ( ! empty( $section['heading'] ) ) : ?>
-												<h4 class="mb-4 text-lg font-semibold text-white">
-													<?php echo esc_html( $section['heading'] ); ?>
-												</h4>
-											<?php endif; ?>
+											<div>
+												<?php if ( ! empty( $section['heading'] ) ) : ?>
+													<h4 class="mb-3 text-sm font-semibold uppercase tracking-wide <?php echo esc_attr( $theme['title'] ); ?>">
+														<?php echo esc_html( $section['heading'] ); ?>
+													</h4>
+												<?php endif; ?>
 
-											<?php if ( ! empty( $section['points'] ) && is_array( $section['points'] ) ) : ?>
+												<?php if ( ! empty( $section['points'] ) && is_array( $section['points'] ) ) : ?>
 
-												<ul class="space-y-4">
+													<ul class="space-y-3">
 
-													<?php foreach ( $section['points'] as $point ) : ?>
+														<?php foreach ( $section['points'] as $point ) : ?>
 
-														<li class="flex gap-3">
+															<li class="flex gap-3">
 
-															<svg
-																class="mt-1 h-5 w-5 flex-none <?php echo esc_attr( $theme['icon'] ); ?>"
-																viewBox="0 0 24 24"
-																fill="none"
-																stroke="currentColor"
-																stroke-width="2">
+																<svg
+																	class="mt-0.5 h-5 w-5 flex-none <?php echo esc_attr( $theme['title'] ); ?>"
+																	viewBox="0 0 24 24"
+																	fill="none"
+																	stroke="currentColor"
+																	stroke-width="2">
 
-																<path
-																	stroke-linecap="round"
-																	stroke-linejoin="round"
-																	d="M5 13l4 4L19 7"/>
+																	<path
+																		stroke-linecap="round"
+																		stroke-linejoin="round"
+																		d="M5 13l4 4L19 7"/>
 
-															</svg>
+																</svg>
 
-															<span class="text-white/80">
-																<?php echo esc_html( $point['text'] ?? '' ); ?>
-															</span>
+																<span class="text-sm text-white/80">
+																	<?php echo esc_html( $point['text'] ?? '' ); ?>
+																</span>
 
-														</li>
+															</li>
 
-													<?php endforeach; ?>
+														<?php endforeach; ?>
 
-												</ul>
+													</ul>
 
-											<?php endif; ?>
+												<?php endif; ?>
 
-										</div>
+											</div>
 
-									<?php endforeach; ?>
+										<?php endforeach; ?>
 
-								</div>
+									</div>
+
+								<?php endif; ?>
+							</div>
+
+							<?php if ( ! empty( $card['button']['url'] ) ) : ?>
+
+								<a
+									href="<?php echo esc_url( $card['button']['url'] ); ?>"
+									target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
+									class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-white/10"
+								>
+									<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
+									<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+									</svg>
+								</a>
 
 							<?php endif; ?>
-						</div>
 
-						<?php if ( ! empty( $card['button']['url'] ) ) : ?>
+						</article>
 
-							<a
-								href="<?php echo esc_url( $card['button']['url'] ); ?>"
-								target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-								class="mt-8 inline-flex items-center justify-center rounded-xl border px-6 py-4 text-white transition <?php echo esc_attr( $theme['button'] ); ?>"
-							>
-								<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
-								<span class="ml-2">→</span>
-							</a>
+					<?php endforeach; ?>
 
-						<?php endif; ?>
+				</div>
 
-					</article>
+			<?php endif; ?>
 
-				<?php endforeach; ?>
-
-			</div>
-
-		<?php endif; ?>
-
+		</div>
 	</div>
-
 </section>
+
+<style>
+	.disc-min-h{
+		min-height: 17rem;
+	}
+	</style>

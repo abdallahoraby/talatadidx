@@ -1,10 +1,35 @@
 <?php
+$intro_badge      = get_sub_field('intro_badge');
+$intro_heading    = get_sub_field('intro_heading');
+$intro_subheading = get_sub_field('intro_subheading');
 $title        = get_sub_field('title');
 $button       = get_sub_field('button');
 $steps        = get_sub_field('steps');
 $image_before = get_sub_field('image_before');
 $image_after  = get_sub_field('image_after');
 ?>
+
+<?php if ($intro_badge || $intro_heading || $intro_subheading): ?>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 pt-16 font-sans">
+    <?php if (!empty($intro_badge)): ?>
+      <span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
+        <?php echo esc_html($intro_badge); ?>
+      </span>
+    <?php endif; ?>
+
+    <?php if (!empty($intro_heading)): ?>
+      <h2 class="mt-4 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+        <?php echo $intro_heading; ?>
+      </h2>
+    <?php endif; ?>
+
+    <?php if (!empty($intro_subheading)): ?>
+      <p class="mt-4 text-lg text-neutral-600">
+        <?php echo esc_html($intro_subheading); ?>
+      </p>
+    <?php endif; ?>
+  </section>
+<?php endif; ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
   <!-- Outer Light Blue Container -->
@@ -36,7 +61,7 @@ $image_after  = get_sub_field('image_after');
     <!-- Process Workflow Timeline (Scrollable on small/medium screens) -->
     <?php if (!empty($steps)): ?>
       <div class="relative mb-14 mx-auto max-w-6xl">
-        <div class="no-scrollbar overflow-x-auto pb-4">
+        <div class="no-scrollbar overflow-x-auto pb-4 pt-2">
           <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0">
             <?php foreach ($steps as $index => $step):
               $step_num = sprintf('%02d', $index + 1);

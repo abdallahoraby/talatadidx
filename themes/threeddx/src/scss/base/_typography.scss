@@ -9,6 +9,10 @@ h1, h2, h3, h4, h5 {
 	@apply font-sans font-bold;
 }
 
+h1, h2, h3 {
+	color: rgba(3, 43, 60, 0.85); // #032B3C @ 85%, instead of body's near-black
+}
+
 h1 { @apply text-h1; }
 h2 { @apply text-h2; }
 h3 { @apply text-h3; }

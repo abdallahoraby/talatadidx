@@ -1,6 +1,6 @@
 <?php
 /**
- * Workflow: Steps with Image layout (workflow_steps).
+ * Workflow: Steps with Video layout (workflow_steps).
  *
  * @package threeddx
  */
@@ -9,7 +9,8 @@ $badge          = get_sub_field( 'badge' );
 $heading_line_1 = get_sub_field( 'heading_line_1' );
 $heading_line_2 = get_sub_field( 'heading_line_2' );
 $description    = get_sub_field( 'description' );
-$image          = get_sub_field( 'image' );
+$video          = get_sub_field( 'video' );
+$video_poster   = get_sub_field( 'video_poster' );
 $steps          = get_sub_field( 'steps' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
@@ -52,18 +53,22 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				<p class="text-neutral-600"><?php echo esc_html( $description ); ?></p>
 			<?php endif; ?>
 
-			<?php if ( $image ) : ?>
-				<img
-					src="<?php echo esc_url( $image['url'] ); ?>"
-					alt="<?php echo esc_attr( ! empty( $image['alt'] ) ? $image['alt'] : $heading_line_1 ); ?>"
+			<?php if ( $video ) : ?>
+				<video
 					class="w-full rounded-2xl object-cover"
-					loading="lazy"
+					autoplay
+					muted
+					loop
+					playsinline
+					<?php echo $video_poster ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
 				>
+					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">
+				</video>
 			<?php endif; ?>
 		</div>
 
 		<?php if ( ! empty( $steps ) ) : ?>
-			<div class="space-y-3 rounded">
+			<div class="no-scrollbar space-y-3 overflow-y-auto rounded lg:max-h-[640px]">
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';
@@ -74,10 +79,10 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 							<span class="font-bold"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 						</div>
 						<?php if ( $title ) : ?>
-							<h3 class="text-h5 font-bold text-primary-950"><?php echo esc_html( $title ); ?></h3>
+							<h3 class=" text-lg font-bold text-primary-950"><?php echo esc_html( $title ); ?></h3>
 						<?php endif; ?>
 						<?php if ( $text ) : ?>
-							<p class="mt-2 text-neutral-500"><?php echo esc_html( $text ); ?></p>
+							<p class="mt-2 text-xl text-neutral-500"><?php echo esc_html( $text ); ?></p>
 						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>
