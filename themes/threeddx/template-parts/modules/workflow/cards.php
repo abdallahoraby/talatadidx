@@ -20,10 +20,10 @@ $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 
 $themes = array(
-	'primary'   => array( 'title' => 'text-primary-300' ),
-	'secondary' => array( 'title' => 'text-secondary-400' ),
-	'success'   => array( 'title' => 'text-success-400' ),
-	'purple'    => array( 'title' => 'text-purple-400' ),
+	'primary'   => array( 'title' => 'text-primary-500', 'ring' => 'border-primary-500  icon-c-primary' ),
+	'secondary' => array( 'title' => 'text-secondary-500', 'ring' => 'border-secondary-500 icon-c-secondary' ),
+	'success'   => array( 'title' => 'text-success-400', 'ring' => 'border-success-400 icon-c-success' ),
+	'purple'    => array( 'title' => 'text-purple-400', 'ring' => 'border-purple-400 icon-c-purple' ),
 );
 ?>
 
@@ -33,7 +33,7 @@ $themes = array(
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<div class="absolute inset-0 bg-gradient-to-br from-[#071c26]/95 via-[#0a4458]/85 to-[#03141c]/95"></div>
+		<div class="absolute inset-0 bg-gradient-to-br"></div>
 
 		<div class="relative z-10">
 
@@ -41,7 +41,7 @@ $themes = array(
 				<div class="mx-auto mb-12 max-w-3xl text-center">
 
 					<?php if ( $badge ) : ?>
-						<span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90 backdrop-blur-md md:text-sm">
+						<span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white/90 backdrop-blur-md">
 							<?php echo esc_html( $badge ); ?>
 						</span>
 					<?php endif; ?>
@@ -69,14 +69,14 @@ $themes = array(
 
 			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
-				<div class="grid gap-6 text-left lg:grid-cols-2">
+				<div class="grid gap-10 text-left lg:grid-cols-2">
 
 					<?php foreach ( $cards as $card ) : ?>
 						<?php
 							$card_theme_key = $card['theme'] ?? 'primary';
 							$theme          = $themes[ $card_theme_key ] ?? $themes['primary'];
 						?>
-						<article class="flex flex-col rounded-[32px] border border-white/10 bg-white/5 p-8">
+						<article class="flex flex-col rounded-[32px] border border-white/50 bg-white/5 pad-rem">
 
 						<div class="disc-min-h">
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
@@ -101,7 +101,7 @@ $themes = array(
 								<img
 									src="<?php echo esc_url( $card['image']['url'] ); ?>"
 									alt="<?php echo esc_attr( $card['image']['alt'] ?? '' ); ?>"
-									class="mt-6 h-56 w-full rounded-2xl object-cover"
+									class="mt-6 img-w-h w-full rounded-2xl"
 									loading="lazy"
 								>
 							<?php endif; ?>
@@ -115,7 +115,7 @@ $themes = array(
 
 											<div>
 												<?php if ( ! empty( $section['heading'] ) ) : ?>
-													<h4 class="mb-3 text-sm font-semibold uppercase tracking-wide <?php echo esc_attr( $theme['title'] ); ?>">
+													<h4 class="mb-3 text-sm font-semibold tracking-wide <?php echo esc_attr( $theme['title'] ); ?>">
 														<?php echo esc_html( $section['heading'] ); ?>
 													</h4>
 												<?php endif; ?>
@@ -128,19 +128,21 @@ $themes = array(
 
 															<li class="flex gap-3">
 
-																<svg
-																	class="mt-0.5 h-5 w-5 flex-none <?php echo esc_attr( $theme['title'] ); ?>"
-																	viewBox="0 0 24 24"
-																	fill="none"
-																	stroke="currentColor"
-																	stroke-width="2">
+																<span class="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full <?php echo esc_attr( $theme['ring'] ); ?>">
+																	<svg
+																		class="h-3 w-3 <?php echo esc_attr( $theme['title'] ); ?>"
+																		viewBox="0 0 24 24"
+																		fill="none"
+																		stroke="currentColor"
+																		stroke-width="2.5">
 
-																	<path
-																		stroke-linecap="round"
-																		stroke-linejoin="round"
-																		d="M5 13l4 4L19 7"/>
+																		<path
+																			stroke-linecap="round"
+																			stroke-linejoin="round"
+																			d="M5 13l4 4L19 7"/>
 
-																</svg>
+																	</svg>
+																</span>
 
 																<span class="text-sm text-white/80">
 																	<?php echo esc_html( $point['text'] ?? '' ); ?>
@@ -168,7 +170,7 @@ $themes = array(
 								<a
 									href="<?php echo esc_url( $card['button']['url'] ); ?>"
 									target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-									class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-white/10"
+									class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-2.5 text-white transition-colors duration-300 hover:bg-white/10"
 								>
 									<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
 									<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -193,5 +195,20 @@ $themes = array(
 <style>
 	.disc-min-h{
 		min-height: 17rem;
+	}
+	.pad-rem{
+	padding: 2rem;
+	}.icon-c-primary{
+		background-color: #00A1D52E;
+	} .icon-c-secondary{
+		background-color: #F2701D2E;
+	} .icon-c-success{
+		background-color: #7ED3211A;
+	} .icon-c-purple{
+		background-color: #9013FE1A;
+	}.img-w-h{
+		width: 31.25rem;
+height: 16.25rem;
+margin-left: 1.5rem;
 	}
 	</style>

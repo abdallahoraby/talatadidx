@@ -21,7 +21,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 		<div class="space-y-6">
 
 			<?php if ( $badge ) : ?>
-				<span class="inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-xs font-medium text-primary-600">
+				<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 font-medium text-primary-500">
 					<?php echo esc_html( $badge ); ?>
 				</span>
 			<?php endif; ?>
@@ -50,10 +50,11 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="text-neutral-600"><?php echo esc_html( $description ); ?></p>
+				<p class="text-neutral-600"><?php echo nl2br( wp_kses_post( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>
 
 			<?php if ( $video ) : ?>
+				<div class="py-6">
 				<video
 					class="w-full rounded-2xl object-cover"
 					autoplay
@@ -64,6 +65,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				>
 					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">
 				</video>
+				</div>
 			<?php endif; ?>
 		</div>
 
@@ -75,14 +77,14 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					$text  = ! empty( $step['description'] ) ? $step['description'] : '';
 					?>
 					<div class="rounded-[32px] border border-neutral-200 bg-white p-6 shadow-sm">
-						<div class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full text-primary-500">
-							<span class="font-bold"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+						<div class="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-neutral-100 text-primary-500">
+							<span class="font-bold text-xl"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 						</div>
 						<?php if ( $title ) : ?>
 							<h3 class=" text-lg font-bold text-primary-950"><?php echo esc_html( $title ); ?></h3>
 						<?php endif; ?>
 						<?php if ( $text ) : ?>
-							<p class="mt-2 text-xl text-neutral-500"><?php echo esc_html( $text ); ?></p>
+							<p class="mt-2 text-xl pragraph-st text-neutral-600 py-6"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>
@@ -91,3 +93,10 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 	</div>
 </section>
+
+<style>
+	.pragraph-st{
+		    color: #4A5565;
+    font-weight: 300;
+	}
+	</style>

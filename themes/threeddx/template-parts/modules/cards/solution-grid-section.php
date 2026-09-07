@@ -25,11 +25,11 @@ $cards = get_sub_field('cards');
       $span_classes = $is_wide ? 'md:col-span-2' : '';
     ?>
 
-      <div class="flex flex-col justify-between rounded-2xl border border-neutral-100 bg-neutral-50 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md <?php echo esc_attr($span_classes); ?>">
+      <div class="flex flex-col justify-between rounded-[1.75rem] border border-neutral-100 bg-neutral-50 shadow-sm transition-shadow duration-300 ease-out hover:shadow-md <?php echo esc_attr($span_classes); ?>">
 
         <div>
           <?php if (!empty($card['image'])): ?>
-            <div class="relative w-full h-80 overflow-hidden rounded-t-1rem bg-white">
+            <div class="relative w-full h-24rm overflow-hidden rounded-t-1rem bg-white">
               <img
                 src="<?php echo esc_url($card['image']['url']); ?>"
                 alt="<?php echo esc_attr($card['image']['alt']); ?>"
@@ -37,21 +37,21 @@ $cards = get_sub_field('cards');
               />
               <?php if (!$is_wide): ?>
                 <!-- Fades the photo into the card background instead of a hard edge -->
-                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-neutral-50 to-transparent"></div>
+                <!-- <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-neutral-50 to-transparent"></div> -->
               <?php endif; ?>
             </div>
           <?php endif; ?>
 
           <?php if (!$is_wide): ?>
-            <div class="px-6 pb-6">
+            <div class="px-6 pb-6 pt-07">
               <?php if (!empty($card['title'])): ?>
-                <h3 class="text-lg font-bold text-neutral-900 mb-2">
+                <h3 class="text-lg font-bold header-c mb-2">
                   <?php echo esc_html($card['title']); ?>
                 </h3>
               <?php endif; ?>
 
               <?php if (!empty($card['description'])): ?>
-                <p class="margin-normal-txt text-neutral-500 text-xl leading-relaxed">
+                <p class="margin-normal-txt descr-c text-xl leading-relaxed">
                   <?php echo esc_html($card['description']); ?>
                 </p>
               <?php endif; ?>
@@ -64,13 +64,13 @@ $cards = get_sub_field('cards');
             <div class="footer-btn items-end justify-between gap-6">
               <div>
                 <?php if (!empty($card['title'])): ?>
-                  <h3 class="text-lg font-bold text-neutral-900 mb-2">
+                  <h3 class="text-lg font-bold header-c mb-2">
                     <?php echo esc_html($card['title']); ?>
                   </h3>
                 <?php endif; ?>
 
                 <?php if (!empty($card['description'])): ?>
-                  <p class="margin-wide-txt max-w-sm text-neutral-500 text-xl leading-relaxed">
+                  <p class="margin-wide-txt max-w-sm descr-c text-xl leading-relaxed">
                     <?php echo esc_html($card['description']); ?>
                   </p>
                 <?php endif; ?>
@@ -118,8 +118,8 @@ $cards = get_sub_field('cards');
     min-height: 2.3rem;
   }
   .rounded-t-1rem{
-   border-top-left-radius: 1rem;
-    border-top-right-radius: 1rem;
+   border-top-left-radius: 1.75rem;
+    border-top-right-radius: 1.75rem;
   }
   .footer-btn{
     display: flex;
@@ -133,5 +133,17 @@ $cards = get_sub_field('cards');
   .margin-normal-txt{
         margin-bottom: -1rem;
         margin-top: 1.5rem;
+  }
+  .h-24rm{
+    height: 24rem;
+  }
+  .pt-07{
+    padding-top: 0.7rem
+  }
+  .header-c{
+    color:#032B3C
+  }
+  .descr-c{
+    color:#56666E
   }
 </style>

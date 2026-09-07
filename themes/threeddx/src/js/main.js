@@ -6,6 +6,8 @@ import initInlineVideos from './components/inline-video';
 import initMegaMenu from './components/mega-menu';
 import initSearchToggle from './components/search-toggle';
 import initExpandableCards from './components/expandable-cards';
+import initSystemsAccordion from './components/systems-accordion';
+import initCompareSlider from './components/compare-slider';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -16,6 +18,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initMegaMenu();
 	initSearchToggle();
 	initExpandableCards();
+	initSystemsAccordion();
+	initCompareSlider();
 } );
 
 // One import per interactive shared component (accordion, tabs, timeline, ...)

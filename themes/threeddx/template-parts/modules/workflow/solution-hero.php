@@ -24,7 +24,7 @@ $arrows = array(
 );
 
 $button_class = function ( $style ) {
-	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-colors duration-300';
+	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 transition-colors duration-300';
 	switch ( $style ) {
 		case 'outline':
 			return $base . ' border border-white/70 text-white hover:bg-white/10';
@@ -81,7 +81,7 @@ $button_class = function ( $style ) {
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
 			<h1 class="max-w-3xl text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
 				<?php if ( $heading_line_1 ) : ?>
-					<span class="block text-primary-300"><?php echo esc_html( $heading_line_1 ); ?></span>
+					<span class="block text-primary-600"><?php echo esc_html( $heading_line_1 ); ?></span>
 				<?php endif; ?>
 				<?php if ( $heading_line_2 ) : ?>
 					<span class="block"><?php echo esc_html( $heading_line_2 ); ?></span>
@@ -90,10 +90,10 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
-			<div class="mt-6 max-w-2xl space-y-4">
+			<div class="mt-6 max-w-3xl space-y-4">
 				<?php foreach ( $paragraphs as $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
-						<p class="leading-relaxed text-white/80">
+						<p class="leading-relaxed text-white">
 							<?php echo esc_html( $paragraph['text'] ); ?>
 						</p>
 					<?php endif; ?>

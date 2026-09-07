@@ -23,7 +23,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
 
 	<?php if ( $heading ) : ?>
-		<h2 class="mb-8 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl text-center">
+		<h2 class="mb-8 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
 			<?php echo $heading; ?>
 		</h2>
 	<?php endif; ?>
@@ -44,7 +44,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 			<img
 				src="<?php echo esc_url( $featured_poster['url'] ); ?>"
 				alt="<?php echo esc_attr( $featured_poster['alt'] ?? '' ); ?>"
-				class="absolute inset-0 h-full w-full object-cover"
+				class="absolute inset-0 h-full w-full"
 				loading="lazy"
 			>
 			<?php echo $play_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -52,7 +52,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 	<?php endif; ?>
 
 	<?php if ( ! empty( $videos ) && is_array( $videos ) ) : ?>
-		<div class="grid gap-6 md:grid-cols-3">
+		<div class="grid gap-8 md:grid-cols-3">
 
 			<?php foreach ( $videos as $video ) : ?>
 				<article class="text-left">
@@ -79,7 +79,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 						<?php endif; ?>
 
 						<?php if ( ! empty( $video['duration_label'] ) ) : ?>
-							<span class="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">
+							<span class="absolute left-3 top-3 rounded-full bg-neutral-200 px-3 py-1 text-xs ">
 								<?php echo esc_html( $video['duration_label'] ); ?>
 							</span>
 						<?php endif; ?>
@@ -96,7 +96,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 					</a>
 
 					<?php if ( ! empty( $video['title'] ) ) : ?>
-						<p class="mt-4 font-semibold text-neutral-900">
+						<p class="mt-4 text-xl text-neutral-900">
 							<?php echo esc_html( $video['title'] ); ?>
 						</p>
 					<?php endif; ?>

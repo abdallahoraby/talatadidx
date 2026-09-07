@@ -9,8 +9,8 @@ $button      = get_sub_field('button');
 $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
-  <div class="overflow-hidden rounded-[2.5rem] bg-primary-50 border border-primary-100 p-6 md:p-16 <?php echo esc_attr($corner_class); ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 border-primary-300 font-sans">
+  <div class="overflow-hidden rounded-[2.5rem] bg-primary-50 border border-primary-300 p-6 md:p-16 <?php echo esc_attr($corner_class); ?>">
     <div class="grid lg:grid-cols-2 lg:items-start">
 
       <!-- Text + Review Timeline -->
@@ -40,15 +40,18 @@ $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
             ?>
               <li class="relative flex gap-4 <?php echo $is_last ? '' : 'pb-8'; ?>">
                 <?php if (!$is_last): ?>
-                  <span class="absolute left-7 top-14 bottom-0 -translate-x-1/2 border-l-2 border-dashed border-secondary-300"></span>
+                  <span class="absolute left-7 top-14 bottom-0 -translate-x-1/2 border-l-2 border-secondary-300
+                  
+                  w-0.5 h-12 bg-gradient-to-b from-[#f97316] to-transparent mx-auto
+                  "></span>
                 <?php endif; ?>
 
-                <span class="relative z-10 flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border-2 border-secondary-300 bg-primary-50">
+                <span class="relative z-10 flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary-50">
                   <?php if (!empty($item['icon'])): ?>
                     <img
                       src="<?php echo esc_url($item['icon']['url']); ?>"
                       alt="<?php echo esc_attr($item['icon']['alt']); ?>"
-                      class="h-6 w-6 object-contain"
+                      class="h-14 w-14 object-contain"
                     />
                   <?php endif; ?>
                 </span>
@@ -65,21 +68,21 @@ $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
       <!-- Image + Quote + CTA -->
       <div>
         <?php if (!empty($image)): ?>
-          <div class="relative -mt-6 -mr-6 aspect-square bg-neutral-100 md:-mt-16 md:-mr-16">
+          <div class="relative bg-neutral-100 ">
             <img
               src="<?php echo esc_url($image['url']); ?>"
               alt="<?php echo esc_attr($image['alt'] ?: $title); ?>"
               class="h-full w-full object-cover"
               loading="lazy"
             />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-primary-50" aria-hidden="true"></div>
+            <!-- <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-primary-50" aria-hidden="true"></div> -->
           </div>
         <?php endif; ?>
 
         <?php if (!empty($quote)): ?>
-          <div class="relative z-10 ml-3 -mr-3 mt-6 rounded-2xl bg-primary-50 px-10 py-6 text-center shadow-[inset_0_2px_10px_rgba(3,43,60,0.15)] md:ml-8 md:-mr-8">
-            <span class="absolute left-4 top-3 font-serif text-4xl leading-none text-secondary-400" aria-hidden="true">&ldquo;</span>
-            <span class="absolute right-4 top-3 font-serif text-4xl leading-none text-secondary-400" aria-hidden="true">&rdquo;</span>
+          <div class="relative z-10 mt-6 rounded-2xl bg-primary-50 px-10 py-6 text-center border-2 border-white/70 shadow-md">
+            <span class="absolute left-4 top-3 font-serif text-5xl leading-none text-secondary-500" aria-hidden="true">&ldquo;</span>
+            <span class="absolute right-4 top-3 font-serif text-5xl leading-none text-secondary-500" aria-hidden="true">&rdquo;</span>
             <p class="text-xl font-semibold leading-snug text-neutral-900">
               <?php
                 $comma_pos = strpos( $quote, ',' );
@@ -99,7 +102,7 @@ $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
           <a
             href="<?php echo esc_url($button['url']); ?>"
             target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
-            class="mt-6 ml-3 -mr-3 flex items-center justify-center gap-2 rounded-xl bg-secondary-500 px-6 py-4 text-sm font-semibold text-white shadow-md transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg md:ml-8 md:-mr-8"
+            class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-secondary-500 px-6 py-2 text-white shadow-md transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg "
           >
             <?php echo esc_html($button['title'] ?: 'Book a Fine-Tuning Session'); ?>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -120,4 +123,9 @@ $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
   .text-grey{
     color:#4D4D4D
   }
+
+  @utility gradient-connector-orange {
+  width: 2px;
+  background: linear-gradient(to bottom, #f97316 0%, rgba(249, 115, 22, 0) 100%);
+}
   </style>

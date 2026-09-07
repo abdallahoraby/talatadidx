@@ -20,7 +20,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
     <div class="mx-auto">
 
         <!-- Changed grid-cols-2 to grid-cols-1 md:grid-cols-2 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 sm:gap-10 lg:gap-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-16">
 
             <!-- Text (Renders First) -->
             <div class="min-w-0 space-y-4 sm:space-y-6">
@@ -33,7 +33,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
                 <div class="sm:space-y-4">
                     <?php if ( $heading ) : ?>
-                        <h2 class="mb-4 text-3xl md:text-5xl font-bold uppercase">
+                        <h2 class="mb-4 text-3xl md:text-5xl font-bold header-c">
                             <?php echo esc_html( $heading ); ?>
                         </h2>
                     <?php endif; ?>
@@ -44,12 +44,18 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
                         </h3>
                     <?php endif; ?>
 
-                    <?php if ( $description ) : ?>
-                        
-                            <p class="desc-margin text-xl text-neutral-500">
-                                <?php echo esc_html( $description ); ?>
-                            </p>
-                        
+                    <?php if ( $description ) :
+                        $description_paragraphs = preg_split( '/\r\n\s*\r\n|\n\s*\n/', trim( $description ) );
+                    ?>
+                        <?php foreach ( $description_paragraphs as $description_paragraph ) :
+                            $description_paragraph = trim( $description_paragraph );
+                        ?>
+                            <?php if ( '' !== $description_paragraph ) : ?>
+                                <p class="desc-margin text-xl text-neutral-500 max-w-xl">
+                                    <?php echo esc_html( $description_paragraph ); ?>
+                                </p>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
                     <?php endif; ?>
                 </div>
 
@@ -85,5 +91,8 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 <style>
     .desc-margin{
         margin: 2rem 1rem 3rem;
+    }
+    .header-c{
+        color:#032B3C
     }
 </style>
