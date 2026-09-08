@@ -17,12 +17,13 @@ $description      = get_sub_field( 'description' );
 $text_color       = get_sub_field( 'text_color' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
+$tertiary_button  = get_sub_field( 'tertiary_button' );
 $bg_image         = get_sub_field( 'bg_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $bg_url      = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $has_bg      = ! empty( $bg_url );
-$has_buttons = ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] );
+$has_buttons = ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) || ! empty( $tertiary_button['link']['url'] );
 
 // Text color is an explicit editorial choice, not inferred from whether a
 // background image is set — an image-less banner can still want light text
@@ -132,6 +133,25 @@ $arrows = array(
 							class="<?php echo esc_attr( $cta_button_class( $style ) ); ?>"
 						>
 							<?php echo esc_html( $secondary_button['link']['title'] ?: 'Learn More' ); ?>
+							<?php if ( isset( $arrows[ $icon ] ) ) : ?>
+								<?php echo $arrows[ $icon ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php endif; ?>
+						</a>
+					<?php endif; ?>
+
+					<?php if ( ! empty( $tertiary_button['link']['url'] ) ) : ?>
+						<?php
+						$style = ! empty( $tertiary_button['style'] ) ? $tertiary_button['style'] : 'outline';
+						$icon  = ! empty( $tertiary_button['icon'] ) ? $tertiary_button['icon'] : 'none';
+						$target = ! empty( $tertiary_button['link']['target'] ) ? $tertiary_button['link']['target'] : '_self';
+						?>
+						<a
+							href="<?php echo esc_url( $tertiary_button['link']['url'] ); ?>"
+							target="<?php echo esc_attr( $target ); ?>"
+							<?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
+							class="<?php echo esc_attr( $cta_button_class( $style ) ); ?>"
+						>
+							<?php echo esc_html( $tertiary_button['link']['title'] ?: 'Learn More' ); ?>
 							<?php if ( isset( $arrows[ $icon ] ) ) : ?>
 								<?php echo $arrows[ $icon ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php endif; ?>

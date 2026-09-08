@@ -8,6 +8,7 @@ import initSearchToggle from './components/search-toggle';
 import initExpandableCards from './components/expandable-cards';
 import initSystemsAccordion from './components/systems-accordion';
 import initCompareSlider from './components/compare-slider';
+import initHoverAccordion from './components/hover-accordion';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -20,6 +21,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initExpandableCards();
 	initSystemsAccordion();
 	initCompareSlider();
+	initHoverAccordion();
 } );
 
 // One import per interactive shared component (accordion, tabs, timeline, ...)

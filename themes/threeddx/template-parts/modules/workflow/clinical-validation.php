@@ -9,7 +9,7 @@ $button      = get_sub_field('button');
 $corner_class = threeddx_corner_class( get_sub_field('corner_rounding') );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 border-primary-300 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 border-primary-300 font-sans py-10">
   <div class="overflow-hidden rounded-[2.5rem] bg-primary-50 border border-primary-300 p-6 md:p-16 <?php echo esc_attr($corner_class); ?>">
     <div class="grid lg:grid-cols-2 lg:items-start">
 

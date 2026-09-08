@@ -24,7 +24,7 @@ $corner_class      = threeddx_corner_class( get_sub_field( 'corner_rounding' ) )
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
 	<div
 		class="overflow-hidden rounded-[2.5rem] bg-primary-50 bg-cover bg-center p-6 md:p-16 <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $bg_url ) : ?>

@@ -53,7 +53,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				<p class="text-neutral-600"><?php echo nl2br( wp_kses_post( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>
 
-			<?php if ( $video ) : ?>
+			<?php if ( ! empty( $video['url'] ) ) : ?>
 				<div class="py-6">
 				<video
 					class="w-full rounded-2xl object-cover"
@@ -61,10 +61,19 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					muted
 					loop
 					playsinline
-					<?php echo $video_poster ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
+					<?php echo ! empty( $video_poster['url'] ) ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
 				>
 					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">
 				</video>
+				</div>
+			<?php elseif ( ! empty( $video_poster['url'] ) ) : ?>
+				<div class="py-6">
+					<img
+						src="<?php echo esc_url( $video_poster['url'] ); ?>"
+						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
+						class="w-full rounded-2xl object-cover"
+						loading="lazy"
+					>
 				</div>
 			<?php endif; ?>
 		</div>

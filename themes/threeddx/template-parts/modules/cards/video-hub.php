@@ -20,7 +20,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 </span>';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
 
 	<?php if ( $heading ) : ?>
 		<h2 class="mb-8 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">

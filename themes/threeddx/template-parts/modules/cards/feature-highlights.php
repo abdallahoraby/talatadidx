@@ -3,7 +3,8 @@
  * Cards: Feature Highlights layout (cards_feature-highlights).
  *
  * "Why Photogrammetry Matters" — a heading, a stack of icon+title+description
- * feature cards on the left, and a large image on the right.
+ * feature cards on the left, and a large image on the right that stretches
+ * to match the full height of the heading + cards column.
  *
  * @package threeddx
  */
@@ -17,49 +18,53 @@ $items        = get_sub_field( 'items' );
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
 
-	<?php if ( $heading ) : ?>
-		<h2 class="mb-10 max-w-2xl text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
-			<?php echo $heading; ?>
-		</h2>
-	<?php endif; ?>
+	<div class="grid gap-8 lg:grid-cols-2 lg:items-stretch">
 
-	<div class="grid gap-8 lg:grid-cols-2 lg:items-start">
+		<div class="text-left">
 
-		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-			<div class="space-y-6 text-left">
-				<?php foreach ( $items as $item ) : ?>
-					<div class="rounded-2xl border border-neutral-200 bg-white p-6 mr-4">
+			<?php if ( $heading ) : ?>
+				<h2 class="mb-10 max-w-2xl text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+					<?php echo $heading; ?>
+				</h2>
+			<?php endif; ?>
 
-						<div class="flex items-start gap-4">
-							<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
-								<span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100">
-									<img
-										src="<?php echo esc_url( $item['icon']['url'] ); ?>"
-										alt="<?php echo esc_attr( $item['icon']['alt'] ?? '' ); ?>"
-										class="h-10 w-10 object-contain"
-									>
-								</span>
-							<?php endif; ?>
+			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
+				<div class="space-y-6">
+					<?php foreach ( $items as $item ) : ?>
+						<div class="rounded-2xl border border-neutral-200 bg-white p-6 mr-4">
 
-							<div class="min-w-0">
-								<?php if ( ! empty( $item['title'] ) ) : ?>
-									<h3 class="mb-2 text-lg font-bold text-neutral-900">
-										<?php echo esc_html( $item['title'] ); ?>
-									</h3>
+							<div class="flex items-start gap-4">
+								<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
+									<span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100">
+										<img
+											src="<?php echo esc_url( $item['icon']['url'] ); ?>"
+											alt="<?php echo esc_attr( $item['icon']['alt'] ?? '' ); ?>"
+											class="h-10 w-10 object-contain"
+										>
+									</span>
 								<?php endif; ?>
 
-								<?php if ( ! empty( $item['description'] ) ) : ?>
-									<p class="text-neutral-600">
-										<?php echo esc_html( $item['description'] ); ?>
-									</p>
-								<?php endif; ?>
+								<div class="min-w-0">
+									<?php if ( ! empty( $item['title'] ) ) : ?>
+										<h3 class="mb-2 text-lg font-bold text-neutral-900">
+											<?php echo esc_html( $item['title'] ); ?>
+										</h3>
+									<?php endif; ?>
+
+									<?php if ( ! empty( $item['description'] ) ) : ?>
+										<p class="text-neutral-600">
+											<?php echo wp_kses_post( $item['description'] ); ?>
+										</p>
+									<?php endif; ?>
+								</div>
 							</div>
-						</div>
 
-					</div>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+
+		</div>
 
 		<?php if ( ! empty( $video['url'] ) ) : ?>
 			<div class="h-full min-h-[320px] overflow-hidden bg-neutral-100 lg:min-h-[600px] <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>">

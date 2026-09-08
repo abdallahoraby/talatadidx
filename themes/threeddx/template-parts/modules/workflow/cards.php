@@ -27,7 +27,7 @@ $themes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
 	<div class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
@@ -78,7 +78,7 @@ $themes = array(
 						?>
 						<article class="flex flex-col rounded-[32px] border border-white/50 bg-white/5 pad-rem">
 
-						<div class="disc-min-h">
+						<div class="<?php echo ! empty( $card['image']['url'] ) ? 'disc-min-h' : ''; ?>">
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
 								<h2 class="text-2xl-140 font-bold <?php echo esc_attr( $theme['title'] ); ?>">
 									<?php echo esc_html( $card['product_name'] ); ?>

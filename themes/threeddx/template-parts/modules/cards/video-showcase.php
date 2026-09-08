@@ -34,7 +34,7 @@ $play_button_sm = '<span class="flex h-12 w-12 items-center justify-center round
 </span>';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans py-10">
 
 	<?php if ( $heading ) : ?>
 		<h2 class="mb-4 max-w-3xl text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
