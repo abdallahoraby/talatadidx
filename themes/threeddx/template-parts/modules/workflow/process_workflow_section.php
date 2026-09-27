@@ -33,18 +33,22 @@ $image_after  = get_sub_field('image_after');
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans<?php echo ( $intro_badge || $intro_heading || $intro_subheading ) ? ' !mt-16' : ''; ?>">
   <!-- Outer Light Blue Container -->
-  <div class="rounded-[32px] border border-primary-300 bg-primary-50 p-6 text-center md:p-16">
+  <div class="relative overflow-hidden rounded-[32px] border border-primary-300 bg-primary-50 p-6 text-center [font-optical-sizing:none] md:p-16">
+    <?php // Figma "Guides Image": the dotted-wave pattern across the top 320px of the panel, blended with Linear Dodge (plus-lighter) over the panel colour. ?>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[320px] overflow-hidden [mix-blend-mode:plus-lighter]" aria-hidden="true">
+      <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides-dot-wave.png' ) ); ?>" alt="" class="absolute left-0 top-[0.07%] h-[126.83%] w-[99.85%] max-w-none" loading="lazy">
+    </div>
 
     <!-- Title -->
     <?php if (!empty($title)): ?>
-      <h2 class="mx-auto mb-8 max-w-4xl text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
+      <h2 class="relative mx-auto mb-8 max-w-4xl text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
         <?php echo $title; ?>
       </h2>
     <?php endif; ?>
 
     <!-- CTA Button -->
     <?php if (!empty($button['url'])): ?>
-      <div class="mb-12 md:mb-16">
+      <div class="relative mb-12 md:mb-16">
         <a
           href="<?php echo esc_url($button['url']); ?>"
           target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
@@ -61,7 +65,7 @@ $image_after  = get_sub_field('image_after');
     <!-- Process Workflow Timeline (Scrollable on small/medium screens) -->
     <?php if (!empty($steps)): ?>
       <div class="relative mx-auto mb-8">
-        <div class="no-scrollbar overflow-x-auto pb-4 pt-3 lg:overflow-visible lg:pb-0">
+        <div class="no-scrollbar overflow-x-auto pb-4 pt-3 lg:overflow-visible lg:pb-0 lg:pt-0">
           <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0"<?php echo threeddx_reveal_group( 'step', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php foreach ($steps as $index => $step):
               $step_num = sprintf('%02d', $index + 1);
@@ -88,8 +92,9 @@ $image_after  = get_sub_field('image_after');
 
                   <!-- Step Label -->
                   <?php if (!empty($step['title'])): ?>
-                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl lg:w-[168px]">
-                      <?php echo esc_html($step['title']); ?>
+                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl lg:w-[170px]">
+                      <?php // Hyphenated words stay on one line so labels break between words, as in Figma. ?>
+                      <?php echo preg_replace( '/\S+-\S+/u', '<span class="whitespace-nowrap">$0</span>', esc_html( $step['title'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </p>
                   <?php endif; ?>
                 </div>
@@ -97,7 +102,7 @@ $image_after  = get_sub_field('image_after');
 
               <!-- Dashed Connecting Line (Renders between steps) -->
               <?php if (!$is_last): ?>
-                <?php // Circle is 6rem in a 130px column, so 17px of empty column sits each side; the -18px margins pull the line to (and 1px under) each circle, and the top margin centres a 4px line on the circle's midline. ?>
+                <?php // Negative margins pull the line to each circle's edge (27px of empty column beside a 96px circle; 38px beside the 116px desktop circle), and the top margin centres the 2px line on the circle's midline. ?>
                 <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block lg:mt-[57px] lg:-mx-[38px]" data-reveal-line></div>
               <?php endif; ?>
             <?php endforeach; ?>

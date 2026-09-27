@@ -580,6 +580,8 @@ video {
   bottom: 1.5rem;
 }.bottom-8 {
   bottom: 2rem;
+}.left-0 {
+  left: 0px;
 }.left-3 {
   left: 0.75rem;
 }.left-6 {
@@ -598,12 +600,16 @@ video {
   right: 2rem;
 }.right-\[23px\] {
   right: 23px;
+}.top-0 {
+  top: 0px;
 }.top-1\/2 {
   top: 50%;
 }.top-2 {
   top: 0.5rem;
 }.top-3 {
   top: 0.75rem;
+}.top-\[0\.07\%\] {
+  top: 0.07%;
 }.top-\[21px\] {
   top: 21px;
 }.top-full {
@@ -758,6 +764,8 @@ video {
   height: 20rem;
 }.h-9 {
   height: 2.25rem;
+}.h-\[126\.83\%\] {
+  height: 126.83%;
 }.h-\[141px\] {
   height: 141px;
 }.h-\[18px\] {
@@ -772,6 +780,8 @@ video {
   height: 26px;
 }.h-\[280px\] {
   height: 280px;
+}.h-\[320px\] {
+  height: 320px;
 }.h-\[39px\] {
   height: 39px;
 }.h-\[420px\] {
@@ -878,6 +888,8 @@ video {
   width: 52px;
 }.w-\[70px\] {
   width: 70px;
+}.w-\[99\.85\%\] {
+  width: 99.85%;
 }.w-auto {
   width: auto;
 }.w-full {
@@ -916,6 +928,8 @@ video {
   max-width: 775px;
 }.max-w-\[956px\] {
   max-width: 956px;
+}.max-w-none {
+  max-width: none;
 }.max-w-sm {
   max-width: 24rem;
 }.max-w-xl {
@@ -1893,6 +1907,8 @@ video {
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }.\[font-optical-sizing\:none\] {
   font-optical-sizing: none;
+}.\[mix-blend-mode\:plus-lighter\] {
+  mix-blend-mode: plus-lighter;
 }@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-regular.ff70a33b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/inter-variable.416b4cd0.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}body {
   font-family: "Inter", sans-serif;
   --tw-text-opacity: 1;
@@ -2399,8 +2415,8 @@ video {
     width: 116px;
   }
 
-  .lg\:w-\[168px\] {
-    width: 168px;
+  .lg\:w-\[170px\] {
+    width: 170px;
   }
 
   .lg\:w-\[192px\] {
@@ -2583,6 +2599,10 @@ video {
 
   .lg\:pr-10 {
     padding-right: 2.5rem;
+  }
+
+  .lg\:pt-0 {
+    padding-top: 0px;
   }
 
   .lg\:pt-36 {
