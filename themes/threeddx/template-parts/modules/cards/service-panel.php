@@ -42,11 +42,11 @@ $button_class = function ( $style ) {
 };
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 	<?php // Figma: a 607px text side (64px padding + 506px text) and the 671px photo; the card takes the text's height. ?>
-	<div class="grid overflow-hidden border border-primary-200 bg-primary-50 lg:grid-cols-[607px_minmax(0,1fr)] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
+	<div class="grid overflow-hidden border border-primary-200 bg-primary-50 lg:grid-cols-[minmax(0,607fr)_minmax(0,673fr)] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
 
-		<div class="p-6 md:p-12 lg:py-16 lg:pl-16 lg:pr-[37px]">
+		<div class="p-6 md:p-12 xl:py-16 xl:pl-16 xl:pr-[37px]">
 
 			<?php if ( $heading ) : ?>
 				<h2 class="mb-4 text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]" data-title-reveal="soft">
@@ -96,7 +96,7 @@ $button_class = function ( $style ) {
 						href="<?php echo esc_url( $button['link']['url'] ); ?>"
 						target="<?php echo esc_attr( $target ); ?>"
 						<?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
-						class="absolute inset-x-6 bottom-6 md:inset-x-12 md:bottom-12 lg:left-auto lg:right-16 lg:bottom-16 lg:w-[564px] <?php echo esc_attr( $button_class( $style ) ); ?>"
+						class="absolute inset-x-6 bottom-6 md:inset-x-12 md:bottom-12 xl:left-auto xl:right-16 xl:bottom-16 xl:w-[564px] <?php echo esc_attr( $button_class( $style ) ); ?>"
 					>
 						<?php echo esc_html( $button['link']['title'] ?: 'Learn More' ); ?>
 						<?php if ( isset( $arrows[ $icon ] ) ) : ?>

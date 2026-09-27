@@ -53,7 +53,7 @@ if ( ! $has_card_content ) {
 	);
 }
 ?>
-<section class="bg-dot-grid relative overflow-hidden bg-primary-950 px-6 py-16 md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
+<section class="bg-dot-grid relative overflow-hidden bg-primary-950 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
 
 	<div class="flex items-start justify-between gap-6">
 		<div class="max-w-2xl">

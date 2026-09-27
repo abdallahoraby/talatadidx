@@ -39,7 +39,7 @@ $play_button    = '<span class="flex h-[68px] w-[70px] items-center justify-cent
 $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center justify-center rounded-[14.6px] bg-primary-100 shadow-[3px_2px_7.5px_rgba(0,0,0,0.06)] transition-transform duration-300 group-hover:scale-105">' . $play_icon . '</span>';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]" data-video-showcase>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]" data-video-showcase>
 
 	<div class="flex flex-col gap-10">
 
@@ -113,7 +113,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 						aria-disabled="true"
 					<?php endif; ?>
 					aria-label="<?php echo esc_attr( sprintf( /* translators: %s: video heading */ __( 'Play video: %s', 'threeddx' ), wp_strip_all_tags( (string) $action_heading ) ) ); ?>"
-					class="group relative flex aspect-[337/363] w-full flex-none items-center justify-center overflow-hidden rounded-[25.4px] border-[4.2px] border-white md:w-[45%] lg:w-[337px]"
+					class="group relative flex aspect-[337/363] w-full flex-none items-center justify-center overflow-hidden rounded-[25.4px] border-[4.2px] border-white md:w-[45%] xl:w-[337px]"
 				>
 					<img
 						src="<?php echo esc_url( $action_poster['url'] ); ?>"
@@ -126,7 +126,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 				</a>
 			<?php endif; ?>
 
-			<div class="flex min-w-0 flex-col items-start gap-4 md:flex-1 lg:w-[390px] lg:flex-none">
+			<div class="flex min-w-0 flex-col items-start gap-4 md:flex-1 xl:w-[390px] xl:flex-none">
 				<?php if ( $action_badge ) : ?>
 					<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 						<?php echo esc_html( $action_badge ); ?>
@@ -134,7 +134,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 				<?php endif; ?>
 
 				<?php if ( $action_heading ) : ?>
-					<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl lg:text-[48px]">
+					<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl xl:text-[48px]">
 						<?php echo $action_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</h2>
 				<?php endif; ?>

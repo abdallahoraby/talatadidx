@@ -12,16 +12,21 @@ module.exports = {
 		'./src/js/**/*.js',
 	],
 	theme: {
+		// The desktop layout (lg) starts at 768px, as on the new home page, so
+		// widths between 768 and 1439 keep the desktop arrangement instead of
+		// collapsing to tablet. Exact 1440 values (80px margins, Figma px
+		// widths and type) sit behind xl.
 		screens: {
-			md: '768px', // Tablet
-			lg: '1440px', // Desktop
+			md: '768px', // Tablet type and spacing
+			lg: '768px', // Desktop layout
+			xl: '1440px', // Full desktop (Figma frame)
 		},
 		container: {
 			center: true,
 			padding: {
 				DEFAULT: '16px', // Mobile margin
 				md: '32px', // Tablet margin
-				lg: '80px', // Desktop margin
+				xl: '80px', // Desktop margin
 			},
 		},
 		extend: {

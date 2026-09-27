@@ -49,7 +49,7 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 
 	<div class="relative z-10 max-w-2xl px-6 py-12 md:px-16 md:py-16">
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<<?php echo esc_html( $heading_tag ); ?> class="font-display uppercase text-display-30 text-white md:text-display-40 lg:text-display-64">
+			<<?php echo esc_html( $heading_tag ); ?> class="font-display uppercase text-display-30 text-white md:text-display-40 xl:text-display-64">
 				<?php if ( $heading_line_1 ) : ?>
 					<?php echo esc_html( $heading_line_1 ); ?><br>
 				<?php endif; ?>

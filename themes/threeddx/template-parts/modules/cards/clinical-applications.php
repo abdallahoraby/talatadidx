@@ -37,14 +37,14 @@ $secondary_images = array_values(
 $secondary_flex = array( '191 1 0%', '305 1 0%' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 	<div
 		class="overflow-hidden rounded-[32px] border border-[#BCE7FE] bg-primary-50 bg-cover bg-top p-6 md:p-16"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_513px] lg:items-start">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,599fr)_minmax(0,513fr)] lg:items-start">
 
 			<!-- Text + Applications Checklist -->
 			<div class="flex flex-col gap-10 text-left">

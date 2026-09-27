@@ -30,7 +30,7 @@ $themes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 
 	<?php if ( $badge || $heading ) : ?>
 		<div class="mx-auto mb-10 flex max-w-4xl flex-col items-center gap-4 text-center">

@@ -42,7 +42,7 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 	<div class="relative z-10 mx-auto max-w-4xl px-6 py-20 hero-mt-5">
 
 		<?php if ( $heading || $heading_accent ) : ?>
-			<<?php echo esc_html( $heading_tag ); ?> class="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
+			<<?php echo esc_html( $heading_tag ); ?> class="text-4xl font-bold leading-tight text-white md:text-5xl xl:text-6xl">
 				<?php if ( $heading ) : ?>
 					<span class="text-primary-500"><?php echo esc_html( $heading ); ?></span>
 				<?php endif; ?>

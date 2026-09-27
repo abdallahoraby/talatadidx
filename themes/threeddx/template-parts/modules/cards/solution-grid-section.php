@@ -10,7 +10,7 @@ $cards = get_sub_field('cards');
 ?>
 
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 mt-6 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 mt-6 font-sans">
   <?php if (!empty($title)): ?>
     <h2 class="text-5xl md:text-5xl font-bold text-slate-900 mb-10">
       <?php echo $title; ?>

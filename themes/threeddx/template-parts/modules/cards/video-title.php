@@ -45,7 +45,7 @@ ob_start();
 						</span>
 					<?php endif; ?>
 					<?php if ( $title ) : ?>
-						<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] lg:text-[48px]">
+						<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]">
 							<?php echo nl2br( wp_kses_post( trim( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</h2>
 					<?php endif; ?>
@@ -203,7 +203,7 @@ if ( 'image' === $media_type ) {
 	ob_start();
 	?>
 		<?php // Figma Style beside the points: a 633x528 box with a 32px radius. ?>
-		<div class="<?php echo ( $figma && $video_beside ) ? 'aspect-[633/528] w-full overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]' : 'mx-auto h-full max-h-[602px] min-h-[280px] overflow-hidden bg-neutral-100 ' . esc_attr( $corner_class ?: 'rounded-[2rem]' ) . ' ' . ( $video_beside ? '' : 'aspect-video' ); ?>">
+		<div class="<?php echo ( $figma && $video_beside ) ? 'aspect-[633/528] w-full overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[528px]' : 'mx-auto h-full max-h-[602px] min-h-[280px] overflow-hidden bg-neutral-100 ' . esc_attr( $corner_class ?: 'rounded-[2rem]' ) . ' ' . ( $video_beside ? '' : 'aspect-video' ); ?>">
 			<video
 				class="h-full w-full object-cover"
 				autoplay
@@ -220,11 +220,11 @@ if ( 'image' === $media_type ) {
 }
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans<?php echo $figma ? ' [font-optical-sizing:none]' : ''; ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans<?php echo $figma ? ' [font-optical-sizing:none]' : ''; ?>">
 
 	<?php if ( $video_beside ) : ?>
-		<?php // Figma Style: a 577px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, below 1440). ?>
-		<div class="<?php echo $figma ? 'grid gap-10 lg:grid-cols-[577px_633px] lg:items-end lg:justify-between' : 'grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16'; ?>">
+		<?php // Figma Style: a 577px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
+		<div class="<?php echo $figma ? 'grid gap-10 lg:grid-cols-[minmax(0,577fr)_minmax(0,633fr)] lg:items-end lg:gap-[70px]' : 'grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16'; ?>">
 			<div><?php echo $text_block; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php echo $video_block; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>

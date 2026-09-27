@@ -16,8 +16,8 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
-<section class="bg-white px-6 md:px-16 lg:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
-	<div class="mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_633px] lg:items-start lg:gap-8">
+<section class="bg-white px-6 md:px-16 xl:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
+	<div class="mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-8">
 
 		<?php // Pinned in view while the cards column scrolls past it at normal page speed, instead of both columns scrolling together (or the cards trapping scroll in their own inner box). ?>
 		<div class="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -29,7 +29,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php endif; ?>
 
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl lg:text-[48px]">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl xl:text-[48px]">
 					<?php foreach ( array( $heading_line_1, $heading_line_2 ) as $line ) : ?>
 						<?php
 						if ( ! $line ) {
@@ -60,7 +60,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php if ( ! empty( $video['url'] ) ) : ?>
 				<div class="pt-6 lg:pt-6">
 				<video
-					class="w-full rounded-[32px] object-cover lg:h-[496px]"
+					class="w-full rounded-[32px] object-cover xl:h-[496px]"
 					autoplay
 					muted
 					loop
@@ -75,7 +75,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="w-full rounded-[32px] object-cover lg:h-[496px]"
+						class="w-full rounded-[32px] object-cover xl:h-[496px]"
 						loading="lazy"
 					>
 				</div>

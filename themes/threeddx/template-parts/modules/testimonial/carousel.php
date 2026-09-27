@@ -35,7 +35,7 @@ if ( ! $has_testimonial_content ) {
 
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
-<section class="grid gap-lg overflow-hidden px-6 md:grid-cols-2 md:items-center md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="grid gap-lg overflow-hidden px-6 md:grid-cols-2 md:items-center md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div>
 		<?php if ( $badge ) : ?>

@@ -25,13 +25,13 @@ $centered     = (bool) get_sub_field( 'centered' );
 
 // "Centred" variant (Chairside Assistance, Figma 2846:24362): the text column is centred against a 557px-tall image; 24px between cards and each icon centred on its card.
 $media_class = $centered
-	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[557px]'
-	: 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]';
+	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[557px]'
+	: 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[528px]';
 // Both variants split the row 50/50 at desktop.
 $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg:items-end';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
 	<div class="grid gap-10 lg:gap-8 <?php echo esc_attr( $grid_class ); ?>">
 

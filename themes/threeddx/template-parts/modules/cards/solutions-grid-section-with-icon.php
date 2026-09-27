@@ -16,7 +16,7 @@ $cards = get_sub_field( 'cards' );
 $highlight_first = (bool) get_sub_field( 'highlight_first' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 	<?php if ( ! empty( $badge ) || ! empty( $title ) ) : ?>
 		<div class="mb-10 flex max-w-[759px] flex-col items-start gap-4">
 			<?php if ( ! empty( $badge ) ) : ?>

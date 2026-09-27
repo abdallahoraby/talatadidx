@@ -80,7 +80,7 @@ $button_class = function ( $style ) {
 
 	<?php // The first section is pulled up behind the transparent floating header (_header-overlay.scss: 5rem, plus the 36px utility bar when that floats too), at every screen width -- so top padding is a flat value that clears it. With the full-bleed backdrop the breadcrumb starts 171px down at 1440, as in Figma. ?>
 	<?php // Tall paragraph block (Chairside Assistance, Figma 3994:42936): the breadcrumb starts 141px down and the paragraphs keep a 130px box, so the hero is 581px tall at 1440. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 lg:px-20 <?php echo $full_bleed ? 'pt-[148px] lg:pt-[171px]' : ( $lead_box ? 'pt-28 lg:pt-[141px]' : 'pt-28 lg:pt-36' ); ?>">
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 <?php echo $full_bleed ? 'pt-[148px] xl:pt-[171px]' : ( $lead_box ? 'pt-28 xl:pt-[141px]' : 'pt-28 xl:pt-36' ); ?>">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 
@@ -106,7 +106,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<h1 class="max-w-[775px] text-3xl font-bold leading-tight text-white md:text-4xl lg:text-[52px] lg:leading-[56px] lg:tracking-[-2px]">
+			<h1 class="max-w-[775px] text-3xl font-bold leading-tight text-white md:text-4xl xl:text-[52px] xl:leading-[56px] xl:tracking-[-2px]">
 				<?php if ( $heading_line_1 ) : ?>
 					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
@@ -117,7 +117,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
-			<div class="mt-5 max-w-[775px] space-y-[22.4px]<?php echo $lead_box ? ' lg:min-h-[130px]' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mt-5 max-w-[775px] space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[130px]' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
 						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base'; ?> font-medium leading-[1.4] tracking-[-0.16px] text-white">

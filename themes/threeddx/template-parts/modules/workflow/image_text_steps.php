@@ -15,7 +15,7 @@ $corner_rounding = get_sub_field( 'image_text_steps_corner_rounding' );
 $rounded_class = $corner_rounding ? 'rounded-' . $corner_rounding : 'rounded-none';
 ?>
 
-<section class="relative overflow-hidden bg-white/95 px-6 py-16 sm:px-8 lg:px-20 <?php echo esc_attr( $rounded_class ); ?>">
+<section class="relative overflow-hidden bg-white/95 px-6 py-16 sm:px-8 xl:px-20 <?php echo esc_attr( $rounded_class ); ?>">
 	<div class="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
 		<div class="w-full lg:w-1/2">
 			<?php if ( $badge ) : ?>

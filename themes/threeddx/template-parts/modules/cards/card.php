@@ -15,7 +15,7 @@ $button       = get_sub_field( 'button' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="overflow-hidden px-4 mx-auto max-w-7xl sm:px-6 md:px-10 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden px-4 mx-auto max-w-7xl sm:px-6 md:px-10 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
     <div class="mx-auto">
 
@@ -23,7 +23,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
         <div class="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:flex lg:items-start lg:justify-between lg:gap-10">
 
             <!-- Text (Renders First) -->
-            <div class="min-w-0 space-y-4 sm:space-y-6 lg:w-[563px] lg:shrink-0">
+            <div class="min-w-0 space-y-4 sm:space-y-6 lg:w-[43.98%] lg:shrink-0">
 
                 <?php if ( $badge ) : ?>
                     <span class="inline-block rounded-full border border-neutral-300 px-2 py-1 text-[10px] text-neutral-700 sm:px-3 sm:py-1 sm:text-caption">
@@ -69,9 +69,9 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
             <!-- Video (Renders Second/Underneath on mobile) -->
             <?php if ( $video ) : ?>
-                <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:w-[632px] lg:shrink-0 lg:rounded-[32px]">
+                <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:w-[49.38%] lg:shrink-0 lg:rounded-[32px]">
                     <video
-                        class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-[528px]"
+                        class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-auto lg:aspect-[632/528]"
                         autoplay
                         muted
                         loop

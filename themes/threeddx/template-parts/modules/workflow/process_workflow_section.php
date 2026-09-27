@@ -10,7 +10,7 @@ $image_after  = get_sub_field('image_after');
 ?>
 
 <?php if ($intro_badge || $intro_heading || $intro_subheading): ?>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans" data-section-lead>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans" data-section-lead>
     <?php if (!empty($intro_badge)): ?>
       <span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
         <?php echo esc_html($intro_badge); ?>
@@ -31,7 +31,7 @@ $image_after  = get_sub_field('image_after');
   </div>
 <?php endif; ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans<?php echo ( $intro_badge || $intro_heading || $intro_subheading ) ? ' !mt-16' : ''; ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans<?php echo ( $intro_badge || $intro_heading || $intro_subheading ) ? ' !mt-16' : ''; ?>">
   <!-- Outer Light Blue Container -->
   <div class="relative overflow-hidden rounded-[32px] border border-primary-300 bg-primary-50 p-6 text-center [font-optical-sizing:none] md:p-16">
     <?php // Figma "Guides Image": the dotted-wave pattern across the top 320px of the panel, blended with Linear Dodge (plus-lighter) over the panel colour. ?>
@@ -65,16 +65,16 @@ $image_after  = get_sub_field('image_after');
     <!-- Process Workflow Timeline (Scrollable on small/medium screens) -->
     <?php if (!empty($steps)): ?>
       <div class="relative mx-auto mb-8">
-        <div class="no-scrollbar overflow-x-auto pb-4 pt-3 lg:overflow-visible lg:pb-0 lg:pt-0">
-          <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0"<?php echo threeddx_reveal_group( 'step', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+        <div class="no-scrollbar overflow-x-auto pb-4 pt-3 min-[1200px]:overflow-visible min-[1200px]:pb-0 min-[1200px]:pt-0">
+          <div class="flex min-w-max items-start px-4 min-[1200px]:min-w-0 min-[1200px]:px-0"<?php echo threeddx_reveal_group( 'step', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php foreach ($steps as $index => $step):
               $step_num = sprintf('%02d', $index + 1);
               $is_last  = $index === count($steps) - 1;
             ?>
               <div class="flex flex-shrink-0 items-start">
-                <div class="group flex w-[150px] flex-col items-center text-center lg:w-[192px]">
+                <div class="group flex w-[150px] flex-col items-center text-center xl:w-[192px]">
                   <!-- Circle Icon Box -->
-                  <div class="relative mb-5 flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-full border border-primary-50 bg-white shadow-[0_3.5px_26.8px_rgba(0,0,0,0.1)] transition-transform duration-300 group-hover:scale-105 lg:mb-8 lg:h-[116px] lg:w-[116px]">
+                  <div class="relative mb-5 flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-full border border-primary-50 bg-white shadow-[0_3.5px_26.8px_rgba(0,0,0,0.1)] transition-transform duration-300 group-hover:scale-105 xl:mb-8 xl:h-[116px] xl:w-[116px]">
                     <!-- Step Number Badge -->
                     <span class="absolute -left-[2.7px] -top-[10.6px] flex h-[39px] w-[39px] items-center justify-center rounded-full bg-primary-600 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
                       <?php echo $step_num; ?>
@@ -92,7 +92,7 @@ $image_after  = get_sub_field('image_after');
 
                   <!-- Step Label -->
                   <?php if (!empty($step['title'])): ?>
-                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl lg:w-[170px]">
+                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl xl:w-[170px]">
                       <?php // Hyphenated words stay on one line so labels break between words, as in Figma. ?>
                       <?php echo preg_replace( '/\S+-\S+/u', '<span class="whitespace-nowrap">$0</span>', esc_html( $step['title'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </p>
@@ -103,7 +103,7 @@ $image_after  = get_sub_field('image_after');
               <!-- Dashed Connecting Line (Renders between steps) -->
               <?php if (!$is_last): ?>
                 <?php // Negative margins pull the line to each circle's edge (27px of empty column beside a 96px circle; 38px beside the 116px desktop circle), and the top margin centres the 2px line on the circle's midline. ?>
-                <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block lg:mt-[57px] lg:-mx-[38px]" data-reveal-line></div>
+                <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block xl:mt-[57px] xl:-mx-[38px]" data-reveal-line></div>
               <?php endif; ?>
             <?php endforeach; ?>
           </div>
@@ -113,7 +113,7 @@ $image_after  = get_sub_field('image_after');
 
     <!-- Before/After Comparison Image -->
     <?php if (!empty($image_before) && !empty($image_after)): ?>
-      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl lg:h-[641px] lg:rounded-[32px]" data-compare-slider>
+      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl xl:h-[641px] lg:rounded-[32px]" data-compare-slider>
 
         <!-- Before Image (Base Layer): shown at its own aspect ratio (no fixed height, no object-fit),
              and it sizes the slider; the After overlay fills that same box. -->
@@ -123,7 +123,7 @@ $image_after  = get_sub_field('image_after');
           alt="<?php echo esc_attr($image_before['alt'] ?: 'Before'); ?>"
           width="<?php echo esc_attr($image_before['width'] ?? ''); ?>"
           height="<?php echo esc_attr($image_before['height'] ?? ''); ?>"
-          class="no-hover-zoom block h-auto w-full lg:h-full lg:object-cover"
+          class="no-hover-zoom block h-auto w-full xl:h-full xl:object-cover"
           draggable="false"
           loading="lazy"
         />

@@ -21,7 +21,7 @@ $items        = get_sub_field( 'items' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
 	<?php if ( $badge || $heading || $description ) : ?>
 		<div class="mb-10 flex flex-col items-start gap-4">
@@ -32,7 +32,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] lg:text-[48px]">
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]">
 					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>

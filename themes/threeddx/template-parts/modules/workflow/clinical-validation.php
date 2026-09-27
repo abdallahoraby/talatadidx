@@ -19,7 +19,7 @@ $button       = get_sub_field( 'button' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 	<div class="overflow-hidden rounded-[32px] border border-primary-300 bg-primary-50 p-6 md:p-16 <?php echo esc_attr( $corner_class ); ?>">
 		<div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
 
@@ -79,7 +79,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			</div>
 
 			<!-- Image + Quote + CTA -->
-			<div class="flex flex-col gap-6 lg:w-[560px] lg:flex-none">
+			<div class="flex flex-col gap-6 lg:w-[46%] lg:flex-none xl:w-[560px]">
 				<?php if ( ! empty( $image ) ) : ?>
 					<div class="relative overflow-hidden rounded-2xl">
 						<img

@@ -63,7 +63,7 @@ $arrows = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 	<div
 		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] md:p-20 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		<?php if ( $has_bg ) : ?>

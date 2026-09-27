@@ -68,7 +68,7 @@ if ( ! $has_stats_content ) {
 $progress_segments = 30;
 $filled_segments   = (int) round( $progress_segments * ( $progress_percent / 100 ) );
 ?>
-<section class="overflow-hidden bg-white px-6 py-16 md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-white px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="grid gap-lg md:grid-cols-2 md:items-start">
 

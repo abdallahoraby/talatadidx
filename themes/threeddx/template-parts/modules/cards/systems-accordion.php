@@ -29,7 +29,7 @@ $bottom_background  = get_sub_field( 'bottom_background' );
 $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'] : null;
 ?>
 
-<section id="compatible-systems" class="max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section id="compatible-systems" class="max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
 	<?php if ( $badge || $heading ) : ?>
 		<div class="flex flex-col items-start gap-4">
@@ -50,7 +50,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 	<div class="flex flex-col gap-10 lg:gap-11">
 
 		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-			<div class="grid gap-8 text-left lg:grid-cols-[593px_minmax(0,1fr)]" data-systems-accordion>
+			<div class="grid gap-8 text-left lg:grid-cols-[minmax(0,593fr)_minmax(0,655fr)]" data-systems-accordion>
 
 				<div class="flex flex-col gap-6">
 					<?php foreach ( $items as $index => $item ) :

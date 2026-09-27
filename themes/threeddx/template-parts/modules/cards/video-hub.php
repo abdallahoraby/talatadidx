@@ -36,7 +36,7 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 </span>';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans" data-video-hub>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans" data-video-hub>
 
 	<?php if ( $heading ) : ?>
 		<h2 class="mb-10 text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
@@ -48,7 +48,7 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 		<div
 			id="<?php echo esc_attr( $hub_id ); ?>-stage"
 			data-video-stage
-			class="group relative mx-auto mb-10 flex aspect-video items-center justify-center overflow-hidden bg-neutral-100 lg:mb-16 lg:aspect-auto lg:h-[602px] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
+			class="group relative mx-auto mb-10 flex aspect-video items-center justify-center overflow-hidden bg-neutral-100 lg:mb-16 xl:aspect-auto xl:h-[602px] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		>
 			<!-- <img
 				src="<?php echo esc_url( $stage_poster['url'] ); ?>"

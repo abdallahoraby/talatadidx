@@ -95,9 +95,9 @@ $render_card = function ( $card, $index, $extra_class = '' ) use ( $corner_class
 };
 ?>
 
-<section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 md:px-10 xl:px-20 font-sans">
 
-	<div class="grid gap-12 lg:grid-cols-3">
+	<div class="grid gap-12 min-[1024px]:grid-cols-3">
 
 		<?php foreach ( $columns as $col_number => $column ) : ?>
 			<?php if ( empty( $column ) ) : continue; endif; ?>

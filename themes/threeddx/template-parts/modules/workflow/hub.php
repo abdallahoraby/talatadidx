@@ -28,7 +28,7 @@ $corner_class    = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_type && $video_oembed );
 ?>
-<section class="overflow-hidden bg-gradient-to-br from-white to-secondary-50/40 px-6 py-16 md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-gradient-to-br from-white to-secondary-50/40 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="max-w-2xl">
 		<?php if ( $badge ) : ?>

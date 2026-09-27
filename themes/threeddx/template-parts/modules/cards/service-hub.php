@@ -60,8 +60,8 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 }
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
-	<div class="relative isolate overflow-hidden bg-black p-6 md:p-10 lg:p-16 <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
+	<div class="relative isolate overflow-hidden bg-black p-6 md:p-10 xl:p-16 <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
 
 		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
 			<div class="absolute inset-x-0 top-0 h-[419px] overflow-hidden">
@@ -72,10 +72,10 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 			<div class="<?php echo esc_attr( $glow ); ?> left-1/2 top-[-604px]"></div>
 		</div>
 
-		<?php // Figma: text column 309px, diagram 806px, pushed to the ends and vertically centred against each other (stacked, text first, below 1440). ?>
-		<div class="grid gap-10 lg:grid-cols-[309px_minmax(0,806px)] lg:items-center lg:justify-between lg:gap-0">
+		<?php // Figma: text column 309px, diagram 806px, pushed to the ends and vertically centred against each other (stacked, text first, below 1200px). ?>
+		<div class="grid gap-10 min-[1200px]:grid-cols-[minmax(0,309fr)_minmax(0,806fr)] min-[1200px]:items-center min-[1200px]:gap-[37px]">
 
-			<div class="sh-copy max-w-[25rem] lg:max-w-none"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="sh-copy max-w-[25rem] min-[1200px]:max-w-none"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
 					<span class="mb-4 inline-flex items-center rounded-[40px] border border-white/[0.12] bg-white/[0.08] px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-md md:whitespace-nowrap">
 						<?php echo esc_html( $badge ); ?>
@@ -83,7 +83,7 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 				<?php endif; ?>
 
 				<?php if ( $heading ) : ?>
-					<h2 class="mb-5 text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] lg:text-[48px]">
+					<h2 class="mb-5 text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] xl:text-[48px]">
 						<?php echo nl2br( wp_kses_post( trim( $heading ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</h2>
 				<?php endif; ?>

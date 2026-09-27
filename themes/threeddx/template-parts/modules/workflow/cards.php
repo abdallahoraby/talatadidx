@@ -32,8 +32,8 @@ $themes = array(
 ?>
 
 <?php // Motion spec section 03: plays once at 15% visibility. ?>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="relative overflow-hidden rounded-[32px] text-center <?php echo $glow_backdrop ? 'isolate bg-black p-6 md:p-10 lg:p-16' : 'px-6 py-16 md:p-16'; ?> <?php echo esc_attr( $corner_class ); ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="relative overflow-hidden rounded-[32px] text-center <?php echo $glow_backdrop ? 'isolate bg-black p-6 md:p-10 xl:p-16' : 'px-6 py-16 md:p-16'; ?> <?php echo esc_attr( $corner_class ); ?>">
 		<?php if ( $glow_backdrop ) : ?>
 			<?php // Glow Backdrop: the dotted wave fills the top 419px (image 103.13% wide), with glows above, below-left and below-right, so the panel reads dark teal and brightens towards its edges at any height. ?>
 			<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -86,7 +86,7 @@ $themes = array(
 			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
 				<?php // With the Glow Backdrop (no images or buttons) the subgrid tracks sit flush, so the card is 576px tall as in Figma. ?>
-				<div class="grid gap-8 text-left lg:grid-cols-2<?php echo $glow_backdrop ? ' lg:gap-y-0' : ''; ?>">
+				<div class="grid gap-8 text-left min-[1024px]:grid-cols-2<?php echo $glow_backdrop ? ' min-[1024px]:gap-y-0' : ''; ?>">
 
 					<?php foreach ( $cards as $card_index => $card ) : ?>
 						<?php
@@ -97,12 +97,12 @@ $themes = array(
 							$card_delay = 220 + ( $card_index * 100 );
 							$list_index = 0;
 						?>
-						<?php // At lg the card is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
-						<article class="pw-card flex flex-col p-6 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<?php // From 1024px the cards sit side by side and each is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
+						<article class="pw-card flex flex-col p-6 md:p-10 min-[1024px]:row-span-4 min-[1024px]:grid min-[1024px]:grid-rows-subgrid min-[1024px]:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
-								<h3 class="text-2xl font-bold !leading-[1.4] md:text-[32px] [&_br]:hidden lg:[&_br]:inline <?php echo esc_attr( $theme['title'] ); ?>">
+								<h3 class="text-2xl font-bold !leading-[1.4] md:text-[32px] [&_br]:hidden min-[1024px]:[&_br]:inline <?php echo esc_attr( $theme['title'] ); ?>">
 									<?php echo wp_kses_post( $card['product_name'] ); // Allows <br> (see Glow Backdrop). ?>
 								</h3>
 							<?php endif; ?>
@@ -127,7 +127,7 @@ $themes = array(
 									<img
 										src="<?php echo esc_url( $card['image']['url'] ); ?>"
 										alt="<?php echo esc_attr( ! empty( $card['image']['alt'] ) ? $card['image']['alt'] : ( $card['product_name'] ?? '' ) ); ?>"
-										class="aspect-[13/9] w-full object-cover lg:aspect-auto lg:h-[228px]"
+										class="aspect-[13/9] w-full object-cover xl:aspect-auto xl:h-[228px]"
 										loading="lazy"
 										<?php echo threeddx_motion( array( 'scale' => 1.04, 'fade' => false, 'delay' => 400, 'duration' => 750 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
@@ -199,7 +199,7 @@ $themes = array(
 									<a
 										href="<?php echo esc_url( $card['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white lg:w-[462px] px-4 py-3 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 lg:mt-6"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 py-3 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 min-[1024px]:mt-6"
 										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
 										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>

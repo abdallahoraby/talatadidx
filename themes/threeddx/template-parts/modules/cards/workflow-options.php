@@ -39,7 +39,7 @@ $themes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
 	<?php if ( $badge || $heading || $description ) : ?>
 		<div class="mb-8 flex flex-col items-start gap-4">
@@ -50,7 +50,7 @@ $themes = array(
 			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] lg:text-[48px] [&_sup]:font-display [&_sup]:text-[0.5375em] [&_sup]:font-normal [&_sup]:leading-none [&_sup]:tracking-normal">
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px] [&_sup]:font-display [&_sup]:text-[0.5375em] [&_sup]:font-normal [&_sup]:leading-none [&_sup]:tracking-normal">
 					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>
@@ -75,9 +75,9 @@ $themes = array(
 						<?php echo threeddx_card_outline( '#F2701D', '#CE5B17' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>
 				>
-					<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-20">
+					<div class="flex flex-col gap-8 min-[1100px]:flex-row min-[1100px]:items-center min-[1100px]:gap-10 xl:gap-20">
 
-						<div class="flex flex-col gap-4 text-left lg:w-[459px] lg:flex-none">
+						<div class="flex flex-col gap-4 text-left min-[1100px]:w-[38.25%] min-[1100px]:flex-none">
 							<?php if ( ! empty( $option['icon']['url'] ) ) : ?>
 								<span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white">
 									<img

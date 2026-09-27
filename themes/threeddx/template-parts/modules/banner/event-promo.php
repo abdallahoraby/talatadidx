@@ -27,7 +27,7 @@ $bg_url    = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $speaker_name;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 md:px-10 xl:px-20 font-sans">
 	<div
 		class="ep<?php echo $summit_type ? ' ep--summit' : ''; ?>"
 		<?php if ( $bg_url ) : ?>

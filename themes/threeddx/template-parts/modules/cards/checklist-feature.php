@@ -20,14 +20,14 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
 <?php // Motion spec section 02: text enters from the left, media from the right, plays once at 15% visibility. ?>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
 
 		<div class="text-left max-w-xl"<?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-tight text-neutral-700 md:text-4xl lg:text-5xl"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<h2 class="mb-4 text-3xl font-bold leading-tight text-neutral-700 md:text-4xl xl:text-5xl"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>

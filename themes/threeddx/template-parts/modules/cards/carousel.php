@@ -25,7 +25,7 @@ $bg_classes = array(
 	'white'         => 'bg-white',
 );
 ?>
-<section class="overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-950 to-primary-950 px-6 py-16 md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-950 to-primary-950 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
 		<div>

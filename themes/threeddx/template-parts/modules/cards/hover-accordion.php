@@ -16,7 +16,7 @@ $description = get_sub_field( 'description' );
 $items       = get_sub_field( 'items' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 
 	<?php if ( $badge ) : ?>
 		<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">

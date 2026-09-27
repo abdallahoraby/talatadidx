@@ -38,9 +38,9 @@ $grid_position_classes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 	<div
-		class="relative overflow-hidden rounded-[32px] bg-black bg-cover bg-top px-6 py-16 text-center md:rounded-[40px] md:p-16 lg:p-20"
+		class="relative overflow-hidden rounded-[32px] bg-black bg-cover bg-top px-6 py-16 text-center md:rounded-[40px] md:p-16 xl:p-20"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>

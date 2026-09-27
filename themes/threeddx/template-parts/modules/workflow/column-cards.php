@@ -28,8 +28,8 @@ $wave_url = ! empty( $background_image['url'] ) ? $background_image['url'] : get
 $glow     = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 rounded-[50%] bg-[#0A91B0] [filter:blur(365px)]';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
-	<div class="relative isolate overflow-hidden bg-black px-6 py-12 text-center md:p-10 lg:p-16 <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
+	<div class="relative isolate overflow-hidden bg-black px-6 py-12 text-center md:p-10 xl:p-16 <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
 
 		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
 			<img src="<?php echo esc_url( $wave_url ); ?>" alt="" class="absolute inset-x-0 top-0 h-[419px] w-full object-cover opacity-60" loading="lazy">
@@ -51,7 +51,7 @@ $glow     = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 
 		<?php endif; ?>
 
 		<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
-			<div class="mx-auto grid max-w-[560px] gap-8 text-left lg:max-w-none lg:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mx-auto grid max-w-[560px] gap-8 text-left min-[1024px]:max-w-none min-[1024px]:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $card ) : ?>
 					<div class="flex flex-col gap-6 rounded-[32px] border border-white/[0.08] bg-white/[0.04] p-6 md:p-10">
 
