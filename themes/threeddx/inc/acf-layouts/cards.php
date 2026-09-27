@@ -584,6 +584,15 @@ return array(
                 'instructions'  => 'Lets the title and description run up to 1054px wide (e.g. the Photogrammetry closing CTA) instead of the default narrow column.',
             ),
             array(
+                'key'           => 'field_cta_medium',
+                'label'         => 'Medium Width Text',
+                'name'          => 'medium',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Lets the title and description run up to 962px wide, with 20px before the description, so three buttons fit on one row (e.g. the Chairside Assistance closing CTA). Ignored when Wide Title is on.',
+            ),
+            array(
                 'key'           => 'field_cta_subheading',
                 'label'         => 'Subheading',
                 'name'          => 'subheading',
@@ -1183,6 +1192,15 @@ return array(
                 'return_format' => 'array',
                 'mime_types'    => 'mp4',
                 'instructions'  => 'Optional. MP4 file. Plays muted, looped, and inline in place of the static image.',
+            ),
+            array(
+                'key'           => 'field_feature_highlights_centered',
+                'label'         => 'Wide Text, Centred Beside Media',
+                'name'          => 'centered',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Chairside Assistance layout: the text column takes the free width and is centred against a 565x557 image, with 24px between cards and each icon centred on its card.',
             ),
             array(
                 'key'     => 'field_feature_highlights_corner_rounding',

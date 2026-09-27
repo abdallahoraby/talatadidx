@@ -18,13 +18,18 @@ $heading      = get_sub_field( 'heading' );
 $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );
 $items        = get_sub_field( 'items' );
+$centered     = (bool) get_sub_field( 'centered' );
 
-$media_class = 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]';
+// "Centred" variant (Chairside Assistance, Figma 2846:24362): the text column takes the free width (683px) and is centred against a 565x557 image 32px away; 24px between cards and each icon centred on its card.
+$media_class = $centered
+	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[557px]'
+	: 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]';
+$grid_class  = $centered ? 'lg:grid-cols-[minmax(0,1fr)_565px] lg:items-center' : 'lg:grid-cols-[588px_633px] lg:items-end lg:justify-between';
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
 
-	<div class="grid gap-10 lg:grid-cols-[588px_633px] lg:items-end lg:justify-between lg:gap-8">
+	<div class="grid gap-10 lg:gap-8 <?php echo esc_attr( $grid_class ); ?>">
 
 		<div class="flex flex-col gap-10 text-left">
 
@@ -35,13 +40,13 @@ $media_class = 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 l
 			<?php endif; ?>
 
 			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-				<div class="flex flex-col gap-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="flex flex-col <?php echo $centered ? 'gap-6' : 'gap-4'; ?>"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $items as $item ) : ?>
 						<?php
 						// Cards with a description get Figma's bold title; title-only cards (e.g. Chairside Assistance) keep a medium title so their <strong> phrases still stand out.
 						$has_description = ! empty( $item['description'] );
 						?>
-						<div class="flex items-start gap-4 rounded-2xl border border-primary-500/30 bg-white p-5">
+						<div class="flex <?php echo $centered ? 'items-center' : 'items-start'; ?> gap-4 rounded-2xl border border-primary-500/30 bg-white p-5">
 							<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
 								<?php // The icon files carry their own light-cyan tile, so they fill the 46px chip. ?>
 								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-xl bg-primary-500/[0.14]">

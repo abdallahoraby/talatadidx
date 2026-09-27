@@ -16,6 +16,7 @@ $subheading       = get_sub_field( 'subheading' );
 $description      = get_sub_field( 'description' );
 $text_color       = get_sub_field( 'text_color' );
 $is_wide          = (bool) get_sub_field( 'wide' );
+$is_medium        = ! $is_wide && (bool) get_sub_field( 'medium' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
 $tertiary_button  = get_sub_field( 'tertiary_button' );
@@ -73,7 +74,7 @@ $arrows = array(
 			<div class="absolute inset-0 "></div>
 		<?php endif; ?>
 
-		<div class="relative z-10 mx-auto flex flex-col items-center <?php echo $is_wide ? 'max-w-[1054px]' : ( $has_buttons ? 'max-w-[759px]' : 'max-w-[956px]' ); ?>">
+		<div class="relative z-10 mx-auto flex flex-col items-center <?php echo $is_wide ? 'max-w-[1054px]' : ( $is_medium ? 'max-w-[962px]' : ( $has_buttons ? 'max-w-[759px]' : 'max-w-[956px]' ) ); ?>">
 
 			<?php if ( $badge_text ) : ?>
 				<span class="mb-4 inline-flex items-center rounded-[40px] border px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] <?php echo $is_light ? 'border-white/[0.12] bg-white/[0.08] text-white backdrop-blur-md' : 'border-primary-500/30 bg-white text-primary-500'; ?>">

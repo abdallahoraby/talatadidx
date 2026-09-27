@@ -914,6 +914,15 @@ array(
             'instructions'  => 'Shows the first paragraph at 20px as a lead line (e.g. the Photogrammetry hero).',
         ),
         array(
+            'key'           => 'field_sh_lead_box',
+            'label'         => 'Tall Paragraph Block',
+            'name'          => 'lead_box',
+            'type'          => 'true_false',
+            'ui'            => 1,
+            'default_value' => 0,
+            'instructions'  => 'Reserves 130px for the paragraphs on desktop, as in the Chairside Assistance Figma hero, so the hero keeps its designed height when the text is short.',
+        ),
+        array(
             'key'           => 'field_sh_full_bleed',
             'label'         => 'Full-Bleed Backdrop',
             'name'          => 'full_bleed',
@@ -992,7 +1001,7 @@ array(
             'type'          => 'image',
             'return_format' => 'array',
             'preview_size'  => 'medium',
-            'instructions'  => 'Optional. Shown behind the dark panel (e.g. a subtle dot-grid pattern).',
+            'instructions'  => 'Optional. Replaces the dotted wave across the top 419px of the dark panel (shown at 60% opacity). Leave empty to use the theme dotted wave.',
         ),
         array(
             'key'          => 'field_column_cards_items',
