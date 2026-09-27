@@ -1019,6 +1019,8 @@ video {
   max-width: 860px;
 }.max-w-\[879px\] {
   max-width: 879px;
+}.max-w-\[900px\] {
+  max-width: 900px;
 }.max-w-\[936px\] {
   max-width: 936px;
 }.max-w-\[956px\] {
@@ -1676,8 +1678,6 @@ video {
   padding-top: 0.375rem;
 }.pt-2 {
   padding-top: 0.5rem;
-}.pt-28 {
-  padding-top: 7rem;
 }.pt-3 {
   padding-top: 0.75rem;
 }.pt-6 {
@@ -3026,16 +3026,16 @@ video {
     padding-right: 37px;
   }
 
-  .xl\:pt-36 {
-    padding-top: 9rem;
-  }
-
-  .xl\:pt-\[141px\] {
-    padding-top: 141px;
-  }
-
   .xl\:pt-\[171px\] {
     padding-top: 171px;
+  }
+
+  .xl\:pt-\[177px\] {
+    padding-top: 177px;
+  }
+
+  .xl\:pt-\[180px\] {
+    padding-top: 180px;
   }
 
   .xl\:pt-\[187px\] {
