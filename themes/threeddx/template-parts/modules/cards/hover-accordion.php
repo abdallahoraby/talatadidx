@@ -4,8 +4,13 @@
  *
  * A badge + title + description intro, then a row of image cards. Each
  * collapsed card shows just its index and a short title; hovering (or
- * focusing, for keyboard users) a card expands it to two columns and swaps
- * in its full title + description. The first card is expanded by default.
+ * focusing, for keyboard users) a card expands it and swaps in its full
+ * title + description. The first card is expanded by default.
+ *
+ * Figma (Temporary Restorations 2846:24068, "Work With the Workflow"): a
+ * 398px row, 32px gaps; the open card takes the remaining width (653px at
+ * 1440) with a 24px radius, the others are 281px (21.95%) with a 32px radius.
+ * Stacked on phones.
  *
  * @package threeddx
  */
@@ -16,33 +21,48 @@ $description = get_sub_field( 'description' );
 $items       = get_sub_field( 'items' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
-	<?php if ( $badge ) : ?>
-		<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
-			<?php echo esc_html( $badge ); ?>
-		</span>
-	<?php endif; ?>
+	<?php if ( $badge || $title || $description ) : ?>
+		<?php // Standard light section title: pill, 16px to a 48/1.2 heading, 16px to a medium 20 #4D4D4D lead; 40px to the cards. ?>
+		<div class="mb-10 flex flex-col items-start gap-4">
+			<?php if ( $badge ) : ?>
+				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
+					<?php echo esc_html( $badge ); ?>
+				</span>
+			<?php endif; ?>
 
-	<?php if ( $title ) : ?>
-		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
-			<?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		</h2>
-	<?php endif; ?>
+			<?php if ( $title ) : ?>
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]">
+					<?php echo wp_kses_post( $title ); ?>
+				</h2>
+			<?php endif; ?>
 
-	<?php if ( $description ) : ?>
-		<p class="mb-10 max-w-3xl text-xl text-neutral-600">
-			<?php echo esc_html( $description ); ?>
-		</p>
+			<?php if ( $description ) : ?>
+				<p class="text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
+					<?php echo esc_html( $description ); ?>
+				</p>
+			<?php endif; ?>
+		</div>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-		<div class="grid grid-cols-1 gap-6 md:grid-cols-4" data-hover-accordion<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="flex flex-col gap-6 lg:h-[398px] lg:flex-row lg:gap-8" data-hover-accordion<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $items as $index => $item ) :
 				$is_active = 0 === $index;
+				$number    = sprintf( '%02d', $index + 1 );
+
+				// "GFMR (Guided Full Mouth Restoration)": the code in bold, the bracketed name in medium.
+				$full_title = trim( (string) ( $item['full_title'] ?? '' ) );
+				$title_code = $full_title;
+				$title_name = '';
+				if ( false !== strpos( $full_title, '(' ) ) {
+					$title_code = trim( substr( $full_title, 0, strpos( $full_title, '(' ) ) );
+					$title_name = trim( substr( $full_title, strpos( $full_title, '(' ) ) );
+				}
 			?>
 				<div
-					class="group relative col-span-1 aspect-[4/5] overflow-hidden rounded-3xl bg-neutral-900 shadow-sm transition-[grid-column,box-shadow] duration-500 hover:shadow-xl focus:shadow-xl md:aspect-auto md:min-h-[420px] <?php echo $is_active ? 'md:col-span-2 shadow-lg' : 'md:col-span-1'; ?>"
+					class="group relative h-[320px] flex-none overflow-hidden rounded-[32px] bg-neutral-900 transition-[flex-grow,flex-basis,border-radius] duration-500 data-[active=true]:rounded-3xl lg:h-full lg:basis-[21.95%] lg:data-[active=true]:flex-1 lg:data-[active=true]:basis-0"
 					data-hover-item
 					data-active="<?php echo $is_active ? 'true' : 'false'; ?>"
 					tabindex="0"
@@ -56,40 +76,44 @@ $items       = get_sub_field( 'items' );
 						>
 					<?php endif; ?>
 
-					<!-- Expanded: dark gradient, small top-left badge, full title + description bottom-left -->
+					<!-- Expanded: black fade from 21% down, number chip + full title + description 40px from the bottom-left -->
 					<div
 						class="absolute inset-0 transition-opacity duration-300 <?php echo $is_active ? 'opacity-100' : 'pointer-events-none opacity-0'; ?>"
 						data-hover-expanded
 					>
-						<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
+						<div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_21.16%,#000_96.63%)]"></div>
 
-						<div class="absolute inset-x-0 bottom-0 p-5 md:p-6">
-							<span class="mb-4 flex h-20 w-20 items-center justify-center rounded-full circle-background font-bold text-secondary-400 ">
-								<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
+						<div class="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-6 md:p-10">
+							<span class="flex h-[87px] w-[87px] flex-none items-center justify-center rounded-full bg-white/30 text-[36px] font-bold leading-[28px] text-secondary-500">
+								<?php echo esc_html( $number ); ?>
 							</span>
-							<?php if ( ! empty( $item['full_title'] ) ) : ?>
-								<h3 class="mb-1 text-xl font-bold text-white md:text-2xl">
-									<?php echo esc_html( $item['full_title'] ); ?>
-								</h3>
-							<?php endif; ?>
-							<?php if ( ! empty( $item['description'] ) ) : ?>
-								<p class="text-xl text-light text-white/80">
-									<?php echo esc_html( $item['description'] ); ?>
-								</p>
-							<?php endif; ?>
+							<div class="flex max-w-[512px] flex-col gap-2">
+								<?php if ( $full_title ) : ?>
+									<h3 class="text-xl leading-[1.4] text-[#EEEFF1] md:text-2xl">
+										<span class="font-bold"><?php echo esc_html( $title_code ); ?></span>
+										<?php if ( $title_name ) : ?>
+											<span class="font-medium"><?php echo esc_html( $title_name ); ?></span>
+										<?php endif; ?>
+									</h3>
+								<?php endif; ?>
+								<?php if ( ! empty( $item['description'] ) ) : ?>
+									<p class="max-w-[441px] text-[18px] font-light leading-[1.4] text-white md:text-xl">
+										<?php echo esc_html( trim( $item['description'] ) ); ?>
+									</p>
+								<?php endif; ?>
+							</div>
 						</div>
 					</div>
 
-					<!-- Collapsed: large centered index + short title, no wash over the photo -->
+					<!-- Collapsed: black 50% veil, number + short title centred, 20px apart -->
 					<div
-						class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center transition-opacity duration-300 <?php echo $is_active ? 'pointer-events-none opacity-0' : 'opacity-100'; ?>"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black/50 text-center transition-opacity duration-300 <?php echo $is_active ? 'pointer-events-none opacity-0' : 'opacity-100'; ?>"
 						data-hover-collapsed
 					>
-						<div class="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-black/70 to-transparent"></div>
-						<span class="relative text-4xl font-extrabold text-secondary-500 md:text-5xl">
-							<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
+						<span class="text-[36px] font-bold leading-[28px] text-secondary-500">
+							<?php echo esc_html( $number ); ?>
 						</span>
-						<span class="relative text-xl font-bold text-white md:text-2xl">
+						<span class="text-xl font-bold leading-[1.4] text-white">
 							<?php echo esc_html( $item['short_title'] ?? '' ); ?>
 						</span>
 					</div>
@@ -99,14 +123,3 @@ $items       = get_sub_field( 'items' );
 	<?php endif; ?>
 
 </section>
-
-<style>
-	.text-light{
-		font-weight: 300 !important;
-	}
-	.circle-background{
-		background-color: rgba(255, 255, 255, 0.25);
-		border: 1px solid rgba(255, 255, 255, 0.53);
-		        font-size: 2.2rem;
-	}
-	</style>

@@ -96,6 +96,8 @@ $themes = array(
 							$card_side  = ( 0 === $card_index % 2 ) ? -28 : 28;
 							$card_delay = 220 + ( $card_index * 100 );
 							$list_index = 0;
+							// Glow Backdrop cards with an image (Temporary Restorations) use the Figma check rows; image-less ones (Final Restorations) keep theirs.
+							$figma_rows = $glow_backdrop && ! empty( $card['image']['url'] );
 						?>
 						<?php // From 1024px the cards sit side by side and each is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
 						<article class="pw-card flex flex-col p-6 md:p-10 min-[1024px]:row-span-4 min-[1024px]:grid min-[1024px]:grid-rows-subgrid min-[1024px]:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -156,7 +158,9 @@ $themes = array(
 
 															<li class="flex items-start gap-3"<?php echo threeddx_motion( array( 'y' => 12, 'delay' => 500 + ( $list_index++ * 80 ), 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-																<span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-[10px] <?php echo esc_attr( $theme['ring'] ); ?>">
+																<?php // Figma check rows -- the chip sits in a 28px box and the text is 28px tall on one line (44.8 on two, top-aligned). ?>
+																	<span class="<?php echo $figma_rows ? 'flex h-7 flex-none items-center' : 'mt-1 flex-none'; ?>">
+																	<span class="flex h-5 w-5 flex-none items-center justify-center rounded-[10px] <?php echo esc_attr( $theme['ring'] ); ?>">
 																	<svg
 																		class="h-3 w-3 <?php echo esc_attr( $theme['title'] ); ?>"
 																		viewBox="0 0 24 24"
@@ -171,9 +175,10 @@ $themes = array(
 
 																	</svg>
 																</span>
+																</span>
 
-																<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
-																	<?php echo esc_html( $point['text'] ?? '' ); ?>
+																<span class="<?php echo $figma_rows ? 'flex min-h-7 items-center' : 'py-[3px]'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
+																	<?php echo wp_kses( $point['text'] ?? '', array( 'br' => array() ) ); // Allows a forced <br>, as in Figma. ?>
 																</span>
 
 															</li>
@@ -199,7 +204,7 @@ $themes = array(
 									<a
 										href="<?php echo esc_url( $card['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 py-3 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 min-[1024px]:mt-6"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 <?php echo $glow_backdrop ? 'py-[11px]' : 'py-3'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 min-[1024px]:mt-6"
 										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
 										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>

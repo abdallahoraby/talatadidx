@@ -593,6 +593,15 @@ return array(
                 'instructions'  => 'Lets the title and description run up to 962px wide, with 20px before the description, so three buttons fit on one row (e.g. the Chairside Assistance closing CTA). Ignored when Wide Title is on.',
             ),
             array(
+                'key'           => 'field_cta_figma_padding',
+                'label'         => 'Figma Padding',
+                'name'          => 'figma_padding',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'From tablet up, 74px above and below the content instead of 80px (e.g. the Temporary Restorations closing CTA, 483px tall at 1440).',
+            ),
+            array(
                 'key'           => 'field_cta_subheading',
                 'label'         => 'Subheading',
                 'name'          => 'subheading',
@@ -1957,6 +1966,15 @@ return array(
                 'name'         => 'duration',
                 'type'         => 'text',
                 'instructions' => 'Optional, e.g. "9 mins". Shown as a small pill in the top-left corner of a video link when Figma Style is on.',
+            ),
+            array(
+                'key'           => 'field_video_title_poster_cover',
+                'label'         => 'Fit Poster to Card',
+                'name'          => 'poster_cover',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Figma Style video link only: the poster fills the 1280x602 card, centred (Temporary Restorations). Off keeps the Final Restorations crop (112% tall from the top).',
             ),
             array(
                 'key'           => 'field_video_title_media_type',

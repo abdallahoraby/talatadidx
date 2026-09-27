@@ -17,61 +17,71 @@ $closing_text = get_sub_field( 'closing_text' );
 $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+
+// Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
+$media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect-auto xl:h-[528px] ' . ( $corner_class ?: 'rounded-[32px]' );
 ?>
 
 <?php // Motion spec section 02: text enters from the left, media from the right, plays once at 15% visibility. ?>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-	<div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+	<?php // Figma: a 586px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]">
 
-		<div class="text-left max-w-xl"<?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="text-left"<?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-tight text-neutral-700 md:text-4xl xl:text-5xl"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php echo wp_kses_post( $heading ); ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mb-4 text-xl font-medium text-neutral-700"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 160, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<p class="mt-4 text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 160, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>
 
-			<?php if ( $intro ) : ?>
-				<p class="mb-6 text-xl grey-l light-text"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<?php echo nl2br( esc_html( $intro ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</p>
-			<?php endif; ?>
+			<?php // Body: 24px below the lead, 24px between the intro, the list and the closing line, all #666. ?>
+			<div class="mt-6 flex flex-col gap-6 text-[#666666]">
 
-			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-				<ul class="mb-6 space-y-3">
-					<?php foreach ( $items as $item_index => $item ) : ?>
-						<?php $item_delay = 260 + ( $item_index * 80 ); ?>
-						<li class="flex items-center gap-3"<?php echo threeddx_motion( array( 'x' => 16, 'delay' => $item_delay, 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-							<span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary-100"<?php echo threeddx_motion( array( 'scale' => 0.8, 'fade' => false, 'delay' => $item_delay, 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-								<svg class="h-3.5 w-3.5 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-								</svg>
-							</span>
-							<span class="grey-l font-medium">
-								<?php echo esc_html( $item['text'] ?? '' ); ?>
-							</span>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			<?php endif; ?>
+				<?php if ( $intro ) : ?>
+					<p class="text-[18px] font-light leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<?php echo nl2br( esc_html( $intro ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</p>
+				<?php endif; ?>
 
-			<?php if ( $closing_text ) : ?>
-				<p class="grey-l text-xl font-medium"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<?php echo nl2br( esc_html( $closing_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</p>
-			<?php endif; ?>
+				<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
+					<?php // Figma check rows: 8px apart, a 20px cyan 18% chip with a 12px check in a 28px box, 12px to the text; multi-line rows stay top-aligned. ?>
+					<ul class="flex flex-col gap-2">
+						<?php foreach ( $items as $item_index => $item ) : ?>
+							<?php $item_delay = 260 + ( $item_index * 80 ); ?>
+							<li class="flex gap-3"<?php echo threeddx_motion( array( 'x' => 16, 'delay' => $item_delay, 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+								<span class="flex h-7 flex-none items-center">
+									<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-500/[0.18] text-primary-500">
+										<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3 4.5 8.5 2 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+									</span>
+								</span>
+								<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px]">
+									<?php echo esc_html( $item['text'] ?? '' ); ?>
+								</span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+
+				<?php if ( $closing_text ) : ?>
+					<p class="text-[18px] font-medium leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<?php echo nl2br( esc_html( $closing_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</p>
+				<?php endif; ?>
+
+			</div>
 
 		</div>
 
 		<?php if ( ! empty( $video['url'] ) ) : ?>
-			<div class="h-full min-h-[320px] overflow-hidden bg-neutral-100 lg:min-h-[480px] <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<video
 					class="h-full w-full object-cover"
 					autoplay
@@ -84,9 +94,9 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				</video>
 			</div>
 		<?php elseif ( ! empty( $image['url'] ) ) : ?>
-			<div class="h-full min-h-[320px] overflow-hidden bg-neutral-100 lg:min-h-[480px] <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<img
-						src="<?php echo esc_url( $image['url'] ); ?>"
+			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<img
+					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
 					class="h-full w-full object-cover"
 					loading="lazy"
@@ -97,14 +107,3 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 	</div>
 
 </section>
-
-<style>
-	.light-text{
-		font-weight: 300 !important;
-		/* color:#4D4D4D !important; */
-	}
-	.grey-l{
-				color:#666666 !important;
-
-	}
-	</style>

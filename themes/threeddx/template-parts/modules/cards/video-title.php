@@ -28,15 +28,16 @@ $image_link   = get_sub_field( 'image_link' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $figma        = (bool) get_sub_field( 'figma_style' );
 $duration     = get_sub_field( 'duration' );
-$has_points   = ! empty( $points ) && is_array( $points );
+$poster_cover = (bool) get_sub_field( 'poster_cover' );
+$has_points  = ! empty( $points ) && is_array( $points );
 $video_beside = $has_points && 'full_width' !== $video_layout;
 
 $text_block = '';
 ob_start();
 ?>
 	<?php if ( $figma ) : ?>
-		<?php // Figma Style (Final Restorations 2846:24496 / 4877:12502): standard pill, 16px to a 48/1.2 heading, 40px to a check list (rows 8px apart, a 20px cyan 18% chip in a 28px row box, 12px to #1A1A1A text). ?>
-		<div class="flex flex-col gap-10">
+		<?php // Figma Style (Final Restorations 2846:24496 / 4877:12502): standard pill, 16px to a 48/1.2 heading, 40px to a check list (rows 8px apart, a 20px cyan 18% chip in a 28px row box, 12px to #1A1A1A text). Above a full-width video (Temporary Restorations 2846:24068) the list sits 24px below the heading, under an optional cyan label 8px above it. ?>
+		<div class="flex flex-col <?php echo $video_beside ? 'gap-10' : 'gap-6'; ?>">
 			<?php if ( $badge || $title ) : ?>
 				<div class="flex flex-col items-start gap-4">
 					<?php if ( $badge ) : ?>
@@ -53,6 +54,10 @@ ob_start();
 			<?php endif; ?>
 
 			<?php if ( $has_points ) : ?>
+				<div class="flex flex-col gap-2">
+				<?php if ( $points_label ) : ?>
+					<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500"><?php echo esc_html( $points_label ); ?></p>
+				<?php endif; ?>
 				<ul class="flex flex-col gap-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $points as $point ) : ?>
 						<li class="flex gap-3">
@@ -67,6 +72,7 @@ ob_start();
 						</li>
 					<?php endforeach; ?>
 				</ul>
+				</div>
 			<?php endif; ?>
 		</div>
 	<?php else : ?>
@@ -166,7 +172,7 @@ if ( 'image' === $media_type ) {
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="<?php echo $figma ? 'absolute left-0 top-0 h-[112.06%] w-full max-w-none object-cover' : 'absolute inset-0 h-full w-full object-cover'; ?>"
+						class="<?php echo ( $figma && ! $poster_cover ) ? 'absolute left-0 top-0 h-[112.06%] w-full max-w-none object-cover' : 'absolute inset-0 h-full w-full object-cover'; ?>"
 						loading="lazy"
 					>
 				<?php endif; ?>
