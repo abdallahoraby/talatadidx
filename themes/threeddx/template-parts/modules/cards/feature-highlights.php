@@ -5,8 +5,11 @@
  * "Why Photogrammetry Matters" — a heading, a stack of icon+title+description
  * feature cards on the left, and a video (or image) on the right.
  *
- * Figma (2846:24819, at 1440px): 588px text column and 633x528 media, pushed
- * to the row's two ends and aligned to its bottom edge; 40px from heading to
+ * At desktop the text and the media each take exactly half the row, 32px
+ * apart (a design decision that overrides Figma's 588/633 split).
+ *
+ * Figma (2846:24819, at 1440px): media 528px tall, aligned to the row's
+ * bottom edge; 40px from heading to
  * cards, 16px between cards; each card 20px padding, 16px radius, 1px cyan
  * @ 30% border, a 46px icon tile beside a bold 20px title and a light 16px
  * description (4px apart).
@@ -20,11 +23,12 @@ $video        = get_sub_field( 'video' );
 $items        = get_sub_field( 'items' );
 $centered     = (bool) get_sub_field( 'centered' );
 
-// "Centred" variant (Chairside Assistance, Figma 2846:24362): the text column takes the free width (683px) and is centred against a 565x557 image 32px away; 24px between cards and each icon centred on its card.
+// "Centred" variant (Chairside Assistance, Figma 2846:24362): the text column is centred against a 557px-tall image; 24px between cards and each icon centred on its card.
 $media_class = $centered
 	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[557px]'
 	: 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]';
-$grid_class  = $centered ? 'lg:grid-cols-[minmax(0,1fr)_565px] lg:items-center' : 'lg:grid-cols-[588px_633px] lg:items-end lg:justify-between';
+// Both variants split the row 50/50 at desktop.
+$grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg:items-end';
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
