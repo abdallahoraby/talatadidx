@@ -16,10 +16,73 @@ $subheading     = get_sub_field( 'subheading' );
 $description    = get_sub_field( 'description' );
 $bg_image       = get_sub_field( 'background_image' );
 $button         = get_sub_field( 'button' );
+$full_bleed     = (bool) get_sub_field( 'full_bleed' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+
+// Figma rounds the full-bleed hero's bottom corners at 32px at every width.
+if ( $full_bleed && 'bottom' === get_sub_field( 'corner_rounding' ) ) {
+	$corner_class = 'rounded-b-[32px]';
+}
 
 $heading_tag = $is_h1 ? 'h1' : 'h2';
 ?>
+
+<?php if ( $full_bleed ) : ?>
+
+	<?php // Full-bleed backdrop (All-on-X hub, Figma 6912:14444): the whole header (utility bar + nav) floats over the photo, which spans the full width, top-aligned at 112.67% of the hero's height under a rgba(5,33,43,.26) veil. Below the 107px header the copy is centred both ways with 80px padding, so the hero is 600px tall at 1440. ?>
+	<section class="relative flex flex-col overflow-hidden text-center min-h-[520px] md:min-h-[560px] xl:min-h-[600px] <?php echo esc_attr( $corner_class ); ?>">
+
+		<div class="absolute inset-0 bg-[#071c26]" aria-hidden="true">
+			<?php if ( $bg_image ) : ?>
+				<img
+					src="<?php echo esc_url( $bg_image['url'] ); ?>"
+					alt=""
+					class="absolute inset-x-0 top-0 h-[112.67%] w-full object-cover object-top"
+					fetchpriority="high"
+					loading="eager"
+				>
+			<?php endif; ?>
+			<div class="absolute inset-0 bg-[rgba(5,33,43,0.26)]"></div>
+		</div>
+
+		<div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[148px] md:px-10 md:pb-20 xl:p-20 xl:pt-[187px]">
+			<div class="mx-auto w-full max-w-[879px]">
+
+				<?php if ( $heading || $heading_accent ) : ?>
+					<<?php echo esc_html( $heading_tag ); ?> class="text-[40px] font-bold leading-[1.1] tracking-[-2px] text-white md:text-[52px] md:!leading-[56px] xl:text-[64px]">
+						<?php if ( $heading ) : ?>
+							<span class="text-primary-500"><?php echo esc_html( $heading ); ?></span>
+						<?php endif; ?>
+						<?php if ( $heading_accent ) : ?>
+							<?php echo esc_html( $heading_accent ); ?>
+						<?php endif; ?>
+					</<?php echo esc_html( $heading_tag ); ?>>
+				<?php endif; ?>
+
+				<?php if ( $subheading || $description ) : ?>
+					<div class="mt-5 font-medium leading-[1.4] text-white md:min-h-[130px]">
+						<?php if ( $subheading ) : ?>
+							<p class="text-xl leading-[1.4] md:text-[24px]"><?php echo esc_html( $subheading ); ?></p>
+						<?php endif; ?>
+						<?php if ( $description ) : ?>
+							<?php // Figma leaves a blank 24px line between the two. ?>
+							<p class="<?php echo $subheading ? 'mt-6 md:mt-[33.6px]' : ''; ?> text-lg leading-[1.4] md:text-xl md:leading-[1.4]"><?php echo esc_html( $description ); ?></p>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( $button ) : ?>
+					<div class="mt-8 flex justify-center">
+						<?php threeddx_button( $button ); ?>
+					</div>
+				<?php endif; ?>
+
+			</div>
+		</div>
+
+	</section>
+
+<?php else : ?>
 
 <section class="relative flex items-center overflow-hidden text-center <?php echo esc_attr( $corner_class ); ?>">
 
@@ -79,3 +142,5 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 margin-top: 6rem;
 	}
 </style>
+
+<?php endif; ?>

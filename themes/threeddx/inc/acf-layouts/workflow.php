@@ -820,6 +820,15 @@ array(
             'preview_size'  => 'medium',
         ),
         array(
+            'key'           => 'field_wh_full_bleed',
+            'label'         => 'Full-Bleed Backdrop',
+            'name'          => 'full_bleed',
+            'type'          => 'true_false',
+            'ui'            => 1,
+            'default_value' => 0,
+            'instructions'  => 'All-on-X hub style (Figma 6912:14444): the whole header floats over the image as a glass strip, the image is top-aligned under a light teal veil, and the copy is centred in a 600px hero (24px subheading, 20px description).',
+        ),
+        array(
             'key'          => 'field_wh_button',
             'label'        => 'Button',
             'name'         => 'button',

@@ -437,10 +437,11 @@ endif;
 
 if ( ! function_exists( 'threeddx_has_full_bleed_hero' ) ) :
 	/**
-	 * True when the current page opens with the solution hero and its
-	 * "Full-Bleed Backdrop" option is on (e.g. Photogrammetry, Figma
-	 * 4215:42219): the utility bar then turns into a transparent glass strip
-	 * over the hero image instead of a black bar above it.
+	 * True when the current page opens with the solution hero or the hero
+	 * banner and its "Full-Bleed Backdrop" option is on (e.g. Photogrammetry,
+	 * Figma 4215:42219; the All-on-X hub, Figma 6912:14444): the utility bar
+	 * then turns into a transparent glass strip over the hero image instead
+	 * of a black bar above it.
 	 *
 	 * @return bool
 	 */
@@ -448,8 +449,15 @@ if ( ! function_exists( 'threeddx_has_full_bleed_hero' ) ) :
 		static $result = null;
 
 		if ( null === $result ) {
-			$result = threeddx_has_motion_hero()
-				&& (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_full_bleed', true );
+			$result = false;
+
+			if ( is_singular() ) {
+				$layouts = get_post_meta( get_queried_object_id(), 'page_builder', true );
+				$first   = is_array( $layouts ) && ! empty( $layouts[0] ) ? $layouts[0] : '';
+
+				$result = in_array( $first, array( 'workflow_solution-hero', 'workflow_hero-banner' ), true )
+					&& (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_full_bleed', true );
+			}
 		}
 
 		return $result;
