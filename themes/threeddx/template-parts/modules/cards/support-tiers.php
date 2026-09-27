@@ -85,7 +85,9 @@ $grid_position_classes = array(
 								<div class="relative flex flex-col gap-4">
 									<div class="flex items-center gap-3">
 										<?php if ( ! empty( $card['icon']['url'] ) ) : ?>
-											<span class="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/10">
+											<?php // Figma "Glassy" chip (4306:18188): #8BD7FD at 30% with a 0.4px white 30% rim, plus the glass effect (blur 4) approximated as on the Temporary Restorations "01" chip: a blurred, saturated backdrop, a top-left highlight, a bright top-left inner rim fading to the bottom-right, and a faint cyan/pink dispersion edge. ?>
+											<span class="relative isolate flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#8BD7FD]/30 bg-[radial-gradient(120%_120%_at_25%_20%,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0.1)_45%,rgba(255,255,255,0)_70%)] shadow-[inset_0_0_0_0.4px_rgba(255,255,255,0.3),inset_1px_1px_0.5px_rgba(255,255,255,0.7),inset_-1px_-1px_0.5px_rgba(255,255,255,0.2),inset_0_0_6px_rgba(255,255,255,0.15),0_2px_8px_rgba(0,0,0,0.18)] [backdrop-filter:blur(4px)_saturate(1.4)]">
+												<span class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[conic-gradient(from_200deg,rgba(53,195,252,0.35),rgba(255,120,200,0.3),rgba(255,255,255,0)_45%,rgba(53,195,252,0.3)_75%,rgba(53,195,252,0.35))] [mask-image:radial-gradient(closest-side,transparent_calc(100%-1.5px),#000_calc(100%-0.5px))]" aria-hidden="true"></span>
 												<img
 													src="<?php echo esc_url( $card['icon']['url'] ); ?>"
 													alt="<?php echo esc_attr( $card['icon']['alt'] ?? '' ); ?>"
