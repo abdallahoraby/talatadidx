@@ -1891,6 +1891,8 @@ video {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }.ease-out {
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}.\[font-optical-sizing\:none\] {
+  font-optical-sizing: none;
 }@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-regular.ff70a33b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/inter-variable.416b4cd0.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}body {
   font-family: "Inter", sans-serif;
   --tw-text-opacity: 1;
