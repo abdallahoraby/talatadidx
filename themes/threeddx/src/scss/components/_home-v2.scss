@@ -2145,3 +2145,28 @@
 		top: auto;
 	}
 }
+
+// Testimonials on tablets and phones (1100px and below): the intro (eyebrow,
+// heading and paragraph) on top, the reviews carousel below it at full
+// width. The mockup keeps the two columns side by side here, which squeezes
+// the quote to a word per line on phones. Desktop is unchanged.
+@media (max-width: 1100px) {
+	.home-v2 .testimonial-panel {
+		flex-direction: column;
+		gap: 55px;
+		min-height: 0;
+	}
+
+	.home-v2 .testimonial-intro {
+		max-width: 640px;
+	}
+
+	.home-v2 .testimonial-intro > p:last-child {
+		margin-top: 32px;
+	}
+
+	.home-v2 .testimonial-carousel {
+		width: 100%;
+		max-width: none;
+	}
+}
