@@ -1,0 +1,46 @@
+// Glass cards in "Workflow: Comparison Cards" (template-parts/modules/workflow/
+// cards.php), e.g. the "Temporary Restoration Pathways" pair.
+//
+// Figma (5134:8749 / 5134:8777): fill white @ 4%, 1px inside stroke white @ 8%,
+// 32px radius, GLASS effect (radius 4, light angle -45deg, intensity 0.8).
+// The glass is approximated with a 4px backdrop blur, a light edge that is
+// brightest at the top-left (and catches again at the bottom-right) drawn as a
+// masked gradient ring on ::before, and a soft outer shadow for depth.
+// ::after stays free for the hover outline ring (_card-outline.scss).
+
+.pw-card {
+	position: relative;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 32px;
+	background-color: rgba(255, 255, 255, 0.04);
+	box-shadow:
+		0 12px 40px rgba(0, 0, 0, 0.18),
+		inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+		inset -1px -1px 0 rgba(255, 255, 255, 0.04);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+
+.pw-card::before {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	z-index: 0;
+	padding: 1px;
+	border-radius: inherit;
+	background: linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.45) 0%,
+		rgba(255, 255, 255, 0.08) 40%,
+		rgba(255, 255, 255, 0.04) 70%,
+		rgba(255, 255, 255, 0.2) 100%
+	);
+	pointer-events: none;
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+}

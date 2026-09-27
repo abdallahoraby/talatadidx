@@ -29,7 +29,7 @@ $themes = array(
 
 <?php // Motion spec section 03: plays once at 15% visibility. ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="relative overflow-hidden rounded-[32px] px-6 py-16 text-center shadow-lg md:p-16 <?php echo esc_attr( $corner_class ); ?>">
+	<div class="relative overflow-hidden rounded-[32px] px-6 py-16 text-center md:p-16 <?php echo esc_attr( $corner_class ); ?>">
 		<?php if ( $bg_url ) : ?>
 			<?php // Own layer so only the background fades in and settles (.98 -> 1), not the content on top of it. ?>
 			<div class="absolute inset-0 bg-cover" aria-hidden="true"<?php echo threeddx_motion( array( 'scale' => 0.98, 'duration' => 1000, 'extra_style' => "background-image: url('" . esc_url( $bg_url ) . "')" ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
@@ -82,7 +82,7 @@ $themes = array(
 							$list_index = 0;
 						?>
 						<?php // At lg the card is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
-						<article class="flex flex-col rounded-[32px] border border-white/[0.08] bg-white/[0.04] p-6 md:p-[41px] lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<article class="pw-card flex flex-col p-6 md:p-[41px] lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
