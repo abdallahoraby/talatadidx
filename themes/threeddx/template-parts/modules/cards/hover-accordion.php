@@ -84,7 +84,9 @@ $items       = get_sub_field( 'items' );
 						<div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_21.16%,#000_96.63%)]"></div>
 
 						<div class="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-6 md:p-10">
-							<span class="flex h-[87px] w-[87px] flex-none items-center justify-center rounded-full bg-white/30 text-[36px] font-bold leading-[28px] text-secondary-500">
+							<?php // Figma glass chip (node 4301:64962: white 30%, no stroke, glass effect blur 4, light -45deg at 0.8, dispersion 0.5), approximated: a blurred and saturated backdrop, a top-left highlight, a bright top-left rim fading to the bottom-right, and a faint cyan/pink edge for the dispersion. ?>
+							<span class="relative isolate flex h-[87px] w-[87px] flex-none items-center justify-center rounded-full bg-white/30 bg-[radial-gradient(120%_120%_at_25%_20%,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.12)_45%,rgba(255,255,255,0)_70%)] text-[36px] font-bold leading-[28px] text-secondary-500 shadow-[inset_1.5px_1.5px_1px_rgba(255,255,255,0.75),inset_-1.5px_-1.5px_1px_rgba(255,255,255,0.25),inset_0_0_12px_rgba(255,255,255,0.18),0_4px_16px_rgba(0,0,0,0.18)] [backdrop-filter:blur(4px)_saturate(1.4)]">
+								<span class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[conic-gradient(from_200deg,rgba(53,195,252,0.35),rgba(255,120,200,0.3),rgba(255,255,255,0)_45%,rgba(53,195,252,0.3)_75%,rgba(53,195,252,0.35))] [mask-image:radial-gradient(closest-side,transparent_calc(100%-2px),#000_calc(100%-0.5px))]" aria-hidden="true"></span>
 								<?php echo esc_html( $number ); ?>
 							</span>
 							<div class="flex max-w-[512px] flex-col gap-2">
