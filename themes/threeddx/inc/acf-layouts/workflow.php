@@ -905,6 +905,15 @@ array(
             ),
         ),
         array(
+            'key'           => 'field_sh_lead_large',
+            'label'         => 'Larger First Paragraph',
+            'name'          => 'lead_large',
+            'type'          => 'true_false',
+            'ui'            => 1,
+            'default_value' => 0,
+            'instructions'  => 'Shows the first paragraph at 20px as a lead line (e.g. the Photogrammetry hero).',
+        ),
+        array(
             'key'         => 'field_sh_button',
             'label'       => 'Primary Button',
             'name'        => 'button',

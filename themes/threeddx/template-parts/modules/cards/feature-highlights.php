@@ -3,8 +3,13 @@
  * Cards: Feature Highlights layout (cards_feature-highlights).
  *
  * "Why Photogrammetry Matters" — a heading, a stack of icon+title+description
- * feature cards on the left, and a large image on the right that stretches
- * to match the full height of the heading + cards column.
+ * feature cards on the left, and a video (or image) on the right.
+ *
+ * Figma (2846:24819, at 1440px): 588px text column and 633x528 media, pushed
+ * to the row's two ends and aligned to its bottom edge; 40px from heading to
+ * cards, 16px between cards; each card 20px padding, 16px radius, 1px cyan
+ * @ 30% border, a 46px icon tile beside a bold 20px title and a light 16px
+ * description (4px apart).
  *
  * @package threeddx
  */
@@ -12,54 +17,56 @@
 $heading      = get_sub_field( 'heading' );
 $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );
-$corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $items        = get_sub_field( 'items' );
+
+$media_class = 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]';
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
 
-	<div class="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+	<div class="grid gap-10 lg:grid-cols-[588px_633px] lg:items-end lg:justify-between lg:gap-8">
 
-		<div class="text-left">
+		<div class="flex flex-col gap-10 text-left">
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mb-10 max-w-2xl text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
-					<?php echo $heading; ?>
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
+					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-				<div class="space-y-6"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="flex flex-col gap-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $items as $item ) : ?>
-						<div class="rounded-2xl border border-primary-200 bg-white p-6 mr-4">
+						<?php
+						// Cards with a description get Figma's bold title; title-only cards (e.g. Chairside Assistance) keep a medium title so their <strong> phrases still stand out.
+						$has_description = ! empty( $item['description'] );
+						?>
+						<div class="flex items-start gap-4 rounded-2xl border border-primary-500/30 bg-white p-5">
+							<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
+								<?php // The icon files carry their own light-cyan tile, so they fill the 46px chip. ?>
+								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-xl bg-primary-500/[0.14]">
+									<img
+										src="<?php echo esc_url( $item['icon']['url'] ); ?>"
+										alt="<?php echo esc_attr( $item['icon']['alt'] ?? '' ); ?>"
+										class="h-full w-full object-cover"
+										loading="lazy"
+									>
+								</span>
+							<?php endif; ?>
 
-							<div class="flex items-start gap-4">
-								<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
-									<span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100">
-										<img
-											src="<?php echo esc_url( $item['icon']['url'] ); ?>"
-											alt="<?php echo esc_attr( $item['icon']['alt'] ?? '' ); ?>"
-											class="h-10 w-10 object-contain"
-											loading="lazy"
-										>
-									</span>
+							<div class="flex min-w-0 flex-col gap-1">
+								<?php if ( ! empty( $item['title'] ) ) : ?>
+									<p class="text-xl !leading-[1.4] text-[#1A1A1A] <?php echo $has_description ? 'font-bold' : 'font-medium'; ?>">
+										<?php echo wp_kses_post( $item['title'] ); ?>
+									</p>
 								<?php endif; ?>
 
-								<div class="min-w-0">
-									<?php if ( ! empty( $item['title'] ) ) : ?>
-										<p class="mb-2 text-xl font-medium">
-											<?php echo wp_kses_post( $item['title'] ); ?>
-										</p>
-									<?php endif; ?>
-
-									<?php if ( ! empty( $item['description'] ) ) : ?>
-										<p class="text-base font-light">
-											<?php echo wp_kses_post( $item['description'] ); ?>
-										</p>
-									<?php endif; ?>
-								</div>
+								<?php if ( $has_description ) : ?>
+									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#666666]">
+										<?php echo wp_kses_post( $item['description'] ); ?>
+									</p>
+								<?php endif; ?>
 							</div>
-
 						</div>
 					<?php endforeach; ?>
 				</div>
@@ -68,7 +75,7 @@ $items        = get_sub_field( 'items' );
 		</div>
 
 		<?php if ( ! empty( $video['url'] ) ) : ?>
-			<div class="h-full min-h-[320px] overflow-hidden bg-neutral-100 lg:min-h-[600px] <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>">
+			<div class="<?php echo esc_attr( $media_class ); ?>">
 				<video
 					class="h-full w-full object-cover"
 					autoplay
@@ -81,7 +88,7 @@ $items        = get_sub_field( 'items' );
 				</video>
 			</div>
 		<?php elseif ( ! empty( $image['url'] ) ) : ?>
-			<div class="h-full min-h-[320px] overflow-hidden bg-neutral-100 lg:min-h-[600px] <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>">
+			<div class="<?php echo esc_attr( $media_class ); ?>">
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
@@ -94,13 +101,3 @@ $items        = get_sub_field( 'items' );
 	</div>
 
 </section>
-
-<style>
-	.mr-4{
-		margin-right: 4rem;
-	}
-	.font-light{
-		font-weight: 300;
-		color:#666666 !important;
-	}
-	</style>

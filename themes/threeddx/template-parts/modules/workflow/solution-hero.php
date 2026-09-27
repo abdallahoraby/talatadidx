@@ -13,6 +13,7 @@ $breadcrumbs      = get_sub_field( 'breadcrumbs' );
 $heading_line_1   = get_sub_field( 'heading_line_1' );
 $heading_line_2   = get_sub_field( 'heading_line_2' );
 $paragraphs       = get_sub_field( 'paragraphs' );
+$lead_large       = get_sub_field( 'lead_large' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
 $bg_image         = get_sub_field( 'background_image' );
@@ -96,9 +97,9 @@ $button_class = function ( $style ) {
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
 			<div class="mt-5 max-w-[775px] space-y-[22.4px]"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<?php foreach ( $paragraphs as $paragraph ) : ?>
+				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
-						<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
+						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base'; ?> font-medium leading-[1.4] tracking-[-0.16px] text-white">
 							<?php echo esc_html( $paragraph['text'] ); ?>
 						</p>
 					<?php endif; ?>

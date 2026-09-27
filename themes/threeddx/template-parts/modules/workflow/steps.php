@@ -30,24 +30,26 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
 				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl lg:text-[48px]">
-					<?php if ( $heading_line_1 ) : ?>
-						<?php $words = explode( ' ', trim( $heading_line_1 ), 2 ); ?>
+					<?php foreach ( array( $heading_line_1, $heading_line_2 ) as $line ) : ?>
+						<?php
+						if ( ! $line ) {
+							continue;
+						}
+						?>
 						<span class="block">
-							<span class="text-primary-500"><?php echo esc_html( $words[0] ); ?></span>
-							<?php if ( isset( $words[1] ) ) : ?>
-								<?php echo ' ' . esc_html( $words[1] ); ?>
+							<?php if ( false !== strpos( $line, '<' ) ) : ?>
+								<?php // Line carries its own colour markup (e.g. <span class="text-primary-500">): used as written. ?>
+								<?php echo wp_kses_post( trim( $line ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php else : ?>
+								<?php // Plain text: the first word is the cyan accent (MagnetiX "Four Steps / One Connected System"). ?>
+								<?php $words = explode( ' ', trim( $line ), 2 ); ?>
+								<span class="text-primary-500"><?php echo esc_html( $words[0] ); ?></span>
+								<?php if ( isset( $words[1] ) ) : ?>
+									<?php echo ' ' . esc_html( $words[1] ); ?>
+								<?php endif; ?>
 							<?php endif; ?>
 						</span>
-					<?php endif; ?>
-					<?php if ( $heading_line_2 ) : ?>
-						<?php $words = explode( ' ', trim( $heading_line_2 ), 2 ); ?>
-						<span class="block">
-							<span class="text-primary-500"><?php echo esc_html( $words[0] ); ?></span>
-							<?php if ( isset( $words[1] ) ) : ?>
-								<?php echo ' ' . esc_html( $words[1] ); ?>
-							<?php endif; ?>
-						</span>
-					<?php endif; ?>
+					<?php endforeach; ?>
 				</h2>
 			<?php endif; ?>
 

@@ -575,6 +575,15 @@ return array(
                 'wrapper'       => array('width' => '50'),
             ),
             array(
+                'key'           => 'field_cta_wide',
+                'label'         => 'Wide Title',
+                'name'          => 'wide',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Lets the title and description run up to 1054px wide (e.g. the Photogrammetry closing CTA) instead of the default narrow column.',
+            ),
+            array(
                 'key'           => 'field_cta_subheading',
                 'label'         => 'Subheading',
                 'name'          => 'subheading',
