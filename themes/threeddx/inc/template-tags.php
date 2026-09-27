@@ -435,6 +435,27 @@ if ( ! function_exists( 'threeddx_has_motion_hero' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'threeddx_has_full_bleed_hero' ) ) :
+	/**
+	 * True when the current page opens with the solution hero and its
+	 * "Full-Bleed Backdrop" option is on (e.g. Photogrammetry, Figma
+	 * 4215:42219): the utility bar then turns into a transparent glass strip
+	 * over the hero image instead of a black bar above it.
+	 *
+	 * @return bool
+	 */
+	function threeddx_has_full_bleed_hero() {
+		static $result = null;
+
+		if ( null === $result ) {
+			$result = threeddx_has_motion_hero()
+				&& (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_full_bleed', true );
+		}
+
+		return $result;
+	}
+endif;
+
 if ( ! function_exists( 'threeddx_button' ) ) :
 	/**
 	 * Renders a button from the shared "Button" component field

@@ -103,7 +103,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 ?>
 <div class="site-header-wrapper"<?php echo $header_section; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-<div class="bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div class="site-header-bar bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex items-center justify-between gap-4">
 		<div class="flex items-center gap-3">
 			<?php foreach ( $utility_socials as $social ) : ?>

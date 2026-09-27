@@ -14,10 +14,16 @@ $heading_line_1   = get_sub_field( 'heading_line_1' );
 $heading_line_2   = get_sub_field( 'heading_line_2' );
 $paragraphs       = get_sub_field( 'paragraphs' );
 $lead_large       = get_sub_field( 'lead_large' );
+$full_bleed       = (bool) get_sub_field( 'full_bleed' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
 $bg_image         = get_sub_field( 'background_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+
+// Figma rounds the full-bleed hero's bottom corners at 32px at every width.
+if ( $full_bleed && 'bottom' === get_sub_field( 'corner_rounding' ) ) {
+	$corner_class = 'rounded-b-[32px]';
+}
 
 $arrows = array(
 	'arrow-right' => '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>',
@@ -43,23 +49,31 @@ $button_class = function ( $style ) {
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>
+			<?php
+			// Full-bleed backdrop (Figma 4215:42219): the image spans the full width, top-aligned, at 106.62% of the hero's height (the rounded frame clips the rest), and the load zoom settles back to 100% instead of staying at 108%.
+			$image_class  = $full_bleed ? 'absolute inset-x-0 top-0 h-[106.62%] w-full object-cover object-top' : 'h-full w-full object-cover';
+			$image_motion = $full_bleed
+				? array( 'fade' => false, 'scale' => 1.08, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' )
+				: array( 'fade' => false, 'end_scale' => 1.08, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' );
+			?>
 			<img
 				src="<?php echo esc_url( $bg_image['url'] ); ?>"
 				alt="<?php echo esc_attr( $bg_image['alt'] ); ?>"
-				class="h-full w-full object-cover"
+				class="<?php echo esc_attr( $image_class ); ?>"
 				fetchpriority="high"
 				loading="eager"
-				<?php echo threeddx_motion( array( 'fade' => false, 'end_scale' => 1.08, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo threeddx_motion( $image_motion ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			>
-			<?php // grayscale(100%) removes all hue from the photo -- no blue (or any other color) tone can survive that, whatever the original upload's cast was. brightness(0.55) darkens it for text contrast, same job the old scrim div did. ?>
-			<!-- <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div> -->
-		<?php else : ?>
-			<!-- <div class="h-full w-full bg-[#071c26]"></div> -->
+		<?php endif; ?>
+
+		<?php if ( $full_bleed ) : ?>
+			<?php // Figma glow: an 867x910 #0A91B0 ellipse with a 730.7 layer blur, its corner 337px in and 409px down on the 1440x663 frame -- kept in proportion at other widths (blur 365px = 25.35vw at 1440). Above the image, behind the copy. ?>
+			<div class="pointer-events-none absolute left-[23.4%] top-[61.7%] aspect-[867/910] w-[60.2%] rounded-[50%] bg-[#0A91B0] [filter:blur(min(365px,25.35vw))]" aria-hidden="true"></div>
 		<?php endif; ?>
 	</div>
 
-	<?php // The first section is pulled up 5rem behind the transparent floating header (_header-overlay.scss), at every screen width -- so top padding needs a flat, breakpoint-independent value of at least 5rem to clear it, not a responsive one. pt-28 clears it with a small, consistent gap. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 md:px-10 lg:px-20 lg:pt-36">
+	<?php // The first section is pulled up behind the transparent floating header (_header-overlay.scss: 5rem, plus the 36px utility bar when that floats too), at every screen width -- so top padding is a flat value that clears it. With the full-bleed backdrop the breadcrumb starts 171px down at 1440, as in Figma. ?>
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 lg:px-20 <?php echo $full_bleed ? 'pt-[148px] lg:pt-[171px]' : 'pt-28 lg:pt-36'; ?>">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 

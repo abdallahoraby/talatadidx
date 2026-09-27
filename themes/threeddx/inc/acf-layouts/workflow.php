@@ -914,6 +914,15 @@ array(
             'instructions'  => 'Shows the first paragraph at 20px as a lead line (e.g. the Photogrammetry hero).',
         ),
         array(
+            'key'           => 'field_sh_full_bleed',
+            'label'         => 'Full-Bleed Backdrop',
+            'name'          => 'full_bleed',
+            'type'          => 'true_false',
+            'ui'            => 1,
+            'default_value' => 0,
+            'instructions'  => 'Photogrammetry-style hero: the header\'s top bar turns into a transparent glass strip over the image, the image keeps its natural crop (no lingering zoom), and a soft cyan glow sits behind the text.',
+        ),
+        array(
             'key'         => 'field_sh_button',
             'label'       => 'Primary Button',
             'name'        => 'button',

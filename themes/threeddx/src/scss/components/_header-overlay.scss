@@ -6,3 +6,33 @@
 .site-main > :first-child {
 	margin-top: -5rem;
 }
+
+// Full-bleed hero ("Full-Bleed Backdrop" on the solution hero, e.g.
+// Photogrammetry, Figma 4215:42219): the utility bar floats over the image
+// too, as a glass strip -- 10% black, 7.5px backdrop blur, 1px white 10%
+// bottom rule -- so the hero starts at the very top of the page. The bar is
+// held at 36px so the pull-up is exact at every width. Once the page scrolls
+// the bar goes back to solid black, like the main row turns solid.
+.has-full-bleed-hero {
+	.site-header-bar {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: 36px;
+		padding-top: 0;
+		padding-bottom: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		background-color: rgba(0, 0, 0, 0.1);
+		-webkit-backdrop-filter: blur(7.5px);
+		backdrop-filter: blur(7.5px);
+		transition: background-color 0.3s ease;
+	}
+
+	.site-header-wrapper.is-scrolled .site-header-bar {
+		background-color: theme('colors.neutral.950');
+	}
+
+	.site-main > :first-child {
+		margin-top: calc(-5rem - 36px);
+	}
+}

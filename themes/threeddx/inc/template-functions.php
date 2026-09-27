@@ -17,6 +17,11 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'hfeed';
 	}
 
+	// Hero with the Figma full-bleed backdrop: the header's utility bar sits over the image (_header-overlay.scss).
+	if ( threeddx_has_full_bleed_hero() ) {
+		$classes[] = 'has-full-bleed-hero';
+	}
+
 	return $classes;
 }
 add_filter( 'body_class', 'threeddx_body_classes' );
