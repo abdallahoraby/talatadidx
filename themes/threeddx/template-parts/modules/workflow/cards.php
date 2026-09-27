@@ -82,7 +82,7 @@ $themes = array(
 							$list_index = 0;
 						?>
 						<?php // At lg the card is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
-						<article class="pw-card flex flex-col p-6 md:p-[41px] lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<article class="pw-card flex flex-col p-6 md:p-10 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
@@ -183,7 +183,7 @@ $themes = array(
 									<a
 										href="<?php echo esc_url( $card['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white px-4 py-3 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 lg:mt-6"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white lg:w-[462px] px-4 py-3 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 lg:mt-6"
 										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
 										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>

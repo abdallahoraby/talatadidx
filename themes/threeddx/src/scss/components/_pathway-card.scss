@@ -8,8 +8,14 @@
 // masked gradient ring on ::before, and a soft outer shadow for depth.
 // ::after stays free for the hover outline ring (_card-outline.scss).
 
+// Figma draws the 1px stroke inside the card, so the 41px padding there is
+// 40px here plus the 1px border -- a 478px content box, as in the design.
+// Figma also renders Inter without optical sizing; the variable font's opsz
+// axis would otherwise switch to a narrower cut at 24px+ and change where
+// the titles wrap.
 .pw-card {
 	position: relative;
+	font-optical-sizing: none;
 	border: 1px solid rgba(255, 255, 255, 0.08);
 	border-radius: 32px;
 	background-color: rgba(255, 255, 255, 0.04);
