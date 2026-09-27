@@ -4,9 +4,10 @@
  *
  * The new home page, ported line for line from the standalone home page
  * mockup (index.html / css/styles.css / js/main.js): the markup between the
- * mockup's header and footer, plus its floating contact menu. The page uses
- * the site's real header and footer; the header floats over the hero (see
- * threeddx_body_classes()). Styles: src/scss/components/_home-v2.scss.
+ * mockup's header and footer, its floating contact menu, and its footer. The
+ * page uses the site's real header, floating over the hero (see
+ * threeddx_body_classes()). The mockup's footer shows at 780px and below; from
+ * 781px up the site footer shows instead (_home-v2.scss). Styles: src/scss/components/_home-v2.scss.
  * Behaviour and animations: src/js/components/home-v2.js.
  *
  * @package threeddx
@@ -435,6 +436,40 @@ $asset = get_template_directory_uri() . '/assets/home-v2';
     <button class="contact-toggle" type="button" aria-expanded="false" aria-label="Open contact menu"><img class="no-hover-zoom"
         src="<?php echo esc_url( $asset ); ?>/icons/plus.svg" alt="" width="21" height="21"></button>
   </div>
+
+<footer id="home-v2-footer" class="home-v2-footer">
+    <div class="page-shell footer-grid">
+      <div class="footer-primary" data-fade-up>
+        <h2><span>Your Smile Matters</span><br>Connect With Us Today</h2>
+        <div class="footer-links">
+          <div>
+            <h3>Company</h3><a href="#">Home</a><a href="#">Services</a><a href="#">About Us</a>
+          </div>
+          <div>
+            <h3>Resources</h3><a href="#">Contact Us</a><a href="#">Blog</a><a href="#">FAQ</a>
+          </div>
+          <div>
+            <h3>Legal</h3><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">License</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-contact" data-fade-up data-fade-delay="150">
+        <p>Join hundreds of patients achieving healthier, brighter care and expert dental care.</p>
+        <form class="newsletter" data-newsletter novalidate><label class="sr-only" for="newsletter-email">Your email
+            address</label><input id="newsletter-email" type="email" placeholder="Your Email Address" required><button
+            type="submit">Subscribe</button><span class="form-status" role="status"></span></form>
+        <p>We’d love to help you with ease</p><a class="footer-email" href="#">info@3ddx.com</a>
+        <p class="follow-label">Follow us:</p>
+        <div class="footer-socials"><a href="#" aria-label="LinkedIn"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-02.svg" alt=""
+              width="30" height="30"></a><a href="#" aria-label="Facebook"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-03.svg" alt=""
+              width="30" height="30"></a><a href="#" aria-label="X"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-04.svg" alt=""
+              width="30" height="30"></a><a href="#" aria-label="YouTube"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-05.svg" alt=""
+              width="30" height="30"></a><a href="#" aria-label="Instagram"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-06.svg" alt=""
+              width="30" height="30"></a><a href="#" aria-label="TikTok"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/footer-07.svg" alt=""
+              width="30" height="30"></a></div>
+      </div>
+    </div>
+  </footer>
 
 <style>
 	/* The solution cards' hover arrow (css/styles.css sets it with a relative

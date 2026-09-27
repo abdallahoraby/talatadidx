@@ -8,8 +8,8 @@
  * theme's own html.motion-js is set in <head>, before the first paint, which
  * would keep elements near the bottom of the first screen hidden).
  *
- * Left out: the mockup's mobile menu and newsletter form, which belong to its
- * own header and footer (the page uses the site's).
+ * Left out: the mockup's mobile menu, which belongs to its own header (the
+ * page uses the site's).
  * The sitewide title reveal skips this page (see title-reveal.js), so the
  * mockup's own word reveal runs instead.
  *
@@ -23,6 +23,10 @@ export default function initHomeV2() {
 	}
 
 	document.documentElement.classList.add( 'home-v2-js' );
+
+	// The mockup's footer (shown at 780px and below) has its own fade-ups too.
+	const footer = document.querySelector( '.home-v2-footer' );
+	const all = ( selector ) => [ page, footer ].filter( Boolean ).flatMap( ( root ) => [ ...root.querySelectorAll( selector ) ] );
 
 	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	const desktopStory = window.matchMedia( '(min-width: 1101px)' );
@@ -73,14 +77,14 @@ export default function initHomeV2() {
 	} );
 
 	// Scroll-linked word focus, fade-up animations, and sequential card reveals.
-	page.querySelectorAll( '[data-fade-delay]' ).forEach( ( el ) => {
+	all( '[data-fade-delay]' ).forEach( ( el ) => {
 		const delay = el.dataset.fadeDelay;
 		if ( delay ) {
 			el.style.setProperty( '--fade-delay', /^\d+$/.test( delay ) ? `${ delay }ms` : delay );
 		}
 	} );
 
-	page.querySelectorAll( '[data-fade-stagger], .fade-stagger' ).forEach( ( container ) => {
+	all( '[data-fade-stagger], .fade-stagger' ).forEach( ( container ) => {
 		const step = Number( container.dataset.staggerStep ) || 120;
 		[ ...container.children ].forEach( ( item, idx ) => {
 			item.style.setProperty( '--delay', `${ idx * step }ms` );
@@ -103,9 +107,9 @@ export default function initHomeV2() {
 			} );
 		}, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 } );
 
-		page.querySelectorAll( revealSelector ).forEach( ( element ) => revealObserver.observe( element ) );
+		all( revealSelector ).forEach( ( element ) => revealObserver.observe( element ) );
 	} else {
-		page.querySelectorAll( revealSelector ).forEach( ( element ) => element.classList.add( 'is-visible', 'is-sharp' ) );
+		all( revealSelector ).forEach( ( element ) => element.classList.add( 'is-visible', 'is-sharp' ) );
 	}
 	page.querySelectorAll( '[data-stagger-list] > *' ).forEach( ( item, index ) => item.style.setProperty( '--delay', `${ index * 220 }ms` ) );
 
@@ -444,6 +448,32 @@ export default function initHomeV2() {
 	} );
 
 	updateContactVisibility();
+
+	// Links to the site footer (#colophon) go to the mockup's footer while
+	// that is the one showing (780px and below).
+	document.addEventListener( 'click', ( event ) => {
+		const link = event.target.closest?.( 'a[href="#colophon"]' );
+		const siteFooter = document.getElementById( 'colophon' );
+		if ( ! link || ! footer || ! siteFooter || siteFooter.offsetParent !== null ) {
+			return;
+		}
+		event.preventDefault();
+		footer.scrollIntoView( { behavior: reducedMotion.matches ? 'auto' : 'smooth' } );
+	} );
+
+	// Static newsletter: validate locally and deliberately avoid transmission.
+	footer?.querySelector( '[data-newsletter]' )?.addEventListener( 'submit', ( event ) => {
+		event.preventDefault();
+		const form = event.currentTarget;
+		const input = form.querySelector( 'input[type="email"]' );
+		const status = form.querySelector( '.form-status' );
+		if ( ! input.checkValidity() ) {
+			status.textContent = 'Please enter a valid email address.';
+			input.focus();
+			return;
+		}
+		status.textContent = 'Subscription will be connected in WordPress.';
+	} );
 
 	// Recompute controls after fonts and imagery settle.
 	window.addEventListener( 'load', () => {
