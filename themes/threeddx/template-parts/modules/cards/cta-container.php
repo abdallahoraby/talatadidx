@@ -61,9 +61,9 @@ $arrows = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 update-padding font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 	<div
-		class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-24 text-center md:px-16 border-primary-100 border-2 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ); ?>"
+		class="relative overflow-hidden rounded-[2.5rem] bg-cover px-6 py-[74px] text-center md:px-16 lg:px-[158px] border-primary-100 border-2 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $has_bg ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
@@ -81,19 +81,19 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-tight tracking-tight md:text-5xl <?php echo $is_light ? 'text-white' : 'text-dark'; ?>">
+				<h2 class="mb-4 text-3xl font-bold leading-loose tracking-tight md:text-5xl <?php echo $is_light ? 'text-white' : 'text-dark'; ?>">
 					<?php echo nl2br( $title );?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mb-4 text-xl font-bold md:text-2xl <?php echo $is_light ? 'text-neutral-300' : 'text-neutral-900'; ?>">
+				<p class="mb-4 text-xl font-bold md:text-2xl <?php echo $is_light ? 'descr-text-color' : 'text-neutral-900'; ?>">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $is_light ? 'text-white/90 max-w-4xl' : 'text-disc max-w-4xl'; ?>">
+				<p class="text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $is_light ? 'descr-text-color max-w-4xl' : 'text-disc max-w-4xl'; ?>">
 					<?php echo nl2br( esc_html( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</p>
 			<?php endif; ?>
@@ -172,8 +172,7 @@ $arrows = array(
 	.text-disc{
 		color:#4D4D4D;
 	}
-	.update-padding{
-		padding-top: 5rem;
-		padding-bottom: 3rem;
+		.descr-text-color{
+		color:#E6E6E6
 	}
 	</style>

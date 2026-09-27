@@ -87,19 +87,20 @@ if ( empty( $columns ) ) {
 	);
 }
 ?>
-<footer id="colophon" class="site-footer bg-neutral-950 text-white px-6 py-12 md:px-16 md:py-16">
+<footer id="colophon" class="footer-rounded-corners site-footer bg-neutral-950 text-white px-6 py-12 md:px-16 md:py-16 footer-padding">
 
 	<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-		<div class="max-w-2xl">
+		<div class="max-w-3xl">
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-				<h2 class="font-display uppercase leading-none text-display-30 md:text-display-40 lg:text-display-52">
-					<?php if ( $heading_line_1 ) : ?>
-						<?php echo esc_html( $heading_line_1 ); ?><br>
-					<?php endif; ?>
+							<h1 class="mt-4 footer-large-text font-bold leading-tight text-primary-400 sm:text-4xl md:text-5xl lg:text-6xl">
+							<?php echo esc_html( $heading_line_1 ); ?>
+						</h1>
+				<h1 class="uppercase leading-none footer-large-text md:text-display-40 lg:text-display-56 text-white sm:text-4xl md:text-5xl lg:text-6xl">
 					<?php if ( $heading_line_2 ) : ?>
-						<span class="text-primary-400"><?php echo esc_html( $heading_line_2 ); ?></span>
+						<?php echo esc_html( $heading_line_2 ); ?><br>
 					<?php endif; ?>
-				</h2>
+
+				</h1>
 			<?php endif; ?>
 		</div>
 
@@ -116,6 +117,7 @@ if ( empty( $columns ) ) {
 					<span class="flex items-center text-neutral-400" aria-hidden="true">&#9993;</span>
 					<input
 						type="email"
+						aria-label="<?php esc_attr_e( 'Your email address', 'threeddx' ); ?>"
 						class="w-full border-0 bg-transparent px-3 py-3 text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
 						placeholder="Your Email Address"
 						disabled
@@ -125,35 +127,10 @@ if ( empty( $columns ) ) {
 					</button>
 				</div>
 			<?php endif; ?>
-
-			<?php if ( $contact_text ) : ?>
-				<p class="mt-8 text-neutral-300"><?php echo esc_html( $contact_text ); ?></p>
-			<?php endif; ?>
-
-			<?php if ( $contact_email ) : ?>
-				<a href="mailto:<?php echo esc_attr( $contact_email ); ?>" class="text-lg font-medium text-white">
-					<?php echo esc_html( $contact_email ); ?>
-				</a>
-			<?php endif; ?>
-
-			<p class="mb-2 mt-4 text-caption text-neutral-400"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
-			<div class="flex gap-3">
-				<?php foreach ( $socials as $social ) : ?>
-					<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
-					<a
-						href="<?php echo esc_url( $social['url'] ); ?>"
-						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-					</a>
-				<?php endforeach; ?>
-			</div>
 		</div>
 	</div>
 
-	<div class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3">
+	<div class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
 		<?php foreach ( $columns as $column ) : ?>
 			<div>
 				<?php if ( $column['title'] ) : ?>
@@ -173,6 +150,50 @@ if ( empty( $columns ) ) {
 				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
+
+		<?php // Fourth column: contact + social, alongside the link columns rather than beside the heading. ?>
+		<div>
+			<?php if ( $contact_text ) : ?>
+				<p class="mb-3 text-caption text-neutral-400"><?php echo esc_html( $contact_text ); ?></p>
+			<?php endif; ?>
+
+			<?php if ( $contact_email ) : ?>
+				<a href="mailto:<?php echo esc_attr( $contact_email ); ?>" class="text-lg font-medium text-white">
+					<?php echo esc_html( $contact_email ); ?>
+				</a>
+			<?php endif; ?>
+
+			<p class="mb-2 mt-4 text-caption text-neutral-400"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
+			<div class="flex gap-3">
+				<?php foreach ( $socials as $social ) : ?>
+					<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
+					<a
+						href="<?php echo esc_url( $social['url'] ); ?>"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>"
+					>
+						<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
 	</div>
 
 </footer><!-- #colophon -->
+
+
+<style>
+	.footer-padding{
+		    margin-top: 6rem;
+	}
+	.footer-large-text{
+		font-size: 56px;
+		line-height: 1.2;
+	}
+	.footer-rounded-corners{
+	border-top-left-radius: 3.25rem;
+    border-top-right-radius: 3.25rem;
+	}
+	</style>

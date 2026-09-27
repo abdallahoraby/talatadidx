@@ -10,7 +10,7 @@ $image_after  = get_sub_field('image_after');
 ?>
 
 <?php if ($intro_badge || $intro_heading || $intro_subheading): ?>
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans" data-section-lead>
     <?php if (!empty($intro_badge)): ?>
       <span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
         <?php echo esc_html($intro_badge); ?>
@@ -18,7 +18,7 @@ $image_after  = get_sub_field('image_after');
     <?php endif; ?>
 
     <?php if (!empty($intro_heading)): ?>
-      <h2 class="mt-4 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+      <h2 class="mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
         <?php echo $intro_heading; ?>
       </h2>
     <?php endif; ?>
@@ -28,23 +28,23 @@ $image_after  = get_sub_field('image_after');
         <?php echo esc_html($intro_subheading); ?>
       </p>
     <?php endif; ?>
-  </section>
+  </div>
 <?php endif; ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
   <!-- Outer Light Blue Container -->
   <div class="rounded-[2.5rem] bg-primary-50 border border-primary-300 p-6 md:p-16 text-center shadow-sm  border-neutral-200">
 
     <!-- Title -->
     <?php if (!empty($title)): ?>
-      <h2 class="mx-auto mb-6 max-w-4xl text-3xl font-bold text-neutral-900 md:text-5xl">
+      <h2 class="mx-auto mb-6 max-w-4xl text-3xl font-bold text-neutral-700 md:text-5xl">
         <?php echo $title; ?>
       </h2>
     <?php endif; ?>
 
     <!-- CTA Button -->
     <?php if (!empty($button['url'])): ?>
-      <div class="mb-14">
+      <div class="mb-14 py-3.5">
         <a
           href="<?php echo esc_url($button['url']); ?>"
           target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
@@ -62,7 +62,7 @@ $image_after  = get_sub_field('image_after');
     <?php if (!empty($steps)): ?>
       <div class="relative mx-auto">
         <div class="no-scrollbar overflow-x-auto pb-4 pt-2">
-          <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0">
+          <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0"<?php echo threeddx_reveal_group( 'step', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php foreach ($steps as $index => $step):
               $step_num = sprintf('%02d', $index + 1);
               $is_last  = $index === count($steps) - 1;
@@ -81,13 +81,14 @@ $image_after  = get_sub_field('image_after');
                         src="<?php echo esc_url($step['icon']['url']); ?>"
                         alt="<?php echo esc_attr($step['icon']['alt']); ?>"
                         class="h-14 w-14 object-contain"
+                        loading="lazy"
                       />
                     <?php endif; ?>
                   </div>
 
                   <!-- Step Label -->
                   <?php if (!empty($step['title'])): ?>
-                    <p class="text-xl font-medium leading-snug text-neutral-600">
+                    <p class="text-xl font-medium leading-snug step-title-color">
                       <?php echo esc_html($step['title']); ?>
                     </p>
                   <?php endif; ?>
@@ -96,7 +97,8 @@ $image_after  = get_sub_field('image_after');
 
               <!-- Dashed Connecting Line (Renders between steps) -->
               <?php if (!$is_last): ?>
-                <div class="mt-10 hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-300 md:block"></div>
+                <?php // Circle is 6rem in a 130px column, so 17px of empty column sits each side; the -18px margins pull the line to (and 1px under) each circle, and the top margin centres a 4px line on the circle's midline. ?>
+                <div class="mt-[calc(3rem-2px)] -mx-[18px] hidden min-w-[32px] flex-1 border-t-4 border-dashed border-primary-500 md:block" data-reveal-line></div>
               <?php endif; ?>
             <?php endforeach; ?>
           </div>
@@ -108,20 +110,26 @@ $image_after  = get_sub_field('image_after');
     <?php if (!empty($image_before) && !empty($image_after)): ?>
       <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl shadow-xl" data-compare-slider>
 
-        <!-- Before Image (Base Layer) -->
+        <!-- Before Image (Base Layer): shown at its own aspect ratio (no fixed height, no object-fit),
+             and it sizes the slider; the After overlay fills that same box. -->
+
         <img
           src="<?php echo esc_url($image_before['url']); ?>"
           alt="<?php echo esc_attr($image_before['alt'] ?: 'Before'); ?>"
-          class="block h-[300px] w-full object-cover md:h-[450px]"
+          width="<?php echo esc_attr($image_before['width'] ?? ''); ?>"
+          height="<?php echo esc_attr($image_before['height'] ?? ''); ?>"
+          class="no-hover-zoom block h-auto w-full"
           draggable="false"
+          loading="lazy"
         />
 
         <!-- After Image (Clipped Overlay) -->
         <img
           src="<?php echo esc_url($image_after['url']); ?>"
           alt="<?php echo esc_attr($image_after['alt'] ?: 'After'); ?>"
-          class="compare-after absolute inset-0 h-full w-full object-cover"
+          class="no-hover-zoom compare-after absolute inset-0 h-full w-full object-cover"
           draggable="false"
+          loading="lazy"
         />
 
         <!-- Divider Handle -->
@@ -192,5 +200,8 @@ $image_after  = get_sub_field('image_after');
   .btn-padding-adjust {
   padding-left: 4.2rem;
     padding-right: 4.2rem;
+  }
+  .step-title-color{
+    color:#525252;
   }
 </style>

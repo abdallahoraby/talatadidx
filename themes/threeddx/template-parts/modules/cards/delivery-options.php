@@ -29,7 +29,7 @@ $themes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 
 	<?php if ( $badge || $heading ) : ?>
 		<div class="mx-auto mb-12 max-w-4xl text-center">
@@ -41,7 +41,7 @@ $themes = array(
 			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mt-4 text-5xl leading-tight text-neutral-900">
+				<h2 class="mt-4 text-5xl leading-tight text-neutral-700">
 					<?php echo $heading; ?>
 				</h2>
 			<?php endif; ?>
@@ -51,22 +51,23 @@ $themes = array(
 
 	<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
-		<div class="grid gap-10 text-left md:grid-cols-2">
+		<div class="grid gap-10 text-left md:grid-cols-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-			<?php foreach ( $cards as $card ) :
+			<?php foreach ( $cards as $index => $card ) :
 				$theme_key = $card['theme'] ?? 'primary';
 				$theme     = $themes[ $theme_key ] ?? $themes['primary'];
 			?>
 
-				<article class="rounded-[2rem] border-neutral-200 bg-white p-8 shadow-md">
+				<article class="rounded-[2rem] border-neutral-200 bg-white p-8 shadow-[0_0_12px_0_rgba(0,0,0,0.12)]"<?php echo 0 === $index ? threeddx_card_outline( '#F2701D', '#CE5B17' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<div class="flex items-center gap-4">
 						<?php if ( ! empty( $card['icon']['url'] ) ) : ?>
-							<span class="flex h-14 w-14 max-w flex-shrink-0 items-center justify-center rounded-2xl <?php echo esc_attr( $theme['icon_bg'] ); ?>">
+							<span class="flex h-12 w-12 max-w flex-shrink-0 items-center justify-center rounded-2xl <?php echo esc_attr( $theme['icon_bg'] ); ?>">
 								<img
 									src="<?php echo esc_url( $card['icon']['url'] ); ?>"
 									alt="<?php echo esc_attr( $card['icon']['alt'] ?? '' ); ?>"
 									class="rounded-2xl object-contain"
+									loading="lazy"
 								>
 							</span>
 						<?php endif; ?>
@@ -91,7 +92,7 @@ $themes = array(
 					<?php endif; ?>
 
 					<?php if ( ! empty( $card['points'] ) && is_array( $card['points'] ) ) : ?>
-						<ul class="mt-3 space-y-3">
+						<ul class="mt-3 space-y-3"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 							<?php foreach ( $card['points'] as $point ) : ?>
 								<li class="flex items-center gap-3">
 
@@ -130,7 +131,7 @@ $themes = array(
 		<div class="mt-10 overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>">
 			<img
 				src="<?php echo esc_url( $bottom_image['url'] ); ?>"
-				alt="<?php echo esc_attr( $bottom_image['alt'] ?? '' ); ?>"
+				alt="<?php echo esc_attr( ! empty( $bottom_image['alt'] ) ? $bottom_image['alt'] : wp_strip_all_tags( (string) $heading ) ); ?>"
 				class="h-[320px] w-full object-cover md:h-[420px]"
 				loading="lazy"
 			>

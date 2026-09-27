@@ -48,16 +48,28 @@ export default function initMegaMenu() {
 			clearTimeout( closeTimer );
 			panel.classList.remove( 'hidden' );
 			trigger.classList.add( 'bg-primary-500' );
+			trigger.setAttribute( 'aria-expanded', 'true' );
+			updateHeaderBackground();
+		};
+
+		const close = () => {
+			panel.classList.add( 'hidden' );
+			trigger.classList.remove( 'bg-primary-500' );
+			trigger.setAttribute( 'aria-expanded', 'false' );
 			updateHeaderBackground();
 		};
 
 		const scheduleClose = () => {
-			closeTimer = setTimeout( () => {
-				panel.classList.add( 'hidden' );
-				trigger.classList.remove( 'bg-primary-500' );
-				updateHeaderBackground();
-			}, CLOSE_DELAY );
+			closeTimer = setTimeout( close, CLOSE_DELAY );
 		};
+
+		item.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && ! panel.classList.contains( 'hidden' ) ) {
+				clearTimeout( closeTimer );
+				close();
+				trigger.focus();
+			}
+		} );
 
 		item.addEventListener( 'mouseenter', open );
 		item.addEventListener( 'mouseleave', scheduleClose );

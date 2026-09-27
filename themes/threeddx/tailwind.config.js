@@ -105,6 +105,10 @@ module.exports = {
 					950: '#191401',
 				},
 			},
+			// Figma card gradient: light cyan on the left, darker blue on the right.
+			backgroundImage: {
+				'brand-gradient': 'linear-gradient(90deg, #00B4D8 0%, #0077B6 100%)',
+			},
 			fontFamily: {
 				display: [ '"Bebas Neue"', 'sans-serif' ],
 				sans: [ '"Inter"', 'sans-serif' ],
@@ -148,7 +152,7 @@ module.exports = {
 				bold: '700',
 			},
 			maxWidth: {
-				'7xl': '100rem',
+				'7xl': '109rem',
 			},
 			// "Gaps" scale from the design system — kept separate from the
 			// default spacing scale (which already matches "Item spacing").

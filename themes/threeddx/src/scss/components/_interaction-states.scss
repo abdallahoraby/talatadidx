@@ -1,0 +1,27 @@
+// Keyboard focus and pressed states shared by every interactive element.
+//
+// Focus: a blue outline over a white gap, so the ring reads on light
+// surfaces and on the dark/gradient sections alike. :focus-visible keeps it
+// off for mouse clicks.
+:focus-visible {
+	outline: 2px solid #00a1d5;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #fff;
+}
+
+// Pressed feedback for buttons and button-styled links.
+button:not(:disabled):active,
+[role='button']:active,
+a[class*='rounded-xl'][class*='px-']:active,
+a[class*='rounded-lg'][class*='px-']:active {
+	transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button:not(:disabled):active,
+	[role='button']:active,
+	a[class*='rounded-xl'][class*='px-']:active,
+	a[class*='rounded-lg'][class*='px-']:active {
+		transform: none;
+	}
+}

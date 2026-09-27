@@ -18,6 +18,7 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<div class="scroll-progress-bar" aria-hidden="true"><span class="scroll-progress-bar__fill"></span></div>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'threeddx' ); ?></a>
 

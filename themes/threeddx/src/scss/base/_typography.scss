@@ -14,7 +14,15 @@ h1, h2, h3 {
 }
 
 h1 { @apply text-h1; }
-h2 { @apply text-h2; }
+h2 {
+	@apply text-h2;
+	// !important: components routinely override h2's size with their own
+	// responsive text-* utilities (e.g. md:text-4xl lg:text-5xl), which as
+	// classes would otherwise beat this plain element rule and skip the
+	// 110% -- this needs to hold for every h2, not just ones using the
+	// default text-h2 size.
+	line-height: 110% !important;
+}
 h3 { @apply text-h3; }
 h4 { @apply text-h4; }
 h5 { @apply text-h5; }

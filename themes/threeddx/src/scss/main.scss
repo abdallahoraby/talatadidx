@@ -10,6 +10,23 @@
 @import 'components/marquee';
 @import 'components/faq';
 @import 'components/header-overlay';
+@import 'components/sticky-header';
+@import 'components/scroll-progress';
+@import 'components/title-reveal';
+@import 'components/image-hover-zoom';
+@import 'components/interaction-states';
+@import 'components/event-promo';
+@import 'components/icon-cards';
+@import 'components/motion';
+@import 'components/card-outline';
+@import 'components/service-hub';
+@import 'components/video-hub';
+@import 'components/video-showcase';
+@import 'components/systems-accordion';
+@import 'components/section-spacing';
+@import 'components/agency-services';
+@import 'components/site-branding';
+@import 'components/home-v2';
 
 // Imported last so these win over the Tailwind utilities of the same name.
 @import 'base/utility-overrides';

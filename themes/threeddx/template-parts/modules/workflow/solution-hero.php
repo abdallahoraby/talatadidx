@@ -37,7 +37,8 @@ $button_class = function ( $style ) {
 };
 ?>
 
-<section class="relative overflow-hidden text-left <?php echo esc_attr( $corner_class ); ?>">
+<?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
+<section class="relative overflow-hidden text-left <?php echo esc_attr( $corner_class ); ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>
@@ -47,17 +48,21 @@ $button_class = function ( $style ) {
 				class="h-full w-full object-cover"
 				fetchpriority="high"
 				loading="eager"
+				<?php echo threeddx_motion( array( 'fade' => false, 'end_scale' => 1.08, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			>
+			<?php // grayscale(100%) removes all hue from the photo -- no blue (or any other color) tone can survive that, whatever the original upload's cast was. brightness(0.55) darkens it for text contrast, same job the old scrim div did. ?>
+			<!-- <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div> -->
 		<?php else : ?>
-			<div class="h-full w-full bg-[#071c26]"></div>
+			<!-- <div class="h-full w-full bg-[#071c26]"></div> -->
 		<?php endif; ?>
-		<div class="absolute inset-0 bg-gradient-to-br"></div>
 	</div>
 
-	<div class="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 md:px-10 md:py-20 lg:px-16">
+	<?php // The first section is pulled up 5rem behind the transparent floating header (_header-overlay.scss), at every screen width -- so top padding needs a flat, breakpoint-independent value of at least 5rem to clear it, not a responsive one. pt-28 clears it with a small, consistent gap. ?>
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 md:px-10 md:pb-20 lg:px-16">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
-			<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/60" aria-label="Breadcrumb">
+
+			<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/60" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $breadcrumbs as $index => $crumb ) :
 					$is_last = $index === count( $breadcrumbs ) - 1;
 				?>
@@ -79,21 +84,21 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<h1 class="max-w-3xl text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
+			<h1 class="max-w-3xl text-3xl font-bold leading-tight text-white md:text-4xl lg:max-w-5xl lg:text-[56px] lg:leading-none">
 				<?php if ( $heading_line_1 ) : ?>
-					<span class="block text-primary-600"><?php echo esc_html( $heading_line_1 ); ?></span>
+					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
 				<?php if ( $heading_line_2 ) : ?>
-					<span class="block"><?php echo esc_html( $heading_line_2 ); ?></span>
+					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 440, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
 			</h1>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
-			<div class="mt-6 max-w-3xl space-y-4">
+			<div class="mt-6 max-w-3xl space-y-4"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
-						<p class="leading-relaxed text-white">
+						<p class="leading-relaxed text-white font-medium">
 							<?php echo esc_html( $paragraph['text'] ); ?>
 						</p>
 					<?php endif; ?>
@@ -115,6 +120,7 @@ $button_class = function ( $style ) {
 						target="<?php echo esc_attr( $target ); ?>"
 						<?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
 						class="<?php echo esc_attr( $button_class( $style ) ); ?>"
+						<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 650, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					>
 						<?php echo esc_html( $button['link']['title'] ?: 'Learn More' ); ?>
 						<?php if ( isset( $arrows[ $icon ] ) ) : ?>
@@ -134,6 +140,7 @@ $button_class = function ( $style ) {
 						target="<?php echo esc_attr( $target ); ?>"
 						<?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
 						class="<?php echo esc_attr( $button_class( $style ) ); ?>"
+						<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					>
 						<?php echo esc_html( $secondary_button['link']['title'] ?: 'Learn More' ); ?>
 						<?php if ( isset( $arrows[ $icon ] ) ) : ?>

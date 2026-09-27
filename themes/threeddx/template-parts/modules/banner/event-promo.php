@@ -2,14 +2,14 @@
 /**
  * Banner: Event Promo layout (banner_event-promo).
  *
- * A full-bleed event banner in three columns: header/subheader/date on the
- * left (vertically centered), a speaker photo in the middle, and a badge +
- * name on the right, hugging the right edge. The subheader renders as
- * hollow/outline text in a lighter weight than the header/date.
+ * Event banner: a two-line heading and date on the left, the speaker photo
+ * in the middle, and a badge + name on the right. Geometry, type and colours
+ * follow the Figma "Event Banner" frame (1280 x 198, 12px radius); all
+ * styling lives in src/scss/components/_event-promo.scss, which scales the
+ * Figma layout with the banner's own width and reflows it on tablet/phone.
  *
- * Note: this theme's Tailwind config only defines `md` (768px) and `lg`
- * (1440px) breakpoints -- there is no `sm`. Never pair `hidden` with an
- * `sm:` variant here; it will never un-hide.
+ * The "Corner Rounding" field is intentionally not applied: the design fixes
+ * this banner at 12px, which none of the field's options provide.
  *
  * @package threeddx
  */
@@ -21,63 +21,57 @@ $heading_line_2 = get_sub_field( 'heading_line_2' );
 $date_line      = get_sub_field( 'date_line' );
 $badge_text     = get_sub_field( 'badge_text' );
 $speaker_name   = get_sub_field( 'speaker_name' );
-$corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
-$bg_url = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
+$bg_url    = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
+$photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $speaker_name;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 md:px-10 lg:px-20 font-sans">
 	<div
-		class="relative flex max-h-[200px] items-stretch overflow-hidden bg-neutral-900 bg-cover bg-center px-6 py-6 md:px-12 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>"
+		class="ep"
 		<?php if ( $bg_url ) : ?>
-			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
+			style="--ep-bg-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<div class="relative z-10 flex w-full items-stretch gap-4 md:gap-8">
+		<div class="ep__inner">
 
-			<div class="flex flex-col justify-center text-center space-y-0.5">
-				<?php if ( $heading_line_1 ) : ?>
-					<h2 class="text-xl font-extrabold uppercase leading-tight text-white md:text-3xl lg:text-4xl">
-						<?php echo esc_html( $heading_line_1 ); ?>
-					</h2>
-				<?php endif; ?>
-
-				<?php if ( $heading_line_2 ) : ?>
-					<h2 class="text-neutral-200 text-xl font-light-w uppercase leading-tight md:text-3xl lg:text-4xl">
-						<?php echo esc_html( $heading_line_2 ); ?>
+			<div class="ep__copy">
+				<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
+					<h2 class="ep__title">
+						<?php if ( $heading_line_1 ) : ?>
+							<span class="ep__line ep__line--1"><?php echo esc_html( $heading_line_1 ); ?></span>
+						<?php endif; ?>
+						<?php if ( $heading_line_2 ) : ?>
+							<span class="ep__line ep__line--2"><?php echo esc_html( $heading_line_2 ); ?></span>
+						<?php endif; ?>
 					</h2>
 				<?php endif; ?>
 
 				<?php if ( $date_line ) : ?>
-					<p class="pt-1 text-lg font-extrabold uppercase leading-tight text-white md:text-xl lg:text-2xl">
-						<?php echo esc_html( $date_line ); ?>
-					</p>
+					<p class="ep__date"><?php echo esc_html( $date_line ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<?php if ( ! empty( $middle_image['url'] ) ) : ?>
-				<div class="hidden w-[180px] flex-shrink-0 self-stretch md:block md:w-[240px] lg:w-[300px]">
+				<div class="ep__photo">
 					<img
 						src="<?php echo esc_url( $middle_image['url'] ); ?>"
-						alt="<?php echo esc_attr( $middle_image['alt'] ?? '' ); ?>"
-						class="w-full object-cover object-top img-st"
+						alt="<?php echo esc_attr( $photo_alt ); ?>"
+						width="<?php echo esc_attr( $middle_image['width'] ?? 832 ); ?>"
+						height="<?php echo esc_attr( $middle_image['height'] ?? 1248 ); ?>"
+						class="no-hover-zoom"
 						loading="lazy"
 					>
 				</div>
 			<?php endif; ?>
 
 			<?php if ( $badge_text || $speaker_name ) : ?>
-				<div class="hidden flex-col justify-center gap-3 text-right md:flex">
+				<div class="ep__speaker">
 					<?php if ( $badge_text ) : ?>
-						<span class="inline-flex items-end badge-w items-center rounded-full bg-secondary-500 px-4 py-1.5 text-sm font-medium text-white">
-							<?php echo esc_html( $badge_text ); ?>
-						</span>
+						<span class="ep__badge"><?php echo esc_html( $badge_text ); ?></span>
 					<?php endif; ?>
-
 					<?php if ( $speaker_name ) : ?>
-						<p class="text-xl font-extrabold uppercase leading-tight text-white md:text-3xl lg:text-4xl">
-							<?php echo esc_html( $speaker_name ); ?>
-						</p>
+						<p class="ep__name speaker-card__desc"><?php echo esc_html( $speaker_name ); ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
@@ -87,19 +81,7 @@ $bg_url = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 </section>
 
 <style>
-	.event-promo-outline {
-		color: transparent;
-		-webkit-text-stroke: 1px #ffffff;
-		text-stroke: 1px #ffffff;
-	}
-	.img-st{
-		    margin-top: -3.1rem;
-			width: 70%;
-	}
-	.font-light-w{
-		font-weight: 300;
-	}
-	.badge-w{
-		width: 80%;
-	}
-</style>
+.speaker-card__desc {
+	color: #E6E6E6 ;
+					}
+	</style>

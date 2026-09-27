@@ -1,0 +1,46 @@
+// Slides the utility bar + main header off-screen on scroll-down and back
+// in on scroll-up (see src/js/components/sticky-header.js). Sticky rather
+// than fixed so it keeps reserving its own flow height at rest, which is
+// what the header-overlay hero trick (_header-overlay.scss) relies on.
+.site-header-wrapper {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+	transition: transform 0.35s ease;
+}
+
+.site-header-wrapper.is-header-hidden {
+	transform: translateY(-100%);
+}
+
+// Sticks below the WP admin toolbar (fixed, top:0) instead of under it.
+body.admin-bar .site-header-wrapper {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	body.admin-bar .site-header-wrapper {
+		top: 46px;
+	}
+}
+
+// At 600px and below WordPress makes the toolbar scroll away with the page
+// instead of staying fixed, so there is nothing to sit under once scrolled.
+@media screen and (max-width: 600px) {
+	body.admin-bar .site-header-wrapper {
+		top: 0;
+	}
+}
+
+// The main row is transparent so it can float over the hero. Once the page
+// has scrolled it sticks over light sections, where white text and icons
+// vanish, so it takes the same dark fill the open menus use.
+.site-header-wrapper.is-scrolled #masthead {
+	background-color: theme('colors.primary.950');
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header-wrapper {
+		transition: none;
+	}
+}

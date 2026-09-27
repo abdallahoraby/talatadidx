@@ -1,0 +1,82 @@
+// "Cards: Video Showcase" (template-parts/modules/cards/video-showcase.php,
+// src/js/components/video-showcase.js).
+//
+// The featured video plays in its own stage using the shared .vh-player styles
+// in _video-hub.scss. The action card's video opens in this dialog: theme
+// corner radius (32px, 40px from tablet up), a dimmed and slightly blurred
+// backdrop, and a close button over the corner of the player.
+
+.vs-dialog {
+	width: min(92vw, 1100px);
+	max-width: none;
+	padding: 0;
+	border: 0;
+	border-radius: 32px;
+	overflow: hidden;
+	background: #000;
+
+	// Width, not height: the player is always 16:9.
+	&[open] {
+		animation: vs-dialog-in 0.3s ease;
+	}
+
+	&::backdrop {
+		background: rgba(3, 43, 60, 0.78);
+		backdrop-filter: blur(3px);
+	}
+}
+
+@media (min-width: 768px) {
+	.vs-dialog {
+		border-radius: 40px;
+	}
+}
+
+.vs-dialog__stage {
+	position: relative;
+	aspect-ratio: 16 / 9;
+}
+
+.vs-dialog__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	color: theme('colors.neutral.900');
+	cursor: pointer;
+	transition: transform 0.2s ease;
+
+	&:hover {
+		transform: scale(1.08);
+	}
+}
+
+// Nothing behind the dialog scrolls while it is open.
+.vs-lock {
+	overflow: hidden;
+}
+
+@keyframes vs-dialog-in {
+	from {
+		opacity: 0;
+		translate: 0 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vs-dialog[open] {
+		animation: none;
+	}
+
+	.vs-dialog__close {
+		transition: none;
+	}
+}

@@ -9,6 +9,18 @@ import initExpandableCards from './components/expandable-cards';
 import initSystemsAccordion from './components/systems-accordion';
 import initCompareSlider from './components/compare-slider';
 import initHoverAccordion from './components/hover-accordion';
+import initStickyHeader from './components/sticky-header';
+import initScrollProgress from './components/scroll-progress';
+import initTitleReveal from './components/title-reveal';
+import initMobileNav from './components/mobile-nav';
+import initMotion from './components/motion';
+import initScrollReveal from './components/scroll-reveal';
+import initCardOutline from './components/card-outline';
+import initServiceHub from './components/service-hub';
+import initVideoHub from './components/video-hub';
+import initVideoShowcase from './components/video-showcase';
+import initAgencyCardLink from './components/agency-card-link';
+import initHomeV2 from './components/home-v2';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -22,6 +34,18 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initSystemsAccordion();
 	initCompareSlider();
 	initHoverAccordion();
+	initStickyHeader();
+	initScrollProgress();
+	initTitleReveal();
+	initMobileNav();
+	initMotion();
+	initScrollReveal();
+	initCardOutline();
+	initServiceHub();
+	initVideoHub();
+	initVideoShowcase();
+	initAgencyCardLink();
+	initHomeV2();
 } );
 
 // One import per interactive shared component (accordion, tabs, timeline, ...)

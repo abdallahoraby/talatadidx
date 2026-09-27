@@ -22,7 +22,7 @@ $arrows = array(
 );
 
 $button_class = function ( $style ) {
-	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm transition-colors duration-300';
+	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm transition-colors duration-300';
 	switch ( $style ) {
 		case 'secondary':
 			return $base . ' bg-primary-500 text-white hover:bg-primary-600';
@@ -37,19 +37,20 @@ $button_class = function ( $style ) {
 };
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
-	<div class="grid overflow-hidden rounded-[2.5rem] border border-primary-300 bg-primary-50 lg:grid-cols-2 lg:items-stretch <?php echo esc_attr( $corner_class ); ?>">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+	<?php // Figma: text column 607px, image column 672px (47.4 / 52.6), so the image sits at ~its natural shape with no side crop. ?>
+	<div class="grid overflow-hidden rounded-[2.5rem] border border-primary-300 bg-primary-50 lg:grid-cols-[47.4fr_52.6fr] lg:items-stretch <?php echo esc_attr( $corner_class ); ?>">
 
-		<div class="flex-col justify-center padding-6">
+		<div class="p-8 md:p-12 lg:py-16 lg:pl-16 lg:pr-10">
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-tight text-primary-500 md:text-5xl">
+				<h2 class="mb-4 text-3xl font-bold leading-tight md:text-5xl md:leading-[1.2]" data-title-reveal="soft">
 					<?php echo wp_kses_post( $heading ); ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mb-4 text-xl text-neutral-700 text-xl font-semibold">
+				<p class="mb-8 text-xl text-neutral-700 text-xl font-medium">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>
@@ -57,14 +58,14 @@ $button_class = function ( $style ) {
 			<?php if ( $description ) :
 				$paragraphs = preg_split( '/\r\n\s*\r\n|\n\s*\n/', trim( $description ) );
 			?>
-				<div class="space-y-4 text-neutral-600 text-xl">
+				<div class="space-y-7 text-neutral-600 text-xl">
 					<?php foreach ( $paragraphs as $paragraph ) :
 						$paragraph = trim( $paragraph );
 						if ( '' === $paragraph ) {
 							continue;
 						}
 					?>
-						<p><?php echo esc_html( $paragraph ); ?></p>
+						<p><?php echo nl2br( esc_html( $paragraph ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
@@ -72,7 +73,7 @@ $button_class = function ( $style ) {
 		</div>
 
 		<?php if ( ! empty( $image['url'] ) ) : ?>
-			<div class="relative min-h-[320px] bg-neutral-100 lg:min-h-[480px]">
+			<div class="relative min-h-[320px] bg-neutral-100 lg:min-h-0 lg:aspect-[672/766]">
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
@@ -90,7 +91,7 @@ $button_class = function ( $style ) {
 						href="<?php echo esc_url( $button['link']['url'] ); ?>"
 						target="<?php echo esc_attr( $target ); ?>"
 						<?php echo '_blank' === $target ? 'rel="noopener noreferrer"' : ''; ?>
-						class="absolute inset-x-8 bottom-8 adjust-btn-location <?php echo esc_attr( $button_class( $style ) ); ?>"
+						class="absolute inset-x-8 bottom-8 lg:inset-x-[8%] lg:bottom-[75px] <?php echo esc_attr( $button_class( $style ) ); ?>"
 					>
 						<?php echo esc_html( $button['link']['title'] ?: 'Learn More' ); ?>
 						<?php if ( isset( $arrows[ $icon ] ) ) : ?>
@@ -104,13 +105,3 @@ $button_class = function ( $style ) {
 	</div>
 </section>
 
-<style>
-
-	.adjust-btn-location{
-		width: 70%;
-    margin-left: 15%;
-	}
-	.padding-6{
-		        padding: 6rem;
-	}
-</style>

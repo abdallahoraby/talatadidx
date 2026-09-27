@@ -15,7 +15,7 @@ $button           = get_sub_field( 'button_adv_card' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding_adv_card' ) );
 ?>
 
-<section class="overflow-hidden px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden px-6 md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
 	<div class="mx-auto max-w-7xl">
 		<div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
 			<div class="space-y-6">
@@ -34,7 +34,7 @@ $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding_adv_c
 				<?php endif; ?>
 
 				<?php if ( $timeline ) : ?>
-					<div class="space-y-4 border-l border-neutral-200 pl-5">
+					<div class="space-y-4 border-l border-neutral-200 pl-5"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php foreach ( $timeline as $item ) : ?>
 							<div class="relative">
 								<span class="absolute -left-[1.35rem] top-2 h-3 w-3 rounded-full bg-primary-500"></span>

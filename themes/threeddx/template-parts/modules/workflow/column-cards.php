@@ -18,9 +18,9 @@ $corner_class      = threeddx_corner_class( get_sub_field( 'corner_rounding' ) )
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 	<div
-		class="relative overflow-hidden rounded-[2.5rem] bg-primary-950 bg-cover bg-center px-6 py-16 text-center md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
+		class="relative overflow-hidden rounded-[2.5rem] bg-cover px-6 py-16 text-center md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
@@ -40,17 +40,17 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 			<?php endif; ?>
 
 			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
-				<div class="grid gap-8 text-left md:grid-cols-3">
+				<div class="grid gap-8 text-left md:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $cards as $card ) : ?>
 						<div class="flex flex-col rounded-[2rem] border border-white/30 bg-white/5 p-8">
 
 							<?php if ( ! empty( $card['title'] ) ) : ?>
-								<h3 class="text-2xl-140 font-bold text-primary-400">
+								<h3 class="text-2xl-140 font-bold text-primary-500">
 									<?php echo esc_html( $card['title'] ); ?>
 								</h3>
 							<?php endif; ?>
 
-							<p class="mb-4 font-medium text-primary-400">
+							<p class="mb-4 font-medium text-primary-500">
 								<?php echo ! empty( $card['subtitle'] ) ? esc_html( $card['subtitle'] ) : '&nbsp;'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</p>
 

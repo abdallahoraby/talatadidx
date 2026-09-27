@@ -12,6 +12,7 @@ export default function initHoverAccordion() {
 			item.setAttribute( 'data-active', isActive ? 'true' : 'false' );
 			item.classList.toggle( 'md:col-span-2', isActive );
 			item.classList.toggle( 'md:col-span-1', ! isActive );
+			item.classList.toggle( 'shadow-lg', isActive );
 
 			const collapsed = item.querySelector( '[data-hover-collapsed]' );
 			const expanded = item.querySelector( '[data-hover-expanded]' );

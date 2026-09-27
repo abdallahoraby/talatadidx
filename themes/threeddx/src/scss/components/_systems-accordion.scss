@@ -1,0 +1,158 @@
+// "Cards: Systems Accordion" (template-parts/modules/cards/systems-accordion.php,
+// src/js/components/systems-accordion.js).
+//
+// Figma, measured at 1440px: cards have 30px padding and a 32px radius, 32px
+// apart. Each header is one row -- 56px number badge, 20px gap, title (30px),
+// chevron (24px) -- and all three sit on the row's centre line. The open card
+// takes the brand gradient and reveals its checklist indented to line up with
+// the title; closed cards are white with a soft shadow. Text sizes and weights
+// are the component's original ones -- only the alignment and spacing follow
+// the Figma frame.
+//
+// Everything that changes between open and closed hangs off the item's
+// data-open attribute, which the script toggles.
+
+[data-systems-item] {
+	--sa-pad: 20px;
+	--sa-badge: 44px;
+	--sa-gap: 14px;
+
+	overflow: hidden;
+	border: 1px solid transparent;
+	border-radius: 32px;
+	transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+	[data-systems-item] {
+		--sa-pad: 30px;
+		--sa-badge: 56px;
+		--sa-gap: 20px;
+	}
+}
+
+[data-systems-item][data-open='false'] {
+	border-color: theme('colors.neutral.100');
+	background: #fff;
+	box-shadow: 0 4px 24px rgba(3, 43, 60, 0.06);
+}
+
+[data-systems-item][data-open='true'] {
+	background: theme('backgroundImage.brand-gradient');
+}
+
+// -- Header row -------------------------------------------------------------
+.sa-trigger {
+	display: flex;
+	align-items: center;
+	gap: var(--sa-gap);
+	width: 100%;
+	// Capped at 18px regardless of --sa-pad's own responsive value (20px
+	// mobile, 30px from 768px) -- --sa-pad itself is left alone since other
+	// rules (e.g. .sa-points) still key off its original scale.
+	padding: min(var(--sa-pad), 18px);
+	text-align: left;
+}
+
+.sa-badge {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--sa-badge);
+	height: var(--sa-badge);
+	border-radius: 16px;
+	background: theme('colors.primary.100');
+	color: theme('colors.primary.500');
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.3s ease;
+}
+
+.sa-title {
+	flex: 1;
+	min-width: 0;
+	color: theme('colors.neutral.900');
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.75rem;
+	transition: color 0.3s ease;
+}
+
+.sa-chevron {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	color: theme('colors.neutral.900');
+	transition: transform 0.3s ease, color 0.3s ease;
+}
+
+[data-systems-item][data-open='true'] .sa-badge {
+	background: #fff;
+}
+
+[data-systems-item][data-open='true'] .sa-title,
+[data-systems-item][data-open='true'] .sa-chevron {
+	color: #fff;
+}
+
+[data-systems-item][data-open='true'] .sa-chevron {
+	transform: rotate(180deg);
+}
+
+// -- Checklist --------------------------------------------------------------
+// Starts under the header (whose own padding supplies the gap) and lines up
+// with the title: card padding + badge + gap.
+.sa-points {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 0 var(--sa-pad) 32px calc(var(--sa-pad) + var(--sa-badge) + var(--sa-gap));
+}
+
+.sa-point {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+.sa-point__icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #fff;
+	color: theme('colors.primary.500');
+}
+
+// -- Bottom panel -------------------------------------------------------------
+// Full-width, below the accordion grid. The optional decorative background
+// (a dot-grid pattern, in the Figma) sits behind the copy on its own layer,
+// so the panel's own light-blue colour (bg-primary-50, set in the template)
+// always shows through wherever that image is transparent or absent.
+.sa-bottom-panel::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-image: var( --sa-bottom-bg-image, none );
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-systems-item],
+	.sa-badge,
+	.sa-title,
+	.sa-chevron {
+		transition: none;
+	}
+}

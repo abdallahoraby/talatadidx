@@ -26,17 +26,17 @@ if ( empty( $tree ) ) {
 }
 ?>
 <ul class="flex items-center gap-8">
-	<?php foreach ( $tree as $item ) : ?>
+	<?php foreach ( $tree as $mi => $item ) : ?>
 		<?php $has_children = ! empty( $item['children'] ); ?>
 		<li data-mega-item>
 			<?php if ( $has_children ) : ?>
 
-				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger>
+				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-<?php echo esc_attr( $mi ); ?>">
 					<?php echo esc_html( $item['title'] ); ?>
 					<span class="h-3 w-3"><?php echo threeddx_icon( 'chevron-down' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</button>
 
-				<div class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
+				<div id="mega-panel-<?php echo esc_attr( $mi ); ?>" class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
 					<div class="flex">
 
 						<ul class="w-72 flex-shrink-0 divide-y divide-white/10 py-2">

@@ -1,0 +1,193 @@
+// Motion system -- reveal animations from the "Temporary Restorations --
+// Animation Documentation" handoff.
+//
+// Markup contract (see threeddx_motion() / threeddx_motion_section() in
+// inc/template-tags.php):
+//   [data-motion-section]  a section whose elements play together, either on
+//                          page load or once when scrolled into view
+//   [data-motion]          an element that starts hidden/offset and settles
+//                          into its natural state; per-element start values,
+//                          delay and duration come in as --m-* variables
+//
+// Everything is hidden only while <html> carries .motion-js, which a tiny
+// inline script sets and src/js/components/motion.js confirms -- so a page
+// without working JavaScript is never left blank.
+//
+// Global tokens from the spec: default reveal 600ms, media reveal 850ms,
+// background zoom 1200ms, stagger 80-120ms, hover 220ms, no bounce.
+
+:root {
+	--motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--motion-reveal: 600ms;
+	--motion-media: 850ms;
+	--motion-bg-zoom: 1200ms;
+	--motion-hover: 220ms;
+}
+
+// -- Start state ----------------------------------------------------------
+.motion-js [data-motion] {
+	opacity: 0;
+	transform: translate3d(var(--m-x, 0px), var(--m-y, 0px), 0) scale(var(--m-s, 1));
+	transition-property: opacity, transform, clip-path;
+	transition-duration: var(--m-dur, var(--motion-reveal));
+	transition-timing-function: var(--m-ease, var(--motion-ease));
+	transition-delay: var(--m-delay, 0ms);
+	will-change: opacity, transform;
+}
+
+// Scale-only motion (backgrounds, image masks): the element never fades.
+.motion-js [data-motion='no-fade'] {
+	opacity: 1;
+}
+
+// Clip reveal: fades and slides up while a mask opens from the top down.
+.motion-js [data-motion='clip'] {
+	clip-path: inset(0 0 100% 0);
+}
+
+// Accent reveal: the element itself stays put; its cyan phrases fade from
+// dimmed up to full strength.
+.motion-js [data-motion='accent'] {
+	opacity: 1;
+	transform: none;
+	will-change: auto;
+}
+
+.motion-js [data-motion='accent'] .text-primary-500,
+.motion-js [data-motion='accent'] .text-primary-400 {
+	opacity: 0.35;
+	transition-property: opacity, color;
+	transition-duration: var(--m-dur, var(--motion-reveal));
+	transition-timing-function: var(--m-ease, var(--motion-ease));
+	transition-delay: var(--m-delay, 0ms);
+}
+
+// Scrolling back up over a heading block: no entrance (see motion.js).
+.motion-js [data-motion][data-motion-instant],
+.motion-js [data-motion][data-motion-instant] .text-primary-500,
+.motion-js [data-motion][data-motion-instant] .text-primary-400 {
+	transition: none !important;
+}
+
+// -- End state (section triggered) ----------------------------------------
+.motion-js [data-motion-section].is-in [data-motion] {
+	opacity: 1;
+	transform: translate3d(var(--m-ex, 0px), var(--m-ey, 0px), 0) scale(var(--m-es, 1));
+}
+
+// The mask opens a little past the box so descenders and italics aren't clipped.
+.motion-js [data-motion-section].is-in [data-motion='clip'] {
+	clip-path: inset(-30% -8% -30% -8%);
+}
+
+.motion-js [data-motion-section].is-in [data-motion='accent'] {
+	transform: none;
+}
+
+.motion-js [data-motion-section].is-in [data-motion='accent'] .text-primary-500,
+.motion-js [data-motion-section].is-in [data-motion='accent'] .text-primary-400 {
+	opacity: 1;
+}
+
+// -- Group reveal (cards + steps) -----------------------------------------
+// [data-reveal-group="card"]  each direct child is a card; cards arriving
+//                             together cascade left to right, then row by row
+// [data-reveal-group="step"]  each direct child is a step; steps arrive one
+//                             after another, line by line
+// [data-reveal-group="point"] each direct child is a bullet point; points arrive
+//                             one by one. Inside a card they wait for the card.
+// [data-reveal-dir="x"]       slide in sideways instead of rising -- for
+//                             horizontal tracks, where a vertical offset would
+//                             grow the scroll area
+// [data-reveal-line]          a connector between steps; draws out from its
+//                             left edge instead of fading
+//
+// Markup: threeddx_reveal_group(). src/js/components/scroll-reveal.js adds
+// .is-revealed (with a per-item --r-delay) as each child scrolls into view,
+// then .reveal-done once it has settled, which hands it back to its own
+// classes so hover states and transitions are untouched.
+//
+// Uses the individual `translate` / `scale` properties rather than
+// `transform`, so a card's own Tailwind transform utilities never fight it.
+[data-reveal-group] {
+	--r-x: 0px;
+	--r-y: 24px;
+	--r-s: 1;
+	--r-dur: var(--motion-reveal);
+}
+
+[data-reveal-group='card'] {
+	--r-x: -20px;
+	--r-y: 28px;
+	--r-s: 0.98;
+	--r-dur: 900ms;
+}
+
+[data-reveal-group='step'] {
+	--r-y: 22px;
+	--r-dur: 800ms;
+}
+
+[data-reveal-group='point'] {
+	--r-x: -16px;
+	--r-y: 6px;
+	--r-dur: 650ms;
+}
+
+[data-reveal-group][data-reveal-dir='x'] {
+	--r-x: -26px;
+	--r-y: 0px;
+}
+
+.motion-js [data-reveal-group] > :not(.reveal-done) {
+	opacity: 0;
+	translate: var(--r-x) var(--r-y);
+	scale: var(--r-s);
+	transition-property: opacity, translate, scale;
+	transition-duration: var(--r-dur);
+	transition-timing-function: var(--motion-ease);
+	transition-delay: var(--r-delay, 0ms);
+	will-change: opacity, translate, scale;
+}
+
+.motion-js [data-reveal-group] > [data-reveal-line]:not(.reveal-done) {
+	translate: none;
+	scale: 0 1;
+	transform-origin: left center;
+}
+
+.motion-js [data-reveal-group] > .is-revealed:not(.reveal-done) {
+	opacity: 1;
+	translate: none;
+	scale: none;
+}
+
+// -- Reduced motion -------------------------------------------------------
+// Opacity only: no transforms, masks or zooms, and a short linear fade.
+@media (prefers-reduced-motion: reduce) {
+	.motion-js [data-motion],
+	.motion-js [data-motion-section].is-in [data-motion] {
+		transform: none !important;
+		clip-path: none !important;
+		transition-duration: 250ms !important;
+		transition-timing-function: linear !important;
+		transition-delay: 0ms !important;
+	}
+
+	.motion-js [data-reveal-group] > :not(.reveal-done) {
+		translate: none !important;
+		scale: none !important;
+		transition-duration: 250ms !important;
+		transition-timing-function: linear !important;
+		transition-delay: 0ms !important;
+	}
+}
+
+// Printing never waits on a scroll that won't happen.
+@media print {
+	.motion-js [data-reveal-group] > * {
+		opacity: 1 !important;
+		translate: none !important;
+		scale: none !important;
+	}
+}

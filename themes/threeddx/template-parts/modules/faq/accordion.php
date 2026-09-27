@@ -60,7 +60,7 @@ if ( ! $has_link_content ) {
 
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
-<section class="bg-dot-grid relative overflow-hidden bg-neutral-950 px-6 py-16 text-center md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="bg-dot-grid relative overflow-hidden bg-neutral-950 px-6 py-16 text-center md:px-16 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<?php if ( $eyebrow ) : ?>
 		<p class="text-caption uppercase tracking-widest text-neutral-400"><?php echo esc_html( $eyebrow ); ?></p>

@@ -13,6 +13,21 @@
  */
 
 $logo           = get_field( 'logo', 'option' );
+
+// Use the logo uploaded in Theme Settings when its file is actually on disk;
+// otherwise fall back to the logo bundled with the theme, so the header never
+// shows a broken image.
+if ( ! empty( $logo['ID'] ) && ! empty( $logo['url'] ) && file_exists( (string) get_attached_file( $logo['ID'] ) ) ) {
+	$logo_url    = $logo['url'];
+	$logo_alt    = ! empty( $logo['alt'] ) ? $logo['alt'] : get_bloginfo( 'name' );
+	$logo_width  = ! empty( $logo['width'] ) ? $logo['width'] : '';
+	$logo_height = ! empty( $logo['height'] ) ? $logo['height'] : '';
+} else {
+	$logo_url    = get_theme_file_uri( 'assets/images/logo-3d-diagnostix.png' );
+	$logo_alt    = '3D Diagnostix';
+	$logo_width  = 215;
+	$logo_height = 49;
+}
 $account_button = get_field( 'account_button', 'option' );
 
 // The Button component's own defaults (generic label + arrow icon) don't
@@ -78,12 +93,22 @@ if ( ! $has_link_content ) {
 $mega_menu_tree = Threeddx_Mega_Menu::get_tree( 'primary' );
 ?>
 
-<div class="bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8">
+<?php
+// On pages that open with the animated hero, the utility bar and main row
+// slide in with it (motion spec section 01); everywhere else they are static.
+$header_motion   = threeddx_has_motion_hero();
+$header_section  = $header_motion ? threeddx_motion_section( 'load' ) : '';
+$header_bar_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' => 0, 'duration' => 400 ) ) : '';
+$header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' => 120, 'duration' => 500 ) ) : '';
+?>
+<div class="site-header-wrapper"<?php echo $header_section; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+
+<div class="bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex items-center justify-between gap-4">
 		<div class="flex items-center gap-3">
 			<?php foreach ( $utility_socials as $social ) : ?>
 				<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
-				<a href="<?php echo esc_url( $social['url'] ); ?>" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer">
+				<a href="<?php echo esc_url( $social['url'] ); ?>" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
 					<?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>
 			<?php endforeach; ?>
@@ -102,36 +127,49 @@ $mega_menu_tree = Threeddx_Mega_Menu::get_tree( 'primary' );
 	</div>
 </div>
 
-<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-6 bg-transparent px-6 py-4 transition-colors duration-300 md:px-8">
+<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent md:gap-6 px-6 py-4 transition-colors duration-300 md:px-8"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="site-branding shrink-0">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<?php if ( $logo ) : ?>
-				<img src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( $logo['alt'] ); ?>" class="h-9 w-auto">
-			<?php else : ?>
-				<span class="font-display text-display-24 text-white"><?php bloginfo( 'name' ); ?></span>
-			<?php endif; ?>
+			<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>" width="<?php echo esc_attr( $logo_width ); ?>" height="<?php echo esc_attr( $logo_height ); ?>" class="site-logo">
 		</a>
 	</div>
 
-	<nav id="site-navigation" class="main-navigation hidden md:block">
+	<?php // The desktop menu needs ~1000px; below 1100px the hamburger + mobile-menu.php panel take over. ?>
+	<nav id="site-navigation" class="main-navigation hidden min-[1100px]:block" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 
-	<div class="flex shrink-0 items-center gap-3">
-		<button type="button" class="flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/10" data-search-toggle aria-label="<?php esc_attr_e( 'Search', 'threeddx' ); ?>">
+	<div class="flex shrink-0 items-center gap-2 md:gap-3">
+		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:h-9 min-[1100px]:w-9" data-search-toggle aria-label="<?php esc_attr_e( 'Search', 'threeddx' ); ?>">
 			<span class="h-4 w-4"><?php echo threeddx_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</button>
 		<?php // Decorative only, per user confirmation -- not a functional light/dark toggle. ?>
-		<span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white">
+		<span class="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white md:flex" aria-hidden="true">
 			<span class="h-4 w-4"><?php echo threeddx_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</span>
 		<?php if ( $account_button ) : ?>
 			<?php threeddx_button( $account_button ); ?>
 		<?php endif; ?>
-		<?php // Mobile nav (hamburger + collapsed mega menu) not built yet -- desktop only for now. ?>
+		<button
+			type="button"
+			class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:hidden"
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+			aria-label="<?php esc_attr_e( 'Open menu', 'threeddx' ); ?>"
+			data-mobile-nav-toggle
+			data-label-open="<?php esc_attr_e( 'Open menu', 'threeddx' ); ?>"
+			data-label-close="<?php esc_attr_e( 'Close menu', 'threeddx' ); ?>"
+		>
+			<svg class="h-5 w-5" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+			<svg class="hidden h-5 w-5" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+		</button>
 	</div>
 
 	<div class="absolute inset-x-0 top-full z-30 hidden border-t border-neutral-100 bg-white p-4 shadow-lg" data-search-panel>
 		<?php get_search_form(); ?>
 	</div>
+
+	<?php get_template_part( 'template-parts/header/mobile-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 </header><!-- #masthead -->
+
+</div><!-- .site-header-wrapper -->

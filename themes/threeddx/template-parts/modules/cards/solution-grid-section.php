@@ -10,7 +10,7 @@ $cards = get_sub_field('cards');
 ?>
 
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 mt-6 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 mt-6 font-sans">
   <?php if (!empty($title)): ?>
     <h2 class="text-5xl md:text-5xl font-bold text-slate-900 mb-10">
       <?php echo $title; ?>
@@ -18,7 +18,7 @@ $cards = get_sub_field('cards');
   <?php endif; ?>
 
  <?php if (!empty($cards)): ?>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
     <?php foreach ($cards as $card):
       // 1. Store full class strings so Tailwind's JIT scanner can find them
       $is_wide = ($card['card_width'] === 'wide');
@@ -34,6 +34,7 @@ $cards = get_sub_field('cards');
                 src="<?php echo esc_url($card['image']['url']); ?>"
                 alt="<?php echo esc_attr($card['image']['alt']); ?>"
                 class="h-full w-full object-cover"
+                loading="lazy"
               />
               <?php if (!$is_wide): ?>
                 <!-- Fades the photo into the card background instead of a hard edge -->
@@ -144,6 +145,7 @@ $cards = get_sub_field('cards');
     color:#032B3C
   }
   .descr-c{
-    color:#56666E
+    color:#56666E;
+    font-weight: 300;
   }
 </style>

@@ -29,7 +29,7 @@ $themes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 
 	<?php if ( $badge ) : ?>
 		<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
@@ -38,7 +38,7 @@ $themes = array(
 	<?php endif; ?>
 
 	<?php if ( $heading ) : ?>
-		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
 			<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</h2>
 	<?php endif; ?>
@@ -50,11 +50,17 @@ $themes = array(
 	<?php endif; ?>
 
 	<?php if ( ! empty( $options ) && is_array( $options ) ) : ?>
-		<div class="space-y-6 max-w-sec">
-			<?php foreach ( $options as $option ) :
+		<div class="space-y-6 max-w-sec"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php foreach ( $options as $index => $option ) :
 				$theme = isset( $themes[ $option['theme'] ?? '' ] ) ? $themes[ $option['theme'] ] : $themes['primary'];
 			?>
-				<div class="rounded-[2rem] border p-6 md:p-10 <?php echo esc_attr( $theme['panel'] ); ?>">
+				<div
+					class="rounded-[2rem] border p-6 md:p-10 <?php echo esc_attr( $theme['panel'] ); ?>"
+					<?php if ( 1 === $index ) : ?>
+						<?php // Second card: orange spinning outline instead of the default cyan/blue. ?>
+						<?php echo threeddx_card_outline( '#F2701D', '#CE5B17' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
+				>
 					<div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start">
 
 						<div class="text-left max-w-30rm">
@@ -64,6 +70,7 @@ $themes = array(
 										src="<?php echo esc_url( $option['icon']['url'] ); ?>"
 										alt="<?php echo esc_attr( $option['icon']['alt'] ?? '' ); ?>"
 										class="h-8 w-8 object-contain"
+										loading="lazy"
 									>
 								</span>
 							<?php endif; ?>
@@ -102,7 +109,7 @@ $themes = array(
 										<?php endif; ?>
 
 										<?php if ( ! empty( $panel['points'] ) && is_array( $panel['points'] ) ) : ?>
-											<ul class="space-y-2">
+											<ul class="space-y-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 												<?php foreach ( $panel['points'] as $point ) : ?>
 													<li class="flex items-center gap-3">
 														<span class="flex h-5 w-5 flex-none items-center justify-center rounded-full <?php echo esc_attr( $theme['check_bg'] ); ?>">
@@ -119,7 +126,7 @@ $themes = array(
 										<?php endif; ?>
 
 										<?php if ( ! empty( $panel['note'] ) ) : ?>
-											<p class="mt-4 font-semibold text-neutral-900 text-sm">
+											<p class="mt-4 font-bold text-neutral-900 text-sm">
 												<?php echo esc_html( $panel['note'] ); ?>
 											</p>
 										<?php endif; ?>

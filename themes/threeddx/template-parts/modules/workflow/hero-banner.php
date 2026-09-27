@@ -59,7 +59,7 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 		<?php endif; ?>
 
 		<?php if ( $description ) : ?>
-			<p class="mx-auto mt-4 max-w-4xl text-xl leading-relaxed text-white/80">
+			<p class="mx-auto font-medium mt-4 max-w-4xl text-xl leading-relaxed text-white">
 				<?php echo esc_html( $description ); ?>
 			</p>
 		<?php endif; ?>

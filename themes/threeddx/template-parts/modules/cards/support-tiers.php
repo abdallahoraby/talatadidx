@@ -31,15 +31,13 @@ $grid_position_classes = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 	<div
-		class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
+		class="relative overflow-hidden rounded-[2.5rem] bg-cover px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<div class="absolute inset-0 bg-gradient-to-br from-[#071c26]/95 via-[#0a4458]/85 to-[#03141c]/95"></div>
-
 		<div class="relative z-10">
 
 			<?php if ( $badge || $heading || $subheading ) : ?>
@@ -68,7 +66,7 @@ $grid_position_classes = array(
 
 			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
-				<div class="grid gap-6 text-left lg:grid-cols-2 lg:grid-rows-2">
+				<div class="grid gap-6 text-left lg:grid-cols-2 lg:grid-rows-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<?php foreach ( $cards as $index => $card ) :
 						$grid_class = $grid_position_classes[ $index ] ?? '';
@@ -82,6 +80,7 @@ $grid_position_classes = array(
 											src="<?php echo esc_url( $card['icon']['url'] ); ?>"
 											alt="<?php echo esc_attr( $card['icon']['alt'] ?? '' ); ?>"
 											class="h-5 w-5 object-contain"
+											loading="lazy"
 										>
 									</span>
 								<?php endif; ?>
@@ -119,7 +118,7 @@ $grid_position_classes = array(
 											<?php endif; ?>
 
 											<?php if ( ! empty( $section['points'] ) && is_array( $section['points'] ) ) : ?>
-												<ul class="space-y-2">
+												<ul class="space-y-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 													<?php foreach ( $section['points'] as $point ) : ?>
 														<li class="flex items-center gap-2">
 															<span class="flex h-4 w-4 flex-none items-center justify-center rounded-full <?php echo esc_attr( $section_theme['check'] ); ?>">

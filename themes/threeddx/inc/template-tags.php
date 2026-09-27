@@ -174,6 +174,30 @@ if ( ! function_exists( 'threeddx_social_icon' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'threeddx_social_label' ) ) :
+	/**
+	 * Human-readable platform name for an icon-only social link's aria-label.
+	 *
+	 * @param string $platform One of: linkedin, facebook, x, youtube, instagram, tiktok.
+	 * @return string Label, e.g. "LinkedIn (opens in a new tab)".
+	 */
+	function threeddx_social_label( $platform ) {
+		$names = array(
+			'linkedin'  => 'LinkedIn',
+			'facebook'  => 'Facebook',
+			'x'         => 'X (Twitter)',
+			'youtube'   => 'YouTube',
+			'instagram' => 'Instagram',
+			'tiktok'    => 'TikTok',
+		);
+
+		$name = isset( $names[ $platform ] ) ? $names[ $platform ] : ucfirst( (string) $platform );
+
+		/* translators: %s: social network name. */
+		return sprintf( __( '%s (opens in a new tab)', 'threeddx' ), $name );
+	}
+endif;
+
 if ( ! function_exists( 'threeddx_icon' ) ) :
 	/**
 	 * Returns an inline SVG icon by name. Sized via the wrapping element
@@ -221,6 +245,193 @@ if ( ! function_exists( 'threeddx_corner_class' ) ) :
 		);
 
 		return isset( $classes[ $value ] ) ? $classes[ $value ] : '';
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_motion' ) ) :
+	/**
+	 * Attributes that give an element a scroll/page-load reveal, one call per
+	 * row of the animation spec ("Fade In + Move Y 24 -> 0, 600ms, delay 120ms").
+	 * The element starts hidden/offset and transitions to its natural state
+	 * once its enclosing threeddx_motion_section() is triggered (see
+	 * src/js/components/motion.js and src/scss/components/_motion.scss).
+	 *
+	 * Don't use on an element that already has a style="" attribute; pass
+	 * 'extra_style' instead so both end up in the one attribute.
+	 *
+	 * @param array $args {
+	 *     @type float  $x         Start offset on X in px (0 -> natural).
+	 *     @type float  $y         Start offset on Y in px.
+	 *     @type float  $scale     Start scale (1 -> natural).
+	 *     @type float  $end_scale End scale, for zoom-only motion such as a hero background.
+	 *     @type int    $delay     Delay in ms.
+	 *     @type int    $duration  Duration in ms.
+	 *     @type bool   $fade      Animate opacity (false for scale-only motion).
+	 *     @type bool   $clip      Reveal through a clip mask as well as fading.
+	 *     @type bool   $accent    Animate the .text-primary-500 phrases inside the element instead of the element.
+	 *     @type bool   $keep      Keep the end state (needed when end_scale != 1).
+	 *     @type string $ease      Override the easing curve.
+	 *     @type string $extra_style Extra declarations to merge into the style attribute.
+	 * }
+	 * @return string Escaped attribute string, safe to echo inside a tag.
+	 */
+	function threeddx_motion( $args = array() ) {
+		$a = wp_parse_args(
+			$args,
+			array(
+				'x'         => 0,
+				'y'         => 0,
+				'scale'     => 1,
+				'end_scale' => 1,
+				'delay'     => 0,
+				'duration'  => 600,
+				'fade'      => true,
+				'clip'      => false,
+				'accent'    => false,
+				'keep'      => false,
+				'ease'      => '',
+				'extra_style' => '',
+			)
+		);
+
+		// Every variable is set explicitly, even at its default: custom properties
+		// inherit, so a nested motion element would otherwise pick up its
+		// parent's offset on top of its own.
+		$vars = array(
+			'--m-x:' . (float) $a['x'] . 'px',
+			'--m-y:' . (float) $a['y'] . 'px',
+			'--m-s:' . (float) $a['scale'],
+			'--m-es:' . (float) $a['end_scale'],
+			'--m-delay:' . (int) $a['delay'] . 'ms',
+			'--m-dur:' . (int) $a['duration'] . 'ms',
+		);
+
+		$vars[] = '--m-ease:' . ( $a['ease'] ? preg_replace( '/[^a-z0-9(),.\- ]/i', '', $a['ease'] ) : 'var(--motion-ease)' );
+
+		if ( $a['extra_style'] ) {
+			$vars[] = rtrim( trim( $a['extra_style'] ), ';' );
+		}
+
+		if ( $a['accent'] ) {
+			$type = 'accent';
+		} elseif ( $a['clip'] ) {
+			$type = 'clip';
+		} else {
+			$type = $a['fade'] ? 'fade' : 'no-fade';
+		}
+
+		return ' data-motion="' . esc_attr( $type ) . '"'
+			. ( $a['keep'] ? ' data-motion-keep' : '' )
+			. ' style="' . esc_attr( implode( ';', $vars ) ) . '"';
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_motion_section' ) ) :
+	/**
+	 * Marks a section as the trigger for the threeddx_motion() elements inside
+	 * it: 'load' plays on page load, a number (0-1) plays once when that
+	 * fraction of the section is in view.
+	 *
+	 * @param float|string $trigger 'load' or a visibility fraction such as 0.15.
+	 * @return string Escaped attribute string.
+	 */
+	function threeddx_motion_section( $trigger = 0.15 ) {
+		$value = 'load' === $trigger ? 'load' : (string) (float) $trigger;
+
+		return ' data-motion-section="' . esc_attr( $value ) . '"';
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_reveal_group' ) ) :
+	/**
+	 * Attributes that make the direct children of a grid or list reveal one
+	 * after another as they scroll into view (see
+	 * src/js/components/scroll-reveal.js and src/scss/components/_motion.scss).
+	 * Put it on the container, not on the items.
+	 *
+	 * @param string $type    'card' for a card grid (cascades left to right, then
+	 *                        row by row), 'step' for a step list (line by line) or
+	 *                        'point' for a bullet list (one by one; inside a card
+	 *                        it waits for the card).
+	 * @param string $dir     'x' to slide in sideways, for a horizontally
+	 *                        scrolling track; anything else rises from below.
+	 * @param bool|string $outline Whether the items get the hover outline (see
+	 *                        src/scss/components/_card-outline.scss). Cards have
+	 *                        it by default -- pass false for items with no visible
+	 *                        box of their own. Steps and points don't -- pass true
+	 *                        for steps that are drawn as boxed cards. Pass 'face'
+	 *                        for tiles whose visible card is one element inside
+	 *                        (an image): mark that element with
+	 *                        data-outline-face and the whole tile becomes the
+	 *                        hover target.
+	 * @param int    $stagger Gap in ms between neighbours, when the default for the
+	 *                        type is too quick to read as one by one. 0 keeps it.
+	 * @return string Escaped attribute string, safe to echo inside a tag.
+	 */
+	function threeddx_reveal_group( $type = 'card', $dir = '', $outline = null, $stagger = 0 ) {
+		$type    = in_array( $type, array( 'step', 'point' ), true ) ? $type : 'card';
+		$default = 'card' === $type;
+
+		if ( 'face' === $outline ) {
+			$outline_attr = ' data-reveal-outline="face"';
+		} else {
+			$outline      = null === $outline ? $default : (bool) $outline;
+			$outline_attr = $outline === $default ? '' : ' data-reveal-outline="' . ( $outline ? 'on' : 'off' ) . '"';
+		}
+
+		return ' data-reveal-group="' . esc_attr( $type ) . '"'
+			. ( 'x' === $dir ? ' data-reveal-dir="x"' : '' )
+			. $outline_attr
+			. ( (int) $stagger > 0 ? ' data-reveal-stagger="' . (int) $stagger . '"' : '' );
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_card_outline' ) ) :
+	/**
+	 * Attribute that gives a single card the hover outline (see
+	 * src/js/components/card-outline.js), for cards that aren't part of a
+	 * threeddx_reveal_group() grid.
+	 *
+	 * @param string $color Hex colour for the ends of the line, for a card with its
+	 *                      own theme. Empty keeps the brand gradient (cyan to blue).
+	 * @param string $mid   Hex colour for the middle of the line -- the deeper half
+	 *                      of the gradient. Empty derives a darker shade of $color.
+	 * @return string Escaped attribute string, safe to echo inside a tag.
+	 */
+	function threeddx_card_outline( $color = '', $mid = '' ) {
+		$color = sanitize_hex_color( $color );
+		$mid   = sanitize_hex_color( $mid );
+
+		return ' data-card-outline="' . esc_attr( $color ? $color : '' ) . '"'
+			. ( $color && $mid ? ' data-card-outline-mid="' . esc_attr( $mid ) . '"' : '' );
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_has_motion_hero' ) ) :
+	/**
+	 * True when the current page opens with the animated solution hero, so the
+	 * header can play its entrance together with it.
+	 *
+	 * @return bool
+	 */
+	function threeddx_has_motion_hero() {
+		static $result = null;
+
+		if ( null !== $result ) {
+			return $result;
+		}
+
+		$result = false;
+
+		if ( is_singular() ) {
+			$layouts = get_post_meta( get_queried_object_id(), 'page_builder', true );
+
+			if ( is_array( $layouts ) && ! empty( $layouts[0] ) && 'workflow_solution-hero' === $layouts[0] ) {
+				$result = true;
+			}
+		}
+
+		return $result;
 	}
 endif;
 

@@ -15,7 +15,7 @@ $button       = get_sub_field( 'button' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="overflow-hidden px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-16 lg:py-20 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden px-4 mx-auto max-w-7xl sm:px-6 md:px-10 lg:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
     <div class="mx-auto">
 
@@ -51,7 +51,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
                             $description_paragraph = trim( $description_paragraph );
                         ?>
                             <?php if ( '' !== $description_paragraph ) : ?>
-                                <p class="desc-margin text-xl text-neutral-500 max-w-xl">
+                                <p class="desc-margin text-xl text-neutral-500 max-w-p font-w-upate">
                                     <?php echo esc_html( $description_paragraph ); ?>
                                 </p>
                             <?php endif; ?>
@@ -90,9 +90,16 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 </section>
 <style>
     .desc-margin{
-        margin: 2rem 1rem 3rem;
+        margin: 2rem 0rem 3rem;
     }
     .header-c{
         color:#032B3C
+    }
+    .max-w-p{
+    max-width: 35rem;
+    padding: 0.3rem;
+    }
+    .font-w-upate{
+        font-weight: 300;
     }
 </style>

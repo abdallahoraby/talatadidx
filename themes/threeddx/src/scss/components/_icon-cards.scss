@@ -1,0 +1,57 @@
+// "Solutions Grid Section With Icon" cards (template-parts/modules/cards/
+// solutions-grid-section-with-icon.php).
+//
+// Only the hovered card carries the gradient; at rest every card is idle.
+//
+// A CSS gradient can't be transitioned, so the gradient sits on its own
+// layer (.sg-card__bg) that fades in with opacity.
+
+.sg-card {
+	isolation: isolate;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sg-card__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: theme('backgroundImage.brand-gradient');
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.sg-card__title {
+	color: theme('colors.neutral.900');
+	transition: color 0.3s ease;
+}
+
+.sg-card__text {
+	color: theme('colors.neutral.500');
+	transition: color 0.3s ease;
+}
+
+@mixin sg-card-active {
+	border-color: transparent;
+
+	.sg-card__bg {
+		opacity: 1;
+	}
+
+	.sg-card__title,
+	.sg-card__text {
+		color: #fff;
+	}
+}
+
+.sg-card:hover {
+	@include sg-card-active;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sg-card,
+	.sg-card__bg,
+	.sg-card__title,
+	.sg-card__text {
+		transition: none;
+	}
+}

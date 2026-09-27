@@ -1,0 +1,427 @@
+// "Cards: Service Hub" (template-parts/modules/cards/service-hub.php).
+//
+// Figma values, measured from the "Support When You Need It" frame at 1280px:
+//   diagram box   807.8 x 409, right-aligned in the panel
+//   hub circle    184.2 diameter, centre (425.7, 212.5), gradient #0199CA -> #038DB9,
+//                 even cyan glow; "3DDX" Inter 12, "AVAILABLE SERVICES" Bebas Neue 24
+//   nodes         56 tall, Inter Regular 12, 1px border, 13px side padding, 8px
+//                 #00A1D5 dot with a 12px gap, ~3-6% white fill, 16px radius
+//   connectors    1px, white @ 25%, 3px dash / 3px gap, hub centre -> node edge
+//   body copy     Inter 20/28, primary-50; bold segments 700 in pure white
+//
+// Above 540px of diagram width everything scales together from those values
+// (--u = diagram width / 807.8); below it the diagram becomes a stacked list.
+
+$sh-font-sans: 'Inter', sans-serif;
+$sh-font-display: 'Bebas Neue', sans-serif;
+
+// -- Body copy --------------------------------------------------------------
+.sh-copy__body {
+	color: theme('colors.primary.50');
+	font-weight: 400;
+}
+
+.sh-copy__body strong {
+	color: #fff;
+	font-weight: 700;
+}
+
+// -- Diagram: stacked list (narrow) ----------------------------------------
+.sh-diagram {
+	container-type: inline-size;
+	width: 100%;
+	max-width: 808px;
+	margin-inline-start: auto;
+}
+
+.sh-canvas {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+}
+
+.sh-lines {
+	display: none;
+}
+
+// Only the direct children: the script also puts mask lines inside <defs>, which
+// must not pick these up.
+.sh-lines > line {
+	stroke: rgba(255, 255, 255, 0.45);
+	stroke-width: 2;
+	stroke-dasharray: 6 6;
+	vector-effect: non-scaling-stroke;
+}
+
+.sh-hub {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 184px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: linear-gradient(180deg, #0199ca, #038db9);
+	box-shadow: 0 0 36px 4px rgba(0, 161, 213, 0.35);
+	color: #fff;
+	text-align: center;
+}
+
+.sh-hub__eyebrow {
+	font: 400 12px / 16px $sh-font-sans;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.sh-hub__title {
+	margin-top: 3px;
+	font: 400 24px / 24px $sh-font-display;
+	text-transform: uppercase;
+}
+
+.sh-nodes {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sh-node {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 56px;
+	padding: 0 13px;
+	border: 1px solid rgba(143, 217, 240, 0.55);
+	border-radius: 16px;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.06));
+	color: #fff;
+	font: 400 12px / 1.5 $sh-font-sans;
+}
+
+.sh-node__dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: theme('colors.primary.500');
+}
+
+// -- Diagram: radial (Figma) ------------------------------------------------
+@container (min-width: 540px) {
+	.sh-canvas {
+		--u: calc(100cqw / 807.8);
+
+		position: relative;
+		display: block;
+		aspect-ratio: 807.8 / 409;
+	}
+
+	.sh-lines {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.sh-hub {
+		position: absolute;
+		top: calc(var(--u) * 120.4);
+		left: calc(var(--u) * 333.6);
+		width: calc(var(--u) * 184.2);
+		box-shadow: 0 0 calc(var(--u) * 36) calc(var(--u) * 4) rgba(0, 161, 213, 0.35);
+	}
+
+	.sh-hub__eyebrow {
+		font-size: max(10px, calc(var(--u) * 12));
+		line-height: calc(var(--u) * 16);
+	}
+
+	.sh-hub__title {
+		margin-top: calc(var(--u) * 3);
+		font-size: calc(var(--u) * 24);
+		line-height: calc(var(--u) * 24);
+	}
+
+	.sh-nodes {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: auto;
+	}
+
+	.sh-node {
+		position: absolute;
+		top: calc(var(--u) * var(--y));
+		gap: calc(var(--u) * 12);
+		min-height: 0;
+		min-width: calc(var(--u) * var(--w));
+		height: calc(var(--u) * 56.3);
+		padding: 0 calc(var(--u) * 13);
+		border-radius: calc(var(--u) * 16);
+		font-size: max(10.5px, calc(var(--u) * 12));
+		white-space: nowrap;
+	}
+
+	.sh-node--left {
+		left: calc(var(--u) * var(--x));
+	}
+
+	.sh-node--right {
+		right: calc(var(--u) * var(--x));
+	}
+
+	.sh-node__dot {
+		width: max(6px, calc(var(--u) * 8));
+		height: max(6px, calc(var(--u) * 8));
+	}
+}
+
+// ===========================================================================
+// Motion (src/js/components/service-hub.js)
+//
+// The diagram builds itself once, when it scrolls into view:
+//   0ms     hub fades up and scales in
+//   500ms+  each connector draws out from the hub, clockwise from top left
+//   900ms+  each pill arrives as its connector reaches it, then its dot lights
+// then, while it is on screen, the hub breathes and the connectors flow from
+// light (at the hub) to dark (at the pill). Hovering a pill lights its own
+// connection.
+//
+// The timings below mirror ENTRANCE in service-hub.js. --sh-order (0 = first,
+// clockwise from the top-left pill) is set on each node and connector by the
+// script. Hidden start states only apply while <html> has .motion-js, so a
+// page without working JavaScript is never left blank.
+// ===========================================================================
+$sh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+$sh-draw-ease: cubic-bezier(0.65, 0, 0.35, 1);
+$sh-lit: #35c3fc;
+
+// -- Hub ---------------------------------------------------------------------
+.sh-hub::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: 1px solid rgba($sh-lit, 0.6);
+	border-radius: 50%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.motion-js .sh-diagram .sh-hub {
+	transition: opacity 800ms $sh-ease, scale 800ms $sh-ease, box-shadow 350ms ease;
+}
+
+.motion-js .sh-diagram:not(.is-sh-in) .sh-hub {
+	opacity: 0;
+	scale: 0.9;
+}
+
+// A stronger glow while any pill is being hovered.
+.sh-canvas.has-active .sh-hub {
+	box-shadow: 0 0 56px 10px rgba(0, 161, 213, 0.55);
+}
+
+// -- Connectors -------------------------------------------------------------
+// The dashed line is revealed through a solid mask line that draws hub -> node,
+// so the dash pattern itself is never disturbed. The script builds the masks.
+.sh-line-mask {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 8;
+	stroke-dasharray: var(--len, 1000);
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 700ms $sh-draw-ease calc(500ms + var(--sh-order, 0) * 120ms);
+}
+
+.motion-js .sh-diagram:not(.is-sh-in) .sh-line-mask {
+	stroke-dashoffset: var(--len, 1000);
+}
+
+// Each connector's stroke is a gradient the script builds along its own length:
+// bright at the hub, fading to dark at the pill. Without the script it is the
+// plain design line.
+.sh-lines > line {
+	stroke: var(--sh-stroke, rgba(255, 255, 255, 0.45));
+	transition: stroke 250ms ease, opacity 250ms ease;
+}
+
+// The dashes flow hub -> pill, so the light appears to travel toward the dark.
+.sh-diagram.is-sh-live .sh-lines > line {
+	animation: sh-flow 2.4s linear infinite;
+}
+
+.sh-diagram.is-sh-live .sh-lines > line.is-lit {
+	stroke: $sh-lit;
+	stroke-width: 2.5;
+	animation-duration: 1.2s;
+}
+
+.sh-canvas.has-active .sh-lines > line:not(.is-lit) {
+	opacity: 0.4;
+}
+
+// Six dash periods (6 + 6) per loop, so it repeats without a jump.
+@keyframes sh-flow {
+	to {
+		stroke-dashoffset: -72;
+	}
+}
+
+// -- Pills ------------------------------------------------------------------
+.sh-node--left {
+	--sh-from-x: 16px;
+}
+
+.sh-node--right {
+	--sh-from-x: -16px;
+}
+
+.motion-js .sh-diagram .sh-node {
+	transition:
+		opacity 650ms $sh-ease calc(900ms + var(--sh-order, 0) * 120ms),
+		translate 650ms $sh-ease calc(900ms + var(--sh-order, 0) * 120ms),
+		scale 650ms $sh-ease calc(900ms + var(--sh-order, 0) * 120ms),
+		border-color 250ms ease,
+		box-shadow 250ms ease;
+}
+
+.motion-js .sh-diagram:not(.is-sh-in) .sh-node {
+	opacity: 0;
+	translate: var(--sh-from-x, 0) 8px;
+	scale: 0.96;
+}
+
+.motion-js .sh-diagram .sh-node__dot {
+	transition: scale 450ms $sh-ease calc(1250ms + var(--sh-order, 0) * 120ms), box-shadow 250ms ease;
+}
+
+.motion-js .sh-diagram:not(.is-sh-in) .sh-node__dot {
+	scale: 0;
+}
+
+// Once built, the entrance delays must not slow later changes (hover dimming).
+.motion-js .sh-diagram.is-sh-ready .sh-node {
+	transition: opacity 250ms ease, translate 250ms ease, scale 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.motion-js .sh-diagram.is-sh-ready .sh-node__dot {
+	transition: scale 250ms ease, box-shadow 250ms ease;
+}
+
+.sh-node.is-active {
+	border-color: $sh-lit;
+	box-shadow: 0 0 18px rgba($sh-lit, 0.25);
+}
+
+.sh-node.is-active .sh-node__dot {
+	box-shadow: 0 0 8px 2px rgba($sh-lit, 0.8);
+}
+
+.sh-canvas.has-active .sh-node:not(.is-active) {
+	opacity: 0.55;
+}
+
+// A diagram that is already above the fold on load is simply there.
+.sh-diagram.is-sh-instant *,
+.sh-diagram.is-sh-instant *::before {
+	transition: none !important;
+}
+
+// -- Idle life: only while the diagram is on screen and built ----------------
+// (the connectors' flow is above, under "Connectors")
+.sh-diagram.is-sh-live .sh-hub {
+	animation: sh-breathe 5s ease-in-out infinite;
+}
+
+.sh-diagram.is-sh-live .sh-hub::before {
+	animation: sh-ring 6s ease-out infinite;
+}
+
+@keyframes sh-breathe {
+	0%,
+	100% {
+		scale: 1;
+	}
+
+	50% {
+		scale: 1.035;
+	}
+}
+
+// A faint ring leaves the hub now and then, then rests.
+@keyframes sh-ring {
+	0% {
+		opacity: 0.55;
+		scale: 1;
+	}
+
+	35%,
+	100% {
+		opacity: 0;
+		scale: 1.6;
+	}
+}
+
+@container (min-width: 540px) {
+	.sh-canvas.has-active .sh-hub {
+		box-shadow: 0 0 calc(var(--u) * 56) calc(var(--u) * 10) rgba(0, 161, 213, 0.55);
+	}
+}
+
+// -- Text column: underline sweeps under the bold phrases -------------------
+// Starts when its paragraph is revealed (.is-revealed comes from
+// scroll-reveal.js) and follows the paragraph's own stagger.
+.motion-js .sh-copy__body strong {
+	padding-bottom: 2px;
+	background: linear-gradient($sh-lit, $sh-lit) no-repeat 0 100% / 0% 2px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	transition: background-size 900ms $sh-ease calc(var(--r-delay, 0ms) + 700ms);
+}
+
+.motion-js .sh-copy__body > .is-revealed strong {
+	background-size: 100% 2px;
+}
+
+// -- Reduced motion ---------------------------------------------------------
+// Everything simply fades; no scaling, drawing, looping or pulses.
+@media (prefers-reduced-motion: reduce) {
+	.motion-js .sh-diagram:not(.is-sh-in) .sh-hub,
+	.motion-js .sh-diagram:not(.is-sh-in) .sh-node,
+	.motion-js .sh-diagram:not(.is-sh-in) .sh-node__dot {
+		translate: none;
+		scale: none;
+	}
+
+	.motion-js .sh-diagram .sh-hub,
+	.motion-js .sh-diagram .sh-node,
+	.motion-js .sh-diagram .sh-node__dot {
+		transition-duration: 250ms !important;
+		transition-delay: 0ms !important;
+	}
+
+	.sh-line-mask {
+		transition: none !important;
+		stroke-dashoffset: 0 !important;
+	}
+
+	.sh-diagram .sh-hub,
+	.sh-diagram .sh-hub::before,
+	.sh-lines > line {
+		animation: none !important;
+	}
+
+	.motion-js .sh-copy__body strong {
+		transition: none;
+		background-size: 100% 2px;
+	}
+}

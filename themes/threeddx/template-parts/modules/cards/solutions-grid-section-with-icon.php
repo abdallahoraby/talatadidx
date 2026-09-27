@@ -11,7 +11,7 @@ $cards = get_sub_field('cards');
 ?>
 
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
   <?php if (!empty($badge)): ?>
     <span class="mb-4 inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
       <?php echo esc_html($badge); ?>
@@ -19,37 +19,38 @@ $cards = get_sub_field('cards');
   <?php endif; ?>
 
   <?php if (!empty($title)): ?>
-    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-10">
+    <h2 class="text-3xl font-bold leading-tight md:text-5xl font-bold text-slate-900 mb-10">
       <?php echo $title; ?>
     </h2>
   <?php endif; ?>
 
  <?php if (!empty($cards)): ?>
-  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">
-    <?php foreach ($cards as $index => $card):
-      $is_primary = 0 === $index;
-    ?>
-      <div class="flex flex-col justify-between rounded-2xl transition-shadow duration-300 ease-out hover:shadow-md <?php echo $is_primary ? 'bg-gradient-to-br from-primary-700 to-primary-400' : 'border border-neutral-100'; ?>">
+  <?php // The gradient appears on the hovered card only; no card is highlighted by default (see components/_icon-cards.scss). ?>
+  <div class="sg-grid grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+    <?php foreach ($cards as $card): ?>
+      <div class="sg-card relative flex flex-col justify-start overflow-hidden rounded-2xl border border-neutral-100 transition-shadow duration-300 ease-out hover:shadow-md">
+          <span class="sg-card__bg" aria-hidden="true"></span>
 
           <?php if (!empty($card['icon'])): ?>
-            <div class="w-full h-24 rounded flex overflow-hidden rounded-t-1rem <?php echo $is_primary ? '' : ''; ?>">
+            <div class="w-full h-18 rounded flex overflow-hidden rounded-t-1rem">
               <img
                 src="<?php echo esc_url($card['icon']['url']); ?>"
                 alt="<?php echo esc_attr($card['icon']['alt']); ?>"
                 class="marg-1 rounded-2xl object-contain"
+                loading="lazy"
               />
             </div>
           <?php endif; ?>
 
           <div class="padding-l-r-b">
             <?php if (!empty($card['title'])): ?>
-              <h4 class="text-xl font-bold mb-10 mt-2 <?php echo $is_primary ? 'text-white' : 'text-neutral-900'; ?>">
+              <h3 class="sg-card__title text-xl font-bold mb-10 mt-2">
                 <?php echo esc_html($card['title']); ?>
-              </h4>
+              </h3>
             <?php endif; ?>
 
             <?php if (!empty($card['description'])): ?>
-              <p class="leading-relaxed mb-6 <?php echo $is_primary ? 'text-white' : 'text-neutral-500'; ?>">
+              <p class="sg-card__text leading-relaxed mb-6">
                 <?php echo esc_html($card['description']); ?>
               </p>
             <?php endif; ?>
@@ -72,5 +73,8 @@ $cards = get_sub_field('cards');
         padding-left: 1.5rem;
     padding-right: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+  .h-18{
+    height: 5.2rem;
   }
 </style>

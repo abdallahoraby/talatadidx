@@ -16,7 +16,7 @@ $description = get_sub_field( 'description' );
 $items       = get_sub_field( 'items' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 
 	<?php if ( $badge ) : ?>
 		<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
@@ -25,7 +25,7 @@ $items       = get_sub_field( 'items' );
 	<?php endif; ?>
 
 	<?php if ( $title ) : ?>
-		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
 			<?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</h2>
 	<?php endif; ?>
@@ -37,12 +37,12 @@ $items       = get_sub_field( 'items' );
 	<?php endif; ?>
 
 	<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-		<div class="grid grid-cols-1 gap-4 md:grid-cols-4" data-hover-accordion>
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-4" data-hover-accordion<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $items as $index => $item ) :
 				$is_active = 0 === $index;
 			?>
 				<div
-					class="group relative col-span-1 aspect-[4/5] overflow-hidden rounded-3xl bg-neutral-900 transition-[grid-column] duration-500 md:aspect-auto md:min-h-[420px] <?php echo $is_active ? 'md:col-span-2' : 'md:col-span-1'; ?>"
+					class="group relative col-span-1 aspect-[4/5] overflow-hidden rounded-3xl bg-neutral-900 shadow-sm transition-[grid-column,box-shadow] duration-500 hover:shadow-xl focus:shadow-xl md:aspect-auto md:min-h-[420px] <?php echo $is_active ? 'md:col-span-2 shadow-lg' : 'md:col-span-1'; ?>"
 					data-hover-item
 					data-active="<?php echo $is_active ? 'true' : 'false'; ?>"
 					tabindex="0"
@@ -61,35 +61,35 @@ $items       = get_sub_field( 'items' );
 						class="absolute inset-0 transition-opacity duration-300 <?php echo $is_active ? 'opacity-100' : 'pointer-events-none opacity-0'; ?>"
 						data-hover-expanded
 					>
-						<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-
-						<span class="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-sm font-bold text-secondary-400 backdrop-blur-sm">
-							<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
-						</span>
+						<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
 
 						<div class="absolute inset-x-0 bottom-0 p-5 md:p-6">
+							<span class="mb-4 flex h-20 w-20 items-center justify-center rounded-full circle-background font-bold text-secondary-400 ">
+								<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
+							</span>
 							<?php if ( ! empty( $item['full_title'] ) ) : ?>
-								<h3 class="mb-1 text-lg font-bold text-white md:text-xl">
+								<h3 class="mb-1 text-xl font-bold text-white md:text-2xl">
 									<?php echo esc_html( $item['full_title'] ); ?>
 								</h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $item['description'] ) ) : ?>
-								<p class="text-sm text-white/80">
+								<p class="text-xl text-light text-white/80">
 									<?php echo esc_html( $item['description'] ); ?>
 								</p>
 							<?php endif; ?>
 						</div>
 					</div>
 
-					<!-- Collapsed: light grey scrim, large centered index + short title -->
+					<!-- Collapsed: large centered index + short title, no wash over the photo -->
 					<div
-						class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-neutral-300/50 text-center transition-opacity duration-300 <?php echo $is_active ? 'pointer-events-none opacity-0' : 'opacity-100'; ?>"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center transition-opacity duration-300 <?php echo $is_active ? 'pointer-events-none opacity-0' : 'opacity-100'; ?>"
 						data-hover-collapsed
 					>
-						<span class="text-4xl font-extrabold text-secondary-500 md:text-5xl">
+						<div class="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-black/70 to-transparent"></div>
+						<span class="relative text-4xl font-extrabold text-secondary-500 md:text-5xl">
 							<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
 						</span>
-						<span class="text-xl font-bold text-white md:text-2xl">
+						<span class="relative text-xl font-bold text-white md:text-2xl">
 							<?php echo esc_html( $item['short_title'] ?? '' ); ?>
 						</span>
 					</div>
@@ -99,3 +99,14 @@ $items       = get_sub_field( 'items' );
 	<?php endif; ?>
 
 </section>
+
+<style>
+	.text-light{
+		font-weight: 300 !important;
+	}
+	.circle-background{
+		background-color: rgba(255, 255, 255, 0.25);
+		border: 1px solid rgba(255, 255, 255, 0.53);
+		        font-size: 2.2rem;
+	}
+	</style>

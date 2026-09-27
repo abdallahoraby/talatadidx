@@ -1,0 +1,32 @@
+// Header logo size (template-parts/header/site-header.php).
+//
+// 48px tall wherever the header has room for it. The full menu shows from
+// 1100px and needs most of the row, so between 1100px and the theme's 1440px
+// desktop breakpoint the logo stays at its earlier 36px -- any larger and a
+// menu item ("Learning Center") wraps to two lines, which makes the row taller
+// than the 5rem the first section is pulled up by (_header-overlay.scss).
+.site-branding img {
+	width: auto;
+	height: 2.5rem;
+}
+
+// Tablet: the menu is collapsed to the hamburger, so there is room.
+@media (min-width: 768px) {
+	.site-branding img {
+		height: 3rem;
+	}
+}
+
+// Full menu visible.
+@media (min-width: 1100px) {
+	.site-branding img {
+		height: 2.25rem;
+	}
+}
+
+// Desktop.
+@media (min-width: 1440px) {
+	.site-branding img {
+		height: 3rem;
+	}
+}

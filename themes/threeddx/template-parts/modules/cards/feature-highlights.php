@@ -16,22 +16,22 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $items        = get_sub_field( 'items' );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 
 	<div class="grid gap-8 lg:grid-cols-2 lg:items-stretch">
 
 		<div class="text-left">
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mb-10 max-w-2xl text-3xl font-bold leading-tight text-neutral-900 md:text-5xl">
+				<h2 class="mb-10 max-w-2xl text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
 					<?php echo $heading; ?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-				<div class="space-y-6">
+				<div class="space-y-6"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $items as $item ) : ?>
-						<div class="rounded-2xl border border-neutral-200 bg-white p-6 mr-4">
+						<div class="rounded-2xl border border-primary-200 bg-white p-6 mr-4">
 
 							<div class="flex items-start gap-4">
 								<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
@@ -40,19 +40,20 @@ $items        = get_sub_field( 'items' );
 											src="<?php echo esc_url( $item['icon']['url'] ); ?>"
 											alt="<?php echo esc_attr( $item['icon']['alt'] ?? '' ); ?>"
 											class="h-10 w-10 object-contain"
+											loading="lazy"
 										>
 									</span>
 								<?php endif; ?>
 
 								<div class="min-w-0">
 									<?php if ( ! empty( $item['title'] ) ) : ?>
-										<h3 class="mb-2 text-lg font-bold text-neutral-900">
-											<?php echo esc_html( $item['title'] ); ?>
-										</h3>
+										<p class="mb-2 text-xl font-medium">
+											<?php echo wp_kses_post( $item['title'] ); ?>
+										</p>
 									<?php endif; ?>
 
 									<?php if ( ! empty( $item['description'] ) ) : ?>
-										<p class="text-neutral-600">
+										<p class="text-base font-light">
 											<?php echo wp_kses_post( $item['description'] ); ?>
 										</p>
 									<?php endif; ?>
@@ -97,5 +98,9 @@ $items        = get_sub_field( 'items' );
 <style>
 	.mr-4{
 		margin-right: 4rem;
+	}
+	.font-light{
+		font-weight: 300;
+		color:#666666 !important;
 	}
 	</style>

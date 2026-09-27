@@ -1,0 +1,254 @@
+// "Workflow: Agency Services" (template-parts/modules/workflow/agency-services.php).
+//
+// Each card is solid black or white at rest. Hovering (or, for keyboard
+// users, focusing the action link inside it) fades in its image -- shown in
+// greyscale, never in colour -- behind a dark scrim that keeps the title,
+// description and tags readable regardless of the card's resting theme, and
+// reveals a small "open" button top-right that follows the card's own link.
+//
+// Three "Height" tiers (set per card in the admin) give the two columns a
+// waterfall rhythm instead of a rigid grid -- min-height, not a fixed height,
+// so a card with more content than its tier expects still fits.
+
+.agency-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 32px;
+	isolation: isolate;
+}
+
+// The whole card follows its link (see src/js/components/agency-card-link.js),
+// not just the small action button, so it should look clickable too.
+.agency-card:has(.agency-card__action) {
+	cursor: pointer;
+}
+
+.agency-card--compact {
+	min-height: 260px;
+}
+
+.agency-card--regular {
+	min-height: 340px;
+}
+
+.agency-card--tall {
+	min-height: 420px;
+}
+
+// Column 1 only holds 2 cards against column 2's 3, so its 2nd card runs
+// deliberately taller than its neighbour -- not tied to the admin "Height"
+// field, so it stays correct however that's set -- bringing column 1 down to
+// the same bottom edge as column 2, and the whole card block level with the
+// heading + CTA column beside it.
+.agency-card.agency-card--lead {
+	min-height: 720px;
+}
+
+// Column 1's 1st card, a little taller than its own "Height" tier would
+// otherwise give it.
+.agency-card.agency-card--first {
+	min-height: 400px;
+}
+
+// -- Resting colour ----------------------------------------------------------
+.agency-card--black {
+	background: theme('colors.neutral.950');
+	color: #fff;
+}
+
+.agency-card--white {
+	background: #fff;
+	border: 1px solid #8bd7fd;
+	color: theme('colors.primary.950');
+}
+
+.agency-card--white .agency-card__desc {
+	color: theme('colors.neutral.600');
+}
+
+// -- Hover image --------------------------------------------------------------
+.agency-card__image {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(100%);
+	opacity: 0;
+	transition: opacity 0.4s ease, transform 6s ease;
+}
+
+// A slow, barely-there drift, so a hovered card never looks static.
+.agency-card:hover .agency-card__image,
+.agency-card:focus-within .agency-card__image {
+	opacity: 1;
+	transform: scale(1.06);
+}
+
+// Keeps the content readable over the image, whichever theme the card rests in.
+.agency-card__scrim {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	// Flat black rather than the warm grey this used to be -- still
+	// translucent, so the hover image still shows through underneath.
+	background: rgba( 0, 0, 0, 0.55 );
+	opacity: 0;
+	transition: opacity 0.4s ease;
+	pointer-events: none;
+}
+
+.agency-card:hover .agency-card__scrim,
+.agency-card:focus-within .agency-card__scrim {
+	opacity: 1;
+}
+
+.agency-card:hover,
+.agency-card:focus-within {
+	color: #fff;
+}
+
+.agency-card:hover .agency-card__desc,
+.agency-card:focus-within .agency-card__desc {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+// -- Content -------------------------------------------------------------
+.agency-card__content {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.agency-card__index {
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.agency-card__body {
+	// Was margin-top: auto, pinning this to the card's bottom edge -- on the
+	// tall/.agency-card--lead card especially, that left a huge empty gap
+	// under the index number. A fixed gap instead, same on every card
+	// regardless of height.
+	margin-top: 24px;
+}
+
+.agency-card__title {
+	// Overrides the base h1/h2/h3 rule (_typography.scss), which targets <h3>
+	// directly and so beats plain inheritance from .agency-card--black/white.
+	color: inherit;
+	margin-top: 20px;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.agency-card__desc {
+	margin-top: 12px;
+	font-size: 20px;
+	font-weight: 300;
+	line-height: 1.5;
+	transition: color 0.3s ease;
+}
+
+.agency-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	// auto pushes these down to the card's bottom edge, leaving the index +
+	// title + description grouped together up top (see .agency-card__body).
+	margin: auto 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.agency-card__tag {
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	padding: 6px 14px;
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+
+.agency-card--black .agency-card__tag {
+	background: #fff;
+	// White is opaque, unlike the base rule's translucent version, so the
+	// inherited white card text would disappear into it -- needs its own dark
+	// text colour to stay readable.
+	color: theme('colors.primary.950');
+}
+
+.agency-card--white .agency-card__tag {
+	background: theme('colors.primary.950'); // #032B3C
+	// primary.950 is near-black, so the resting text needs to be light to stay
+	// readable on it (the previous primary.100/primary.700 pairing assumed a
+	// light background).
+	color: #fff;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.agency-card--white:hover .agency-card__tag,
+.agency-card--white:focus-within .agency-card__tag {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+// -- Hover action button ------------------------------------------------------
+.agency-card__action {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	opacity: 0;
+	transform: translate(-4px, 4px) scale(0.9);
+	transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.agency-card__action:hover {
+	background: #fff;
+	color: theme('colors.primary.950');
+}
+
+.agency-card:hover .agency-card__action,
+.agency-card:focus-within .agency-card__action,
+.agency-card__action:focus-visible {
+	opacity: 1;
+	transform: translate(0, 0) scale(1);
+}
+
+// Touch has no hover to reveal it from -- keep it reachable without one.
+@media not (hover: hover) {
+	.agency-card__action {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.agency-card__image,
+	.agency-card__scrim,
+	.agency-card__action,
+	.agency-card__desc,
+	.agency-card__tag {
+		transition: none !important;
+	}
+
+	.agency-card:hover .agency-card__image,
+	.agency-card:focus-within .agency-card__image {
+		transform: none;
+	}
+}

@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+
+	<title>threeddx</title>
+<meta name='robots' content='max-image-preview:large' />
+		<script>document.documentElement.classList.add('motion-js');setTimeout(function(){if(!window.__threeddxMotion){document.documentElement.classList.remove('motion-js');}},4000);</script>
+		<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="http://localhost:8080/wp-json/oembed/1.0/embed?url=http%3A%2F%2Flocalhost%3A8080%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="http://localhost:8080/wp-json/oembed/1.0/embed?url=http%3A%2F%2Flocalhost%3A8080%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='threeddx-style-css' href='assets/wp-content/themes/threeddx/build/index.css' media='all' />
+<link rel="https://api.w.org/" href="http://localhost:8080/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="http://localhost:8080/wp-json/wp/v2/pages/7" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://localhost:8080/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.0.2" />
+<link rel="canonical" href="index.html" />
+<link rel='shortlink' href='index.html' />
+</head>
+
+<body class="home wp-singular page-template-default page page-id-7 wp-theme-threeddx">
+<div class="scroll-progress-bar" aria-hidden="true"><span class="scroll-progress-bar__fill"></span></div>
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+	
+<div class="site-header-wrapper">
+
+<div class="bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8">
+	<div class="flex items-center justify-between gap-4">
+		<div class="flex items-center gap-3">
+											<a href="#" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg>				</a>
+											<a href="#" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (opens in a new tab)">
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3l7.5 9.1L3.4 21h2.3l5.9-6.8 4.6 6.8H21l-7.8-9.7L20 3h-2.3l-5.5 6.3L7 3z"/></svg>				</a>
+											<a href="#" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)">
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.4c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.1 7.5.2 7.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6zM9.9 14.6V8.9l5.4 2.9z"/></svg>				</a>
+											<a href="#" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.7 0 3.1 0 4.1.1 1 .1 1.7.2 2.3.5.6.3 1.1.6 1.6 1.1.5.5.8 1 1.1 1.6.3.6.4 1.3.5 2.3.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c-.1 1-.2 1.7-.5 2.3-.3.6-.6 1.1-1.1 1.6-.5.5-1 .8-1.6 1.1-.6.3-1.3.4-2.3.5-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1-.1-1.7-.2-2.3-.5-.6-.3-1.1-.6-1.6-1.1-.5-.5-.8-1-1.1-1.6-.3-.6-.4-1.3-.5-2.3C2 15.1 2 14.7 2 12s0-3.1.1-4.1c.1-1 .2-1.7.5-2.3.3-.6.6-1.1 1.1-1.6.5-.5 1-.8 1.6-1.1.6-.3 1.3-.4 2.3-.5C8.9 2 9.3 2 12 2zm0 1.8c-2.6 0-2.9 0-4 .1-.8 0-1.3.2-1.6.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.6-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c0 .8.2 1.3.3 1.6.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.6.3 1.1.1 1.4.1 4 .1s2.9 0 4-.1c.8 0 1.3-.2 1.6-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.6.1-1.1.1-1.4.1-4s0-2.9-.1-4c0-.8-.2-1.3-.3-1.6-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.6-.3-1.1-.1-1.4-.1-4-.1zm0 3.5a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm4.9-2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>				</a>
+					</div>
+		<div class="hidden flex-wrap items-center gap-5 md:flex">
+											<a href="#" class="flex items-center gap-1.5 hover:text-white">
+											<span class="h-3.5 w-3.5"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg></span>
+										Remote access				</a>
+											<a href="#" class="flex items-center gap-1.5 hover:text-white">
+											<span class="h-3.5 w-3.5"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6m-6 4h6"/></svg></span>
+										Join fine-tune				</a>
+											<a href="mailto:info@3ddx.com" class="flex items-center gap-1.5 hover:text-white">
+											<span class="h-3.5 w-3.5"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg></span>
+										info@3ddx.com				</a>
+											<a href="tel:6178205279" class="flex items-center gap-1.5 hover:text-white">
+											<span class="h-3.5 w-3.5"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+										617-820-5279				</a>
+					</div>
+	</div>
+</div>
+
+<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent md:gap-6 px-6 py-4 transition-colors duration-300 md:px-8">
+	<div class="site-branding shrink-0">
+		<a href="index.html" rel="home">
+			<img src="assets/wp-content/themes/threeddx/assets/images/logo-3d-diagnostix.png" alt="3D Diagnostix" width="215" height="49" class="site-logo">
+		</a>
+	</div>
+
+		<nav id="site-navigation" class="main-navigation hidden min-[1100px]:block" aria-label="Primary">
+		<ul class="flex items-center gap-8">
+					<li data-mega-item>
+			
+				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-0">
+					Solutions					<span class="h-3 w-3"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+				</button>
+
+				<div id="mega-panel-0" class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
+					<div class="flex">
+
+						<ul class="w-72 flex-shrink-0 divide-y divide-white/10 py-2">
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors bg-primary-500 text-white"
+										data-mega-category
+										data-index="0"
+									>
+										Guided surgery solutions										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="1"
+									>
+										All on X solutions										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="2"
+									>
+										Restorations										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="3"
+									>
+										Capital Equipment										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="4"
+									>
+										other solutions										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="5"
+									>
+										Shop										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 13 13" fill="none"><path d="M0.741 0.429L0.338 0.845L0.871 1.3C1.74633 2.028 2.743 2.58267 3.861 2.964C4.28567 3.11133 4.654 3.20667 4.966 3.25C5.304 3.302 5.79367 3.33233 6.435 3.341C6.88567 3.341 7.31033 3.33233 7.709 3.315C8.125 3.29767 8.40667 3.27167 8.554 3.237C8.66667 3.211 8.73167 3.21533 8.749 3.25C8.76633 3.28467 8.7165 3.37567 8.5995 3.523C8.4825 3.67033 8.27233 3.90867 7.969 4.238C7.67433 4.54133 7.241 4.98333 6.669 5.564L4.55 7.696L0 12.246L0.364 12.636L0.754 13L5.304 8.45L7.436 6.331C8.01667 5.759 8.45867 5.32567 8.762 5.031C9.09133 4.72767 9.32967 4.5175 9.477 4.4005C9.62433 4.2835 9.71533 4.23367 9.75 4.251C9.78467 4.26833 9.789 4.33333 9.763 4.446C9.72833 4.59333 9.70233 4.875 9.685 5.291C9.66767 5.68967 9.659 6.11433 9.659 6.565C9.66767 7.20633 9.698 7.696 9.75 8.034C9.79333 8.346 9.88867 8.71433 10.036 9.139C10.4173 10.257 10.972 11.2537 11.7 12.129L12.155 12.662L12.571 12.259L13 11.856L12.675 11.505C12.5017 11.3403 12.2243 10.9503 11.843 10.335C11.2883 9.41633 10.9417 8.42833 10.803 7.371C10.6643 6.32233 10.7358 5.2845 11.0175 4.2575C11.2992 3.2305 11.778 2.288 12.454 1.43L12.987 0.754L12.636 0.377L12.272 0.013L11.921 0.286C11.5223 0.589333 11.0933 0.881833 10.634 1.1635C10.1747 1.44517 9.79333 1.64667 9.49 1.768C9.022 1.95 8.42617 2.09083 7.7025 2.1905C6.97883 2.29017 6.383 2.30967 5.915 2.249C5.109 2.15367 4.29217 1.92617 3.4645 1.5665C2.63683 1.20683 1.98033 0.793 1.495 0.325L1.144 0L0.741 0.429Z" fill="white"/></svg>										</span>
+									</button>
+								</li>
+													</ul>
+
+						<div class="flex-1 p-8">
+															<div class="flex h-full items-center gap-10 " data-mega-category-panel data-index="0">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Guided surgery solutions</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Simple Cases														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Complex Cases														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="1">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">All on X solutions</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															MagnetiX (GFMR)														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Photogrammetry														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Temp. restoration														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Final Restoration (GFMR FMP)														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="2">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Restorations</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Crown and bridge														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Implant restorations														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Night Guard and splints														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Veneers														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Complete Dentures														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Partial Dentures														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Removables														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="3">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Capital Equipment</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Guided Kits														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Intra oral scanners														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Photogrammetry Kits														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															3D Printers														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="4">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">other solutions</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Digital storage services														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Clear aligners (I-SMILE)														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															CT Scans Analysis														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Mobile Lab														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="5">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Shop</p>
+										
+																			</div>
+
+									
+								</div>
+													</div>
+
+					</div>
+				</div>
+
+					</li>
+					<li data-mega-item>
+			
+				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-1">
+					Company					<span class="h-3 w-3"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+				</button>
+
+				<div id="mega-panel-1" class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
+					<div class="flex">
+
+						<ul class="w-72 flex-shrink-0 divide-y divide-white/10 py-2">
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors bg-primary-500 text-white"
+										data-mega-category
+										data-index="0"
+									>
+										About 3DDX										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 13 13" fill="none"><path d="M0.741 0.429L0.338 0.845L0.871 1.3C1.74633 2.028 2.743 2.58267 3.861 2.964C4.28567 3.11133 4.654 3.20667 4.966 3.25C5.304 3.302 5.79367 3.33233 6.435 3.341C6.88567 3.341 7.31033 3.33233 7.709 3.315C8.125 3.29767 8.40667 3.27167 8.554 3.237C8.66667 3.211 8.73167 3.21533 8.749 3.25C8.76633 3.28467 8.7165 3.37567 8.5995 3.523C8.4825 3.67033 8.27233 3.90867 7.969 4.238C7.67433 4.54133 7.241 4.98333 6.669 5.564L4.55 7.696L0 12.246L0.364 12.636L0.754 13L5.304 8.45L7.436 6.331C8.01667 5.759 8.45867 5.32567 8.762 5.031C9.09133 4.72767 9.32967 4.5175 9.477 4.4005C9.62433 4.2835 9.71533 4.23367 9.75 4.251C9.78467 4.26833 9.789 4.33333 9.763 4.446C9.72833 4.59333 9.70233 4.875 9.685 5.291C9.66767 5.68967 9.659 6.11433 9.659 6.565C9.66767 7.20633 9.698 7.696 9.75 8.034C9.79333 8.346 9.88867 8.71433 10.036 9.139C10.4173 10.257 10.972 11.2537 11.7 12.129L12.155 12.662L12.571 12.259L13 11.856L12.675 11.505C12.5017 11.3403 12.2243 10.9503 11.843 10.335C11.2883 9.41633 10.9417 8.42833 10.803 7.371C10.6643 6.32233 10.7358 5.2845 11.0175 4.2575C11.2992 3.2305 11.778 2.288 12.454 1.43L12.987 0.754L12.636 0.377L12.272 0.013L11.921 0.286C11.5223 0.589333 11.0933 0.881833 10.634 1.1635C10.1747 1.44517 9.79333 1.64667 9.49 1.768C9.022 1.95 8.42617 2.09083 7.7025 2.1905C6.97883 2.29017 6.383 2.30967 5.915 2.249C5.109 2.15367 4.29217 1.92617 3.4645 1.5665C2.63683 1.20683 1.98033 0.793 1.495 0.325L1.144 0L0.741 0.429Z" fill="white"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="1"
+									>
+										Partners										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors text-white hover:bg-white/5"
+										data-mega-category
+										data-index="2"
+									>
+										Promotions										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+													</ul>
+
+						<div class="flex-1 p-8">
+															<div class="flex h-full items-center gap-10 " data-mega-category-panel data-index="0">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">About 3DDX</p>
+										
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="1">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Partners</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Educational Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Industry Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Direct Integrations														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+															<div class="flex h-full items-center gap-10 hidden" data-mega-category-panel data-index="2">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Promotions</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Lease to own														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Bundle Packages														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Monthly offers														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+													</div>
+
+					</div>
+				</div>
+
+					</li>
+					<li data-mega-item>
+			
+				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-2">
+					Learning Center					<span class="h-3 w-3"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+				</button>
+
+				<div id="mega-panel-2" class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
+					<div class="flex">
+
+						<ul class="w-72 flex-shrink-0 divide-y divide-white/10 py-2">
+																							<li>
+									<button
+										type="button"
+										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors bg-primary-500 text-white"
+										data-mega-category
+										data-index="0"
+									>
+										Educational content										<span class="h-3 w-3">
+											<svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>										</span>
+									</button>
+								</li>
+													</ul>
+
+						<div class="flex-1 p-8">
+															<div class="flex h-full items-center gap-10 " data-mega-category-panel data-index="0">
+
+									<div class="flex-1">
+										<p class="mb-4 font-bold text-secondary-500">Educational content</p>
+										
+																					<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Workflow Hub														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Educational Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Promotions														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Industry Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="text-sm text-white/90 hover:text-white">
+															Direct Integrations														</a>
+													</li>
+																							</ul>
+																			</div>
+
+									
+								</div>
+													</div>
+
+					</div>
+				</div>
+
+					</li>
+					<li data-mega-item>
+			
+				<a
+					href="#"
+					class="py-2 font-medium text-white"
+									>
+					Business to Business				</a>
+
+					</li>
+					<li data-mega-item>
+			
+				<a
+					href="#"
+					class="py-2 font-medium text-white"
+									>
+					Contact Us				</a>
+
+					</li>
+	</ul>
+	</nav>
+
+	<div class="flex shrink-0 items-center gap-2 md:gap-3">
+		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:h-9 min-[1100px]:w-9" data-search-toggle aria-label="Search">
+			<span class="h-4 w-4"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg></span>
+		</button>
+				<span class="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white md:flex" aria-hidden="true">
+			<span class="h-4 w-4"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg></span>
+		</span>
+							<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						My account					</a>
+						<button
+			type="button"
+			class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:hidden"
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+			aria-label="Open menu"
+			data-mobile-nav-toggle
+			data-label-open="Open menu"
+			data-label-close="Close menu"
+		>
+			<svg class="h-5 w-5" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+			<svg class="hidden h-5 w-5" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+		</button>
+	</div>
+
+	<div class="absolute inset-x-0 top-full z-30 hidden border-t border-neutral-100 bg-white p-4 shadow-lg" data-search-panel>
+		<form role="search" method="get" class="search-form" action="index.html">
+				<label>
+					<span class="screen-reader-text">Search for:</span>
+					<input type="search" class="search-field" placeholder="Search &hellip;" value="" name="s" />
+				</label>
+				<input type="submit" class="search-submit" value="Search" />
+			</form>	</div>
+
+	<div id="mobile-menu" class="absolute inset-x-0 top-full z-30 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto bg-primary-950 shadow-2xl min-[1100px]:hidden" data-mobile-nav-panel>
+	<nav aria-label="Primary mobile" class="px-6 py-2 md:px-8">
+		<ul class="divide-y divide-white/10">
+											<li>
+					
+						<button
+							type="button"
+							class="flex min-h-[52px] w-full items-center justify-between rounded-lg px-3 py-3 text-left text-lg font-semibold text-white transition-colors hover:bg-white/5 active:bg-white/10"
+							aria-expanded="false"
+							aria-controls="mobile-sub-0"
+							data-mobile-disclosure
+						>
+							Solutions							<span class="h-4 w-4 transition-transform duration-300" data-mobile-chevron aria-hidden="true"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+						</button>
+
+						<div id="mobile-sub-0" class="hidden pb-4" data-mobile-sub>
+							<ul class="space-y-4">
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Guided surgery solutions											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Simple Cases														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Complex Cases														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												All on X solutions											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															MagnetiX (GFMR)														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Photogrammetry														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Temp. restoration														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Final Restoration (GFMR FMP)														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Restorations											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Crown and bridge														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Implant restorations														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Night Guard and splints														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Veneers														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Complete Dentures														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Partial Dentures														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Removables														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Capital Equipment											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Guided Kits														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Intra oral scanners														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Photogrammetry Kits														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															3D Printers														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												other solutions											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Digital storage services														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Clear aligners (I-SMILE)														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															CT Scans Analysis														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Mobile Lab														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																			</li>
+															</ul>
+						</div>
+
+									</li>
+											<li>
+					
+						<button
+							type="button"
+							class="flex min-h-[52px] w-full items-center justify-between rounded-lg px-3 py-3 text-left text-lg font-semibold text-white transition-colors hover:bg-white/5 active:bg-white/10"
+							aria-expanded="false"
+							aria-controls="mobile-sub-1"
+							data-mobile-disclosure
+						>
+							Company							<span class="h-4 w-4 transition-transform duration-300" data-mobile-chevron aria-hidden="true"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+						</button>
+
+						<div id="mobile-sub-1" class="hidden pb-4" data-mobile-sub>
+							<ul class="space-y-4">
+																	<li>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Partners											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Educational Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Industry Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Direct Integrations														</a>
+													</li>
+																							</ul>
+																			</li>
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Promotions											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Lease to own														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Bundle Packages														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Monthly offers														</a>
+													</li>
+																							</ul>
+																			</li>
+															</ul>
+						</div>
+
+									</li>
+											<li>
+					
+						<button
+							type="button"
+							class="flex min-h-[52px] w-full items-center justify-between rounded-lg px-3 py-3 text-left text-lg font-semibold text-white transition-colors hover:bg-white/5 active:bg-white/10"
+							aria-expanded="false"
+							aria-controls="mobile-sub-2"
+							data-mobile-disclosure
+						>
+							Learning Center							<span class="h-4 w-4 transition-transform duration-300" data-mobile-chevron aria-hidden="true"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></span>
+						</button>
+
+						<div id="mobile-sub-2" class="hidden pb-4" data-mobile-sub>
+							<ul class="space-y-4">
+																	<li>
+																					<p class="px-3 pb-1 pt-2 text-sm font-bold uppercase tracking-wide text-secondary-500">
+												Educational content											</p>
+											<ul>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Workflow Hub														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Educational Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Promotions														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Industry Partners														</a>
+													</li>
+																									<li>
+														<a href="#" class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15">
+															Direct Integrations														</a>
+													</li>
+																							</ul>
+																			</li>
+															</ul>
+						</div>
+
+									</li>
+											<li>
+					
+						<a
+							href="#"
+							class="flex min-h-[52px] items-center rounded-lg px-3 py-3 text-lg font-semibold text-white transition-colors hover:bg-white/5 active:bg-white/10"
+													>
+							Business to Business						</a>
+
+									</li>
+											<li>
+					
+						<a
+							href="#"
+							class="flex min-h-[52px] items-center rounded-lg px-3 py-3 text-lg font-semibold text-white transition-colors hover:bg-white/5 active:bg-white/10"
+													>
+							Contact Us						</a>
+
+									</li>
+					</ul>
+	</nav>
+</div>
+</header><!-- #masthead -->
+
+</div><!-- .site-header-wrapper -->
+
+<main id="primary" class="site-main">
+	<section class="relative flex min-h-[600px] items-end overflow-hidden md:min-h-[720px] ">
+
+	<div class="absolute inset-0">
+					<video
+				class="h-full w-full object-cover"
+				autoplay
+				muted
+				loop
+				playsinline
+							>
+				<source src="assets/wp-content/uploads/2026/07/download-2.mp4" type="video/mp4">
+			</video>
+		
+		<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+	</div>
+
+	<div class="relative z-10 max-w-2xl px-6 py-12 md:px-16 md:py-16">
+					<h1 class="font-display uppercase text-display-30 text-white md:text-display-40 lg:text-display-64">
+									Smarter diagnostics.<br>
+													<span class="text-primary-300">Better clinical decisions.</span>
+							</h1>
+		
+					<p class="mt-4 text-paragraph text-white/80">Empowering dental professionals with precision-driven digital diagnostics, enabling faster treatment planning,</p>
+		
+					<div class="mt-6">
+						<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						Button label							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>					</a>
+					</div>
+			</div>
+
+</section>
+<section class="overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-950 to-primary-950 px-6 py-16 md:px-16 lg:px-20 rounded-b-[32px] md:rounded-b-[40px]">
+
+	<div class="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+		<div>
+							<h2 class="font-display uppercase text-display-24 text-white md:text-display-30">Why to work with 3DDX</h2>
+										<p class="mt-2 text-paragraph text-neutral-300">Empowering dental professionals with precision-driven digital diagnostics.</p>
+					</div>
+
+					<div class="flex shrink-0 gap-3" data-carousel-controls>
+				<button
+					type="button"
+					class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white"
+					data-carousel-prev
+					aria-label="Previous"
+				>
+					<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>
+				</button>
+				<button
+					type="button"
+					class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-950"
+					data-carousel-next
+					aria-label="Next"
+				>
+					<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+				</button>
+			</div>
+			</div>
+
+			<div class="flex snap-x snap-mandatory gap-lg overflow-x-auto pb-2" data-carousel-track data-reveal-group="card" data-reveal-dir="x">
+											<div class="flex h-80 w-72 flex-shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-neutral-800 text-white md:w-80">
+
+					
+						<div class="flex flex-1 flex-col p-6">
+																											</div>
+						
+					
+				</div>
+											<div class="flex h-80 w-72 flex-shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-neutral-800 text-white md:w-80">
+
+					
+						<div class="flex flex-1 flex-col p-6">
+																											</div>
+						
+					
+				</div>
+											<div class="flex h-80 w-72 flex-shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-neutral-800 text-white md:w-80">
+
+					
+						<div class="flex flex-1 flex-col p-6">
+																											</div>
+						
+					
+				</div>
+											<div class="flex h-80 w-72 flex-shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-neutral-800 text-white md:w-80">
+
+					
+						<div class="flex flex-1 flex-col p-6">
+																											</div>
+						
+					
+				</div>
+					</div>
+	
+			<div class="mt-16 overflow-hidden">
+							<p class="mb-8 text-center text-paragraph uppercase tracking-widest text-neutral-300">Our educational partners</p>
+			
+			<div class="flex w-max animate-marquee gap-16" data-marquee>
+										<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/image-21.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+												<img
+							src="assets/wp-content/uploads/2026/07/website-logo-png-1-1.png"
+							alt=""
+							class="h-8 w-auto flex-shrink-0 object-contain opacity-70 grayscale invert"
+							loading="lazy"
+						>
+									</div>
+		</div>
+	
+</section>
+<section class="overflow-hidden bg-gradient-to-br from-white to-secondary-50/40 px-6 py-16 md:px-16 lg:px-20 ">
+
+	<div class="max-w-2xl">
+					<span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-caption text-neutral-700">Workflow Hub</span>
+							<h2 class="mt-4 font-display uppercase leading-tight text-display-24 text-primary-950 md:text-display-30">
+				Master the 3DDX digital workflow<br>				for precise All-on-X cases			</h2>
+							<p class="mt-4 text-paragraph text-neutral-500">Discover how digital workflows improve precision, efficiency, and patient satisfaction in modern implant dentistry.</p>
+			</div>
+
+	<div class="mt-12 grid gap-lg md:grid-cols-[24rem_1fr]">
+
+		<div class="relative pb-16 md:pb-20">
+							<img
+					src="assets/wp-content/uploads/2026/07/Pixabay-10184708-1.png"
+					alt=""
+					class="aspect-[4/5] w-full rounded-2xl object-cover"
+					loading="lazy"
+				>
+			
+							<div class="absolute bottom-0 right-0 w-72 rounded-2xl bg-white p-4 shadow-xl md:-right-6">
+
+											<div class="relative mb-4 h-36 overflow-hidden rounded-xl bg-neutral-200" data-video-wrapper>
+							<button type="button" class="absolute inset-0 block h-full w-full" data-video-trigger aria-label="Play video">
+																	<img
+										src="assets/wp-content/uploads/2026/07/Video-player-16_9-1.png"
+										alt=""
+										class="h-full w-full object-cover grayscale"
+										loading="lazy"
+									>
+																<span class="absolute inset-0 flex items-center justify-center">
+									<span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-primary-500">
+										<svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+									</span>
+								</span>
+							</button>
+							<div class="hidden h-full w-full" data-video-player>
+																	<video class="h-full w-full object-cover" controls>
+										<source src="assets/wp-content/uploads/2026/07/download-1.mp4" type="video/mp4">
+									</video>
+															</div>
+						</div>
+					
+											<div class="flex items-start gap-3">
+															<span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-secondary-500 p-2">
+									<img src="assets/wp-content/uploads/2026/07/Digital-Zirconia-2.png" alt="" class="h-full w-full object-contain" loading="lazy">
+								</span>
+														<div>
+																	<p class="font-bold text-neutral-900">How to get started?</p>
+																									<p class="mt-1 text-caption text-neutral-500">Jump right in — get an overview of the basics and get started on building straight away.</p>
+															</div>
+						</div>
+					
+											<div class="mt-4">
+									<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						Button label							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>					</a>
+								</div>
+									</div>
+					</div>
+
+					<div class="flex h-full flex-col justify-between divide-y divide-neutral-100" data-reveal-group="step">
+														<div class="flex flex-1 flex-col justify-center border-l-4 py-6 pl-6 border-primary-500">
+													<p class="font-display uppercase text-h4 text-primary-950">Scan &amp; Plan</p>
+																			<p class="mt-2 text-neutral-500">Capture accurate CBCT and intraoral scans to prepare your implant case</p>
+											</div>
+														<div class="flex flex-1 flex-col justify-center border-l-4 py-6 pl-6 border-neutral-200">
+													<p class="font-display uppercase text-h4 text-primary-950">Surgical Guides</p>
+																			<p class="mt-2 text-neutral-500">Custom 3D-printed guides for precise, safe surgery</p>
+											</div>
+														<div class="flex flex-1 flex-col justify-center border-l-4 py-6 pl-6 border-neutral-200">
+													<p class="font-display uppercase text-h4 text-primary-950">Prosthetics Delivery</p>
+																			<p class="mt-2 text-neutral-500">Efficient delivery of prosthetics for predictable outcomes</p>
+											</div>
+							</div>
+		
+	</div>
+
+</section>
+<section class="bg-dot-grid relative overflow-hidden bg-primary-950 px-6 py-16 md:px-16 lg:px-20 " data-post-carousel>
+
+	<div class="flex items-start justify-between gap-6">
+		<div class="max-w-2xl">
+							<h2 class="font-display uppercase text-display-24 text-white md:text-display-30">Advanced Digital Solutions for Dental Excellence</h2>
+										<p class="mt-3 text-paragraph text-neutral-300">Revolutionizing dental care by providing professionals with high-precision digital solutions for diagnostics, surgical guides, and prosthetic planning, all designed to enhance accuracy and streamline workflows.</p>
+					</div>
+
+		<div class="hidden shrink-0 gap-3 md:flex" data-carousel-controls>
+			<button
+				type="button"
+				class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white"
+				data-carousel-prev
+				aria-label="Previous"
+			>
+				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>
+			</button>
+			<button
+				type="button"
+				class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 text-white"
+				data-carousel-next
+				aria-label="Next"
+			>
+				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+			</button>
+		</div>
+	</div>
+
+	<div class="mt-10 flex gap-4 overflow-x-auto" data-carousel-track data-post-carousel-track data-expandable-group data-reveal-group="card" data-reveal-dir="x">
+								<div
+				class="group/card relative h-[420px] min-w-[240px] flex-1 flex-shrink-0 snap-start overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-in-out data-[active=true]:flex-[3]"
+				data-expandable-card
+				data-post-carousel-item
+				data-index="0"
+				data-active="true"
+			>
+									<div class="absolute inset-0 bg-neutral-800"></div>
+				
+				<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center opacity-100 transition-opacity duration-300 group-data-[active=true]/card:pointer-events-none group-data-[active=true]/card:opacity-0">
+																<p class="font-bold text-white">Implant Planning</p>
+									</div>
+
+				<div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-data-[active=true]/card:opacity-100">
+																<p class="text-lg font-bold text-white">Implant Planning</p>
+																<p class="mt-1 text-caption text-neutral-200">Advanced digital workflows ensuring precise and reliable implant placement outcomes</p>
+									</div>
+
+							</div>
+								<div
+				class="group/card relative h-[420px] min-w-[240px] flex-1 flex-shrink-0 snap-start overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-in-out data-[active=true]:flex-[3]"
+				data-expandable-card
+				data-post-carousel-item
+				data-index="1"
+				data-active="false"
+			>
+									<div class="absolute inset-0 bg-neutral-800"></div>
+				
+				<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center opacity-100 transition-opacity duration-300 group-data-[active=true]/card:pointer-events-none group-data-[active=true]/card:opacity-0">
+																<p class="font-bold text-white">Surgical Guides</p>
+									</div>
+
+				<div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-data-[active=true]/card:opacity-100">
+																<p class="text-lg font-bold text-white">Surgical Guides</p>
+														</div>
+
+							</div>
+								<div
+				class="group/card relative h-[420px] min-w-[240px] flex-1 flex-shrink-0 snap-start overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-in-out data-[active=true]:flex-[3]"
+				data-expandable-card
+				data-post-carousel-item
+				data-index="2"
+				data-active="false"
+			>
+									<div class="absolute inset-0 bg-neutral-800"></div>
+				
+				<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center opacity-100 transition-opacity duration-300 group-data-[active=true]/card:pointer-events-none group-data-[active=true]/card:opacity-0">
+																<p class="font-bold text-white">Radiology Reports</p>
+									</div>
+
+				<div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-data-[active=true]/card:opacity-100">
+																<p class="text-lg font-bold text-white">Radiology Reports</p>
+														</div>
+
+							</div>
+			</div>
+
+	<div class="mt-8 flex items-center justify-between">
+		<div class="flex items-center gap-1.5" data-post-carousel-dots>
+							<button
+					type="button"
+					class="h-2 rounded-full transition-all w-6 bg-primary-500"
+					data-post-carousel-dot
+					data-index="0"
+					aria-label="Go to card 1"
+				></button>
+							<button
+					type="button"
+					class="h-2 rounded-full transition-all w-2 bg-primary-100"
+					data-post-carousel-dot
+					data-index="1"
+					aria-label="Go to card 2"
+				></button>
+							<button
+					type="button"
+					class="h-2 rounded-full transition-all w-2 bg-primary-100"
+					data-post-carousel-dot
+					data-index="2"
+					aria-label="Go to card 3"
+				></button>
+					</div>
+
+							<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-primary-500 text-white hover:bg-primary-600"
+			target="_self"
+					>
+						More Solutions					</a>
+					</div>
+
+</section>
+
+<section class="overflow-hidden bg-white px-6 py-16 md:px-16 lg:px-20 rounded-b-[32px] md:rounded-b-[40px]">
+
+	<div class="grid gap-lg md:grid-cols-2 md:items-start">
+
+		<div>
+							<span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-caption text-neutral-700">AI Solutions</span>
+			
+							<h2 class="mt-4 font-display uppercase leading-tight text-display-24 text-primary-950 md:text-display-30">
+					AI-Powered Solutions,<br>					Backed by Real Experts				</h2>
+			
+							<p class="mt-4 text-paragraph text-primary-900/80">Combine advanced AI diagnostics with expert-reviewed insights to ensure accuracy, confidence, and better clinical outcomes.</p>
+			
+			<div class="mt-8 flex gap-6">
+									<img
+						src="assets/wp-content/uploads/2026/07/pexels-shkrabaanthony-5214951-1-1.png"
+						alt=""
+						class="h-48 w-40 flex-shrink-0 rounded-2xl object-cover"
+						loading="lazy"
+					>
+				
+				<div>
+											<p class="font-bold text-neutral-900">Dr. Safwat</p>
+																<p class="text-caption text-neutral-500">Lead Dental Specialist</p>
+					
+											<div class="mt-2 flex items-center gap-1.5">
+							<span class="h-4 w-4 text-warning-400"><svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg></span>
+							<span class="font-bold text-neutral-900">4.9</span>
+															<span class="text-caption text-neutral-500">(850+ reviews)</span>
+													</div>
+					
+											<ul class="mt-4 space-y-2" data-reveal-group="point">
+																							<li class="flex items-center gap-2 text-caption text-neutral-700">
+									<span class="h-4 w-4 flex-shrink-0 text-primary-500"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5 2.3 2.3L15.5 9.5"/></svg></span>
+									Reviews AI-generated treatment plans								</li>
+																							<li class="flex items-center gap-2 text-caption text-neutral-700">
+									<span class="h-4 w-4 flex-shrink-0 text-primary-500"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5 2.3 2.3L15.5 9.5"/></svg></span>
+									Ensures clinical accuracy								</li>
+																							<li class="flex items-center gap-2 text-caption text-neutral-700">
+									<span class="h-4 w-4 flex-shrink-0 text-primary-500"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5 2.3 2.3L15.5 9.5"/></svg></span>
+									Supports complex case decisions								</li>
+																							<li class="flex items-center gap-2 text-caption text-neutral-700">
+									<span class="h-4 w-4 flex-shrink-0 text-primary-500"><svg class="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12.5 2.3 2.3L15.5 9.5"/></svg></span>
+									Supports complex case decisions								</li>
+													</ul>
+					
+											<p class="mt-4 text-caption text-neutral-500">Trusted by 800+ dental professionals</p>
+					
+											<div class="mt-4">
+									<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-primary-500 text-white hover:bg-primary-600"
+			target="_self"
+					>
+						Meet our expert					</a>
+								</div>
+									</div>
+			</div>
+		</div>
+
+		<div class="relative pb-16 md:pb-20">
+							<img
+					src="assets/wp-content/uploads/2026/07/Right-Image-1.png"
+					alt=""
+					class="aspect-[4/5] w-full rounded-2xl object-cover"
+					loading="lazy"
+				>
+			
+							<div class="absolute inset-x-4 bottom-8 rounded-2xl bg-white p-5 shadow-xl md:inset-x-8">
+
+											<div class="grid grid-cols-3 divide-x divide-neutral-200">
+																							<div class="">
+																			<p class="text-custom text-neutral-500">AI Analysis Speed</p>
+																		<p class="mt-1 flex items-baseline gap-1">
+										<span class="text-h4 font-bold text-secondary-950">2</span>
+																					<span class="text-caption text-neutral-400">Seconds</span>
+																			</p>
+								</div>
+																							<div class="pl-4">
+																			<p class="text-custom text-neutral-500">Expert Review Time</p>
+																		<p class="mt-1 flex items-baseline gap-1">
+										<span class="text-h4 font-bold text-secondary-950">24</span>
+																					<span class="text-caption text-neutral-400">h</span>
+																			</p>
+								</div>
+																							<div class="pl-4">
+																			<p class="text-custom text-neutral-500">Case Accuracy</p>
+																		<p class="mt-1 flex items-baseline gap-1">
+										<span class="text-h4 font-bold text-secondary-950">98</span>
+																					<span class="text-caption text-neutral-400">%</span>
+																			</p>
+								</div>
+													</div>
+					
+											<div class="mt-4">
+							<div class="flex items-center justify-between text-custom text-neutral-500">
+								<span>Today&#039;s Appointment Progress</span>
+								<span>85%</span>
+							</div>
+							<div class="mt-2 flex items-end gap-0.5">
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-500"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-100"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-100"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-100"></span>
+																	<span class="h-4 w-1 flex-1 rounded-full bg-primary-100"></span>
+															</div>
+						</div>
+					
+				</div>
+					</div>
+
+	</div>
+
+</section>
+<section class="relative overflow-hidden bg-gradient-to-b from-neutral-950 to-neutral-900 px-6 py-16 md:px-16 lg:px-20 ">
+
+	<div class="pointer-events-none absolute right-0 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-primary-500/30 blur-3xl"></div>
+
+	<div class="relative z-10 grid items-center gap-lg md:grid-cols-2">
+		<div>
+							<h2 class="font-display uppercase leading-tight text-display-24 text-white md:text-display-30">
+											Everything you need for a<br>
+																seamless workflow									</h2>
+			
+							<p class="mt-4 text-paragraph text-neutral-300">From digital diagnostics to surgical guides, access solutions that streamline every step of your dental process.</p>
+			
+							<div class="mt-6 flex flex-wrap gap-3">
+													<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						Button label							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>					</a>
+															<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						Button label							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>					</a>
+											</div>
+					</div>
+
+		<div class="relative">
+							<img
+					src="assets/wp-content/uploads/2026/07/078A2412-copy-2-1-1.png"
+					alt=""
+					class="w-full rounded-2xl"
+					loading="lazy"
+				>
+					</div>
+	</div>
+
+</section>
+<section class="grid gap-lg overflow-hidden px-6 md:grid-cols-2 md:items-center md:px-16 lg:px-20 rounded-t-[32px] md:rounded-t-[40px]">
+
+	<div>
+					<span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-caption text-neutral-700">Testimonial</span>
+		
+		<div class="mt-6 flex snap-x snap-mandatory overflow-x-auto" data-carousel-track>
+											<div class="w-full flex-shrink-0 snap-start">
+					<div class="flex gap-1">
+													<span class="h-4 w-4 text-warning-400">
+								<svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg>							</span>
+													<span class="h-4 w-4 text-warning-400">
+								<svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg>							</span>
+													<span class="h-4 w-4 text-warning-400">
+								<svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg>							</span>
+													<span class="h-4 w-4 text-warning-400">
+								<svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg>							</span>
+													<span class="h-4 w-4 text-warning-400">
+								<svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L21.5 9l-5 4.87L17.8 21 12 17.27 6.2 21l1.3-7.13-5-4.87 6.6-.74z"/></svg>							</span>
+											</div>
+
+											<blockquote class="mt-4">
+							<span class="mb-1 block h-6 w-6 text-neutral-200"><svg class="h-full w-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 8.4c-2.4 0-4.32 1.92-4.32 4.32 0 2.28 1.8 4.08 4.08 4.08.24 1.68-1.2 3.24-3.36 3.6v2.4c3.84-.36 6.72-3.12 6.72-6.96V12.6c0-2.4-1.44-4.2-3.12-4.2zm10.8 0c-2.4 0-4.32 1.92-4.32 4.32 0 2.28 1.8 4.08 4.08 4.08.24 1.68-1.2 3.24-3.36 3.6v2.4c3.84-.36 6.72-3.12 6.72-6.96V12.6c0-2.4-1.44-4.2-3.12-4.2z"/></svg></span>
+							<p class="text-h5 leading-snug">
+																	<span class="font-bold text-secondary-950">We deliver personalized dental treatments modern technology and gentle care</span>
+																									<span class="text-neutral-400"> ensuring healthy confident smiles for every patient.</span>
+															</p>
+						</blockquote>
+					
+					<div class="mt-6 flex items-center gap-3">
+													<div class="h-12 w-12 rounded-full border-2 border-secondary-100 bg-neutral-200"></div>
+												<div>
+															<p class="font-bold text-neutral-900">Savannah Nguyen</p>
+																						<p class="text-caption uppercase text-neutral-500">Medical Assistant</p>
+													</div>
+					</div>
+				</div>
+					</div>
+
+			</div>
+
+				<div>
+							<div class="flex gap-4">
+											<div class="flex flex-1 justify-end">
+							<img
+								src="assets/wp-content/uploads/2026/07/Image-2.png"
+								alt=""
+								class="h-64 w-auto rounded-2xl"
+								loading="lazy"
+							>
+						</div>
+											<div class="flex flex-1 justify-start">
+							<img
+								src="assets/wp-content/uploads/2026/07/Image-30.png"
+								alt=""
+								class="h-64 w-auto rounded-2xl"
+								loading="lazy"
+							>
+						</div>
+									</div>
+			
+							<div class="mt-4 flex gap-4">
+											<div class="flex flex-1 justify-center">
+							<img
+								src="assets/wp-content/uploads/2026/07/Image-31.png"
+								alt=""
+								class="h-40 w-auto rounded-2xl"
+								loading="lazy"
+							>
+						</div>
+											<div class="flex flex-1 justify-center">
+							<img
+								src="assets/wp-content/uploads/2026/07/Image-32.png"
+								alt=""
+								class="h-40 w-auto rounded-2xl"
+								loading="lazy"
+							>
+						</div>
+											<div class="flex flex-1 justify-center">
+							<img
+								src="assets/wp-content/uploads/2026/07/Image-33.png"
+								alt=""
+								class="h-40 w-auto rounded-2xl"
+								loading="lazy"
+							>
+						</div>
+									</div>
+					</div>
+	
+</section>
+<section class="overflow-hidden px-6 md:px-16 lg:px-20 rounded-b-[32px] md:rounded-b-[40px]" data-post-carousel>
+
+	<div class="mb-8 flex items-start justify-between gap-4">
+		<div>
+							<span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-caption text-neutral-700">Blog</span>
+										<h2 class="mt-3 font-display uppercase text-display-24 text-primary-950 md:text-display-30">Latest News &amp; Articles</h2>
+					</div>
+
+					<div class="mt-2 hidden shrink-0 items-center gap-1.5 md:flex" data-post-carousel-dots>
+									<button
+						type="button"
+						class="h-2 rounded-full transition-all w-6 bg-primary-500"
+						data-post-carousel-dot
+						data-index="0"
+						aria-label="Go to post 1"
+					></button>
+							</div>
+			</div>
+
+			<div class="flex snap-x snap-mandatory gap-lg overflow-x-auto pb-2" data-post-carousel-track>
+							<article class="w-72 flex-shrink-0 snap-start md:w-80" data-post-carousel-item data-index="0">
+					<div class="relative overflow-hidden rounded-2xl">
+													<img
+								src="assets/wp-content/uploads/2026/07/Container.png"
+								alt="Hello world!"
+								class="h-64 w-full object-cover"
+								loading="lazy"
+							>
+						
+													<span class="absolute left-3 top-3 rounded-full bg-neutral-900/80 px-3 py-1 text-custom uppercase text-white">Uncategorized</span>
+						
+						<a
+							href="http://localhost:8080/hello-world/"
+							class="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 text-white"
+							aria-label="Hello world!"
+						>
+							<span class="h-3.5 w-3.5"><svg class="h-full w-full" viewBox="0 0 13 13" fill="none"><path d="M0.741 0.429L0.338 0.845L0.871 1.3C1.74633 2.028 2.743 2.58267 3.861 2.964C4.28567 3.11133 4.654 3.20667 4.966 3.25C5.304 3.302 5.79367 3.33233 6.435 3.341C6.88567 3.341 7.31033 3.33233 7.709 3.315C8.125 3.29767 8.40667 3.27167 8.554 3.237C8.66667 3.211 8.73167 3.21533 8.749 3.25C8.76633 3.28467 8.7165 3.37567 8.5995 3.523C8.4825 3.67033 8.27233 3.90867 7.969 4.238C7.67433 4.54133 7.241 4.98333 6.669 5.564L4.55 7.696L0 12.246L0.364 12.636L0.754 13L5.304 8.45L7.436 6.331C8.01667 5.759 8.45867 5.32567 8.762 5.031C9.09133 4.72767 9.32967 4.5175 9.477 4.4005C9.62433 4.2835 9.71533 4.23367 9.75 4.251C9.78467 4.26833 9.789 4.33333 9.763 4.446C9.72833 4.59333 9.70233 4.875 9.685 5.291C9.66767 5.68967 9.659 6.11433 9.659 6.565C9.66767 7.20633 9.698 7.696 9.75 8.034C9.79333 8.346 9.88867 8.71433 10.036 9.139C10.4173 10.257 10.972 11.2537 11.7 12.129L12.155 12.662L12.571 12.259L13 11.856L12.675 11.505C12.5017 11.3403 12.2243 10.9503 11.843 10.335C11.2883 9.41633 10.9417 8.42833 10.803 7.371C10.6643 6.32233 10.7358 5.2845 11.0175 4.2575C11.2992 3.2305 11.778 2.288 12.454 1.43L12.987 0.754L12.636 0.377L12.272 0.013L11.921 0.286C11.5223 0.589333 11.0933 0.881833 10.634 1.1635C10.1747 1.44517 9.79333 1.64667 9.49 1.768C9.022 1.95 8.42617 2.09083 7.7025 2.1905C6.97883 2.29017 6.383 2.30967 5.915 2.249C5.109 2.15367 4.29217 1.92617 3.4645 1.5665C2.63683 1.20683 1.98033 0.793 1.495 0.325L1.144 0L0.741 0.429Z" fill="white"/></svg></span>
+						</a>
+					</div>
+
+					<div class="mt-4 flex items-center gap-4 text-caption uppercase text-neutral-500">
+						<span class="flex items-center gap-1.5">
+							<span class="h-4 w-4"><svg class="h-full w-full" viewBox="0 0 18 18" fill="none"><path d="M5.3633 1.15192C5.1353 1.21192 4.9463 1.32592 4.7963 1.49392C4.6463 1.66192 4.5533 1.85992 4.5173 2.08792L4.4993 2.24992H3.8333C3.4613 2.24992 3.1913 2.26492 3.0233 2.29492C2.8553 2.32492 2.6813 2.38792 2.5013 2.48392C2.2973 2.59192 2.1143 2.73892 1.9523 2.92492C1.7903 3.11092 1.6733 3.31192 1.6013 3.52792C1.5773 3.61192 1.5593 3.74992 1.5473 3.94192C1.5353 4.18192 1.5293 4.71592 1.5293 5.54392V13.5899C1.5293 14.4059 1.5353 14.9399 1.5473 15.1919C1.5593 15.3839 1.5773 15.5159 1.6013 15.5879C1.6733 15.8039 1.7903 16.0079 1.9523 16.1999C2.1143 16.3919 2.2973 16.5419 2.5013 16.6499L2.5733 16.6859C2.6813 16.7459 2.7833 16.7819 2.8793 16.7939C3.0233 16.8299 3.2813 16.8509 3.6533 16.8569C4.0253 16.8629 4.6373 16.8659 5.4893 16.8659H14.9933L15.2273 16.7759C15.5033 16.6799 15.7463 16.5239 15.9563 16.3079C16.1663 16.0919 16.3133 15.8519 16.3973 15.5879C16.4213 15.5159 16.4393 15.3839 16.4513 15.1919C16.4633 14.9399 16.4693 14.4059 16.4693 13.5899V5.54392C16.4693 4.71592 16.4633 4.18192 16.4513 3.94192C16.4393 3.74992 16.4213 3.61192 16.3973 3.52792C16.3133 3.26392 16.1663 3.02392 15.9563 2.80792C15.7463 2.59192 15.5033 2.43592 15.2273 2.33992C15.1073 2.31592 14.9993 2.29792 14.9033 2.28592C14.7833 2.27392 14.5673 2.26192 14.2553 2.24992H13.4993L13.4813 2.08792C13.4573 1.97992 13.4123 1.85392 13.3463 1.70992C13.2803 1.56592 13.2173 1.46992 13.1573 1.42192C13.0973 1.37392 12.9953 1.31392 12.8513 1.24192C12.7793 1.19392 12.7193 1.16692 12.6713 1.16092C12.6233 1.15492 12.5273 1.15192 12.3833 1.15192C12.2393 1.15192 12.1403 1.15492 12.0863 1.16092C12.0323 1.16692 11.9693 1.18792 11.8973 1.22392C11.7293 1.30792 11.5883 1.42792 11.4743 1.58392C11.3603 1.73992 11.2913 1.90792 11.2673 2.08792L11.2493 2.24992H6.7493L6.7313 2.08792C6.6713 1.71592 6.4793 1.43992 6.1553 1.25992C6.0353 1.19992 5.9003 1.16092 5.7503 1.14292C5.6003 1.12492 5.4713 1.12792 5.3633 1.15192ZM5.7773 1.92592C5.8733 1.96192 5.9363 2.02792 5.9663 2.12392C5.9963 2.21992 6.0113 2.38192 6.0113 2.60992C6.0113 2.87392 5.9933 3.05392 5.9573 3.14992C5.9333 3.20992 5.8883 3.26092 5.8223 3.30292C5.7563 3.34492 5.6903 3.36592 5.6243 3.36592C5.5583 3.36592 5.4923 3.34492 5.4263 3.30292C5.3603 3.26092 5.3153 3.20992 5.2913 3.14992C5.2553 3.05392 5.2373 2.87392 5.2373 2.60992C5.2373 2.38192 5.2523 2.21992 5.2823 2.12392C5.3123 2.02792 5.3663 1.96192 5.4443 1.92592C5.5223 1.88992 5.5793 1.87192 5.6153 1.87192C5.6513 1.87192 5.7053 1.88992 5.7773 1.92592ZM12.5273 1.92592C12.6233 1.96192 12.6863 2.02792 12.7163 2.12392C12.7463 2.21992 12.7613 2.38192 12.7613 2.60992C12.7613 2.87392 12.7433 3.05392 12.7073 3.14992C12.6833 3.20992 12.6383 3.26092 12.5723 3.30292C12.5063 3.34492 12.4403 3.36592 12.3743 3.36592C12.3083 3.36592 12.2423 3.34492 12.1763 3.30292C12.1103 3.26092 12.0653 3.20992 12.0413 3.14992C12.0053 3.05392 11.9873 2.87392 11.9873 2.60992C11.9873 2.38192 12.0023 2.21992 12.0323 2.12392C12.0623 2.02792 12.1163 1.96192 12.1943 1.92592C12.2723 1.88992 12.3293 1.87192 12.3653 1.87192C12.4013 1.87192 12.4553 1.88992 12.5273 1.92592ZM4.5173 3.14992C4.5413 3.32992 4.6073 3.49792 4.7153 3.65392C4.8233 3.80992 4.9673 3.92992 5.1473 4.01392C5.2073 4.04992 5.2643 4.07092 5.3183 4.07692C5.3723 4.08292 5.4743 4.08592 5.6243 4.08592C5.7743 4.08592 5.8763 4.08292 5.9303 4.07692C5.9843 4.07092 6.0473 4.04992 6.1193 4.01392C6.2873 3.91792 6.4283 3.79492 6.5423 3.64492C6.6563 3.49492 6.7193 3.32992 6.7313 3.14992L6.7673 2.98792H11.2313L11.2673 3.14992C11.2913 3.32992 11.3573 3.49792 11.4653 3.65392C11.5733 3.80992 11.7173 3.92992 11.8973 4.01392C12.0053 4.06192 12.1643 4.08592 12.3743 4.08592C12.5843 4.08592 12.7493 4.06192 12.8693 4.01392C13.0373 3.91792 13.1783 3.79492 13.2923 3.64492C13.4063 3.49492 13.4693 3.32992 13.4813 3.14992L13.5173 2.98792H14.1833C14.6273 2.99992 14.9063 3.02992 15.0203 3.07792C15.1343 3.12592 15.2543 3.20692 15.3803 3.32092C15.5063 3.43492 15.5933 3.53992 15.6413 3.63592C15.6893 3.73192 15.7163 3.82792 15.7223 3.92392C15.7283 4.01992 15.7373 4.27792 15.7493 4.69792V5.61592H2.2493V4.69792C2.2613 4.28992 2.2703 4.03492 2.2763 3.93292C2.2823 3.83092 2.3093 3.74392 2.3573 3.67192C2.4293 3.49192 2.5793 3.31792 2.8073 3.14992C2.9033 3.08992 3.0293 3.04792 3.1853 3.02392C3.3413 2.99992 3.5753 2.98792 3.8873 2.98792H4.4813L4.5173 3.14992ZM15.7493 10.8179L15.7313 15.2819L15.6413 15.4619C15.5933 15.5819 15.5063 15.6989 15.3803 15.8129C15.2543 15.9269 15.1373 16.0019 15.0293 16.0379C14.9213 16.0739 14.5853 16.0979 14.0213 16.1099C13.2893 16.1219 11.6183 16.1279 9.0083 16.1279C6.3983 16.1279 4.7213 16.1219 3.9773 16.1099C3.4133 16.0979 3.0773 16.0739 2.9693 16.0379C2.8613 16.0019 2.7443 15.9269 2.6183 15.8129C2.4923 15.6989 2.4053 15.5819 2.3573 15.4619L2.2673 15.2819L2.2493 10.8179V6.35392H15.7493V10.8179ZM4.2113 7.93792C4.0433 7.99792 3.9173 8.11792 3.8333 8.29792C3.7973 8.35792 3.7763 8.43292 3.7703 8.52292C3.7643 8.61292 3.7613 8.84992 3.7613 9.23392L3.7793 10.0079L3.8873 10.1699C3.9473 10.2539 4.0373 10.3319 4.1573 10.4039C4.2293 10.4519 4.3043 10.4789 4.3823 10.4849C4.4603 10.4909 4.6883 10.4939 5.0663 10.4939C5.4443 10.4939 5.6693 10.4909 5.7413 10.4849C5.8133 10.4789 5.8853 10.4549 5.9573 10.4129C6.0293 10.3709 6.1253 10.2899 6.2453 10.1699L6.3533 10.0079V9.26992C6.3653 8.86192 6.3623 8.59492 6.3443 8.46892C6.3263 8.34292 6.2693 8.22592 6.1733 8.11792C6.0773 8.00992 5.9663 7.94092 5.8403 7.91092C5.7143 7.88092 5.4533 7.87192 5.0573 7.88392H4.4633C4.3433 7.89592 4.2593 7.91392 4.2113 7.93792ZM5.6333 9.17992V9.73792H4.4993V8.60392H5.6333V9.17992ZM8.1533 7.93792C7.9973 7.98592 7.8653 8.10592 7.7573 8.29792C7.7333 8.35792 7.7183 8.43292 7.7123 8.52292C7.7063 8.61292 7.7033 8.84992 7.7033 9.23392L7.7213 10.0079L7.8293 10.1699C7.8773 10.2419 7.9613 10.3199 8.0813 10.4039C8.1653 10.4519 8.2463 10.4789 8.3243 10.4849C8.4023 10.4909 8.6273 10.4939 8.9993 10.4939C9.3713 10.4939 9.5963 10.4909 9.6743 10.4849C9.7523 10.4789 9.8363 10.4489 9.9263 10.3949C10.0163 10.3409 10.0973 10.2659 10.1693 10.1699L10.2773 10.0079L10.2953 9.26992C10.3073 8.86192 10.3043 8.59492 10.2863 8.46892C10.2683 8.34292 10.2113 8.22592 10.1153 8.11792C10.0193 8.00992 9.9083 7.94092 9.7823 7.91092C9.6563 7.88092 9.3953 7.87192 8.9993 7.88392H8.4053C8.2733 7.89592 8.1893 7.91392 8.1533 7.93792ZM9.5573 9.17992V9.73792H8.4413V8.60392H9.5573V9.17992ZM12.0953 7.93792C11.9393 7.98592 11.8073 8.10592 11.6993 8.29792C11.6753 8.36992 11.6573 8.44792 11.6453 8.53192C11.6333 8.65192 11.6333 8.88592 11.6453 9.23392L11.6633 10.0079L11.7533 10.1699C11.8733 10.2899 11.9693 10.3709 12.0413 10.4129C12.1133 10.4549 12.1883 10.4789 12.2663 10.4849C12.3443 10.4909 12.5693 10.4939 12.9413 10.4939C13.3133 10.4939 13.5383 10.4909 13.6163 10.4849C13.6943 10.4789 13.7753 10.4519 13.8593 10.4039C13.9793 10.3199 14.0633 10.2419 14.1113 10.1699L14.2193 10.0079L14.2373 9.26992C14.2373 8.86192 14.2283 8.59492 14.2103 8.46892C14.1923 8.34292 14.1413 8.23192 14.0573 8.13592C13.9493 8.01592 13.8353 7.94092 13.7153 7.91092C13.5953 7.88092 13.3373 7.87192 12.9413 7.88392H12.3293C12.2213 7.89592 12.1433 7.91392 12.0953 7.93792ZM13.4993 9.17992V9.73792H12.3833V8.60392H13.4993V9.17992ZM4.3193 12.0239C4.0793 12.0959 3.9113 12.2399 3.8153 12.4559C3.7793 12.5639 3.7613 12.8519 3.7613 13.3199C3.7613 13.7279 3.7733 13.9889 3.7973 14.1029C3.8213 14.2169 3.8843 14.3189 3.9863 14.4089C4.0883 14.4989 4.1993 14.5559 4.3193 14.5799C4.4393 14.6039 4.6943 14.6159 5.0843 14.6159C5.4743 14.6159 5.7293 14.6039 5.8493 14.5799C5.9693 14.5559 6.0773 14.4899 6.1733 14.3819C6.2693 14.2739 6.3263 14.1569 6.3443 14.0309C6.3623 13.9049 6.3653 13.6379 6.3533 13.2299V12.4919L6.2453 12.3299C6.1733 12.2339 6.0833 12.1559 5.9753 12.0959C5.9033 12.0479 5.8283 12.0209 5.7503 12.0149C5.6723 12.0089 5.4593 12.0059 5.1113 12.0059C4.9313 11.9939 4.7633 11.9909 4.6073 11.9969C4.4513 12.0029 4.3553 12.0119 4.3193 12.0239ZM5.6333 13.3199V13.8779H4.4993V12.7619H5.6333V13.3199ZM8.2613 12.0239C8.0213 12.0959 7.8533 12.2399 7.7573 12.4559C7.7333 12.5039 7.7153 12.5879 7.7033 12.7079V13.3199C7.7033 13.7279 7.7153 13.9889 7.7393 14.1029C7.7633 14.2169 7.8263 14.3219 7.9283 14.4179C8.0303 14.5139 8.1383 14.5709 8.2523 14.5889C8.3663 14.6069 8.6213 14.6159 9.0173 14.6159C9.4133 14.6159 9.6713 14.6039 9.7913 14.5799C9.9113 14.5559 10.0193 14.4899 10.1153 14.3819C10.2113 14.2739 10.2683 14.1569 10.2863 14.0309C10.3043 13.9049 10.3073 13.6379 10.2953 13.2299L10.2773 12.4919L10.1693 12.3299C10.1213 12.2459 10.0373 12.1679 9.9173 12.0959C9.8333 12.0479 9.7553 12.0209 9.6833 12.0149C9.6113 12.0089 9.4013 12.0059 9.0533 12.0059C8.8733 11.9939 8.7053 11.9909 8.5493 11.9969C8.3933 12.0029 8.2973 12.0119 8.2613 12.0239ZM9.5573 13.3199V13.8779H8.4413V12.7619H9.5573V13.3199ZM12.2033 12.0239C11.9633 12.0959 11.7893 12.2399 11.6813 12.4559C11.6693 12.5039 11.6573 12.5879 11.6453 12.7079V13.3199C11.6453 13.7279 11.6573 13.9889 11.6813 14.1029C11.7053 14.2169 11.7653 14.3189 11.8613 14.4089C11.9573 14.4989 12.0653 14.5559 12.1853 14.5799C12.3053 14.6039 12.5633 14.6159 12.9593 14.6159C13.3553 14.6159 13.6103 14.6039 13.7243 14.5799C13.8383 14.5559 13.9493 14.4839 14.0573 14.3639C14.1413 14.2679 14.1923 14.1569 14.2103 14.0309C14.2283 13.9049 14.2373 13.6379 14.2373 13.2299L14.2193 12.4919L14.1113 12.3299C14.0753 12.2699 13.9973 12.1979 13.8773 12.1139L13.8593 12.0959C13.7753 12.0479 13.6943 12.0209 13.6163 12.0149C13.5383 12.0089 13.3313 12.0059 12.9953 12.0059C12.8153 11.9939 12.6473 11.9909 12.4913 11.9969C12.3353 12.0029 12.2393 12.0119 12.2033 12.0239ZM13.4993 13.3199V13.8779H12.3833V12.7619H13.4993V13.3199Z" fill="#3368C6"/></svg></span>
+							July 11, 2026						</span>
+						<span class="flex items-center gap-1.5">
+							<span class="h-4 w-4"><svg class="h-full w-full" viewBox="0 0 18 18" fill="none"><path d="M7.398 8.676C8.586 8.676 9.606 8.25 10.458 7.398C11.31 6.546 11.736 5.523 11.736 4.329C11.736 3.135 11.307 2.115 10.449 1.269C9.591 0.423 8.565 0 7.371 0C6.177 0 5.16 0.432 4.32 1.296C3.48 2.16 3.06 3.18 3.06 4.356C3.06 5.532 3.48 6.546 4.32 7.398C5.16 8.25 6.186 8.676 7.398 8.676ZM5.076 2.016C5.712 1.38 6.486 1.062 7.398 1.062C8.31 1.062 9.084 1.38 9.72 2.016C10.356 2.652 10.674 3.426 10.674 4.338C10.674 5.25 10.356 6.024 9.72 6.66C9.084 7.296 8.31 7.614 7.398 7.614C6.486 7.614 5.712 7.296 5.076 6.66C4.44 6.024 4.122 5.25 4.122 4.338C4.122 3.426 4.44 2.652 5.076 2.016ZM14.976 13.842C14.964 13.53 14.916 13.152 14.832 12.708C14.76 12.312 14.667 11.934 14.553 11.574C14.439 11.214 14.286 10.854 14.094 10.494C13.866 10.122 13.626 9.816 13.374 9.576C13.11 9.312 12.774 9.096 12.366 8.928C11.982 8.772 11.544 8.694 11.052 8.694C10.956 8.694 10.857 8.715 10.755 8.757C10.653 8.799 10.518 8.88 10.35 9L9.612 9.468C9.348 9.624 9.036 9.762 8.676 9.882C8.256 10.014 7.863 10.08 7.497 10.08C7.131 10.08 6.753 10.017 6.363 9.891C5.973 9.765 5.652 9.624 5.4 9.468C5.1 9.264 4.86 9.105 4.68 8.991C4.5 8.877 4.359 8.799 4.257 8.757C4.155 8.715 4.056 8.694 3.96 8.694C3.48 8.694 3.045 8.772 2.655 8.928C2.265 9.084 1.932 9.294 1.656 9.558C1.38 9.822 1.14 10.134 0.936 10.494C0.732 10.854 0.573 11.205 0.459 11.547C0.345 11.889 0.249 12.279 0.171 12.717C0.093 13.155 0.048 13.53 0.036 13.842C0.012 14.298 0 14.652 0 14.904C0 15.852 0.3 16.605 0.9 17.163C1.5 17.721 2.256 18 3.168 18H11.844C12.78 18 13.542 17.724 14.13 17.172C14.718 16.62 15.012 15.864 15.012 14.904C15.012 14.424 15 14.07 14.976 13.842ZM13.41 16.398C13.038 16.758 12.516 16.938 11.844 16.938H3.168C2.496 16.938 1.977 16.758 1.611 16.398C1.245 16.038 1.062 15.54 1.062 14.904C1.062 14.46 1.074 14.13 1.098 13.914C1.122 13.542 1.164 13.2 1.224 12.888C1.272 12.6 1.35 12.264 1.458 11.88C1.59 11.52 1.722 11.232 1.854 11.016C1.998 10.74 2.169 10.509 2.367 10.323C2.565 10.137 2.79 9.996 3.042 9.9C3.294 9.804 3.57 9.756 3.87 9.756C3.906 9.768 3.978 9.81 4.086 9.882L4.824 10.35C5.16 10.554 5.562 10.734 6.03 10.89C6.498 11.046 6.993 11.124 7.515 11.124C8.037 11.124 8.532 11.046 9 10.89C9.504 10.71 9.9 10.53 10.188 10.35L10.926 9.882C10.998 9.834 11.07 9.792 11.142 9.756C11.442 9.756 11.724 9.804 11.988 9.9C12.252 9.996 12.477 10.137 12.663 10.323C12.849 10.509 13.02 10.74 13.176 11.016C13.344 11.34 13.47 11.628 13.554 11.88C13.662 12.24 13.746 12.576 13.806 12.888C13.878 13.368 13.92 13.71 13.932 13.914C13.956 14.346 13.968 14.676 13.968 14.904C13.968 15.54 13.782 16.038 13.41 16.398Z" fill="#3368C6"/></svg></span>
+							nardine						</span>
+					</div>
+
+					<h3 class="mt-2 text-h5 font-bold text-primary-950">
+						<a href="http://localhost:8080/hello-world/">Hello world!</a>
+					</h3>
+				</article>
+						</div>
+	
+			<div class="mt-10 flex justify-center">
+					<a
+			href="#"
+			class="inline-flex items-center gap-2.5 rounded-lg px-4 py-3 font-medium transition-colors bg-secondary-500 text-white hover:bg-secondary-600"
+			target="_self"
+					>
+						Button label							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>					</a>
+				</div>
+	
+</section>
+<section class="bg-dot-grid relative overflow-hidden bg-neutral-950 px-6 py-16 text-center md:px-16 lg:px-20 ">
+
+			<p class="text-caption uppercase tracking-widest text-neutral-400">Frequently Asked Questions</p>
+				<h2 class="mt-2 font-display uppercase text-display-24 text-white md:text-display-30">Frequently Asked Questions</h2>
+	
+			<div class="mx-auto mt-10 max-w-3xl space-y-3 text-left" data-accordion>
+											<div
+					class="rounded-xl bg-neutral-800"
+					data-accordion-item
+					data-open="false"
+				>
+					<button type="button" class="flex w-full items-center gap-3 p-5" data-accordion-trigger>
+						<span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-500/20 text-primary-400">
+							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 9a3.5 3.5 0 1 1 5 3.16c-.83.4-1.5 1.15-1.5 2.09v.25M12 17.5h.01"/></svg>
+						</span>
+						<span class="flex-1 font-bold text-white">Test</span>
+						<span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-white/30 text-white" data-accordion-icon>
+							<svg class="h-3 w-3 " data-icon-plus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+							<svg class="h-3 w-3 hidden" data-icon-minus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
+						</span>
+					</button>
+					<div
+						class="grid transition-all duration-300 ease-in-out"
+						style="grid-template-rows: 0fr"
+						data-accordion-panel
+					>
+						<div class="overflow-hidden">
+							<p class="px-5 pb-5 pl-16 text-neutral-300">vdc bfvdf,mbsvkjlbkjavbcksdj</p>
+						</div>
+					</div>
+				</div>
+											<div
+					class="rounded-xl bg-neutral-800"
+					data-accordion-item
+					data-open="false"
+				>
+					<button type="button" class="flex w-full items-center gap-3 p-5" data-accordion-trigger>
+						<span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-500/20 text-primary-400">
+							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 9a3.5 3.5 0 1 1 5 3.16c-.83.4-1.5 1.15-1.5 2.09v.25M12 17.5h.01"/></svg>
+						</span>
+						<span class="flex-1 font-bold text-white">Test2</span>
+						<span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-white/30 text-white" data-accordion-icon>
+							<svg class="h-3 w-3 " data-icon-plus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+							<svg class="h-3 w-3 hidden" data-icon-minus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
+						</span>
+					</button>
+					<div
+						class="grid transition-all duration-300 ease-in-out"
+						style="grid-template-rows: 0fr"
+						data-accordion-panel
+					>
+						<div class="overflow-hidden">
+							<p class="px-5 pb-5 pl-16 text-neutral-300">vdc bfvdf,mbsvkjlbkjavbcksdj</p>
+						</div>
+					</div>
+				</div>
+											<div
+					class="rounded-xl bg-neutral-800"
+					data-accordion-item
+					data-open="false"
+				>
+					<button type="button" class="flex w-full items-center gap-3 p-5" data-accordion-trigger>
+						<span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-500/20 text-primary-400">
+							<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 9a3.5 3.5 0 1 1 5 3.16c-.83.4-1.5 1.15-1.5 2.09v.25M12 17.5h.01"/></svg>
+						</span>
+						<span class="flex-1 font-bold text-white">test3</span>
+						<span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-white/30 text-white" data-accordion-icon>
+							<svg class="h-3 w-3 " data-icon-plus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+							<svg class="h-3 w-3 hidden" data-icon-minus viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
+						</span>
+					</button>
+					<div
+						class="grid transition-all duration-300 ease-in-out"
+						style="grid-template-rows: 0fr"
+						data-accordion-panel
+					>
+						<div class="overflow-hidden">
+							<p class="px-5 pb-5 pl-16 text-neutral-300">vdc bfvdf,mbsvkjlbkjavbcksdj</p>
+						</div>
+					</div>
+				</div>
+					</div>
+	
+			<nav class="mt-10 flex flex-wrap items-center justify-center gap-3 text-caption uppercase tracking-wide text-white">
+															<a href="#" class="underline underline-offset-4 hover:text-primary-300">
+					Our Mission				</a>
+											<span class="h-1 w-1 rounded-full bg-secondary-500"></span>				<a href="#" class="underline underline-offset-4 hover:text-primary-300">
+					Awards				</a>
+											<span class="h-1 w-1 rounded-full bg-secondary-500"></span>				<a href="#" class="underline underline-offset-4 hover:text-primary-300">
+					Experience				</a>
+											<span class="h-1 w-1 rounded-full bg-secondary-500"></span>				<a href="#" class="underline underline-offset-4 hover:text-primary-300">
+					Success Story				</a>
+					</nav>
+	
+	
+</section>
+</main>
+
+
+	<footer id="colophon" class="site-footer bg-neutral-950 text-white px-6 py-12 md:px-16 md:py-16 footer-padding">
+
+	<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+		<div class="max-w-2xl">
+							<h2 class="font-display uppercase leading-none text-display-30 md:text-display-40 lg:text-display-52">
+											Your smile matters<br>
+																<span class="text-primary-400">Connect with us today</span>
+									</h2>
+					</div>
+
+		<div class="w-full md:max-w-sm">
+							<p class="mb-4 text-paragraph text-neutral-300">Join hundreds of patients achieving healthier, brighter care and expert dental care.</p>
+			
+							<!-- Placeholder — replace once Gravity Forms is installed and a newsletter form ID is set in Theme Settings > Footer -->
+				<div class="flex overflow-hidden rounded-full bg-white pl-4">
+					<span class="flex items-center text-neutral-400" aria-hidden="true">&#9993;</span>
+					<input
+						type="email"
+						aria-label="Your email address"
+						class="w-full border-0 bg-transparent px-3 py-3 text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+						placeholder="Your Email Address"
+						disabled
+					>
+					<button type="button" class="whitespace-nowrap rounded-full bg-primary-500 px-6 font-medium text-white" disabled>
+						Subscribe					</button>
+				</div>
+			
+							<p class="mt-8 text-neutral-300">We&#039;d love to help you with ease</p>
+			
+							<a href="mailto:info@3ddx.com" class="text-lg font-medium text-white">
+					info@3ddx.com				</a>
+			
+			<p class="mb-2 mt-4 text-caption text-neutral-400">Follow us:</p>
+			<div class="flex gap-3">
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="LinkedIn (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg></span>
+					</a>
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Facebook (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.7-1.6h1.5V3.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.6H7.3V13h2.5v8z"/></svg></span>
+					</a>
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="X (Twitter) (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3l7.5 9.1L3.4 21h2.3l5.9-6.8 4.6 6.8H21l-7.8-9.7L20 3h-2.3l-5.5 6.3L7 3z"/></svg></span>
+					</a>
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="YouTube (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.4c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.1 7.5.2 7.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6zM9.9 14.6V8.9l5.4 2.9z"/></svg></span>
+					</a>
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Instagram (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.7 0 3.1 0 4.1.1 1 .1 1.7.2 2.3.5.6.3 1.1.6 1.6 1.1.5.5.8 1 1.1 1.6.3.6.4 1.3.5 2.3.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c-.1 1-.2 1.7-.5 2.3-.3.6-.6 1.1-1.1 1.6-.5.5-1 .8-1.6 1.1-.6.3-1.3.4-2.3.5-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1-.1-1.7-.2-2.3-.5-.6-.3-1.1-.6-1.6-1.1-.5-.5-.8-1-1.1-1.6-.3-.6-.4-1.3-.5-2.3C2 15.1 2 14.7 2 12s0-3.1.1-4.1c.1-1 .2-1.7.5-2.3.3-.6.6-1.1 1.1-1.6.5-.5 1-.8 1.6-1.1.6-.3 1.3-.4 2.3-.5C8.9 2 9.3 2 12 2zm0 1.8c-2.6 0-2.9 0-4 .1-.8 0-1.3.2-1.6.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.6-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c0 .8.2 1.3.3 1.6.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.6.3 1.1.1 1.4.1 4 .1s2.9 0 4-.1c.8 0 1.3-.2 1.6-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.6.1-1.1.1-1.4.1-4s0-2.9-.1-4c0-.8-.2-1.3-.3-1.6-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.6-.3-1.1-.1-1.4-.1-4-.1zm0 3.5a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8zm4.9-2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></span>
+					</a>
+														<a
+						href="#"
+						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="TikTok (opens in a new tab)"
+					>
+						<span class="h-4 w-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8c-.9-.9-1.4-2.1-1.4-3.5h-3v13.4c0 1.5-1.2 2.6-2.6 2.6a2.6 2.6 0 0 1 0-5.2c.3 0 .5 0 .8.1v-3c-.3 0-.5-.1-.8-.1a5.6 5.6 0 1 0 5.6 5.6V9.1c1.1.8 2.4 1.3 3.9 1.3v-3c-.9 0-1.7-.3-2.5-.6z"/></svg></span>
+					</a>
+							</div>
+		</div>
+	</div>
+
+	<div class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3">
+					<div>
+											</div>
+			</div>
+
+</footer><!-- #colophon -->
+
+
+<style>
+	.footer-padding{
+		    margin-top: 6rem;
+	}
+	</style>
+
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/threeddx/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="threeddx-script-js" src="assets/wp-content/themes/threeddx/build/index.js"></script>
+
+
+</body>
+</html>

@@ -1,38 +1,52 @@
 /**
  * Systems accordion (Cards: Systems Accordion). One item open at a time per
- * [data-systems-accordion] group; the expanded item switches to the blue
- * gradient card style, and the image on the right swaps to match whichever
- * item is currently open.
+ * [data-systems-accordion] group. The look of an open or closed item (blue
+ * gradient card, badge, title and chevron colours, the checklist) comes from
+ * _systems-accordion.scss, keyed on the item's data-open attribute; this only
+ * flips that attribute, opens or closes the panel, and swaps the image on the
+ * right to match whichever item is currently open.
  */
 export default function initSystemsAccordion() {
 	document.querySelectorAll( '[data-systems-accordion]' ).forEach( ( group ) => {
 		const items = group.querySelectorAll( '[data-systems-item]' );
 		const images = group.querySelectorAll( '[data-systems-image]' );
+		const stage = images[ 0 ] ? images[ 0 ].parentElement : null;
+
+		// The stage is a fixed shape (aspect-[4/3]) so images never need cropping
+		// (object-contain) -- but that leaves empty top/bottom (or side) padding
+		// whenever a photo's own proportions don't happen to match 4:3. Matching
+		// the stage's own aspect-ratio to whichever image is showing removes
+		// that padding entirely, for any photo shape.
+		const matchStageToImage = ( img ) => {
+			if ( ! stage || ! img ) {
+				return;
+			}
+
+			const apply = () => {
+				if ( img.naturalWidth && img.naturalHeight ) {
+					stage.style.aspectRatio = `${ img.naturalWidth } / ${ img.naturalHeight }`;
+				}
+			};
+
+			if ( img.complete ) {
+				apply();
+			} else {
+				img.addEventListener( 'load', apply, { once: true } );
+			}
+		};
 
 		const setOpen = ( item, isOpen ) => {
 			const panel = item.querySelector( '[data-systems-panel]' );
-			const title = item.querySelector( '[data-systems-title]' );
-			const chevron = item.querySelector( '[data-systems-chevron]' );
+			const trigger = item.querySelector( '[data-systems-trigger]' );
 
 			item.setAttribute( 'data-open', isOpen ? 'true' : 'false' );
-			item.classList.toggle( 'bg-gradient-to-br', isOpen );
-			item.classList.toggle( 'from-primary-600', isOpen );
-			item.classList.toggle( 'to-primary-400', isOpen );
-			item.classList.toggle( 'border', ! isOpen );
-			item.classList.toggle( 'border-neutral-200', ! isOpen );
-			item.classList.toggle( 'bg-white', ! isOpen );
+
+			if ( trigger ) {
+				trigger.setAttribute( 'aria-expanded', isOpen ? 'true' : 'false' );
+			}
 
 			if ( panel ) {
 				panel.style.gridTemplateRows = isOpen ? '1fr' : '0fr';
-			}
-			if ( title ) {
-				title.classList.toggle( 'text-white', isOpen );
-				title.classList.toggle( 'text-neutral-900', ! isOpen );
-			}
-			if ( chevron ) {
-				chevron.classList.toggle( 'rotate-180', isOpen );
-				chevron.classList.toggle( 'text-white', isOpen );
-				chevron.classList.toggle( 'text-neutral-400', ! isOpen );
 			}
 
 			if ( isOpen ) {
@@ -42,10 +56,17 @@ export default function initSystemsAccordion() {
 						const isMatch = img.getAttribute( 'data-image-index' ) === imageIndex;
 						img.classList.toggle( 'opacity-100', isMatch );
 						img.classList.toggle( 'opacity-0', ! isMatch );
+						if ( isMatch ) {
+							matchStageToImage( img );
+						}
 					} );
 				}
 			}
 		};
+
+		// The image that's open by default won't go through setOpen() on load, so
+		// the stage needs its initial match here too.
+		matchStageToImage( group.querySelector( '[data-systems-image].opacity-100' ) );
 
 		items.forEach( ( item ) => {
 			const trigger = item.querySelector( '[data-systems-trigger]' );

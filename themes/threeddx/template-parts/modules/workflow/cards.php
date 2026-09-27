@@ -20,25 +20,26 @@ $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 
 $themes = array(
-	'primary'   => array( 'title' => 'text-primary-500', 'ring' => 'border-primary-500  icon-c-primary' ),
-	'secondary' => array( 'title' => 'text-secondary-500', 'ring' => 'border-secondary-500 icon-c-secondary' ),
-	'success'   => array( 'title' => 'text-success-400', 'ring' => 'border-success-400 icon-c-success' ),
-	'purple'    => array( 'title' => 'text-purple-400', 'ring' => 'border-purple-400 icon-c-purple' ),
+	'primary'   => array( 'title' => 'text-primary-500', 'ring' => 'border-primary-500  icon-c-primary', 'outline' => '#00B4D8', 'outline_mid' => '#0077B6' ),
+	'secondary' => array( 'title' => 'text-secondary-500', 'ring' => 'border-secondary-500 icon-c-secondary', 'outline' => '#FF9F45', 'outline_mid' => '#E8590C' ),
+	'success'   => array( 'title' => 'text-success-400', 'ring' => 'border-success-400 icon-c-success', 'outline' => '#51E186', 'outline_mid' => '#16A34A' ),
+	'purple'    => array( 'title' => 'text-purple-400', 'ring' => 'border-purple-400 icon-c-purple', 'outline' => '#C084FC', 'outline_mid' => '#7C3AED' ),
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 font-sans">
-	<div class="relative overflow-hidden rounded-[2.5rem] bg-cover bg-center px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>"
+<?php // Motion spec section 03: plays once at 15% visibility. ?>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center shadow-lg md:px-16 md:py-20 <?php echo esc_attr( $corner_class ); ?>">
 		<?php if ( $bg_url ) : ?>
-			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
+			<?php // Own layer so only the background fades in and settles (.98 -> 1), not the content on top of it. ?>
+			<div class="absolute inset-0 bg-cover" aria-hidden="true"<?php echo threeddx_motion( array( 'scale' => 0.98, 'duration' => 1000, 'extra_style' => "background-image: url('" . esc_url( $bg_url ) . "')" ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
 		<?php endif; ?>
-	>
 		<div class="absolute inset-0 bg-gradient-to-br"></div>
 
 		<div class="relative z-10">
 
 			<?php if ( $badge || $heading || $subheading || $description ) : ?>
-				<div class="mx-auto mb-12 max-w-3xl text-center">
+				<div class="mx-auto mb-12 max-w-3xl text-center"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<?php if ( $badge ) : ?>
 						<span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white/90 backdrop-blur-md">
@@ -71,40 +72,48 @@ $themes = array(
 
 				<div class="grid gap-10 text-left lg:grid-cols-2">
 
-					<?php foreach ( $cards as $card ) : ?>
+					<?php foreach ( $cards as $card_index => $card ) : ?>
 						<?php
 							$card_theme_key = $card['theme'] ?? 'primary';
 							$theme          = $themes[ $card_theme_key ] ?? $themes['primary'];
+							// Left pathway enters from the left at 220ms, right from the right at 320ms.
+							$card_side  = ( 0 === $card_index % 2 ) ? -28 : 28;
+							$card_delay = 220 + ( $card_index * 100 );
+							$list_index = 0;
 						?>
-						<article class="flex flex-col rounded-[32px] border border-white/50 bg-white/5 pad-rem">
+						<?php // At lg the card is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
+						<article class="flex flex-col rounded-[32px] border border-white/50 bg-white/5 pad-rem lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-						<div class="<?php echo ! empty( $card['image']['url'] ) ? 'disc-min-h' : ''; ?>">
+						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
-								<h2 class="text-2xl-140 font-bold <?php echo esc_attr( $theme['title'] ); ?>">
+								<h3 class="text-2xl-140 max-w-title font-bold <?php echo esc_attr( $theme['title'] ); ?>">
 									<?php echo esc_html( $card['product_name'] ); ?>
-								</h2>
+								</h3>
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['workflow_title'] ) ) : ?>
 								<p class="mt-2 text-lg font-semibold text-white">
-									<?php echo esc_html( $card['workflow_title'] ); ?>
+									<?php echo nl2br( esc_html( $card['workflow_title'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</p>
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<div class="mt-4 text-1rem leading-relaxed text-white">
+								<div class="mt-4 text-1rem leading-relaxed text-white font-medium">
 									<?php echo wp_kses_post( $card['description'] ); ?>
 								</div>
 							<?php endif; ?>
 							</div>
-							<?php if ( ! empty( $card['image']['url'] ) ) : ?>
-								<img
-									src="<?php echo esc_url( $card['image']['url'] ); ?>"
-									alt="<?php echo esc_attr( $card['image']['alt'] ?? '' ); ?>"
-									class="mt-6 img-w-h w-full rounded-2xl"
-									loading="lazy"
-								>
-							<?php endif; ?>
+							<div class="<?php echo ! empty( $card['image']['url'] ) ? 'mt-6 overflow-hidden rounded-2xl' : ''; ?>">
+								<?php if ( ! empty( $card['image']['url'] ) ) : ?>
+									<img
+										src="<?php echo esc_url( $card['image']['url'] ); ?>"
+										alt="<?php echo esc_attr( ! empty( $card['image']['alt'] ) ? $card['image']['alt'] : ( $card['product_name'] ?? '' ) ); ?>"
+										class="aspect-[13/9] w-full object-cover"
+										loading="lazy"
+										<?php echo threeddx_motion( array( 'scale' => 1.04, 'fade' => false, 'delay' => 400, 'duration' => 750 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									>
+								<?php endif; ?>
+							</div>
 
 							<div class="flex-1">
 								<?php if ( ! empty( $card['sections'] ) && is_array( $card['sections'] ) ) : ?>
@@ -115,7 +124,7 @@ $themes = array(
 
 											<div>
 												<?php if ( ! empty( $section['heading'] ) ) : ?>
-													<h4 class="mb-3 text-sm font-semibold tracking-wide <?php echo esc_attr( $theme['title'] ); ?>">
+													<h4 class="mb-3 text-base font-medium tracking-wide <?php echo esc_attr( $theme['title'] ); ?>">
 														<?php echo esc_html( $section['heading'] ); ?>
 													</h4>
 												<?php endif; ?>
@@ -126,7 +135,7 @@ $themes = array(
 
 														<?php foreach ( $section['points'] as $point ) : ?>
 
-															<li class="flex gap-3">
+															<li class="flex gap-3"<?php echo threeddx_motion( array( 'y' => 12, 'delay' => 500 + ( $list_index++ * 80 ), 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 																<span class="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full <?php echo esc_attr( $theme['ring'] ); ?>">
 																	<svg
@@ -144,7 +153,7 @@ $themes = array(
 																	</svg>
 																</span>
 
-																<span class="text-sm text-white/80">
+																<span class="text-white text-base font-medium ">
 																	<?php echo esc_html( $point['text'] ?? '' ); ?>
 																</span>
 
@@ -165,20 +174,23 @@ $themes = array(
 								<?php endif; ?>
 							</div>
 
-							<?php if ( ! empty( $card['button']['url'] ) ) : ?>
+							<div>
+								<?php if ( ! empty( $card['button']['url'] ) ) : ?>
 
-								<a
-									href="<?php echo esc_url( $card['button']['url'] ); ?>"
-									target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-									class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-2.5 text-white transition-colors duration-300 hover:bg-white/10"
-								>
-									<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
-									<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-									</svg>
-								</a>
+									<a
+										href="<?php echo esc_url( $card['button']['url'] ); ?>"
+										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-2.5 text-white transition-colors duration-300 hover:bg-white/10"
+										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									>
+										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
+										<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+										</svg>
+									</a>
 
-							<?php endif; ?>
+								<?php endif; ?>
+							</div>
 
 						</article>
 
@@ -193,9 +205,6 @@ $themes = array(
 </section>
 
 <style>
-	.disc-min-h{
-		min-height: 17rem;
-	}
 	.pad-rem{
 	padding: 2rem;
 	}.icon-c-primary{
@@ -206,9 +215,8 @@ $themes = array(
 		background-color: #7ED3211A;
 	} .icon-c-purple{
 		background-color: #9013FE1A;
-	}.img-w-h{
-		width: 31.25rem;
-height: 16.25rem;
-margin-left: 1.5rem;
+	}
+	.max-w-title{
+		    max-width: 27rem;
 	}
 	</style>
