@@ -2,8 +2,10 @@
 //
 // A line-for-line port of the standalone home page mockup (index.html,
 // css/styles.css, js/main.js): every rule below is the mockup's own, scoped
-// to .home-v2 (the mockup's .js class is the theme's .motion-js, its
-// .contact-menu is .home-v2-contact-menu). Only the mockup's own header and
+// to .home-v2. The mockup's html.js class is html.home-v2-js, which
+// home-v2.js adds when it starts, just as main.js adds .js: elements are
+// visible on first paint and whatever is already on screen is revealed at
+// once, as in the mockup. Its .contact-menu is .home-v2-contact-menu. Only the mockup's own header and
 // footer rules are left out: the page uses the site's header and footer.
 //
 // The mockup relies on Tailwind's preflight for headings, paragraphs and
@@ -110,7 +112,7 @@
 	color: var(--orange);
 }
 
-.motion-js .home-v2 [data-scroll-heading] .heading-word {
+.home-v2-js .home-v2 [data-scroll-heading] .heading-word {
 	display: inline-block;
 	filter: blur(9px);
 	opacity: .25;
@@ -119,13 +121,13 @@
 	transition: filter .62s ease var(--word-delay), opacity .62s ease var(--word-delay), transform .62s cubic-bezier(.2, .7, .2, 1) var(--word-delay);
 }
 
-.motion-js .home-v2 [data-scroll-heading].is-sharp .heading-word {
+.home-v2-js .home-v2 [data-scroll-heading].is-sharp .heading-word {
 	filter: blur(0);
 	opacity: 1;
 	transform: none;
 }
-.motion-js .home-v2 [data-fade-up],
-.motion-js .home-v2 .fade-up {
+.home-v2-js .home-v2 [data-fade-up],
+.home-v2-js .home-v2 .fade-up {
 	opacity: 0;
 	transform: translateY(var(--fade-offset, 36px));
 	transition: opacity var(--fade-duration, 0.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--fade-delay, 0ms),
@@ -133,13 +135,13 @@
 	will-change: opacity, transform;
 }
 
-.motion-js .home-v2 [data-fade-up].is-visible,
-.motion-js .home-v2 .fade-up.is-visible {
+.home-v2-js .home-v2 [data-fade-up].is-visible,
+.home-v2-js .home-v2 .fade-up.is-visible {
 	opacity: 1;
 	transform: translateY(0);
 }
 
-.motion-js .home-v2 [data-fade-stagger]>* {
+.home-v2-js .home-v2 [data-fade-stagger]>* {
 	opacity: 0;
 	transform: translateY(var(--fade-offset, 36px));
 	transition: opacity var(--fade-duration, 0.8s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, var(--fade-delay, 0ms)),
@@ -147,51 +149,51 @@
 	will-change: opacity, transform;
 }
 
-.motion-js .home-v2 [data-fade-stagger].is-visible>* {
+.home-v2-js .home-v2 [data-fade-stagger].is-visible>* {
 	opacity: 1;
 	transform: translateY(0);
 }
 
-.motion-js .home-v2 [data-fade-up="sm"],
-.motion-js .home-v2 .fade-up-sm {
+.home-v2-js .home-v2 [data-fade-up="sm"],
+.home-v2-js .home-v2 .fade-up-sm {
 	--fade-offset: 20px;
 }
 
-.motion-js .home-v2 [data-fade-up="lg"],
-.motion-js .home-v2 .fade-up-lg {
+.home-v2-js .home-v2 [data-fade-up="lg"],
+.home-v2-js .home-v2 .fade-up-lg {
 	--fade-offset: 60px;
 }
 
-.motion-js .home-v2 [data-fade-up="left"],
-.motion-js .home-v2 .fade-left {
+.home-v2-js .home-v2 [data-fade-up="left"],
+.home-v2-js .home-v2 .fade-left {
 	transform: translateX(-36px) translateY(0);
 }
 
-.motion-js .home-v2 [data-fade-up="right"],
-.motion-js .home-v2 .fade-right {
+.home-v2-js .home-v2 [data-fade-up="right"],
+.home-v2-js .home-v2 .fade-right {
 	transform: translateX(36px) translateY(0);
 }
 
-.motion-js .home-v2 [data-fade-up="scale"],
-.motion-js .home-v2 .fade-scale {
+.home-v2-js .home-v2 [data-fade-up="scale"],
+.home-v2-js .home-v2 .fade-scale {
 	transform: scale(0.94) translateY(24px);
 }
 
-.motion-js .home-v2 [data-fade-up="left"].is-visible,
-.motion-js .home-v2 .fade-left.is-visible,
-.motion-js .home-v2 [data-fade-up="right"].is-visible,
-.motion-js .home-v2 .fade-right.is-visible,
-.motion-js .home-v2 [data-fade-up="scale"].is-visible,
-.motion-js .home-v2 .fade-scale.is-visible {
+.home-v2-js .home-v2 [data-fade-up="left"].is-visible,
+.home-v2-js .home-v2 .fade-left.is-visible,
+.home-v2-js .home-v2 [data-fade-up="right"].is-visible,
+.home-v2-js .home-v2 .fade-right.is-visible,
+.home-v2-js .home-v2 [data-fade-up="scale"].is-visible,
+.home-v2-js .home-v2 .fade-scale.is-visible {
 	opacity: 1;
 	transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.motion-js .home-v2 [data-fade-up],
-	.motion-js .home-v2 .fade-up,
-	.motion-js .home-v2 [data-fade-stagger]>* {
+	.home-v2-js .home-v2 [data-fade-up],
+	.home-v2-js .home-v2 .fade-up,
+	.home-v2-js .home-v2 [data-fade-stagger]>* {
 		opacity: 1 !important;
 		transform: none !important;
 		transition: none !important;
@@ -721,12 +723,12 @@
 	background: var(--cyan);
 }
 
-.motion-js .home-v2 .horizontal-story {
+.home-v2-js .home-v2 .horizontal-story {
 	height: 360vh;
 	background: #edf8fd;
 }
 
-.motion-js .home-v2 .horizontal-sticky {
+.home-v2-js .home-v2 .horizontal-sticky {
 	position: sticky;
 	top: 0;
 }
@@ -1544,11 +1546,11 @@
 		height: 565px;
 	}
 
-	.motion-js .home-v2 .horizontal-story {
+	.home-v2-js .home-v2 .horizontal-story {
 		height: auto;
 	}
 
-	.motion-js .home-v2 .horizontal-sticky {
+	.home-v2-js .home-v2 .horizontal-sticky {
 		position: relative;
 		min-height: auto;
 	}
@@ -1607,12 +1609,12 @@
 		top: var(--resources-sticky-top, 0px);
 	}
 
-	.motion-js .home-v2 .horizontal-sticky {
+	.home-v2-js .home-v2 .horizontal-sticky {
 		height: 100vh;
 		box-sizing: border-box;
 	}
 
-	.motion-js .home-v2 .solution-card {
+	.home-v2-js .home-v2 .solution-card {
 		height: clamp(320px, calc(100vh - 330px), 450px);
 	}
 }
@@ -1946,7 +1948,7 @@
 		animation-iteration-count: 1 !important;
 	}
 
-	.motion-js .home-v2 [data-scroll-heading] .heading-word {
+	.home-v2-js .home-v2 [data-scroll-heading] .heading-word {
 		filter: none;
 		opacity: 1;
 		transform: none;
@@ -1959,11 +1961,11 @@
 		transform: none;
 	}
 
-	.motion-js .home-v2 .horizontal-story {
+	.home-v2-js .home-v2 .horizontal-story {
 		height: auto;
 	}
 
-	.motion-js .home-v2 .horizontal-sticky {
+	.home-v2-js .home-v2 .horizontal-sticky {
 		position: relative;
 	}
 

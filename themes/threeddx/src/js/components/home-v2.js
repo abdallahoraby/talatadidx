@@ -2,9 +2,14 @@
  * The new home page: "3DDX Home (V2 Concept)" (template-home-v2.php).
  *
  * A port of the standalone home page mockup's js/main.js. The mockup's
- * html.js class is the theme's html.motion-js (set in <head> by
- * inc/class-assets.php). Left out: the mockup's mobile menu and newsletter
- * form, which belong to its own header and footer (the page uses the site's).
+ * html.js class is html.home-v2-js, added here when the script starts, as
+ * main.js does: the page paints fully visible, then the hidden reveal states
+ * apply and whatever is already on screen is revealed straight away (the
+ * theme's own html.motion-js is set in <head>, before the first paint, which
+ * would keep elements near the bottom of the first screen hidden).
+ *
+ * Left out: the mockup's mobile menu and newsletter form, which belong to its
+ * own header and footer (the page uses the site's).
  * The sitewide title reveal skips this page (see title-reveal.js), so the
  * mockup's own word reveal runs instead.
  *
@@ -16,6 +21,8 @@ export default function initHomeV2() {
 	if ( ! page ) {
 		return;
 	}
+
+	document.documentElement.classList.add( 'home-v2-js' );
 
 	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	const desktopStory = window.matchMedia( '(min-width: 1101px)' );
