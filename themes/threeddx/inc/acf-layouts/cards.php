@@ -697,6 +697,15 @@ return array(
                 'instructions'  => 'Supports standard text or HTML (e.g. <span> wrapper for highlighted text).',
             ),
             array(
+                'key'           => 'field_solutions_icon_highlight_first',
+                'label'         => 'Highlight First Card',
+                'name'          => 'highlight_first',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Shows the first card with the cyan gradient at rest, as in the Final Restorations Figma. Off: every card gets the gradient on hover only.',
+            ),
+            array(
                 'key'          => 'field_solutions_icon_cards',
                 'label'        => 'Solution Cards',
                 'name'         => 'cards',
@@ -1932,6 +1941,22 @@ return array(
                 ),
                 'default_value' => 'beside',
                 'instructions'  => 'Only applies when Points are set above -- with no points the media is always full width. Applies to both video and image.',
+            ),
+            array(
+                'key'           => 'field_video_title_figma',
+                'label'         => 'Figma Style',
+                'name'          => 'figma_style',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Final Restorations layout: standard pill and 48px heading, Figma check list, a 577px text column beside a 633x528 media box (bottom-aligned), or a 1280x602 video card with a dimmed poster, a 70x68 cyan play tile and the duration label.',
+            ),
+            array(
+                'key'          => 'field_video_title_duration',
+                'label'        => 'Duration Label',
+                'name'         => 'duration',
+                'type'         => 'text',
+                'instructions' => 'Optional, e.g. "9 mins". Shown as a small pill in the top-left corner of a video link when Figma Style is on.',
             ),
             array(
                 'key'           => 'field_video_title_media_type',

@@ -3,7 +3,7 @@
  *
  * Layout: draws each dashed line from the hub's centre to the edge of its node,
  * so it stops at the node's border instead of running underneath the
- * translucent fill. Runs in the diagram's own design units (807.8 wide), so it
+ * translucent fill. Runs in the diagram's own design units (806 wide), so it
  * follows the CSS scaling automatically.
  *
  * A node level with the hub (a middle-row pill) gets a flat horizontal line,
@@ -93,7 +93,7 @@ function buildParts( canvas ) {
 function layoutHub( hub, parts ) {
 	const canvas = hub.querySelector( '[data-sh-canvas]' );
 	const circle = hub.querySelector( '[data-sh-hub]' );
-	const designWidth = parseFloat( hub.dataset.designWidth ) || 807.8;
+	const designWidth = parseFloat( hub.dataset.designWidth ) || 806;
 
 	if ( ! canvas || ! circle ) {
 		return;

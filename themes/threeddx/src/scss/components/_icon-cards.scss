@@ -43,15 +43,27 @@
 	}
 }
 
-.sg-card:hover {
+// A bare SVG icon sits on its own chip, which lightens on the gradient.
+.sg-card__chip {
+	background-color: rgba(0, 161, 213, 0.14);
+	transition: background-color 0.3s ease;
+}
+
+.sg-card:hover,
+.sg-card--active {
 	@include sg-card-active;
+
+	.sg-card__chip {
+		background-color: #f0f9ff;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.sg-card,
 	.sg-card__bg,
 	.sg-card__title,
-	.sg-card__text {
+	.sg-card__text,
+	.sg-card__chip {
 		transition: none;
 	}
 }

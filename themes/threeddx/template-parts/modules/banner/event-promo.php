@@ -21,6 +21,7 @@ $heading_line_2 = get_sub_field( 'heading_line_2' );
 $date_line      = get_sub_field( 'date_line' );
 $badge_text     = get_sub_field( 'badge_text' );
 $speaker_name   = get_sub_field( 'speaker_name' );
+$summit_type    = (bool) get_sub_field( 'summit_type' );
 
 $bg_url    = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $speaker_name;
@@ -28,7 +29,7 @@ $photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $
 
 <section class="max-w-7xl mx-auto px-4 md:px-10 lg:px-20 font-sans">
 	<div
-		class="ep"
+		class="ep<?php echo $summit_type ? ' ep--summit' : ''; ?>"
 		<?php if ( $bg_url ) : ?>
 			style="--ep-bg-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>

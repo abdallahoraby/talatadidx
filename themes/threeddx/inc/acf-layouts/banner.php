@@ -32,6 +32,15 @@ return array(
 				'instructions'  => 'Foreground photo (e.g. a speaker portrait), shown bleeding off the bottom edge on the right side.',
 			),
 			array(
+				'key'           => 'field_banner_event_summit_type',
+				'label'         => 'Summit Type',
+				'name'          => 'summit_type',
+				'type'          => 'true_false',
+				'ui'            => 1,
+				'default_value' => 0,
+				'instructions'  => 'Final Restorations Figma type on desktop: line 1 at 48/1.2, line 2 light 40px without letter-spacing, and the date in Bebas Neue 40px.',
+			),
+			array(
 				'key'           => 'field_banner_event_heading_1',
 				'label'         => 'Heading Line 1',
 				'name'          => 'heading_line_1',

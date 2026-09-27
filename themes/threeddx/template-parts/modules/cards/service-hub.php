@@ -6,8 +6,14 @@
  * description on the left, and a radial hub diagram on the right: a center
  * circle connected by dashed lines to up to 6 labeled service nodes.
  *
- * The diagram follows the Figma frame (all values in Figma px, box 807.8 x
- * 409): src/scss/components/_service-hub.scss scales it with its container and
+ * Figma (Final Restorations 2846:24688, at 1440px): a black 1280px panel,
+ * 32px radius, 64px padding, with the dotted wave across its top 419px and
+ * three soft cyan glows; a 309px text column (dark pill, 16px to a 48/1.2
+ * heading, 20px to medium 20px #E6E6E6 text with bold white phrases) and the
+ * diagram pushed to the row's two ends, centred against each other.
+ *
+ * The diagram follows the Figma frame (all values in Figma px, box 806 x
+ * 410): src/scss/components/_service-hub.scss scales it with its container and
  * collapses it to a stacked list on narrow screens; the connectors are laid
  * out by src/js/components/service-hub.js so each stops at its node's edge.
  *
@@ -23,24 +29,25 @@ $center_line_2     = get_sub_field( 'center_line_2' );
 $services          = get_sub_field( 'services' );
 $corner_class      = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
-$bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
+// The panel builds its own backdrop (below), so the Background Image is not used.
+$glow = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 rounded-[50%] bg-[#0A91B0] [filter:blur(365px)]';
 
-// Diagram geometry from Figma (px inside the 807.8 x 409 box). Left-hand nodes
+// Diagram geometry from Figma (px inside the 806 x 410 box). Left-hand nodes
 // are placed by their left edge, right-hand ones by their right edge, so a
 // longer label always grows toward the hub. w is the node's width in the
 // design, used as a minimum so a longer label can still grow it. cx/cy is the
 // node centre used for the connector before the script refines it to the
 // node's edge.
-$diagram_width  = 807.8;
-$diagram_height = 409;
-$hub_center     = array( 425.7, 212.5 );
+$diagram_width  = 806;
+$diagram_height = 410;
+$hub_center     = array( 423.5, 214.64 );
 $slots          = array(
-	array( 'side' => 'left', 'x' => 94.6, 'y' => 0, 'w' => 206.9, 'cx' => 197.6, 'cy' => 28 ),
-	array( 'side' => 'right', 'x' => 108.8, 'y' => 0, 'w' => 169.3, 'cx' => 614.9, 'cy' => 28 ),
-	array( 'side' => 'left', 'x' => 0, 'y' => 180.8, 'w' => 273.1, 'cx' => 136.1, 'cy' => 208.9 ),
-	array( 'side' => 'right', 'x' => 0, 'y' => 180.8, 'w' => 222, 'cx' => 697.3, 'cy' => 208.9 ),
-	array( 'side' => 'left', 'x' => 127.2, 'y' => 352.5, 'w' => 197.7, 'cx' => 225.6, 'cy' => 380.6 ),
-	array( 'side' => 'right', 'x' => 61.1, 'y' => 352.5, 'w' => 244.6, 'cx' => 624.9, 'cy' => 380.6 ),
+	array( 'side' => 'left', 'x' => 92, 'y' => 1.32, 'w' => 194, 'cx' => 189, 'cy' => 29.32 ),
+	array( 'side' => 'left', 'x' => 528, 'y' => 1.32, 'w' => 164, 'cx' => 610, 'cy' => 29.32 ),
+	array( 'side' => 'right', 'x' => 536, 'y' => 182, 'w' => 272, 'cx' => 134, 'cy' => 210 ),
+	array( 'side' => 'right', 'x' => 0, 'y' => 182, 'w' => 222, 'cx' => 695, 'cy' => 210 ),
+	array( 'side' => 'right', 'x' => 484, 'y' => 353.36, 'w' => 199, 'cx' => 222.5, 'cy' => 381.36 ),
+	array( 'side' => 'right', 'x' => 61, 'y' => 353.36, 'w' => 249, 'cx' => 620.5, 'cy' => 381.36 ),
 );
 
 $visible_services = array();
@@ -53,33 +60,38 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 }
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
-	<div
-		class="overflow-hidden rounded-[2.5rem] bg-cover p-6 md:p-16 <?php echo esc_attr( $corner_class ); ?>"
-		<?php if ( $bg_url ) : ?>
-			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
-		<?php endif; ?>
-	>
-		<?php // Figma: text column 344px, diagram 808px, vertically centred against each other. ?>
-		<div class="grid gap-10 lg:grid-cols-[minmax(0,344fr)_minmax(0,808fr)] lg:items-center lg:gap-0">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
+	<div class="relative isolate overflow-hidden bg-black p-6 md:p-10 lg:p-16 <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
+
+		<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+			<div class="absolute inset-x-0 top-0 h-[419px] overflow-hidden">
+				<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides-dot-wave.png' ) ); ?>" alt="" class="absolute left-0 top-0 h-[100.05%] w-[103.13%] max-w-none object-cover opacity-60" loading="lazy">
+			</div>
+			<div class="<?php echo esc_attr( $glow ); ?> left-[calc(50%-454px)] top-[618px]"></div>
+			<div class="<?php echo esc_attr( $glow ); ?> left-[calc(50%+794px)] top-[614px]"></div>
+			<div class="<?php echo esc_attr( $glow ); ?> left-1/2 top-[-604px]"></div>
+		</div>
+
+		<?php // Figma: text column 309px, diagram 806px, pushed to the ends and vertically centred against each other (stacked, text first, below 1440). ?>
+		<div class="grid gap-10 lg:grid-cols-[309px_minmax(0,806px)] lg:items-center lg:justify-between lg:gap-0">
 
 			<div class="sh-copy max-w-[25rem] lg:max-w-none"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
-					<span class="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-white/90 backdrop-blur-md">
+					<span class="mb-4 inline-flex items-center rounded-[40px] border border-white/[0.12] bg-white/[0.08] px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-md md:whitespace-nowrap">
 						<?php echo esc_html( $badge ); ?>
 					</span>
 				<?php endif; ?>
 
 				<?php if ( $heading ) : ?>
-					<h2 class="mb-6 text-2xl font-bold leading-tight text-white md:text-5xl md:leading-[1.2]">
-						<?php echo nl2br( wp_kses_post( $heading ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<h2 class="mb-5 text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] lg:text-[48px]">
+						<?php echo nl2br( wp_kses_post( trim( $heading ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</h2>
 				<?php endif; ?>
 
 				<?php if ( $description ) :
 					$paragraphs = preg_split( '/\r\n\s*\r\n|\n\s*\n/', trim( $description ) );
 				?>
-					<div class="sh-copy__body space-y-4 text-xl font-medium descr-text-color"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<div class="sh-copy__body space-y-7 text-[18px] leading-[1.4] md:text-xl"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php foreach ( $paragraphs as $paragraph ) :
 							$paragraph = trim( $paragraph );
 							if ( '' === $paragraph ) {
@@ -136,9 +148,3 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 		</div>
 	</div>
 </section>
-
-<style>
-		.descr-text-color{
-		color:#E6E6E6
-	}
-	</style>

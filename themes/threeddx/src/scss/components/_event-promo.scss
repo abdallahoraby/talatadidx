@@ -310,6 +310,27 @@ $ep-font-sans: 'Inter', sans-serif;
 		text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 		white-space: nowrap;
 	}
+
+	// "Summit Type" (Final Restorations 2846:24592): line 1 Inter 700 48 / 1.2,
+	// -1.44px; line 2 Inter 300 40 / 1.4, #F1F1F1; date Bebas Neue 40 / 1.
+	.ep--summit .ep__line--1 {
+		line-height: 1.2;
+		letter-spacing: calc(var(--u) * -1.44);
+	}
+
+	.ep--summit .ep__line--2 {
+		font-size: calc(var(--u) * 40);
+		font-weight: 300;
+		letter-spacing: 0;
+	}
+
+	.ep--summit .ep__date {
+		font-family: 'Bebas Neue', sans-serif;
+		font-size: calc(var(--u) * 40);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: 0;
+	}
 }
 
 

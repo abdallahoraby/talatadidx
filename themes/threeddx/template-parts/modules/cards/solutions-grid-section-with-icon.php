@@ -12,6 +12,8 @@
 $badge = get_sub_field( 'badge' );
 $title = get_sub_field( 'title' );
 $cards = get_sub_field( 'cards' );
+
+$highlight_first = (bool) get_sub_field( 'highlight_first' );
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
@@ -32,13 +34,23 @@ $cards = get_sub_field( 'cards' );
 	<?php endif; ?>
 
 	<?php if ( ! empty( $cards ) ) : ?>
-		<?php // The gradient appears on the hovered card only; no card is highlighted by default (see components/_icon-cards.scss). ?>
+		<?php // The gradient appears on the hovered card only; no card is highlighted by default unless "Highlight First Card" is on (see components/_icon-cards.scss). ?>
 		<div class="sg-grid grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-			<?php foreach ( $cards as $card ) : ?>
-				<div class="sg-card relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]">
+			<?php foreach ( $cards as $card_index => $card ) : ?>
+				<div class="sg-card<?php echo ( $highlight_first && 0 === $card_index ) ? ' sg-card--active' : ''; ?> relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]">
 					<span class="sg-card__bg" aria-hidden="true"></span>
 
-					<?php if ( ! empty( $card['icon'] ) ) : ?>
+					<?php if ( ! empty( $card['icon'] ) && 'image/svg+xml' === ( $card['icon']['mime_type'] ?? '' ) ) : ?>
+						<?php // A bare line icon (Figma SVG, e.g. Final Restorations): 26px, on a 46px cyan 14% chip. ?>
+						<span class="sg-card__chip flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl">
+							<img
+								src="<?php echo esc_url( $card['icon']['url'] ); ?>"
+								alt="<?php echo esc_attr( $card['icon']['alt'] ); ?>"
+								class="h-[26px] w-[26px]"
+								loading="lazy"
+							/>
+						</span>
+					<?php elseif ( ! empty( $card['icon'] ) ) : ?>
 						<span class="flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-xl">
 							<img
 								src="<?php echo esc_url( $card['icon']['url'] ); ?>"

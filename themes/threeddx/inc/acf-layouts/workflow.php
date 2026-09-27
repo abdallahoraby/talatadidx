@@ -326,6 +326,15 @@ return array(
 				'preview_size'  => 'medium',
 			),
 			array(
+				'key'           => 'field_workflow_cards_glow_backdrop',
+				'label'         => 'Glow Backdrop',
+				'name'          => 'glow_backdrop',
+				'type'          => 'true_false',
+				'ui'            => 1,
+				'default_value' => 0,
+				'instructions'  => 'Final Restorations layout: a black panel with the theme dotted wave across the top 419px and three soft cyan glows (above, below-left, below-right), built in code so it fits any panel height. The Background Image is ignored. Card titles accept <br> for a blank line that lines the descriptions up.',
+			),
+			array(
 				'key'          => 'field_workflow_cards',
 				'label'        => 'Workflow Cards',
 				'name'         => 'cards_workflow',

@@ -16,8 +16,12 @@ $description      = get_sub_field( 'description_workflow' );
 $background_image = get_sub_field( 'background_image_workflow' );
 $cards            = get_sub_field( 'cards_workflow' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+$glow_backdrop    = (bool) get_sub_field( 'glow_backdrop' );
 
-$bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
+$bg_url = ( ! $glow_backdrop && ! empty( $background_image['url'] ) ) ? $background_image['url'] : null;
+
+// Figma glow (Final Restorations 4877:11873): 934x1030 #0A91B0 ellipses with a 365px blur.
+$glow = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 rounded-[50%] bg-[#0A91B0] [filter:blur(365px)]';
 
 $themes = array(
 	'primary'   => array( 'title' => 'text-primary-500', 'label' => 'text-primary-400', 'ring' => 'border-primary-500  icon-c-primary', 'outline' => '#00B4D8', 'outline_mid' => '#0077B6' ),
@@ -29,7 +33,18 @@ $themes = array(
 
 <?php // Motion spec section 03: plays once at 15% visibility. ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="relative overflow-hidden rounded-[32px] px-6 py-16 text-center md:p-16 <?php echo esc_attr( $corner_class ); ?>">
+	<div class="relative overflow-hidden rounded-[32px] text-center <?php echo $glow_backdrop ? 'isolate bg-black p-6 md:p-10 lg:p-16' : 'px-6 py-16 md:p-16'; ?> <?php echo esc_attr( $corner_class ); ?>">
+		<?php if ( $glow_backdrop ) : ?>
+			<?php // Glow Backdrop: the dotted wave fills the top 419px (image 103.13% wide), with glows above, below-left and below-right, so the panel reads dark teal and brightens towards its edges at any height. ?>
+			<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+				<div class="absolute inset-x-0 top-0 h-[419px] overflow-hidden">
+					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides-dot-wave.png' ) ); ?>" alt="" class="absolute left-0 top-0 h-[100.05%] w-[103.13%] max-w-none object-cover opacity-60" loading="lazy">
+				</div>
+				<div class="<?php echo esc_attr( $glow ); ?> left-[calc(50%-454px)] top-[618px]"></div>
+				<div class="<?php echo esc_attr( $glow ); ?> left-[calc(50%+794px)] top-[614px]"></div>
+				<div class="<?php echo esc_attr( $glow ); ?> left-1/2 top-[-604px]"></div>
+			</div>
+		<?php endif; ?>
 		<?php if ( $bg_url ) : ?>
 			<?php // Own layer so only the background fades in and settles (.98 -> 1), not the content on top of it. ?>
 			<div class="absolute inset-0 bg-cover" aria-hidden="true"<?php echo threeddx_motion( array( 'scale' => 0.98, 'duration' => 1000, 'extra_style' => "background-image: url('" . esc_url( $bg_url ) . "')" ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>></div>
@@ -70,7 +85,8 @@ $themes = array(
 
 			<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
-				<div class="grid gap-8 text-left lg:grid-cols-2">
+				<?php // With the Glow Backdrop (no images or buttons) the subgrid tracks sit flush, so the card is 576px tall as in Figma. ?>
+				<div class="grid gap-8 text-left lg:grid-cols-2<?php echo $glow_backdrop ? ' lg:gap-y-0' : ''; ?>">
 
 					<?php foreach ( $cards as $card_index => $card ) : ?>
 						<?php
@@ -86,8 +102,8 @@ $themes = array(
 
 						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
-								<h3 class="text-2xl font-bold !leading-[1.4] md:text-[32px] <?php echo esc_attr( $theme['title'] ); ?>">
-									<?php echo esc_html( $card['product_name'] ); ?>
+								<h3 class="text-2xl font-bold !leading-[1.4] md:text-[32px] [&_br]:hidden lg:[&_br]:inline <?php echo esc_attr( $theme['title'] ); ?>">
+									<?php echo wp_kses_post( $card['product_name'] ); // Allows <br> (see Glow Backdrop). ?>
 								</h3>
 							<?php endif; ?>
 

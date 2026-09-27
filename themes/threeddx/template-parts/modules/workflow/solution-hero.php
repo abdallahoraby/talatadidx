@@ -31,6 +31,11 @@ $arrows = array(
 	'arrow-left'  => '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>',
 );
 
+// Full-bleed heroes use Figma's 18px arrow-narrow-right (Final Restorations 4257:47724).
+if ( $full_bleed ) {
+	$arrows['arrow-right'] = '<svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12m-4.5 4.5L15 9l-4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
 $button_class = function ( $style ) {
 	$base = 'inline-flex items-center justify-center gap-2.5 h-[46px] rounded-lg px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 	switch ( $style ) {

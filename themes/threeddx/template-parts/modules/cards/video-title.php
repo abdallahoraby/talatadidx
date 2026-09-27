@@ -26,12 +26,50 @@ $media_type   = get_sub_field( 'media_type' );
 $image        = get_sub_field( 'image' );
 $image_link   = get_sub_field( 'image_link' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+$figma        = (bool) get_sub_field( 'figma_style' );
+$duration     = get_sub_field( 'duration' );
 $has_points   = ! empty( $points ) && is_array( $points );
 $video_beside = $has_points && 'full_width' !== $video_layout;
 
 $text_block = '';
 ob_start();
 ?>
+	<?php if ( $figma ) : ?>
+		<?php // Figma Style (Final Restorations 2846:24496 / 4877:12502): standard pill, 16px to a 48/1.2 heading, 40px to a check list (rows 8px apart, a 20px cyan 18% chip in a 28px row box, 12px to #1A1A1A text). ?>
+		<div class="flex flex-col gap-10">
+			<?php if ( $badge || $title ) : ?>
+				<div class="flex flex-col items-start gap-4">
+					<?php if ( $badge ) : ?>
+						<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
+							<?php echo esc_html( $badge ); ?>
+						</span>
+					<?php endif; ?>
+					<?php if ( $title ) : ?>
+						<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] lg:text-[48px]">
+							<?php echo nl2br( wp_kses_post( trim( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</h2>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $has_points ) : ?>
+				<ul class="flex flex-col gap-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php foreach ( $points as $point ) : ?>
+						<li class="flex gap-3">
+							<span class="flex h-7 flex-none items-center">
+								<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-500/[0.18] text-primary-500">
+									<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3 4.5 8.5 2 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								</span>
+							</span>
+							<span class="flex min-h-7 items-center text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#1A1A1A]">
+								<?php echo esc_html( $point['text'] ?? '' ); ?>
+							</span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+	<?php else : ?>
 	<?php if ( $badge ) : ?>
 		<span class="mb-4 inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
 			<?php echo esc_html( $badge ); ?>
@@ -65,6 +103,7 @@ ob_start();
 				</li>
 			<?php endforeach; ?>
 		</ul>
+	<?php endif; ?>
 	<?php endif; ?>
 <?php
 $text_block = ob_get_clean();
@@ -115,6 +154,10 @@ if ( 'image' === $media_type ) {
 	if ( ! empty( $video_link ) ) {
 		$embed_title = wp_strip_all_tags( (string) $title );
 		$stage_class = 'group relative mx-auto h-full min-h-[280px] overflow-hidden bg-neutral-900 ' . ( $corner_class ?: 'rounded-[2rem]' ) . ( $video_beside ? '' : ' aspect-video' );
+		if ( $figma ) {
+			// Figma 4877:12502: a 1280x602 card, 32px radius; the poster is 112.06% tall from the top (cropped at the bottom) under a black 25% veil.
+			$stage_class = 'group relative isolate w-full overflow-hidden rounded-[32px] bg-neutral-900 aspect-[1280/602] min-h-[220px]';
+		}
 
 		ob_start();
 		?>
@@ -123,9 +166,15 @@ if ( 'image' === $media_type ) {
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="absolute inset-0 h-full w-full object-cover"
+						class="<?php echo $figma ? 'absolute left-0 top-0 h-[112.06%] w-full max-w-none object-cover' : 'absolute inset-0 h-full w-full object-cover'; ?>"
 						loading="lazy"
 					>
+				<?php endif; ?>
+				<?php if ( $figma ) : ?>
+					<span class="pointer-events-none absolute inset-0 bg-black/25" aria-hidden="true"></span>
+					<?php if ( $duration ) : ?>
+						<span class="pointer-events-none absolute left-5 top-[21px] z-10 inline-flex h-[24.4px] items-center rounded-[32px] bg-white/50 px-[15px] py-px font-['Sora',Inter,sans-serif] text-xs font-normal uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]"><?php echo esc_html( $duration ); ?></span>
+					<?php endif; ?>
 				<?php endif; ?>
 				<?php // Plays in place with JavaScript; without it (or for a link that can't be embedded) this opens the link in a new tab. ?>
 				<a
@@ -136,9 +185,15 @@ if ( 'image' === $media_type ) {
 					aria-label="<?php echo esc_attr( sprintf( /* translators: %s: video title */ __( 'Play video: %s', 'threeddx' ), $embed_title ? $embed_title : __( 'video', 'threeddx' ) ) ); ?>"
 					class="absolute inset-0 flex items-center justify-center"
 				>
+					<?php if ( $figma ) : ?>
+						<span class="flex h-[68.37px] w-[70px] items-center justify-center rounded-[20px] bg-[#BCE7FE] transition-transform duration-300 group-hover:scale-105">
+							<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.99c0-.97 0-1.46.2-1.72a1 1 0 0 1 .74-.4c.34-.02.74.25 1.55.79l10.51 7.01c.67.45 1 .67 1.12.95a1 1 0 0 1 0 .76c-.12.28-.45.5-1.12.95L7.49 20.34c-.81.54-1.21.81-1.55.79a1 1 0 0 1-.74-.4C5 20.47 5 19.98 5 19.01V4.99Z" stroke="#188DBA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</span>
+					<?php else : ?>
 					<span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-105">
 						<svg class="ml-1 h-6 w-6 text-primary-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
 					</span>
+					<?php endif; ?>
 				</a>
 			</div>
 		<?php
@@ -147,7 +202,8 @@ if ( 'image' === $media_type ) {
 } elseif ( ! empty( $video['url'] ) ) {
 	ob_start();
 	?>
-		<div class="mx-auto h-full max-h-[602px] min-h-[280px] overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?> <?php echo $video_beside ? '' : 'aspect-video'; ?>">
+		<?php // Figma Style beside the points: a 633x528 box with a 32px radius. ?>
+		<div class="<?php echo ( $figma && $video_beside ) ? 'aspect-[633/528] w-full overflow-hidden rounded-[32px] bg-neutral-100 lg:aspect-auto lg:h-[528px]' : 'mx-auto h-full max-h-[602px] min-h-[280px] overflow-hidden bg-neutral-100 ' . esc_attr( $corner_class ?: 'rounded-[2rem]' ) . ' ' . ( $video_beside ? '' : 'aspect-video' ); ?>">
 			<video
 				class="h-full w-full object-cover"
 				autoplay
@@ -164,10 +220,11 @@ if ( 'image' === $media_type ) {
 }
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans<?php echo $figma ? ' [font-optical-sizing:none]' : ''; ?>">
 
 	<?php if ( $video_beside ) : ?>
-		<div class="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16">
+		<?php // Figma Style: a 577px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, below 1440). ?>
+		<div class="<?php echo $figma ? 'grid gap-10 lg:grid-cols-[577px_633px] lg:items-end lg:justify-between' : 'grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16'; ?>">
 			<div><?php echo $text_block; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php echo $video_block; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>

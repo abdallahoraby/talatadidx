@@ -5,6 +5,12 @@
  * "Designed Around Clinical Requirements" — a badge + heading + description
  * intro, then a grid of image + title + description cards.
  *
+ * Figma (Final Restorations 2846:24584, at 1440px): standard pill, 16px to a
+ * 48/1.2 heading, 16px to a medium 20px #4D4D4D lead, 40px to a row of three
+ * 406px cards spread across 1280px; each a 406x331 cover image (24px radius,
+ * 30px bottom-right), 16px to a medium 20px cyan-950 title over a light 20px
+ * #737373 description.
+ *
  * @package threeddx
  */
 
@@ -15,35 +21,39 @@ $items        = get_sub_field( 'items' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans [font-optical-sizing:none]">
 
-	<?php if ( $badge ) : ?>
-		<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
-			<?php echo esc_html( $badge ); ?>
-		</span>
-	<?php endif; ?>
+	<?php if ( $badge || $heading || $description ) : ?>
+		<div class="mb-10 flex flex-col items-start gap-4">
+			<?php if ( $badge ) : ?>
+				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
+					<?php echo esc_html( $badge ); ?>
+				</span>
+			<?php endif; ?>
 
-	<?php if ( $heading ) : ?>
-		<h2 class="mb-4 mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
-			<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		</h2>
-	<?php endif; ?>
+			<?php if ( $heading ) : ?>
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] lg:text-[48px]">
+					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</h2>
+			<?php endif; ?>
 
-	<?php if ( $description ) : ?>
-		<p class="mb-10 max-w-3xl text-xl text-neutral-600 font-medium">
-			<?php echo esc_html( $description ); ?>
-		</p>
+			<?php if ( $description ) : ?>
+				<p class="max-w-[860px] text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
+					<?php echo esc_html( $description ); ?>
+				</p>
+			<?php endif; ?>
+		</div>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-		<div class="grid gap-8 md:grid-cols-3"<?php echo threeddx_reveal_group( 'card', '', 'face', 320 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-[29.52px]"<?php echo threeddx_reveal_group( 'card', '', 'face', 320 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $items as $item ) :
 				$scale = is_numeric( $item['image_scale'] ?? null ) ? (float) $item['image_scale'] : 1;
 			?>
 				<div class="group text-left">
 
 					<?php if ( ! empty( $item['image']['url'] ) ) : ?>
-						<div class="mb-4 aspect-[4/3] overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>" data-outline-face>
+						<div class="mb-4 aspect-[406/331] overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
 							<img
 								src="<?php echo esc_url( $item['image']['url'] ); ?>"
 								alt="<?php echo esc_attr( $item['image']['alt'] ?? '' ); ?>"
@@ -55,14 +65,14 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<?php endif; ?>
 
 					<?php if ( ! empty( $item['title'] ) ) : ?>
-						<h3 class="mb-2 text-xl font-medium text-neutral-900">
+						<h3 class="text-xl font-medium leading-[1.4] text-primary-950">
 							<?php echo esc_html( $item['title'] ); ?>
 						</h3>
 					<?php endif; ?>
 
 					<?php if ( ! empty( $item['description'] ) ) : ?>
-						<p class="text-neutral-600 text-xl desc-light">
-							<?php echo esc_html( $item['description'] ); ?>
+						<p class="text-xl font-light leading-[1.4] text-neutral-500">
+							<?php echo esc_html( trim( $item['description'] ) ); ?>
 						</p>
 					<?php endif; ?>
 
@@ -74,9 +84,6 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 </section>
 
 <style>
-	.desc-light{
-		font-weight: 300;
-	}
 	.card-img-zoom{
 		transform: scale(var(--img-scale, 1));
 	}
