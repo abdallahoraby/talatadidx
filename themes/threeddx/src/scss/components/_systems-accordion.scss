@@ -157,6 +157,15 @@
 	background-size: cover;
 }
 
+// "Figma Wave Background" (Photogrammetry, Figma 4997:8929): the dotted wave
+// spans the panel's full width from the top edge (the panel clips the rest)
+// and is blended plus-lighter over the light-blue panel.
+.sa-bottom-panel--wave::before {
+	background-position: top center;
+	background-size: 100% auto;
+	mix-blend-mode: plus-lighter;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	[data-systems-item],
 	.sa-badge,

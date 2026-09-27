@@ -1499,6 +1499,15 @@ return array(
                 'preview_size'  => 'medium',
                 'instructions'  => 'Optional decorative background image (e.g. a dot-grid pattern). The panel keeps its own light-blue colour underneath either way.',
             ),
+            array(
+                'key'           => 'field_systems_accordion_bottom_bg_wave',
+                'label'         => 'Bottom Panel: Figma Wave Background',
+                'name'          => 'bottom_bg_wave',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'Photogrammetry Figma (4997:8929): draws the background image across the top of the panel at full width, blended "plus-lighter" (for the dotted wave artwork), instead of stretching it to cover the panel.',
+            ),
         ),
     ),
     array(

@@ -25,6 +25,7 @@ $items              = get_sub_field( 'items' );
 $bottom_title       = get_sub_field( 'bottom_title' );
 $bottom_description = get_sub_field( 'bottom_description' );
 $bottom_background  = get_sub_field( 'bottom_background' );
+$bottom_bg_wave     = (bool) get_sub_field( 'bottom_bg_wave' );
 
 $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'] : null;
 ?>
@@ -139,7 +140,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 
 		<?php if ( $bottom_title || $bottom_description ) : ?>
 			<div
-				class="sa-bottom-panel relative overflow-hidden rounded-[32px] border border-[#BCE7FE] bg-primary-50 p-6 text-left md:px-[54px] md:py-10"
+				class="sa-bottom-panel<?php echo $bottom_bg_wave ? ' sa-bottom-panel--wave' : ''; ?> relative overflow-hidden rounded-[32px] border border-[#BCE7FE] bg-primary-50 p-6 text-left md:px-[54px] md:py-10"
 				<?php if ( $bottom_bg_url ) : ?>
 					style="--sa-bottom-bg-image: url('<?php echo esc_url( $bottom_bg_url ); ?>');"
 				<?php endif; ?>
