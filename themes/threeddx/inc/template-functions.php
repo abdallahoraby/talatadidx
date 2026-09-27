@@ -18,7 +18,8 @@ function threeddx_body_classes( $classes ) {
 	}
 
 	// Hero with the Figma full-bleed backdrop: the header's utility bar sits over the image (_header-overlay.scss).
-	if ( threeddx_has_full_bleed_hero() ) {
+	// The new home page (template-home-v2.php) opens with the same kind of full-bleed hero (Figma 6824:15715).
+	if ( threeddx_has_full_bleed_hero() || is_page_template( 'template-home-v2.php' ) ) {
 		$classes[] = 'has-full-bleed-hero';
 	}
 

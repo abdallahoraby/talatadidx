@@ -21,7 +21,7 @@ export default function initHomeV2() {
 	}
 
 	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
-	const desktopStory = window.matchMedia( '(min-width: 1101px)' );
+	const desktopStory = window.matchMedia( '(min-width: 1024px)' );
 	const clamp = ( value, min, max ) => Math.min( Math.max( value, min ), max );
 
 	// Keep the poster visible instead of autoplaying for visitors who reduce motion.
