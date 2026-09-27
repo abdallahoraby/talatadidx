@@ -70,12 +70,14 @@ export default function initTitleReveal() {
 	}
 
 	// Headings inside a [data-motion-section] have their own choreography
-	// (see components/motion.js), so they are left out of the word reveal.
+	// (see components/motion.js), and the new home page (.home-v2) runs its
+	// mockup's own word reveal (see components/home-v2.js), so both are left
+	// out of this one.
 	const titles = Array.from(
 		document.querySelectorAll(
 			'.site-main h1:not(.entry-title):not(.page-title), .site-main h2:not(.entry-title):not(.page-title)'
 		)
-	).filter( ( title ) => ! title.closest( '[data-motion-section]' ) );
+	).filter( ( title ) => ! title.closest( '[data-motion-section], .home-v2' ) );
 
 	if ( ! titles.length ) {
 		return;

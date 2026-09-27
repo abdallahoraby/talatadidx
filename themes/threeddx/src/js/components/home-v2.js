@@ -1,17 +1,14 @@
 /**
- * One-off page: "3DDX Home (V2 Concept)" (template-home-v2.php).
+ * The new home page: "3DDX Home (V2 Concept)" (template-home-v2.php).
  *
- * Ported from a standalone mockup's own main.js. Left out on purpose because
- * the rest of the site already covers them:
- * - mobile navigation (the real header's own mobile-nav.js runs on this page
- *   too, since template-home-v2.php uses get_header());
- * - word-by-word heading reveal (sitewide title-reveal.js already does this
- *   for every <h2>, and the hero's own <h1> uses threeddx_motion() instead);
- * - the steps list's scroll-in stagger (threeddx_reveal_group('step') in the
- *   template covers it, see _motion.scss).
+ * A port of the standalone home page mockup's js/main.js. The mockup's
+ * html.js class is the theme's html.motion-js (set in <head> by
+ * inc/class-assets.php). Left out: the mockup's mobile menu and newsletter
+ * form, which belong to its own header and footer (the page uses the site's).
+ * The sitewide title reveal skips this page (see title-reveal.js), so the
+ * mockup's own word reveal runs instead.
  *
- * Everything below is specific to this page's own markup, so it all starts
- * with a guard that no-ops on every other page.
+ * Everything starts with a guard that no-ops on every other page.
  */
 export default function initHomeV2() {
 	const page = document.querySelector( '.home-v2' );
@@ -21,7 +18,7 @@ export default function initHomeV2() {
 	}
 
 	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
-	const desktopStory = window.matchMedia( '(min-width: 1024px)' );
+	const desktopStory = window.matchMedia( '(min-width: 1101px)' );
 	const clamp = ( value, min, max ) => Math.min( Math.max( value, min ), max );
 
 	// Keep the poster visible instead of autoplaying for visitors who reduce motion.
@@ -40,6 +37,70 @@ export default function initHomeV2() {
 	};
 	reducedMotion.addEventListener( 'change', updateHeroVideo );
 	updateHeroVideo();
+
+	// Split section titles into words while preserving whitespace and explicit breaks.
+	page.querySelectorAll( '[data-scroll-heading]' ).forEach( ( heading ) => {
+		let wordIndex = 0;
+		[ ...heading.childNodes ].forEach( ( node ) => {
+			if ( node.nodeType !== Node.TEXT_NODE ) {
+				return;
+			}
+			const fragment = document.createDocumentFragment();
+			node.textContent.split( /(\s+)/ ).forEach( ( part ) => {
+				if ( ! part ) {
+					return;
+				}
+				if ( /^\s+$/.test( part ) ) {
+					fragment.append( document.createTextNode( part ) );
+					return;
+				}
+				const word = document.createElement( 'span' );
+				word.className = 'heading-word';
+				word.style.setProperty( '--word-delay', `${ wordIndex * 90 }ms` );
+				word.textContent = part;
+				fragment.append( word );
+				wordIndex += 1;
+			} );
+			node.replaceWith( fragment );
+		} );
+	} );
+
+	// Scroll-linked word focus, fade-up animations, and sequential card reveals.
+	page.querySelectorAll( '[data-fade-delay]' ).forEach( ( el ) => {
+		const delay = el.dataset.fadeDelay;
+		if ( delay ) {
+			el.style.setProperty( '--fade-delay', /^\d+$/.test( delay ) ? `${ delay }ms` : delay );
+		}
+	} );
+
+	page.querySelectorAll( '[data-fade-stagger], .fade-stagger' ).forEach( ( container ) => {
+		const step = Number( container.dataset.staggerStep ) || 120;
+		[ ...container.children ].forEach( ( item, idx ) => {
+			item.style.setProperty( '--delay', `${ idx * step }ms` );
+			item.style.setProperty( '--fade-delay', `${ idx * step }ms` );
+		} );
+	} );
+
+	const revealSelector = '[data-scroll-heading], [data-stagger-list], [data-fade-up], .fade-up, [data-fade-stagger], .fade-stagger';
+	if ( 'IntersectionObserver' in window ) {
+		const revealObserver = new IntersectionObserver( ( entries ) => {
+			entries.forEach( ( entry ) => {
+				if ( ! entry.isIntersecting ) {
+					return;
+				}
+				entry.target.classList.add( 'is-visible' );
+				if ( entry.target.matches( '[data-scroll-heading]' ) ) {
+					entry.target.classList.add( 'is-sharp' );
+				}
+				revealObserver.unobserve( entry.target );
+			} );
+		}, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 } );
+
+		page.querySelectorAll( revealSelector ).forEach( ( element ) => revealObserver.observe( element ) );
+	} else {
+		page.querySelectorAll( revealSelector ).forEach( ( element ) => element.classList.add( 'is-visible', 'is-sharp' ) );
+	}
+	page.querySelectorAll( '[data-stagger-list] > *' ).forEach( ( item, index ) => item.style.setProperty( '--delay', `${ index * 220 }ms` ) );
 
 	// Count key milestones once the About statistics enter the viewport.
 	const countUp = ( element ) => {
@@ -87,6 +148,7 @@ export default function initHomeV2() {
 	const story = page.querySelector( '[data-horizontal-story]' );
 	const storyTrack = story?.querySelector( '[data-horizontal-track]' );
 	const storyViewport = story?.querySelector( '.solution-viewport' );
+	const storyProgress = story?.querySelector( '[data-horizontal-progress]' );
 	let storyTicking = false;
 
 	const renderHorizontalStory = () => {
@@ -97,14 +159,23 @@ export default function initHomeV2() {
 
 		if ( ! desktopStory.matches || reducedMotion.matches ) {
 			storyTrack.style.transform = '';
+			if ( storyProgress ) {
+				storyProgress.style.width = '';
+			}
 			return;
 		}
 
 		const rect = story.getBoundingClientRect();
+		const progressRect = storyProgress?.getBoundingClientRect();
+		const progressBarVisible = ! progressRect ||
+			( progressRect.top < window.innerHeight && progressRect.bottom > 0 );
 		const distance = Math.max( 1, story.offsetHeight - window.innerHeight );
-		const progress = clamp( -rect.top / distance, 0, 1 );
+		const progress = progressBarVisible ? clamp( -rect.top / distance, 0, 1 ) : 0;
 		const maxTranslate = Math.max( 0, storyTrack.scrollWidth - storyViewport.clientWidth + 24 );
 		storyTrack.style.transform = `translate3d(${ -maxTranslate * progress }px, 0, 0)`;
+		if ( storyProgress ) {
+			storyProgress.style.width = `${ progress * 100 }%`;
+		}
 	};
 
 	const requestStoryRender = () => {
@@ -144,7 +215,9 @@ export default function initHomeV2() {
 		updateResourcesStickyTop();
 	}
 
-	// Reusable carousel controller (testimonials + resources).
+	// Reusable carousel controller (testimonials + resources). The mockup's
+	// data-carousel* hooks are data-v2-carousel* here, because the theme's
+	// own carousel.js already uses data-carousel-*.
 	class Carousel {
 		constructor( root ) {
 			this.root = root;
@@ -294,11 +367,8 @@ export default function initHomeV2() {
 		} );
 	} );
 
-	// FAQ accordion: each item toggles independently (more than one can be
-	// open at once, matching the source design). The answer never uses the
-	// `hidden` attribute (display: none can't animate) -- its collapse is the
-	// .accordion-answer grid-template-rows transition reacting to .is-open on
-	// the item; aria-hidden only tells screen readers it's collapsed.
+	// Independently controlled accordions (the mockup's data-accordion is
+	// data-v2-accordion here: the theme's accordion.js uses data-accordion).
 	page.querySelectorAll( '[data-v2-accordion] button[aria-controls]' ).forEach( ( button ) => {
 		const initialAnswer = document.getElementById( button.getAttribute( 'aria-controls' ) );
 		initialAnswer?.removeAttribute( 'hidden' );
@@ -314,8 +384,8 @@ export default function initHomeV2() {
 		} );
 	} );
 
-	// Floating contact menu, available from About onward.
-	const contactMenu = document.querySelector( '.home-v2-contact-menu' );
+	// Floating contact menu becomes available from About onward.
+	const contactMenu = document.querySelector( '[data-contact-menu]' );
 	const contactToggle = contactMenu?.querySelector( '.contact-toggle' );
 	const aboutSection = page.querySelector( '#about' );
 	let contactTicking = false;
@@ -367,20 +437,6 @@ export default function initHomeV2() {
 	} );
 
 	updateContactVisibility();
-
-	// Static newsletter: validate locally and deliberately avoid transmission.
-	page.querySelector( '[data-newsletter]' )?.addEventListener( 'submit', ( event ) => {
-		event.preventDefault();
-		const form = event.currentTarget;
-		const input = form.querySelector( 'input[type="email"]' );
-		const status = form.querySelector( '.form-status' );
-		if ( ! input.checkValidity() ) {
-			status.textContent = 'Please enter a valid email address.';
-			input.focus();
-			return;
-		}
-		status.textContent = 'Subscription will be connected in WordPress.';
-	} );
 
 	// Recompute controls after fonts and imagery settle.
 	window.addEventListener( 'load', () => {
