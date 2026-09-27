@@ -86,114 +86,107 @@ if ( empty( $columns ) ) {
 		),
 	);
 }
+// Figma footer (2846:24804, at 1440px): #1A1A1A, 32px top corners, 120px / 60px padding, 48px between the heading row and the links row.
 ?>
-<footer id="colophon" class="footer-rounded-corners site-footer bg-neutral-950 text-white px-6 py-12 md:px-16 md:py-16 footer-padding">
+<footer id="colophon" class="site-footer mt-20 overflow-hidden rounded-t-[32px] bg-neutral-900 px-4 py-16 text-white [font-optical-sizing:none] md:px-10 md:py-20 xl:px-[60px] xl:py-[120px]">
 
-	<div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-		<div class="max-w-3xl">
+	<div class="flex flex-col gap-12">
+
+		<div class="flex flex-col gap-8 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:justify-between">
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-							<h1 class="mt-4 footer-large-text font-bold leading-tight text-primary-400 sm:text-4xl md:text-5xl lg:text-6xl">
-							<?php echo esc_html( $heading_line_1 ); ?>
-						</h1>
-				<h1 class="uppercase leading-none footer-large-text md:text-display-40 lg:text-display-56 text-white sm:text-4xl md:text-5xl lg:text-6xl">
+				<?php // 52/56 bold, -2px, two lines: cyan then white (40/44 on tablet, 32/36 on phones). ?>
+				<h2 class="text-[32px] font-bold !leading-[36px] tracking-[-2px] md:whitespace-nowrap md:text-[40px] md:!leading-[44px] xl:text-[52px] xl:!leading-[56px]">
+					<?php if ( $heading_line_1 ) : ?>
+						<span class="block text-primary-500"><?php echo esc_html( $heading_line_1 ); ?></span>
+					<?php endif; ?>
 					<?php if ( $heading_line_2 ) : ?>
-						<?php echo esc_html( $heading_line_2 ); ?><br>
+						<span class="block text-white"><?php echo esc_html( $heading_line_2 ); ?></span>
+					<?php endif; ?>
+				</h2>
+			<?php endif; ?>
+
+			<div class="flex w-full max-w-[367px] flex-col gap-4 min-[1024px]:w-[367px] min-[1024px]:flex-none">
+				<?php if ( $description ) : ?>
+					<p class="max-w-[334px] text-sm font-light leading-[1.4] text-[#E6E6E6]"><?php echo esc_html( $description ); ?></p>
+				<?php endif; ?>
+
+				<?php if ( $gf_form_id && function_exists( 'gravity_form' ) ) : ?>
+					<?php gravity_form( absint( $gf_form_id ), false, false, false, '', true ); ?>
+				<?php else : ?>
+					<!-- Placeholder — replace once Gravity Forms is installed and a newsletter form ID is set in Theme Settings > Footer -->
+					<div class="flex items-center gap-1 rounded-full bg-white py-2 pl-4 pr-2">
+						<svg class="h-4 w-4 flex-none text-[#004257]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						<input
+							type="email"
+							aria-label="<?php esc_attr_e( 'Your email address', 'threeddx' ); ?>"
+							class="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm font-light leading-[1.4] text-[#004257] placeholder:text-[#004257] focus:outline-none focus:ring-0"
+							placeholder="Your Email Address"
+							disabled
+						>
+						<button type="button" class="flex-none whitespace-nowrap rounded-full bg-primary-500 px-4 py-2 font-['Poppins',Inter,sans-serif] text-sm font-normal leading-[1.4] text-white" disabled>
+							<?php esc_html_e( 'Subscribe', 'threeddx' ); ?>
+						</button>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+
+		<?php // Four equal columns, 24px apart (two per row on phones); 16px from each heading to its links, 6px between links. ?>
+		<div class="grid grid-cols-2 gap-6 md:flex">
+			<?php foreach ( $columns as $column ) : ?>
+				<div class="flex min-w-[96px] flex-col gap-4 md:flex-1">
+					<?php if ( $column['title'] ) : ?>
+						<p class="text-sm font-medium leading-[1.4] text-white"><?php echo esc_html( $column['title'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $column['links'] ) ) : ?>
+						<ul class="flex flex-col gap-[6px]">
+							<?php foreach ( $column['links'] as $link ) : ?>
+								<?php if ( ! $link['label'] ) : continue; endif; ?>
+								<li>
+									<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white transition-colors hover:text-primary-400">
+										<?php echo esc_html( $link['label'] ); ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+			<?php endforeach; ?>
+
+			<?php // Fourth column: contact + social. ?>
+			<div class="col-span-2 flex min-w-[96px] flex-col gap-4 md:col-span-1 md:flex-1">
+				<?php if ( $contact_text ) : ?>
+					<p class="text-sm font-medium leading-[1.4] text-white"><?php echo esc_html( $contact_text ); ?></p>
+				<?php endif; ?>
+
+				<div class="flex flex-col gap-6">
+					<?php if ( $contact_email ) : ?>
+						<a href="mailto:<?php echo esc_attr( $contact_email ); ?>" class="text-xl font-medium leading-[1.4] text-[#F9FAFB]">
+							<?php echo esc_html( $contact_email ); ?>
+						</a>
 					<?php endif; ?>
 
-				</h1>
-			<?php endif; ?>
-		</div>
-
-		<div class="w-full md:max-w-sm">
-			<?php if ( $description ) : ?>
-				<p class="mb-4 text-paragraph text-neutral-300"><?php echo esc_html( $description ); ?></p>
-			<?php endif; ?>
-
-			<?php if ( $gf_form_id && function_exists( 'gravity_form' ) ) : ?>
-				<?php gravity_form( absint( $gf_form_id ), false, false, false, '', true ); ?>
-			<?php else : ?>
-				<!-- Placeholder — replace once Gravity Forms is installed and a newsletter form ID is set in Theme Settings > Footer -->
-				<div class="flex overflow-hidden rounded-full bg-white pl-4">
-					<span class="flex items-center text-neutral-400" aria-hidden="true">&#9993;</span>
-					<input
-						type="email"
-						aria-label="<?php esc_attr_e( 'Your email address', 'threeddx' ); ?>"
-						class="w-full border-0 bg-transparent px-3 py-3 text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
-						placeholder="Your Email Address"
-						disabled
-					>
-					<button type="button" class="whitespace-nowrap rounded-full bg-primary-500 px-6 font-medium text-white" disabled>
-						<?php esc_html_e( 'Subscribe', 'threeddx' ); ?>
-					</button>
-				</div>
-			<?php endif; ?>
-		</div>
-	</div>
-
-	<div class="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
-		<?php foreach ( $columns as $column ) : ?>
-			<div>
-				<?php if ( $column['title'] ) : ?>
-					<p class="mb-3 text-caption text-neutral-400"><?php echo esc_html( $column['title'] ); ?></p>
-				<?php endif; ?>
-				<?php if ( ! empty( $column['links'] ) ) : ?>
-					<ul class="space-y-2">
-						<?php foreach ( $column['links'] as $link ) : ?>
-							<?php if ( ! $link['label'] ) : continue; endif; ?>
-							<li>
-								<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="text-white hover:text-primary-400">
-									<?php echo esc_html( $link['label'] ); ?>
+					<div class="flex flex-col gap-2">
+						<p class="text-xs font-medium leading-[1.4] text-[#F9FAFB]"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
+						<div class="flex flex-wrap gap-3">
+							<?php foreach ( $socials as $social ) : ?>
+								<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
+								<a
+									href="<?php echo esc_url( $social['url'] ); ?>"
+									class="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white text-neutral-900"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>"
+								>
+									<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</a>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endif; ?>
-			</div>
-		<?php endforeach; ?>
-
-		<?php // Fourth column: contact + social, alongside the link columns rather than beside the heading. ?>
-		<div>
-			<?php if ( $contact_text ) : ?>
-				<p class="mb-3 text-caption text-neutral-400"><?php echo esc_html( $contact_text ); ?></p>
-			<?php endif; ?>
-
-			<?php if ( $contact_email ) : ?>
-				<a href="mailto:<?php echo esc_attr( $contact_email ); ?>" class="text-lg font-medium text-white">
-					<?php echo esc_html( $contact_email ); ?>
-				</a>
-			<?php endif; ?>
-
-			<p class="mb-2 mt-4 text-caption text-neutral-400"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
-			<div class="flex gap-3">
-				<?php foreach ( $socials as $social ) : ?>
-					<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
-					<a
-						href="<?php echo esc_url( $social['url'] ); ?>"
-						class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-950"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>"
-					>
-						<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-					</a>
-				<?php endforeach; ?>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
+
 	</div>
 
 </footer><!-- #colophon -->
-
-
-<style>
-	.footer-padding{
-		    margin-top: 6rem;
-	}
-	.footer-large-text{
-		font-size: 56px;
-		line-height: 1.2;
-	}
-	.footer-rounded-corners{
-	border-top-left-radius: 3.25rem;
-    border-top-right-radius: 3.25rem;
-	}
-	</style>
