@@ -94,8 +94,8 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				<?php endif; ?>
 
 				<?php if ( ! empty( $quote ) ) : ?>
-					<div class="relative flex items-start gap-2 rounded-[20px] border border-white/[0.08] bg-white/30 p-[25px] shadow-[0_4px_24px_rgba(3,43,60,0.06)] backdrop-blur-[4px]">
-						<span class="h-[23px] w-[27px] flex-none select-none font-display text-[80px] leading-[48px] text-secondary-500" aria-hidden="true">&ldquo;</span>
+					<div class="cv-quote relative flex items-start gap-2 p-[25px]">
+						<span class="h-[23px] w-[27px] flex-none translate-y-[7px] select-none font-display text-[80px] leading-[48px] text-secondary-500" aria-hidden="true">&ldquo;</span>
 						<p class="flex-1 text-center text-[18px] font-medium leading-[1.4] text-neutral-900 md:text-xl">
 							<?php
 							$comma_pos = strpos( $quote, ',' );
@@ -106,7 +106,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 							}
 							?>
 						</p>
-						<span class="h-[23px] w-[27px] flex-none select-none font-display text-[80px] leading-[48px] text-secondary-500" aria-hidden="true">&rdquo;</span>
+						<span class="h-[23px] w-[27px] flex-none translate-y-[7px] select-none font-display text-[80px] leading-[48px] -scale-x-100 text-secondary-500" aria-hidden="true">&ldquo;</span>
 					</div>
 				<?php endif; ?>
 
