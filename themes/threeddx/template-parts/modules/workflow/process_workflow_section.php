@@ -12,46 +12,46 @@ $image_after  = get_sub_field('image_after');
 <?php if ($intro_badge || $intro_heading || $intro_subheading): ?>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans" data-section-lead>
     <?php if (!empty($intro_badge)): ?>
-      <span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
+      <span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
         <?php echo esc_html($intro_badge); ?>
       </span>
     <?php endif; ?>
 
     <?php if (!empty($intro_heading)): ?>
-      <h2 class="mt-4 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
+      <h2 class="mt-4 text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
         <?php echo $intro_heading; ?>
       </h2>
     <?php endif; ?>
 
     <?php if (!empty($intro_subheading)): ?>
-      <p class="mt-4 text-xl text-neutral-600">
+      <p class="mt-4 text-[18px] font-light leading-[1.4] text-[#4D4D4D] md:text-xl">
         <?php echo esc_html($intro_subheading); ?>
       </p>
     <?php endif; ?>
   </div>
 <?php endif; ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans<?php echo ( $intro_badge || $intro_heading || $intro_subheading ) ? ' !mt-16' : ''; ?>">
   <!-- Outer Light Blue Container -->
-  <div class="rounded-[2.5rem] bg-primary-50 border border-primary-300 p-6 md:p-16 text-center shadow-sm  border-neutral-200">
+  <div class="rounded-[32px] border border-primary-300 bg-primary-50 p-6 text-center md:p-16">
 
     <!-- Title -->
     <?php if (!empty($title)): ?>
-      <h2 class="mx-auto mb-6 max-w-4xl text-3xl font-bold text-neutral-700 md:text-5xl">
+      <h2 class="mx-auto mb-8 max-w-4xl text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
         <?php echo $title; ?>
       </h2>
     <?php endif; ?>
 
     <!-- CTA Button -->
     <?php if (!empty($button['url'])): ?>
-      <div class="mb-14 py-3.5">
+      <div class="mb-12 md:mb-16">
         <a
           href="<?php echo esc_url($button['url']); ?>"
           target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary-500 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg btn-padding-adjust"
+          class="inline-flex min-h-[46px] w-full max-w-[380px] items-center py-3 text-center justify-center gap-2.5 rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
         >
           <?php echo esc_html($button['title'] ?: 'Schedule An Induction Session'); ?>
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
           </svg>
         </a>
@@ -60,19 +60,19 @@ $image_after  = get_sub_field('image_after');
 
     <!-- Process Workflow Timeline (Scrollable on small/medium screens) -->
     <?php if (!empty($steps)): ?>
-      <div class="relative mx-auto">
-        <div class="no-scrollbar overflow-x-auto pb-4 pt-2">
+      <div class="relative mx-auto mb-8">
+        <div class="no-scrollbar overflow-x-auto pb-4 pt-3 lg:overflow-visible lg:pb-0">
           <div class="flex min-w-max items-start px-4 lg:min-w-0 lg:px-0"<?php echo threeddx_reveal_group( 'step', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php foreach ($steps as $index => $step):
               $step_num = sprintf('%02d', $index + 1);
               $is_last  = $index === count($steps) - 1;
             ?>
               <div class="flex flex-shrink-0 items-start">
-                <div class="group flex w-[130px] flex-col items-center text-center">
+                <div class="group flex w-[150px] flex-col items-center text-center lg:w-[192px]">
                   <!-- Circle Icon Box -->
-                  <div class="relative mb-4 flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-full border border-primary-100 bg-white shadow-md transition-transform duration-300 group-hover:scale-105 md:h-24 md:w-24">
+                  <div class="relative mb-5 flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-full border border-primary-50 bg-white shadow-[0_3.5px_26.8px_rgba(0,0,0,0.1)] transition-transform duration-300 group-hover:scale-105 lg:mb-8 lg:h-[116px] lg:w-[116px]">
                     <!-- Step Number Badge -->
-                    <span class="absolute -left-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary-600 text-xs font-semibold text-white shadow">
+                    <span class="absolute -left-[2.7px] -top-[10.6px] flex h-[39px] w-[39px] items-center justify-center rounded-full bg-primary-600 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
                       <?php echo $step_num; ?>
                     </span>
 
@@ -80,7 +80,7 @@ $image_after  = get_sub_field('image_after');
                       <img
                         src="<?php echo esc_url($step['icon']['url']); ?>"
                         alt="<?php echo esc_attr($step['icon']['alt']); ?>"
-                        class="h-14 w-14 object-contain"
+                        class="h-12 w-12 object-contain"
                         loading="lazy"
                       />
                     <?php endif; ?>
@@ -88,7 +88,7 @@ $image_after  = get_sub_field('image_after');
 
                   <!-- Step Label -->
                   <?php if (!empty($step['title'])): ?>
-                    <p class="text-xl font-medium leading-snug step-title-color">
+                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl lg:w-[168px]">
                       <?php echo esc_html($step['title']); ?>
                     </p>
                   <?php endif; ?>
@@ -98,7 +98,7 @@ $image_after  = get_sub_field('image_after');
               <!-- Dashed Connecting Line (Renders between steps) -->
               <?php if (!$is_last): ?>
                 <?php // Circle is 6rem in a 130px column, so 17px of empty column sits each side; the -18px margins pull the line to (and 1px under) each circle, and the top margin centres a 4px line on the circle's midline. ?>
-                <div class="mt-[calc(3rem-2px)] -mx-[18px] hidden min-w-[32px] flex-1 border-t-4 border-dashed border-primary-500 md:block" data-reveal-line></div>
+                <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block lg:mt-[57px] lg:-mx-[38px]" data-reveal-line></div>
               <?php endif; ?>
             <?php endforeach; ?>
           </div>
@@ -108,7 +108,7 @@ $image_after  = get_sub_field('image_after');
 
     <!-- Before/After Comparison Image -->
     <?php if (!empty($image_before) && !empty($image_after)): ?>
-      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl shadow-xl" data-compare-slider>
+      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl lg:h-[641px] lg:rounded-[32px]" data-compare-slider>
 
         <!-- Before Image (Base Layer): shown at its own aspect ratio (no fixed height, no object-fit),
              and it sizes the slider; the After overlay fills that same box. -->
@@ -118,7 +118,7 @@ $image_after  = get_sub_field('image_after');
           alt="<?php echo esc_attr($image_before['alt'] ?: 'Before'); ?>"
           width="<?php echo esc_attr($image_before['width'] ?? ''); ?>"
           height="<?php echo esc_attr($image_before['height'] ?? ''); ?>"
-          class="no-hover-zoom block h-auto w-full"
+          class="no-hover-zoom block h-auto w-full lg:h-full lg:object-cover"
           draggable="false"
           loading="lazy"
         />
@@ -143,17 +143,17 @@ $image_after  = get_sub_field('image_after');
           aria-valuemax="100"
           aria-valuenow="50"
         >
-          <span class="compare-handle-dot flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-md">
-            <svg class="h-4 w-4 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <span class="compare-handle-dot flex h-[50px] w-12 items-center justify-center rounded-[32px] border border-[#00B4D8] bg-white shadow-[0_6px_9px_rgba(0,0,0,0.25)]">
+            <svg class="h-[22px] w-[22px] text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="m9 6-6 6 6 6M15 6l6 6-6 6" />
             </svg>
           </span>
         </div>
 
-        <span class="absolute bottom-6 left-6 z-20 rounded-full bg-[#072d3b]/80 px-4 py-1.5 font-semibold text-white backdrop-blur-sm">
+        <span class="absolute bottom-6 left-6 z-20 flex h-10 items-center rounded-[32px] bg-primary-950 px-[17px] text-base font-semibold tracking-[0.577px] text-white backdrop-blur-sm md:text-xl lg:bottom-[46px] lg:left-10">
           Before
         </span>
-        <span class="absolute bottom-6 right-6 z-20 rounded-full bg-primary-500 px-4 py-1.5 font-semibold text-white backdrop-blur-sm">
+        <span class="absolute bottom-6 right-6 z-20 flex h-10 items-center rounded-[32px] bg-primary-500 px-[17px] text-base font-semibold tracking-[0.577px] text-white backdrop-blur-sm md:text-xl lg:bottom-[46px] lg:right-10">
           After
         </span>
       </div>
@@ -196,12 +196,5 @@ $image_after  = get_sub_field('image_after');
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-  }
-  .btn-padding-adjust {
-  padding-left: 4.2rem;
-    padding-right: 4.2rem;
-  }
-  .step-title-color{
-    color:#525252;
   }
 </style>

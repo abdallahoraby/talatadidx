@@ -24,15 +24,15 @@ $arrows = array(
 );
 
 $button_class = function ( $style ) {
-	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 transition-colors duration-300';
+	$base = 'inline-flex items-center justify-center gap-2.5 h-[46px] rounded-lg px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 	switch ( $style ) {
 		case 'outline':
-			return $base . ' border border-white/70 text-white hover:bg-white/10';
+			return $base . ' border border-white text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-white/10';
 		case 'secondary':
 			return $base . ' bg-primary-500 text-white hover:bg-primary-600';
 		case 'primary':
 		default:
-			return $base . ' bg-secondary-500 text-white shadow-md hover:bg-secondary-600 hover:shadow-lg';
+			return $base . ' px-5 bg-secondary-500 text-white hover:bg-secondary-600 hover:shadow-lg';
 	}
 };
 ?>
@@ -58,11 +58,11 @@ $button_class = function ( $style ) {
 	</div>
 
 	<?php // The first section is pulled up 5rem behind the transparent floating header (_header-overlay.scss), at every screen width -- so top padding needs a flat, breakpoint-independent value of at least 5rem to clear it, not a responsive one. pt-28 clears it with a small, consistent gap. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 md:px-10 md:pb-20 lg:px-16">
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 md:px-10 lg:px-20 lg:pt-36">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 
-			<nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/60" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<nav class="mb-4 flex flex-wrap items-center gap-1 text-sm font-light leading-[1.4] text-white" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $breadcrumbs as $index => $crumb ) :
 					$is_last = $index === count( $breadcrumbs ) - 1;
 				?>
@@ -71,7 +71,7 @@ $button_class = function ( $style ) {
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</a>
 					<?php else : ?>
-						<span class="<?php echo $is_last ? 'text-white' : ''; ?>">
+						<span class="<?php echo $is_last ? 'font-medium' : ''; ?>">
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</span>
 					<?php endif; ?>
@@ -84,7 +84,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<h1 class="max-w-3xl text-3xl font-bold leading-tight text-white md:text-4xl lg:max-w-5xl lg:text-[56px] lg:leading-none">
+			<h1 class="max-w-[775px] text-3xl font-bold leading-tight text-white md:text-4xl lg:text-[52px] lg:leading-[56px] lg:tracking-[-2px]">
 				<?php if ( $heading_line_1 ) : ?>
 					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
@@ -95,10 +95,10 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
-			<div class="mt-6 max-w-3xl space-y-4"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mt-5 max-w-[775px] space-y-[22.4px]"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
-						<p class="leading-relaxed text-white font-medium">
+						<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
 							<?php echo esc_html( $paragraph['text'] ); ?>
 						</p>
 					<?php endif; ?>
@@ -107,7 +107,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) ) : ?>
-			<div class="mt-8 flex flex-wrap items-center gap-4">
+			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
 
 				<?php if ( ! empty( $button['link']['url'] ) ) : ?>
 					<?php

@@ -20,10 +20,10 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
     <div class="mx-auto">
 
         <!-- Changed grid-cols-2 to grid-cols-1 md:grid-cols-2 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-16">
+        <div class="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:flex lg:items-start lg:justify-between lg:gap-10">
 
             <!-- Text (Renders First) -->
-            <div class="min-w-0 space-y-4 sm:space-y-6">
+            <div class="min-w-0 space-y-4 sm:space-y-6 lg:w-[563px] lg:shrink-0">
 
                 <?php if ( $badge ) : ?>
                     <span class="inline-block rounded-full border border-neutral-300 px-2 py-1 text-[10px] text-neutral-700 sm:px-3 sm:py-1 sm:text-caption">
@@ -31,15 +31,15 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
                     </span>
                 <?php endif; ?>
 
-                <div class="sm:space-y-4">
+                <div>
                     <?php if ( $heading ) : ?>
-                        <h2 class="mb-4 text-3xl md:text-5xl font-bold header-c">
+                        <h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
                             <?php echo esc_html( $heading ); ?>
                         </h2>
                     <?php endif; ?>
 
                     <?php if ( $subheading ) : ?>
-                        <h3 class="mb-4 text-3xl md:text-5xl font-bold text-primary-500">
+                        <h3 class="text-3xl font-bold leading-[1.2] tracking-[-0.03em] text-primary-500 md:text-[48px]">
                             <?php echo esc_html( $subheading ); ?>
                         </h3>
                     <?php endif; ?>
@@ -51,7 +51,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
                             $description_paragraph = trim( $description_paragraph );
                         ?>
                             <?php if ( '' !== $description_paragraph ) : ?>
-                                <p class="desc-margin text-xl text-neutral-500 max-w-p font-w-upate">
+                                <p class="mt-4 text-[18px] font-light leading-[1.4] text-[#4D4D4D] md:text-xl [&:not(:first-of-type)]:mt-7">
                                     <?php echo esc_html( $description_paragraph ); ?>
                                 </p>
                             <?php endif; ?>
@@ -69,9 +69,9 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
             <!-- Video (Renders Second/Underneath on mobile) -->
             <?php if ( $video ) : ?>
-                <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:rounded-[32px]">
+                <div class="w-full overflow-hidden rounded-2xl bg-neutral-100 lg:w-[632px] lg:shrink-0 lg:rounded-[32px]">
                     <video
-                        class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-[600px]"
+                        class="h-[280px] w-full object-cover sm:h-[360px] md:h-[450px] lg:h-[528px]"
                         autoplay
                         muted
                         loop
@@ -87,19 +87,4 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
     </div>
 
-</section>
-<style>
-    .desc-margin{
-        margin: 2rem 0rem 3rem;
-    }
-    .header-c{
-        color:#032B3C
-    }
-    .max-w-p{
-    max-width: 35rem;
-    padding: 0.3rem;
-    }
-    .font-w-upate{
-        font-weight: 300;
-    }
-</style>
+</section>

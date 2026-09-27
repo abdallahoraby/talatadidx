@@ -4,7 +4,8 @@
  *
  * "Choose Digital or Physical Production" — a badge + heading intro,
  * two side-by-side themed comparison cards (icon, description, checklist),
- * followed by a full-width photo.
+ * followed by a full-width photo. Spacing and type follow the Figma
+ * "Guide Delivery Section" frame.
  *
  * @package threeddx
  */
@@ -17,14 +18,14 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $themes = array(
 	'primary'   => array(
-		'icon_bg' => 'bg-primary-100',
+		'icon_bg' => 'bg-primary-500/[0.18]',
 		'accent'  => 'text-primary-500',
-		'check'   => 'bg-primary-500  icon-c-primary',
+		'check'   => 'bg-primary-500/[0.18]',
 	),
 	'secondary' => array(
-		'icon_bg' => 'bg-secondary-100',
+		'icon_bg' => 'bg-secondary-500/[0.12]',
 		'accent'  => 'text-secondary-500',
-		'check'   => 'bg-secondary-500 icon-c-secondary',
+		'check'   => 'bg-secondary-500/[0.18]',
 	),
 );
 ?>
@@ -32,17 +33,17 @@ $themes = array(
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 
 	<?php if ( $badge || $heading ) : ?>
-		<div class="mx-auto mb-12 max-w-4xl text-center">
+		<div class="mx-auto mb-10 flex max-w-4xl flex-col items-center gap-4 text-center">
 
 			<?php if ( $badge ) : ?>
-				<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 text-sm font-medium text-primary-500">
+				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 					<?php echo esc_html( $badge ); ?>
 				</span>
 			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="mt-4 text-5xl leading-tight text-neutral-700">
-					<?php echo $heading; ?>
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
+					<?php echo wp_kses_post( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>
 
@@ -51,72 +52,65 @@ $themes = array(
 
 	<?php if ( ! empty( $cards ) && is_array( $cards ) ) : ?>
 
-		<div class="grid gap-10 text-left md:grid-cols-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="grid gap-6 text-left md:grid-cols-2 md:gap-8"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 			<?php foreach ( $cards as $index => $card ) :
 				$theme_key = $card['theme'] ?? 'primary';
 				$theme     = $themes[ $theme_key ] ?? $themes['primary'];
 			?>
 
-				<article class="rounded-[2rem] border-neutral-200 bg-white p-8 shadow-[0_0_12px_0_rgba(0,0,0,0.12)]"<?php echo 0 === $index ? threeddx_card_outline( '#F2701D', '#CE5B17' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<article class="flex flex-col gap-4 rounded-[32px] border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:p-[33px]"<?php echo 0 === $index ? threeddx_card_outline( '#F2701D', '#CE5B17' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<div class="flex items-center gap-4">
 						<?php if ( ! empty( $card['icon']['url'] ) ) : ?>
-							<span class="flex h-12 w-12 max-w flex-shrink-0 items-center justify-center rounded-2xl <?php echo esc_attr( $theme['icon_bg'] ); ?>">
+							<span class="flex h-[52px] w-[52px] flex-shrink-0 items-center justify-center rounded-[14px] <?php echo esc_attr( $theme['icon_bg'] ); ?>">
 								<img
 									src="<?php echo esc_url( $card['icon']['url'] ); ?>"
 									alt="<?php echo esc_attr( $card['icon']['alt'] ?? '' ); ?>"
-									class="rounded-2xl object-contain"
+									class="h-[26px] w-[26px] object-contain"
 									loading="lazy"
 								>
 							</span>
 						<?php endif; ?>
 
 						<?php if ( ! empty( $card['title'] ) ) : ?>
-							<span class="text-xl text-neutral-900">
+							<span class="text-[22px] font-normal leading-normal text-neutral-900">
 								<?php echo esc_html( $card['title'] ); ?>
 							</span>
 						<?php endif; ?>
 					</div>
 
 					<?php if ( ! empty( $card['description'] ) ) : ?>
-						<p class="mt-4 text-neutral-600 max-w">
+						<p class="max-w-[460px] text-[15px] leading-[23.25px] text-[#4D4D4D]">
 							<?php echo esc_html( $card['description'] ); ?>
 						</p>
 					<?php endif; ?>
 
-					<?php if ( ! empty( $card['list_heading'] ) ) : ?>
-						<p class="mt-6 font-semibold <?php echo esc_attr( $theme['accent'] ); ?>">
-							<?php echo esc_html( $card['list_heading'] ); ?>
-						</p>
-					<?php endif; ?>
+					<?php if ( ! empty( $card['list_heading'] ) || ! empty( $card['points'] ) ) : ?>
+						<div class="flex flex-col gap-2">
+							<?php if ( ! empty( $card['list_heading'] ) ) : ?>
+								<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] <?php echo esc_attr( $theme['accent'] ); ?>">
+									<?php echo esc_html( $card['list_heading'] ); ?>
+								</p>
+							<?php endif; ?>
 
-					<?php if ( ! empty( $card['points'] ) && is_array( $card['points'] ) ) : ?>
-						<ul class="mt-3 space-y-3"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-							<?php foreach ( $card['points'] as $point ) : ?>
-								<li class="flex items-center gap-3">
-
-																									<span class="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full <?php echo esc_attr( $theme['check'] ); ?>">
-																	<svg
-																		class="h-3 w-3 <?php echo esc_attr( $theme['accent'] ); ?>"
-																		viewBox="0 0 24 24"
-																		fill="none"
-																		stroke="currentColor"
-																		stroke-width="2.5">
-
-																		<path
-																			stroke-linecap="round"
-																			stroke-linejoin="round"
-																			d="M5 13l4 4L19 7"/>
-
-																	</svg>
-																</span>
-									<span class="text-neutral-800 font-w">
-										<?php echo esc_html( $point['text'] ?? '' ); ?>
-									</span>
-								</li>
-							<?php endforeach; ?>
-						</ul>
+							<?php if ( ! empty( $card['points'] ) && is_array( $card['points'] ) ) : ?>
+								<ul class="space-y-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+									<?php foreach ( $card['points'] as $point ) : ?>
+										<li class="flex min-h-7 items-center gap-3">
+											<span class="flex h-5 w-5 flex-none items-center justify-center rounded-[10px] <?php echo esc_attr( $theme['check'] ); ?>">
+												<svg class="h-3 w-3 <?php echo esc_attr( $theme['accent'] ); ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+													<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+												</svg>
+											</span>
+											<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#333333]">
+												<?php echo esc_html( $point['text'] ?? '' ); ?>
+											</span>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+						</div>
 					<?php endif; ?>
 
 				</article>
@@ -128,29 +122,14 @@ $themes = array(
 	<?php endif; ?>
 
 	<?php if ( ! empty( $bottom_image['url'] ) ) : ?>
-		<div class="mt-10 overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>">
+		<div class="mt-8 overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl' ); ?>">
 			<img
 				src="<?php echo esc_url( $bottom_image['url'] ); ?>"
 				alt="<?php echo esc_attr( ! empty( $bottom_image['alt'] ) ? $bottom_image['alt'] : wp_strip_all_tags( (string) $heading ) ); ?>"
-				class="h-[320px] w-full object-cover md:h-[420px]"
+				class="h-[240px] w-full object-cover md:h-[311px]"
 				loading="lazy"
 			>
 		</div>
 	<?php endif; ?>
 
 </section>
-
-<style>
-
-.max-w{
-	    max-width: 30rem;
-		    padding: 0.3rem;
-}.icon-c-primary{
-		background-color: #00A1D52E;
-	} .icon-c-secondary{
-		background-color: #F2701D2E;
-	} .font-w{
-		    font-weight: 500;
-	}
-
-</style>

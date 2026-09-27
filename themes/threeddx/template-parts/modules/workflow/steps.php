@@ -17,19 +17,19 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
 <section class="bg-white px-6 md:px-16 lg:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
-	<div class="mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start">
+	<div class="mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_633px] lg:items-start lg:gap-8">
 
 		<?php // Pinned in view while the cards column scrolls past it at normal page speed, instead of both columns scrolling together (or the cards trapping scroll in their own inner box). ?>
-		<div class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+		<div class="space-y-4 lg:sticky lg:top-24 lg:self-start">
 
 			<?php if ( $badge ) : ?>
-				<span class="inline-flex items-center rounded-full border border-primary-200 px-4 py-1.5 font-medium text-primary-500">
+				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 					<?php echo esc_html( $badge ); ?>
 				</span>
 			<?php endif; ?>
 
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-				<h2 class="text-3xl font-bold leading-tight text-neutral-700 md:text-4xl lg:text-5xl">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl lg:text-[48px]">
 					<?php if ( $heading_line_1 ) : ?>
 						<?php $words = explode( ' ', trim( $heading_line_1 ), 2 ); ?>
 						<span class="block">
@@ -52,13 +52,13 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="text-neutral-600"><?php echo nl2br( wp_kses_post( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+				<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] md:text-xl"><?php echo nl2br( wp_kses_post( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $video['url'] ) ) : ?>
-				<div class="py-6 lg:pb-0 lg:pt-2">
+				<div class="pt-6 lg:pt-6">
 				<video
-					class="w-full rounded-[32px] object-cover"
+					class="w-full rounded-[32px] object-cover lg:h-[496px]"
 					autoplay
 					muted
 					loop
@@ -69,11 +69,11 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 				</video>
 				</div>
 			<?php elseif ( ! empty( $video_poster['url'] ) ) : ?>
-				<div class="py-6 lg:pb-0 lg:pt-2">
+				<div class="pt-6 lg:pt-6">
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="w-full rounded-2xl object-cover"
+						class="w-full rounded-[32px] object-cover lg:h-[496px]"
 						loading="lazy"
 					>
 				</div>
@@ -82,24 +82,24 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 		<?php if ( ! empty( $steps ) ) : ?>
 			<?php // Grows to its own natural height and scrolls with the page, same as the video/copy column beside it. ?>
-			<div class="space-y-3 rounded lg:space-y-4"<?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="space-y-4 lg:space-y-6"<?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';
 					$text  = ! empty( $step['description'] ) ? $step['description'] : '';
 					?>
-					<div class="group relative overflow-hidden rounded-[32px] border border-neutral-200 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-[#0095C7] lg:p-5">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
-						<div class="relative">
-							<div class="mb-3 inline-flex lg:mb-2 h-12 w-12 items-center justify-center rounded-2xl border-2 border-neutral-100 text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white">
-								<span class="font-bold text-xl"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+						<div class="relative flex flex-col items-start gap-4">
+							<div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white">
+								<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 							</div>
 							<?php if ( $title ) : ?>
-								<h3 class=" text-lg font-bold text-primary-950 transition-colors duration-300 group-hover:text-white py-3.5"><?php echo esc_html( $title ); ?></h3>
+								<h3 class="text-xl font-bold !leading-[1.4] text-primary-950 transition-colors duration-300 group-hover:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
 							<?php endif; ?>
 							<?php if ( $text ) : ?>
-								<p class="mt-2 text-xl pragraph-st text-neutral-600 py-6 transition-colors lg:py-0 duration-300 group-hover:text-white/90"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white md:text-xl [&_strong]:font-medium"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -109,10 +109,3 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 	</div>
 </section>
-
-<style>
-	.pragraph-st{
-		    color: #4A5565;
-    font-weight: 300;
-	}
-	</style>

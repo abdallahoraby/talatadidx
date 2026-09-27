@@ -36,14 +36,14 @@ $is_light = empty( $text_color ) ? $has_bg : ( 'light' === $text_color );
 // (not a named function) so this file stays safe to include more than once
 // per page.
 $cta_button_class = function ( $style ) use ( $is_light ) {
-	$base = 'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm transition-colors duration-300';
+	$base = 'inline-flex h-[46px] items-center justify-center gap-2.5 rounded-lg px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 
 	switch ( $style ) {
 		case 'secondary':
 			return $base . ' bg-primary-500 text-white hover:bg-primary-600';
 		case 'outline':
 			return $is_light
-				? $base . ' border border-white/70 text-white hover:bg-white/10'
+				? $base . ' border border-white text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-white/10'
 				: $base . ' border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white';
 		case 'text':
 			return $is_light
@@ -51,7 +51,7 @@ $cta_button_class = function ( $style ) use ( $is_light ) {
 				: 'text-sm font-semibold text-primary-600 underline underline-offset-4';
 		case 'primary':
 		default:
-			return $base . ' bg-secondary-500 text-white hover:bg-secondary-600';
+			return $base . ' px-5 bg-secondary-500 text-white hover:bg-secondary-600';
 	}
 };
 
@@ -63,7 +63,7 @@ $arrows = array(
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans">
 	<div
-		class="relative overflow-hidden rounded-[2.5rem] bg-cover px-6 py-[74px] text-center md:px-16 lg:px-[158px] border-primary-100 border-2 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ); ?>"
+		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center md:p-20 <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		<?php if ( $has_bg ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
@@ -72,34 +72,34 @@ $arrows = array(
 			<div class="absolute inset-0 "></div>
 		<?php endif; ?>
 
-		<div class="relative z-10 mx-auto flex flex-col items-center">
+		<div class="relative z-10 mx-auto flex flex-col items-center <?php echo $has_buttons ? 'max-w-[759px]' : 'max-w-[956px]'; ?>">
 
 			<?php if ( $badge_text ) : ?>
-				<span class="mb-6 inline-flex items-center rounded-full border px-4 py-1.5 font-medium <?php echo $is_light ? 'border-white/20 bg-white/10 text-white/90 backdrop-blur-md' : 'border-primary-200 bg-white text-primary-600'; ?>">
+				<span class="mb-4 inline-flex items-center rounded-[40px] border px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] <?php echo $is_light ? 'border-white/[0.12] bg-white/[0.08] text-white backdrop-blur-md' : 'border-primary-500/30 bg-white text-primary-500'; ?>">
 					<?php echo esc_html( $badge_text ); ?>
 				</span>
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="mb-4 text-3xl font-bold leading-loose tracking-tight md:text-5xl <?php echo $is_light ? 'text-white' : 'text-dark'; ?>">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] md:text-[48px] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
 					<?php echo nl2br( $title );?>
 				</h2>
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mb-4 text-xl font-bold md:text-2xl <?php echo $is_light ? 'descr-text-color' : 'text-neutral-900'; ?>">
+				<p class="mt-5 text-xl font-bold leading-[1.4] md:text-2xl <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-neutral-900'; ?>">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="text-lg leading-relaxed md:text-xl <?php echo $has_buttons ? 'mb-8' : ''; ?> <?php echo $is_light ? 'descr-text-color max-w-4xl' : 'text-disc max-w-4xl'; ?>">
+				<p class="mt-5 text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>">
 					<?php echo nl2br( esc_html( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</p>
 			<?php endif; ?>
 
 			<?php if ( $has_buttons ) : ?>
-				<div class="flex flex-wrap items-center justify-center gap-4">
+				<div class="flex flex-wrap items-center justify-center gap-4 md:gap-6">
 
 					<?php if ( ! empty( $button['link']['url'] ) ) : ?>
 						<?php
@@ -164,15 +164,3 @@ $arrows = array(
 		</div>
 	</div>
 </section>
-
-<style>
-	.text-dark{
-		color:#032B3C !important;
-	}
-	.text-disc{
-		color:#4D4D4D;
-	}
-		.descr-text-color{
-		color:#E6E6E6
-	}
-	</style>

@@ -31,15 +31,15 @@ if ( ! $stage_poster && ! empty( $videos[0]['thumbnail']['url'] ) ) {
 	$stage_poster = $videos[0]['thumbnail'];
 }
 
-$play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-105">
-	<svg class="ml-1 h-6 w-6 text-primary-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+$play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center rounded-[20px] bg-primary-100 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] transition-transform duration-300 group-hover:scale-105">
+	<svg class="h-6 w-6 text-primary-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4.98963C5 4.01846 5 3.53288 5.20249 3.26521C5.37889 3.03202 5.64852 2.88772 5.9404 2.8703C6.27544 2.85029 6.67946 3.11964 7.48752 3.65835L18.0031 10.6687C18.6708 11.1138 19.0046 11.3364 19.1209 11.6169C19.2227 11.8622 19.2227 12.1378 19.1209 12.3831C19.0046 12.6636 18.6708 12.8862 18.0031 13.3313L7.48752 20.3417C6.67946 20.8804 6.27544 21.1497 5.9404 21.1297C5.64852 21.1123 5.37889 20.968 5.20249 20.7348C5 20.4671 5 19.9815 5 19.0104V4.98963Z"/></svg>
 </span>';
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-20 font-sans" data-video-hub>
 
 	<?php if ( $heading ) : ?>
-		<h2 class="mb-8 text-3xl font-bold leading-tight text-neutral-700 md:text-5xl">
+		<h2 class="mb-10 text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
 			<?php echo $heading; ?>
 		</h2>
 	<?php endif; ?>
@@ -48,7 +48,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 		<div
 			id="<?php echo esc_attr( $hub_id ); ?>-stage"
 			data-video-stage
-			class="group relative mx-auto mb-10 flex aspect-video items-center justify-center overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[2rem]' ); ?>"
+			class="group relative mx-auto mb-10 flex aspect-video items-center justify-center overflow-hidden bg-neutral-100 lg:mb-16 lg:aspect-auto lg:h-[602px] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		>
 			<!-- <img
 				src="<?php echo esc_url( $stage_poster['url'] ); ?>"
@@ -57,6 +57,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 				loading="lazy"
 				data-video-poster
 			> -->
+			<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/40 mix-blend-multiply" aria-hidden="true"></div>
 			<a
 				data-video-play
 				<?php if ( $featured_link ) : ?>
@@ -78,7 +79,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 	<?php endif; ?>
 
 	<?php if ( ! empty( $videos ) && is_array( $videos ) ) : ?>
-		<div class="grid gap-8 md:grid-cols-3"<?php echo threeddx_reveal_group( 'card', '', 'face' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="grid gap-8 md:grid-cols-3 lg:gap-[30px]"<?php echo threeddx_reveal_group( 'card', '', 'face' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 			<?php foreach ( $videos as $video ) : ?>
 				<article class="text-left">
@@ -100,31 +101,32 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 							tabindex="-1"
 							aria-disabled="true"
 						<?php endif; ?>
-						class="group relative flex aspect-video items-center justify-center overflow-hidden rounded-3xl bg-neutral-900"
+						class="group relative flex aspect-[406/343] items-center justify-center overflow-hidden rounded-[32px] bg-neutral-900"
 					>
 						<?php if ( ! empty( $video['thumbnail']['url'] ) ) : ?>
 							<img
 								src="<?php echo esc_url( $video['thumbnail']['url'] ); ?>"
 								alt="<?php echo esc_attr( $video['thumbnail']['alt'] ?? '' ); ?>"
-								class="absolute inset-0 h-full w-full object-cover rounded-2xl"
+								class="absolute inset-0 h-full w-full object-cover"
 								loading="lazy"
 							>
 						<?php endif; ?>
+						<span class="absolute inset-0 bg-black/25" aria-hidden="true"></span>
 
 						<?php if ( ! empty( $video['duration_label'] ) ) : ?>
-							<span class="absolute left-3 top-3 rounded-full bg-neutral-200 px-3 py-1 text-xs ">
+							<span class="absolute left-[23px] top-[21px] rounded-[15px] bg-white/50 px-[15px] py-px text-[12px] uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]">
 								<?php echo esc_html( $video['duration_label'] ); ?>
 							</span>
 						<?php endif; ?>
 
 						<?php if ( ! empty( $video['is_featured'] ) ) : ?>
-							<span class="absolute right-3 top-3 rounded-full bg-secondary-500 px-3 py-1 text-xs font-semibold text-white">
+							<span class="absolute right-[23px] top-[21px] flex h-7 items-center rounded-[15px] bg-secondary-500/60 px-5 text-[14px] font-medium leading-[1.4] text-neutral-50">
 								Featured
 							</span>
 						<?php endif; ?>
 
-						<span class="vh-play flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-105">
-							<svg class="ml-0.5 h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+						<span class="vh-play relative flex h-[70px] w-[70px] items-center justify-center rounded-[20px] bg-primary-200 transition-transform duration-300 group-hover:scale-105">
+							<svg class="h-6 w-6 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4.98963C5 4.01846 5 3.53288 5.20249 3.26521C5.37889 3.03202 5.64852 2.88772 5.9404 2.8703C6.27544 2.85029 6.67946 3.11964 7.48752 3.65835L18.0031 10.6687C18.6708 11.1138 19.0046 11.3364 19.1209 11.6169C19.2227 11.8622 19.2227 12.1378 19.1209 12.3831C19.0046 12.6636 18.6708 12.8862 18.0031 13.3313L7.48752 20.3417C6.67946 20.8804 6.27544 21.1497 5.9404 21.1297C5.64852 21.1123 5.37889 20.968 5.20249 20.7348C5 20.4671 5 19.9815 5 19.0104V4.98963Z"/></svg>
 						</span>
 
 						<?php // Shown instead of the play button while this card is the one in the large player. ?>
@@ -135,7 +137,7 @@ $play_button = '<span class="flex h-16 w-16 items-center justify-center rounded-
 					</a>
 
 					<?php if ( ! empty( $video['title'] ) ) : ?>
-						<p class="mt-4 text-xl text-neutral-900 font-medium">
+						<p class="mt-4 text-[18px] font-medium leading-[1.4] text-[#031B4E] md:text-xl">
 							<?php echo esc_html( $video['title'] ); ?>
 						</p>
 					<?php endif; ?>

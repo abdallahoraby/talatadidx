@@ -26,12 +26,12 @@
 }
 
 .sg-card__text {
-	color: theme('colors.neutral.500');
+	color: theme('colors.neutral.400');
 	transition: color 0.3s ease;
 }
 
 @mixin sg-card-active {
-	border-color: transparent;
+	border-color: #00b4d8;
 
 	.sg-card__bg {
 		opacity: 1;

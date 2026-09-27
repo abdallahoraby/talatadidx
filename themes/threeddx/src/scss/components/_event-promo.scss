@@ -6,15 +6,16 @@
 // container (cqw), so it responds to the space it is given, not the window.
 //
 // Layers, from the design:
-//   heading line 1  Inter 700 48 / -0.76px   baseline 78.8   centred on x=348
-//   heading line 2  Inter 300 40 / +1.45px   baseline 122.8  centred on x=348
-//   date            Bebas Neue 700 40 / -0.3px  baseline 164.7 centred on x=348
-//   photo           208px wide, left 650.6, top -23 (clipped by the banner)
-//   badge           Inter 500 16, pill 198 x 28 at (964.1, 68.2), #F2701D
-//   name            Inter 700 36 / -0.72px, baseline 144.1, soft shadow
+//   copy block      left 85, vertically centred, items centred, 1px gap
+//   heading line 1  Inter 700 48 / 1.4, -11px bottom margin
+//   heading line 2  Inter 400 32 / 1.4, +4.48px tracking, #F1F1F1
+//   date            Inter 700 38 / 1.4, -0.38px tracking
+//   photo           209 x 314, left 650, top -24 (clipped by the banner)
+//   speaker block   left 963, bottom 35, 12px vertical padding, 14px gap
+//   badge           Inter 500 16 / 1.4, pill 200px wide, 4px 8px padding, #F2701D
+//   name            Inter 700 37 / 40px, -1.11px, white @ 80%, 0 4px 4px shadow
 
 $ep-font-sans: 'Inter', sans-serif;
-$ep-font-display: 'Bebas Neue', sans-serif;
 
 .ep {
 	container-type: inline-size;
@@ -87,13 +88,9 @@ $ep-font-display: 'Bebas Neue', sans-serif;
 .ep__date {
 	margin: 6px 0 0;
 	color: #fff;
-	font-family: $ep-font-display;
+	font-family: $ep-font-sans;
 	font-size: clamp(20px, 6cqw, 28px);
-	// The only Bebas Neue file this theme loads is weight 400 (see
-	// src/scss/base/_fonts.scss) -- requesting 700 here just makes the
-	// browser fake-bold that one face, which distorts its actual letterforms
-	// instead of showing genuine Bebas Neue.
-	font-weight: 400;
+	font-weight: 700;
 	letter-spacing: -0.0025em;
 	line-height: 1.1;
 	text-transform: uppercase;
@@ -216,14 +213,24 @@ $ep-font-display: 'Bebas Neue', sans-serif;
 		text-align: center;
 	}
 
-	// 560px wide, centred on x=348 (the design's text axis); nowrap keeps the
-	// letter-spaced lines on one line, as in Figma.
+	// "Event Info Block": left 85, vertically centred, lines centred on
+	// each other; nowrap keeps the letter-spaced lines on one line, as in Figma.
 	.ep__copy {
 		position: absolute;
-		top: calc(var(--u) * 37.8);
-		left: calc(var(--u) * 68);
-		width: calc(var(--u) * 560);
+		top: 50%;
+		left: calc(var(--u) * 85);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1px;
 		padding: 0;
+		transform: translateY(-50%);
+	}
+
+	.ep__title {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 
 	.ep__line {
@@ -231,34 +238,35 @@ $ep-font-display: 'Bebas Neue', sans-serif;
 	}
 
 	.ep__line--1 {
+		margin-bottom: calc(var(--u) * -11);
 		font-size: calc(var(--u) * 48);
-		line-height: 1;
-		letter-spacing: -0.015em;
+		line-height: 1.4;
+		letter-spacing: 0;
 	}
 
 	.ep__line--2 {
-		margin-top: calc(var(--u) * 2.8);
-		// Was * 40 -- at that size, with this line's longer copy and looser
-		// (+0.04em) tracking, it actually rendered wider than line 1 despite
-		// the smaller font-size, reading as equally (or more) prominent
-		// instead of clearly secondary to it.
+		margin-top: 0;
+		color: #f1f1f1;
 		font-size: calc(var(--u) * 32);
-		line-height: 1;
-		letter-spacing: 0.04em;
+		font-weight: 400;
+		line-height: 1.4;
+		letter-spacing: calc(var(--u) * 4.48);
 	}
 
 	.ep__date {
-		margin-top: calc(var(--u) * 4.5);
-		font-size: calc(var(--u) * 40);
-		line-height: 1;
-		letter-spacing: -0.0025em;
+		margin-top: 0;
+		font-size: calc(var(--u) * 38);
+		line-height: 1.4;
+		letter-spacing: calc(var(--u) * -0.38);
+		white-space: nowrap;
 	}
 
 	.ep__photo {
 		position: absolute;
-		top: calc(var(--u) * -23);
-		left: calc(var(--u) * 650.6);
-		width: calc(var(--u) * 208);
+		top: calc(var(--u) * -24.08);
+		left: calc(var(--u) * 650);
+		width: calc(var(--u) * 209);
+		height: calc(var(--u) * 314);
 		overflow: visible;
 	}
 
@@ -267,35 +275,43 @@ $ep-font-display: 'Bebas Neue', sans-serif;
 		display: block;
 		width: 100%;
 		max-width: none;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
 		transform: none;
 	}
 
 	.ep__speaker {
 		position: absolute;
-		top: calc(var(--u) * 68.2);
-		left: calc(var(--u) * 964.1);
-		padding: 0;
+		bottom: calc(var(--u) * 35.08);
+		left: calc(var(--u) * 963);
+		width: calc(var(--u) * 329);
+		padding: calc(var(--u) * 12) 0;
 		align-items: flex-start;
-		gap: calc(var(--u) * 17.1);
+		gap: calc(var(--u) * 14);
 		text-align: left;
 	}
 
 	.ep__badge {
-		padding: calc(var(--u) * 4) calc(var(--u) * 15);
+		width: calc(var(--u) * 200);
+		padding: calc(var(--u) * 4) calc(var(--u) * 8);
 		font-size: max(12px, calc(var(--u) * 16));
-		line-height: calc(var(--u) * 20);
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		text-align: center;
 		white-space: nowrap;
 	}
 
 	.ep__name {
-		margin-left: calc(var(--u) * 5.6);
-		font-size: calc(var(--u) * 32);
-		line-height: 1;
-		letter-spacing: -0.01em;
+		margin-left: 0;
+		color: rgba(255, 255, 255, 0.8);
+		font-size: calc(var(--u) * 37);
+		line-height: calc(var(--u) * 40);
+		letter-spacing: calc(var(--u) * -1.11);
+		text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 		white-space: nowrap;
 	}
 }
+
 
 @media (prefers-reduced-motion: reduce) {
 	.ep * {
