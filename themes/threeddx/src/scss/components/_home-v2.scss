@@ -1401,8 +1401,10 @@ $hv2-xl: 1440px;
 		display: none;
 	}
 
+	// Figma shows the Videos card active; hovering another card moves it there.
 	&:hover,
-	&:focus-within {
+	&:focus-within,
+	.resource-track:not(:hover) &.is-active {
 		background: #fff;
 		box-shadow: 3px 2px 12.8px rgba(0, 0, 0, 0.08);
 	}
@@ -1527,7 +1529,8 @@ $hv2-xl: 1440px;
 }
 
 .home-v2 .resource-card:hover .resource-more,
-.home-v2 .resource-card:focus-within .resource-more {
+.home-v2 .resource-card:focus-within .resource-more,
+.home-v2 .resource-track:not(:hover) .resource-card.is-active .resource-more {
 	opacity: 1;
 	transform: none;
 }

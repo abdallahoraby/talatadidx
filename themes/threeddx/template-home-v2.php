@@ -209,7 +209,7 @@ $event_banner = static function ( $variant, $asset ) {
 				</div>
 				<div class="carousel-window"><div class="carousel-track resource-track" data-v2-carousel-track>
 					<?php foreach ( $resources as $resource ) : ?>
-						<article class="resource-card" data-v2-carousel-slide data-category="<?php echo esc_attr( $resource[0] ); ?>">
+						<article class="resource-card<?php echo 'videos' === $resource[0] ? ' is-active' : ''; ?>" data-v2-carousel-slide data-category="<?php echo esc_attr( $resource[0] ); ?>">
 							<div class="resource-image<?php echo 'case-studies' === $resource[0] ? ' has-notch' : ''; ?>">
 								<img src="<?php echo esc_url( $asset . '/images/' . $resource[2] ); ?>" width="890" height="660" alt="<?php echo esc_attr( $resource[3] ); ?>" loading="lazy">
 								<span><?php echo esc_html( $resource[1] ); ?></span>
