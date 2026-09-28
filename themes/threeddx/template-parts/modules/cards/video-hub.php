@@ -101,7 +101,8 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 							tabindex="-1"
 							aria-disabled="true"
 						<?php endif; ?>
-						class="group relative flex aspect-[406/343] items-center justify-center overflow-hidden rounded-[32px] bg-neutral-900"
+						<?php // The card takes the thumbnails' own shape (1280x601), so they show whole and unstretched; object-cover crops any other shape instead of stretching it. ?>
+						class="group relative flex aspect-[1280/601] items-center justify-center overflow-hidden rounded-[32px] bg-neutral-900"
 					>
 						<?php if ( ! empty( $video['thumbnail']['url'] ) ) : ?>
 							<img
