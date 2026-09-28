@@ -34,9 +34,28 @@ body.admin-bar .site-header-wrapper {
 
 // The main row is transparent so it can float over the hero. Once the page
 // has scrolled it sticks over light sections, where white text and icons
-// vanish, so it takes the same dark fill the open menus use.
-.site-header-wrapper.is-scrolled #masthead {
-	background-color: theme('colors.primary.950');
+// would vanish, so it takes a dark glass fill: primary-950 at 70% over a
+// blurred, slightly saturated backdrop, with a faint white bottom rule.
+// The glass lives on a ::before rather than on #masthead itself, because a
+// backdrop-filter on the header would become the containing block for any
+// fixed-position menu inside it. An open menu still adds its solid
+// bg-primary-950 underneath (mega-menu.js / mobile-nav.js).
+#masthead::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background-color: rgba(3, 43, 60, 0.7); // primary-950 #032B3C
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	backdrop-filter: blur(16px) saturate(140%);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.site-header-wrapper.is-scrolled #masthead::before {
+	opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
