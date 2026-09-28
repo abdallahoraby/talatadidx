@@ -2146,6 +2146,17 @@
 	}
 }
 
+// Testimonial arrows: both white by default, blue (#35C3FC) on hover and
+// keyboard focus. In the mockup Previous was grey-blue and Next cyan.
+.home-v2 .carousel-toolbar button .arrow-hover,
+.home-v2 .carousel-toolbar button:is(:hover, :focus-visible) .arrow-default {
+	display: none;
+}
+
+.home-v2 .carousel-toolbar button:is(:hover, :focus-visible) .arrow-hover {
+	display: block;
+}
+
 // Floating contact menu: only the round button (and, once opened, the
 // contact icons) take clicks. In the mockup the whole menu column, including
 // the space of the hidden icons above the button, caught clicks, so it

@@ -206,9 +206,10 @@ $asset = get_template_directory_uri() . '/assets/home-v2';
           aria-label="Clinician testimonials" data-fade-up data-fade-delay="150">
           <div class="carousel-toolbar"><img class="quote-mark no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/testimonials-01.svg" width="68"
               height="49" alt="">
-            <div><button type="button" data-v2-carousel-prev aria-label="Previous testimonial"><img class="no-hover-zoom"
-                  src="<?php echo esc_url( $asset ); ?>/icons/testimonials-02.svg" width="63" height="49" alt=""></button><button type="button"
-                data-v2-carousel-next aria-label="Next testimonial"><img class="no-hover-zoom" src="<?php echo esc_url( $asset ); ?>/icons/testimonials-03.svg" width="63"
+            <div><button type="button" data-v2-carousel-prev aria-label="Previous testimonial"><img class="no-hover-zoom arrow-default"
+                  src="<?php echo esc_url( $asset ); ?>/icons/testimonials-prev-white.svg" width="63" height="49" alt=""><img class="no-hover-zoom arrow-hover" src="<?php echo esc_url( $asset ); ?>/icons/testimonials-prev-blue.svg" width="63" height="49" alt=""></button><button type="button"
+                data-v2-carousel-next aria-label="Next testimonial"><img class="no-hover-zoom arrow-default" src="<?php echo esc_url( $asset ); ?>/icons/testimonials-next-white.svg" width="63"
+                  height="49" alt=""><img class="no-hover-zoom arrow-hover" src="<?php echo esc_url( $asset ); ?>/icons/testimonials-next-blue.svg" width="63"
                   height="49" alt=""></button></div>
           </div>
           <div class="carousel-window">
