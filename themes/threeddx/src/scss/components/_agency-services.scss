@@ -133,6 +133,12 @@
 	opacity: 1;
 }
 
+// ...but card 01's photo is already dark, and the veil on top made it read
+// darker than the others.
+.agency-card.agency-card--pos-1::after {
+	display: none;
+}
+
 .agency-card:has(.agency-card__image):hover .agency-card__title,
 .agency-card:has(.agency-card__image):focus-within .agency-card__title,
 .agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__title {
