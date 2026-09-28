@@ -1,25 +1,25 @@
 // Service Panel (template-parts/modules/cards/service-panel.php).
 //
-// "Image Hover: Fade In" (e.g. Chairside Assistance): on hover the photo
-// fades in again where it is, from 35% to full opacity over 0.7s, instead of
-// the site-wide hover zoom (which the image opts out of with .no-hover-zoom).
-// No zoom and no size change.
-.sp-image-fade:hover img {
-	animation: sp-image-fade-in 0.7s ease both;
-}
+// "Image Hover: Zoom In Place" (e.g. Chairside Assistance): on hover the
+// photo zooms in slightly (6%, over 0.5s, like the site-wide image zoom)
+// inside its own frame, which clips it, so the photo never grows past its
+// edges. The site-wide zoom can't clip here, because the frame also holds
+// the button, so the image opts out of it (.no-hover-zoom) and zooms here.
+.sp-image-zoom {
+	overflow: hidden;
 
-@keyframes sp-image-fade-in {
-	from {
-		opacity: 0.35;
+	img {
+		transform: scale(1);
+		transition: transform 0.5s ease;
 	}
 
-	to {
-		opacity: 1;
+	&:hover img {
+		transform: scale(1.06);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sp-image-fade:hover img {
-		animation: none;
+	.sp-image-zoom img {
+		transition: none;
 	}
 }

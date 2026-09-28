@@ -2671,13 +2671,13 @@ return array(
                 'instructions'  => 'Fills the right side edge-to-edge.',
             ),
             array(
-                'key'           => 'field_service_panel_image_fade',
-                'label'         => 'Image Hover: Fade In',
-                'name'          => 'image_fade',
+                'key'           => 'field_service_panel_image_zoom',
+                'label'         => 'Image Hover: Zoom In Place',
+                'name'          => 'image_zoom',
                 'type'          => 'true_false',
                 'ui'            => 1,
                 'default_value' => 0,
-                'instructions'  => 'On hover the image fades in again in place, instead of the site-wide zoom: no zoom, no size change.',
+                'instructions'  => 'On hover the photo zooms in slightly inside its own frame: the frame keeps its size and position and clips the zoom, so the photo never grows past its edges.',
             ),
             array(
                 'key'     => 'field_service_panel_corner_rounding',
