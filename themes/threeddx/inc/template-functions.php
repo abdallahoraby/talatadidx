@@ -24,6 +24,11 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'has-full-bleed-hero';
 	}
 
+	// Solution hero's "Dark Glossy Header" option (e.g. Chairside Assistance): a darker, glossy header over the hero (_header-overlay.scss).
+	if ( threeddx_has_motion_hero() && (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_glossy_header', true ) ) {
+		$classes[] = 'has-glossy-header';
+	}
+
 	return $classes;
 }
 add_filter( 'body_class', 'threeddx_body_classes' );

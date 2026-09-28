@@ -950,6 +950,15 @@ array(
             'instructions'  => 'Photogrammetry-style hero: the header\'s top bar turns into a transparent glass strip over the image, the image keeps its natural crop (no lingering zoom), and a soft cyan glow sits behind the text.',
         ),
         array(
+            'key'           => 'field_sh_glossy_header',
+            'label'         => 'Dark Glossy Header',
+            'name'          => 'glossy_header',
+            'type'          => 'true_false',
+            'ui'            => 1,
+            'default_value' => 0,
+            'instructions'  => 'The header over this hero (top bar and menu) gets a darker, glossy glass: a deep navy fill over a blurred backdrop with a soft light sheen along the top, instead of floating transparent, and keeps it once the page scrolls.',
+        ),
+        array(
             'key'         => 'field_sh_button',
             'label'       => 'Primary Button',
             'name'        => 'button',

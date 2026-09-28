@@ -2671,6 +2671,15 @@ return array(
                 'instructions'  => 'Fills the right side edge-to-edge.',
             ),
             array(
+                'key'           => 'field_service_panel_image_fade',
+                'label'         => 'Image Hover: Fade In',
+                'name'          => 'image_fade',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'On hover the image fades in again in place, instead of the site-wide zoom: no zoom, no size change.',
+            ),
+            array(
                 'key'     => 'field_service_panel_corner_rounding',
                 'label'   => 'Corner Rounding',
                 'name'    => 'corner_rounding',

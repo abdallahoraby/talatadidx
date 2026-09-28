@@ -19,6 +19,7 @@ $subheading   = get_sub_field( 'subheading' );
 $description  = get_sub_field( 'description' );
 $button       = get_sub_field( 'button' );
 $image        = get_sub_field( 'image' );
+$image_fade   = (bool) get_sub_field( 'image_fade' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $arrows = array(
@@ -78,11 +79,12 @@ $button_class = function ( $style ) {
 		</div>
 
 		<?php if ( ! empty( $image['url'] ) ) : ?>
-			<div class="relative aspect-[671/765] bg-neutral-100 lg:aspect-auto">
+			<?php // "Image Hover: Fade In": the photo fades in again in place on hover, with the site-wide zoom turned off (_service-panel.scss). ?>
+			<div class="relative aspect-[671/765] bg-neutral-100 lg:aspect-auto<?php echo $image_fade ? ' sp-image-fade' : ''; ?>">
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
-					class="absolute inset-0 h-full w-full object-cover"
+					class="absolute inset-0 h-full w-full object-cover<?php echo $image_fade ? ' no-hover-zoom' : ''; ?>"
 					loading="lazy"
 				>
 
