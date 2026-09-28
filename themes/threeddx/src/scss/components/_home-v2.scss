@@ -2146,6 +2146,19 @@
 	}
 }
 
+// Floating contact menu: only the round button (and, once opened, the
+// contact icons) take clicks. In the mockup the whole menu column, including
+// the space of the hidden icons above the button, caught clicks, so it
+// blocked whatever sat under it, e.g. the testimonials' Next arrow.
+.home-v2-contact-menu.is-visible {
+	pointer-events: none;
+}
+
+.home-v2-contact-menu.is-visible .contact-toggle,
+.home-v2-contact-menu.is-open .contact-options {
+	pointer-events: auto;
+}
+
 // Testimonials on tablets and phones (1100px and below): the intro (eyebrow,
 // heading and paragraph) on top, the reviews carousel below it at full
 // width. The mockup keeps the two columns side by side here, which squeezes
