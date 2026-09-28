@@ -17,6 +17,15 @@ $background_image = get_sub_field( 'background_image_workflow' );
 $cards            = get_sub_field( 'cards_workflow' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $glow_backdrop    = (bool) get_sub_field( 'glow_backdrop' );
+$centred_buttons  = (bool) get_sub_field( 'centred_buttons' );
+
+// "Centred Card Buttons": the button sits centred in its card and fills with the card's accent colour on hover.
+$button_hovers = array(
+	'primary'   => 'hover:border-primary-500 hover:bg-primary-500',
+	'secondary' => 'hover:border-secondary-500 hover:bg-secondary-500',
+	'success'   => 'hover:border-success-400 hover:bg-success-400',
+	'purple'    => 'hover:border-purple-400 hover:bg-purple-400',
+);
 
 $bg_url = ( ! $glow_backdrop && ! empty( $background_image['url'] ) ) ? $background_image['url'] : null;
 
@@ -198,13 +207,13 @@ $themes = array(
 								<?php endif; ?>
 							</div>
 
-							<div>
+							<div<?php echo $centred_buttons ? ' class="flex justify-center"' : ''; ?>>
 								<?php if ( ! empty( $card['button']['url'] ) ) : ?>
 
 									<a
 										href="<?php echo esc_url( $card['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 <?php echo $glow_backdrop ? 'py-[11px]' : 'py-3'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 hover:bg-white/10 min-[1024px]:mt-6"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 <?php echo $glow_backdrop ? 'py-[11px]' : 'py-3'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 <?php echo esc_attr( $centred_buttons ? ( $button_hovers[ $card_theme_key ] ?? $button_hovers['primary'] ) : 'hover:bg-white/10' ); ?> min-[1024px]:mt-6"
 										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
 										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>
