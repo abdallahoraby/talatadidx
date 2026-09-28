@@ -37,7 +37,7 @@ $highlight_first = (bool) get_sub_field( 'highlight_first' );
 		<?php // The gradient appears on the hovered card only; no card is highlighted by default unless "Highlight First Card" is on (see components/_icon-cards.scss). ?>
 		<div class="sg-grid grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $cards as $card_index => $card ) : ?>
-				<div class="sg-card<?php echo ( $highlight_first && 0 === $card_index ) ? ' sg-card--active' : ''; ?> relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]">
+				<div class="sg-card<?php echo ( $highlight_first && 0 === $card_index ) ? ' sg-card--active' : ''; ?> relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]" data-card-outline="off">
 					<span class="sg-card__bg" aria-hidden="true"></span>
 
 					<?php if ( ! empty( $card['icon'] ) && 'image/svg+xml' === ( $card['icon']['mime_type'] ?? '' ) ) : ?>

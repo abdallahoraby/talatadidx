@@ -6,6 +6,7 @@
  *   data-reveal-outline="off" (items that have no visible box of their own);
  * - the items of a step group that says data-reveal-outline="on" (steps drawn
  *   as boxed cards);
+ * - never a card marked data-card-outline="off" (cards with a gradient hover);
  * - any element carrying data-card-outline, whose value (a hex colour) becomes
  *   that card's line colour -- for cards with their own theme. The line is a
  *   gradient (see _card-outline.scss): data-card-outline-mid sets the deeper
@@ -30,6 +31,12 @@ const SELECTOR = [
 ].join( ',' );
 
 function prepare( card ) {
+	// Cards that fill with the brand gradient on hover already show the hover
+	// clearly, so they opt out of the spinning ring with data-card-outline="off".
+	if ( 'off' === card.getAttribute( 'data-card-outline' ) ) {
+		return;
+	}
+
 	const styles = window.getComputedStyle( card );
 
 	if ( 'none' !== window.getComputedStyle( card, '::after' ).content ) {

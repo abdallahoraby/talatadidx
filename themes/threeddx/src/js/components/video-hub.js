@@ -5,9 +5,8 @@
  * or Vimeo link or a direct video file. The large player starts on the first
  * card that has a playable link and switches to whichever card is clicked.
  *
- * - The first video autoplays, muted (browsers refuse anything else), once the
- *   player scrolls into view. Not when the visitor prefers reduced motion:
- *   then the poster waits for a click on it.
+ * - Nothing plays on its own: the player shows the first video's thumbnail and
+ *   play button, and starts that video, with sound, only when it is clicked.
  * - Clicking a card plays it with sound and, if the player is off screen,
  *   scrolls back up to it.
  * - A card whose link can't be embedded, a modified click (new tab, etc.) and
@@ -42,7 +41,6 @@ function initHub( hub ) {
 	}
 
 	let current = playable[ 0 ];
-	let started = false;
 
 	const markCurrent = ( card ) => {
 		cards.forEach( ( other ) => {
@@ -56,7 +54,6 @@ function initHub( hub ) {
 
 	const show = ( card, muted ) => {
 		current = card;
-		started = true;
 
 		stage.querySelectorAll( '.vh-player' ).forEach( ( old ) => old.remove() );
 
@@ -117,25 +114,6 @@ function initHub( hub ) {
 			bringIntoView();
 		} );
 	} );
-
-	// The first video plays by itself, muted, once the player is on screen.
-	if ( ! reducedMotion.matches && 'IntersectionObserver' in window ) {
-		const observer = new window.IntersectionObserver( ( entries ) => {
-			entries.forEach( ( entry ) => {
-				if ( ! entry.isIntersecting ) {
-					return;
-				}
-
-				observer.disconnect();
-
-				if ( ! started ) {
-					show( current, true );
-				}
-			} );
-		}, { threshold: 0.5 } );
-
-		observer.observe( stage );
-	}
 }
 
 export default function initVideoHub() {

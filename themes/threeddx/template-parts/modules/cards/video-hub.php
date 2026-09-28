@@ -50,13 +50,14 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 			data-video-stage
 			class="group relative mx-auto mb-10 flex aspect-video items-center justify-center overflow-hidden bg-neutral-100 lg:mb-16 xl:aspect-auto xl:h-[602px] <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		>
-			<!-- <img
+			<?php // Nothing plays until the visitor clicks play: the stage shows this thumbnail (swapped to the current card's by video-hub.js) until then. ?>
+			<img
 				src="<?php echo esc_url( $stage_poster['url'] ); ?>"
 				alt="<?php echo esc_attr( $stage_poster['alt'] ?? '' ); ?>"
-				class="absolute inset-0 h-full w-full"
+				class="absolute inset-0 h-full w-full object-cover"
 				loading="lazy"
 				data-video-poster
-			> -->
+			>
 			<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/40 mix-blend-multiply" aria-hidden="true"></div>
 			<a
 				data-video-play

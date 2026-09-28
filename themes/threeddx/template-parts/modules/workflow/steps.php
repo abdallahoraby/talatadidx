@@ -90,7 +90,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';
 					$text  = ! empty( $step['description'] ) ? $step['description'] : '';
 					?>
-					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]" data-card-outline="off">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
