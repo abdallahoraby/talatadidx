@@ -6,7 +6,9 @@
 // Hovering (or, for keyboard users, focusing the action link inside it)
 // turns the card dark and fades in its image, luminosity-blended over the
 // dark colour as in Figma's hover state, and reveals a 48px arrow circle
-// top-right that follows the card's own link.
+// top-right that follows the card's own link. The first card
+// (.agency-card--active) wears that hover look at rest, and drops it while
+// any other card is hovered.
 //
 // From 768px the cards keep Figma's heights (454 / fill / 394 / 339 / 339 in
 // the order added) as minimums, so the three columns end level at 1136px on
@@ -100,13 +102,15 @@
 }
 
 .agency-card:has(.agency-card__image):hover,
-.agency-card:has(.agency-card__image):focus-within {
+.agency-card:has(.agency-card__image):focus-within,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active {
 	background-color: #0d0e12;
 	color: #fff;
 }
 
 .agency-card:hover .agency-card__image,
-.agency-card:focus-within .agency-card__image {
+.agency-card:focus-within .agency-card__image,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__image {
 	opacity: 1;
 }
 
@@ -124,17 +128,20 @@
 }
 
 .agency-card:hover::after,
-.agency-card:focus-within::after {
+.agency-card:focus-within::after,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active::after {
 	opacity: 1;
 }
 
 .agency-card:has(.agency-card__image):hover .agency-card__title,
-.agency-card:has(.agency-card__image):focus-within .agency-card__title {
+.agency-card:has(.agency-card__image):focus-within .agency-card__title,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__title {
 	color: #fff;
 }
 
 .agency-card:has(.agency-card__image):hover .agency-card__desc,
-.agency-card:has(.agency-card__image):focus-within .agency-card__desc {
+.agency-card:has(.agency-card__image):focus-within .agency-card__desc,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__desc {
 	color: theme('colors.primary.50');
 }
 
@@ -265,7 +272,8 @@
 
 .agency-card:hover .agency-card__action,
 .agency-card:focus-within .agency-card__action,
-.agency-card__action:focus-visible {
+.agency-card__action:focus-visible,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__action {
 	opacity: 1;
 	transform: translate(0, 0) scale(1);
 }

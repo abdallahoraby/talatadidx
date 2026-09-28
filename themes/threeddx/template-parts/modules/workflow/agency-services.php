@@ -11,7 +11,9 @@
  * Each card shows its own solid colour (black or white) at rest; hovering or
  * focusing it swaps that for its image (luminosity-blended over the dark card
  * colour), with an arrow circle appearing top-right that follows the card's
- * own link. See src/scss/components/_agency-services.scss.
+ * own link. The first card (when it has an image) shows that hover look at
+ * rest, until another card is hovered. See
+ * src/scss/components/_agency-services.scss.
  *
  * @package threeddx
  */
@@ -44,6 +46,9 @@ $render_card = function ( $card, $index, $extra_class = '' ) use ( $corner_class
 	$size  = ! empty( $card['size'] ) ? $card['size'] : 'regular';
 	$link  = ! empty( $card['link']['url'] ) ? $card['link'] : null;
 	$tags  = ! empty( $card['tags'] ) && is_array( $card['tags'] ) ? $card['tags'] : array();
+	if ( 0 === $index && ! empty( $card['image']['url'] ) ) {
+		$extra_class .= ' agency-card--active';
+	}
 	?>
 	<article class="agency-card agency-card--<?php echo esc_attr( $theme ); ?> agency-card--<?php echo esc_attr( $size ); ?> agency-card--pos-<?php echo esc_attr( $index + 1 ); ?> <?php echo esc_attr( $extra_class ); ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>">
 
@@ -98,7 +103,7 @@ $render_card = function ( $card, $index, $extra_class = '' ) use ( $corner_class
 ?>
 
 <?php // Figma: 120px above and below the grid (80px of it is the standard gap between sections and before the footer) and 64px side margins at 1440. Two columns from 768 with the heading + CTA spanning both; three from 1024. ?>
-<section class="mx-auto max-w-[1440px] px-4 py-10 font-sans md:px-10 xl:px-16">
+<section class="agency-services mx-auto max-w-[1440px] px-4 py-10 font-sans md:px-10 xl:px-16">
 
 	<div class="grid gap-8 md:grid-cols-2 md:gap-10 min-[1024px]:grid-cols-3">
 
