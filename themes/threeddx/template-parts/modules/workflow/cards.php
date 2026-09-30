@@ -78,7 +78,7 @@ $themes = array(
 					<?php endif; ?>
 
 					<?php if ( $subheading ) : ?>
-						<p class="mt-4 text-xl font-bold text-white md:text-2xl">
+						<p class="mt-4 text-xl font-bold text-white md:text-2xl sub-h">
 							<?php echo esc_html( $subheading ); ?>
 						</p>
 					<?php endif; ?>
@@ -246,5 +246,8 @@ $themes = array(
 		background-color: #7ED3211A;
 	} .icon-c-purple{
 		background-color: #9013FE1A;
+	}
+	.sub-h{
+		line-height: 1.4 !important;
 	}
 	</style>

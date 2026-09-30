@@ -51,7 +51,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 	<div class="flex flex-col gap-10 lg:gap-11">
 
 		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-			<div class="grid gap-8 text-left lg:grid-cols-[minmax(0,593fr)_minmax(0,655fr)]" data-systems-accordion>
+			<div class="grid gap-16 text-left lg:grid-cols-[minmax(0,593fr)_minmax(0,655fr)]" data-systems-accordion>
 
 				<div class="flex flex-col gap-6">
 					<?php foreach ( $items as $index => $item ) :
@@ -145,7 +145,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 					style="--sa-bottom-bg-image: url('<?php echo esc_url( $bottom_bg_url ); ?>');"
 				<?php endif; ?>
 			>
-				<div class="relative z-10 flex max-w-[900px] flex-col gap-4">
+				<div class="relative z-10 flex max-w-7xl flex-col gap-4">
 					<?php if ( $bottom_title ) : ?>
 						<h3 class="text-xl font-bold leading-[1.4] text-[#333333] md:text-2xl">
 							<?php echo esc_html( $bottom_title ); ?>

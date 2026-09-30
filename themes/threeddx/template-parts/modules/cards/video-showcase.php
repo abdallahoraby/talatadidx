@@ -134,7 +134,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 				<?php endif; ?>
 
 				<?php if ( $action_heading ) : ?>
-					<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl xl:text-[48px]">
+					<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl xl:text-[48px] title-min-w">
 						<?php echo $action_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</h2>
 				<?php endif; ?>
@@ -150,3 +150,9 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 	<?php endif; ?>
 
 </section>
+
+<style>
+	.title-min-w{
+		min-width: 35rem;
+	}
+	</style>

@@ -108,7 +108,7 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 											<img
 												src="<?php echo esc_url( $case_study['icon']['url'] ); ?>"
 												alt="<?php echo esc_attr( $case_study['icon']['alt'] ?? '' ); ?>"
-												class="h-6 w-6 object-contain"
+												class="h-8 w-8 object-contain"
 												loading="lazy"
 											>
 										</span>

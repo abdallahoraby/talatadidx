@@ -17,7 +17,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
 <section class="bg-white px-6 md:px-16 xl:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
-	<div class="mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-8">
+	<div class="mx-auto grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-16">
 
 		<?php // Pinned in view while the cards column scrolls past it at normal page speed, instead of both columns scrolling together (or the cards trapping scroll in their own inner box). ?>
 		<div class="space-y-4 lg:sticky lg:top-24 lg:self-start">

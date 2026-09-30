@@ -33,7 +33,7 @@ $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
-	<div class="grid gap-10 lg:gap-8 <?php echo esc_attr( $grid_class ); ?>">
+	<div class="grid gap-16 lg:gap-16 <?php echo esc_attr( $grid_class ); ?>">
 
 		<div class="flex flex-col gap-10 text-left">
 

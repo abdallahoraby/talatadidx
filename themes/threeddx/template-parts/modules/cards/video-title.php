@@ -176,12 +176,12 @@ if ( 'image' === $media_type ) {
 						loading="lazy"
 					>
 				<?php endif; ?>
-				<?php if ( $figma ) : ?>
+				<!-- <?php if ( $figma ) : ?>
 					<span class="pointer-events-none absolute inset-0 bg-black/25" aria-hidden="true"></span>
 					<?php if ( $duration ) : ?>
 						<span class="pointer-events-none absolute left-5 top-[21px] z-10 inline-flex h-[24.4px] items-center rounded-[32px] bg-white/50 px-[15px] py-px font-['Sora',Inter,sans-serif] text-xs font-normal uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]"><?php echo esc_html( $duration ); ?></span>
 					<?php endif; ?>
-				<?php endif; ?>
+				<?php endif; ?> -->
 				<?php // Plays in place with JavaScript; without it (or for a link that can't be embedded) this opens the link in a new tab. ?>
 				<a
 					data-video-play
