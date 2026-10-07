@@ -71,13 +71,14 @@ export default function initTitleReveal() {
 
 	// Headings inside a [data-motion-section] have their own choreography
 	// (see components/motion.js), and the new home page (.home-v2) runs its
-	// mockup's own word reveal (see components/home-v2.js), so both are left
-	// out of this one.
+	// mockup's own word reveal (see components/home-v2.js), as does the
+	// MagnetiX Redesign template (.mx, assets/magnetix-v2/magnetix-v2.js), so
+	// all three are left out of this one.
 	const titles = Array.from(
 		document.querySelectorAll(
 			'.site-main h1:not(.entry-title):not(.page-title), .site-main h2:not(.entry-title):not(.page-title)'
 		)
-	).filter( ( title ) => ! title.closest( '[data-motion-section], .home-v2' ) );
+	).filter( ( title ) => ! title.closest( '[data-motion-section], .home-v2, .mx' ) );
 
 	if ( ! titles.length ) {
 		return;

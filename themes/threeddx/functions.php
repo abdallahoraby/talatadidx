@@ -19,3 +19,4 @@ require get_template_directory() . '/inc/class-menu-defaults.php';
 require get_template_directory() . '/inc/class-flexible-content.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/template-functions.php';
+require get_template_directory() . '/inc/class-magnetix-v2.php';
