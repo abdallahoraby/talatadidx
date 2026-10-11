@@ -289,7 +289,29 @@
 	position: absolute;
 	z-index: 1;
 	inset: 0;
-	background: linear-gradient(180deg, rgba(0, 0, 0, .22) 0%, rgba(0, 24, 35, .12) 40%, rgba(0, 119, 159, .88) 100%), linear-gradient(90deg, rgba(0, 0, 0, .42), transparent 62%);
+	// Top layer: from the middle of the video down, a fade to white that meets the white About panel below.
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .6) 64%, rgba(255, 255, 255, .92) 80%, #fff 100%),
+		linear-gradient(180deg, rgba(0, 0, 0, .22) 0%, rgba(0, 24, 35, .12) 40%, transparent 50%),
+		linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 50%);
+}
+
+// The copy sits in the white half of the hero, so it turns dark.
+.home-v2 .hero-content {
+	color: var(--ink);
+}
+
+.home-v2 .hero-copy p {
+	color: #3d4f58;
+}
+
+.home-v2 .hero .pill-ghost {
+	border-color: rgba(6, 45, 62, .4);
+	color: var(--ink);
+}
+
+.home-v2 .hero .pill-ghost:hover {
+	border-color: var(--ink);
 }
 
 .home-v2 .hero-content {
@@ -334,7 +356,7 @@
 	justify-content: space-between;
 	gap: 30px;
 	padding-top: 30px;
-	border-top: 1px solid rgba(255, 255, 255, .22);
+	border-top: 1px solid rgba(6, 45, 62, .15);
 }
 
 .home-v2 .hero-footer p,
@@ -1787,7 +1809,9 @@
 	}
 
 	.home-v2 .hero-shade {
-		background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 32, 46, .35) 45%, rgba(0, 119, 159, .95));
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .7) 62%, rgba(255, 255, 255, .94) 76%, #fff 100%),
+			linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 32, 46, .2) 40%, transparent 50%);
 	}
 
 	.home-v2 .hero-content {
