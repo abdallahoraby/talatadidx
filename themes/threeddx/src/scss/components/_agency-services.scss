@@ -307,3 +307,15 @@
 		transition: none !important;
 	}
 }
+
+// "Alternating Rows" layout (agency-services-rows.php, All-on-X hub Figma
+// 7671:14182): the intro sits 60px under the hero in Figma rather than the
+// standard 80px section gap (40px on phones).
+.site-main > section ~ section.agency-services--rows {
+	margin-top: 40px;
+
+	@media (min-width: 768px) {
+		margin-top: 60px;
+	}
+}
+

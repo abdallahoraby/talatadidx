@@ -1113,6 +1113,18 @@ array(
     'display'    => 'block',
     'sub_fields' => array(
         array(
+            'key'           => 'field_agency_services_layout_style',
+            'label'         => 'Layout',
+            'name'          => 'layout_style',
+            'type'          => 'button_group',
+            'choices'       => array(
+                'grid' => 'Card Grid',
+                'rows' => 'Alternating Rows',
+            ),
+            'default_value' => 'grid',
+            'instructions'  => 'Card Grid: three columns of hover cards with the CTA card beside them. Alternating Rows: heading and description side by side, then one row per card (photo and text, swapping sides each row), then the CTA as a full-width banner.',
+        ),
+        array(
             'key'           => 'field_agency_services_heading',
             'label'         => 'Heading',
             'name'          => 'heading',
@@ -1201,14 +1213,23 @@ array(
                     'type'          => 'image',
                     'return_format' => 'array',
                     'preview_size'  => 'medium',
-                    'instructions'  => 'Shown, in greyscale, in place of the card\'s solid colour on hover.',
+                    'instructions'  => 'Card Grid: shown, in greyscale, in place of the card\'s solid colour on hover. Alternating Rows: the row\'s photo (640 × 443 at full width).',
+                ),
+                array(
+                    'key'           => 'field_agency_card_icon',
+                    'label'         => 'Icon',
+                    'name'          => 'icon',
+                    'type'          => 'image',
+                    'return_format' => 'array',
+                    'preview_size'  => 'thumbnail',
+                    'instructions'  => 'Alternating Rows only: the 110px round icon above the title (SVG recommended).',
                 ),
                 array(
                     'key'          => 'field_agency_card_link',
                     'label'        => 'Link',
                     'name'         => 'link',
                     'type'         => 'link',
-                    'instructions' => 'Where the action button shown on hover leads.',
+                    'instructions' => 'Card Grid: where the action button shown on hover leads. Alternating Rows: where the row\'s button leads.',
                 ),
             ),
             'default_value' => array(
@@ -1256,6 +1277,23 @@ array(
                     'tags'        => array(
                         array( 'text' => 'Tissue Support' ),
                         array( 'text' => 'Tissue Support' ),
+                    ),
+                ),
+            ),
+        ),
+        array(
+            'key'               => 'field_agency_services_row_button_label',
+            'label'             => 'Row Button Label',
+            'name'              => 'row_button_label',
+            'type'              => 'text',
+            'default_value'     => 'Explore more',
+            'instructions'      => 'Text on every row\'s button.',
+            'conditional_logic' => array(
+                array(
+                    array(
+                        'field'    => 'field_agency_services_layout_style',
+                        'operator' => '==',
+                        'value'    => 'rows',
                     ),
                 ),
             ),

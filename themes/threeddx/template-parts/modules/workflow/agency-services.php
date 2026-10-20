@@ -30,6 +30,13 @@ $corner_class         = threeddx_corner_class( get_sub_field( 'corner_rounding' 
 
 $cta_bg_url = ! empty( $cta_background_image['url'] ) ? $cta_background_image['url'] : null;
 
+// "Alternating Rows" (All-on-X hub, Figma 7671:14182) renders the same fields
+// as photo/text rows with a full-width CTA banner; see agency-services-rows.php.
+if ( 'rows' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/agency-services-rows.php';
+	return;
+}
+
 // Column 1: the first two cards, stacked. Column 2: whatever's left, also
 // stacked -- so a 6th card would still land somewhere sensible instead of
 // starting a fourth column.
