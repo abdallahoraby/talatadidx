@@ -9,6 +9,12 @@
  * @package threeddx
  */
 
+// "Spotlight" (2026 home page testimonials, Figma 7974:42870); see carousel-spotlight.php.
+if ( 'spotlight' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/carousel-spotlight.php';
+	return;
+}
+
 $badge          = get_sub_field( 'badge' );
 $testimonials   = get_sub_field( 'testimonials' );
 $gallery_images = get_sub_field( 'gallery_images' );

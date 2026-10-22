@@ -14,6 +14,36 @@ return array(
 		'display'      => 'block',
 		'sub_fields'   => array(
 			array(
+				'key'           => 'field_hero_banner_layout_style',
+				'label'         => 'Layout',
+				'name'          => 'layout_style',
+				'type'          => 'select',
+				'instructions'  => 'Banner is the original hero. Home is the 2026 home page hero (Figma 7974:42662): full-height background video under the header, the copy and two buttons on a blue-to-white fade at the bottom.',
+				'choices'       => array(
+					'default' => 'Banner',
+					'home'    => 'Home (full-height video)',
+				),
+				'default_value' => 'default',
+			),
+			array(
+				'key'               => 'field_hero_banner_glossy_header',
+				'label'             => 'Dark Glossy Header',
+				'name'              => 'glossy_header',
+				'type'              => 'true_false',
+				'ui'                => 1,
+				'default_value'     => 1,
+				'instructions'      => 'The header over this hero gets the dark glossy glass instead of floating transparent.',
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_hero_banner_layout_style',
+							'operator' => '==',
+							'value'    => 'home',
+						),
+					),
+				),
+			),
+			array(
 				'key'           => 'field_hero_banner_is_h1',
 				'label'         => 'Use as page H1',
 				'name'          => 'is_h1',
@@ -116,6 +146,26 @@ return array(
 				'clone'   => array( 'group_component_button' ),
 				'display' => 'group',
 				'layout'  => 'block',
+			),
+			array(
+				'key'               => 'field_hero_banner_secondary_button',
+				'label'             => 'Secondary Button',
+				'name'              => 'secondary_button',
+				'type'              => 'clone',
+				'clone'             => array( 'group_component_button' ),
+				'display'           => 'group',
+				'layout'            => 'block',
+				'prefix_name'       => 1,
+				'instructions'      => 'Outline button next to the main one. Leave the link empty to hide it.',
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_hero_banner_layout_style',
+							'operator' => '==',
+							'value'    => 'home',
+						),
+					),
+				),
 			),
 			array(
 				'key'     => 'field_hero_banner_corner_rounding',

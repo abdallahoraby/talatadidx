@@ -31,6 +31,7 @@
 @import 'components/agency-services';
 @import 'components/site-branding';
 @import 'components/home-v2';
+@import 'components/home-final';
 
 // Imported last so these win over the Tailwind utilities of the same name.
 @import 'base/utility-overrides';

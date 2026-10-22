@@ -1,0 +1,88 @@
+<?php
+/**
+ * About: Showcase layout (about_showcase).
+ *
+ * 2026 home page "About 3DDX" (Figma 7974:42681): a white panel with 100px
+ * top corners over the hero's pale blue, the giant words "About" and "3DDX"
+ * either side of a floating product video (Figma "Implant Bars + Model",
+ * 735 x 1021 at left 399 / top -241, clipped at the panel's top edge), then
+ * the text + button beside two counting stats, and a full-width product
+ * line-up faded in from white. Styles: src/scss/components/_home-final.scss;
+ * the count-up is in src/js/components/home-final.js.
+ *
+ * @package threeddx
+ */
+
+$word_1       = get_sub_field( 'word_1' );
+$word_2       = get_sub_field( 'word_2' );
+$video        = get_sub_field( 'video' );
+$poster       = get_sub_field( 'poster' );
+$text         = get_sub_field( 'text' );
+$button       = get_sub_field( 'button' );
+$stats        = is_array( get_sub_field( 'stats' ) ) ? get_sub_field( 'stats' ) : array();
+$bottom_image = get_sub_field( 'bottom_image' );
+
+$poster_url = ! empty( $poster['url'] ) ? $poster['url'] : '';
+?>
+<section class="hf-section hf-about">
+	<div class="hf-about__panel">
+		<div class="hf-about__stage">
+			<?php if ( $video || $poster_url ) : ?>
+				<div class="hf-about__media" aria-hidden="true">
+					<?php if ( $video ) : ?>
+						<video autoplay muted loop playsinline preload="metadata" tabindex="-1"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?>>
+							<source src="<?php echo esc_url( $video ); ?>" type="<?php echo esc_attr( str_ends_with( strtolower( $video ), '.webm' ) ? 'video/webm' : 'video/mp4' ); ?>">
+						</video>
+					<?php else : ?>
+						<img class="no-hover-zoom" src="<?php echo esc_url( $poster_url ); ?>" alt="" loading="lazy">
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php if ( $word_1 || $word_2 ) : ?>
+				<h2 class="hf-about__words">
+					<span class="hf-about__word hf-about__word--1" data-hf-reveal><?php echo esc_html( $word_1 ); ?></span>
+					<span class="hf-about__word hf-about__word--2" data-hf-reveal><?php echo esc_html( $word_2 ); ?></span>
+				</h2>
+			<?php endif; ?>
+		</div>
+
+		<div class="hf-about__body">
+			<div class="hf-about__copy" data-hf-reveal>
+				<?php if ( $text ) : ?>
+					<div class="hf-about__text"><?php echo wp_kses_post( $text ); ?></div>
+				<?php endif; ?>
+				<?php threeddx_pill( $button['link'] ?? null, 'orange' ); ?>
+			</div>
+
+			<?php if ( $stats ) : ?>
+				<dl class="hf-about__stats">
+					<?php foreach ( $stats as $stat ) : ?>
+						<?php $number = isset( $stat['number'] ) && '' !== $stat['number'] ? (float) $stat['number'] : null; ?>
+						<div class="hf-about__stat" data-hf-reveal>
+							<dt class="hf-about__stat-value">
+								<?php if ( null !== $number ) : ?>
+									<span data-hf-count="<?php echo esc_attr( $number ); ?>"><?php echo esc_html( $number + 0 ); ?></span><?php echo esc_html( $stat['suffix'] ?? '' ); ?>
+								<?php endif; ?>
+							</dt>
+							<dd class="hf-about__stat-label"><?php echo wp_kses( $stat['label'] ?? '', array( 'br' => array() ) ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+		</div>
+	</div>
+
+	<?php if ( ! empty( $bottom_image['url'] ) ) : ?>
+		<div class="hf-about__lineup">
+			<img
+				class="no-hover-zoom"
+				src="<?php echo esc_url( $bottom_image['url'] ); ?>"
+				alt="<?php echo esc_attr( $bottom_image['alt'] ?? '' ); ?>"
+				width="<?php echo esc_attr( $bottom_image['width'] ?? 1440 ); ?>"
+				height="<?php echo esc_attr( $bottom_image['height'] ?? 703 ); ?>"
+				loading="lazy"
+			>
+		</div>
+	<?php endif; ?>
+</section>

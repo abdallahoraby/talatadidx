@@ -1345,6 +1345,77 @@ array(
             'display' => 'seamless',
         ),
     ),
+),
+array(
+    'key'        => 'layout_workflow_numbered-steps',
+    'name'       => 'workflow_numbered-steps',
+    'label'      => 'Workflow: Numbered Steps',
+    'category'   => 'Workflow',
+    'display'    => 'block',
+    'sub_fields' => array(
+        array(
+            'key'           => 'field_numbered_steps_heading',
+            'label'         => 'Heading',
+            'name'          => 'heading',
+            'type'          => 'text',
+            'default_value' => 'Ways to Work with Us',
+        ),
+        array(
+            'key'          => 'field_numbered_steps_steps',
+            'label'        => 'Steps',
+            'name'         => 'steps',
+            'type'         => 'repeater',
+            'layout'       => 'block',
+            'button_label' => 'Add Step',
+            'instructions' => 'Numbered automatically (1, 2, 3 ...). From tablet up they sit in one row, every other step dropped lower, with thin dividers between them.',
+            'sub_fields'   => array(
+                array(
+                    'key'   => 'field_numbered_steps_step_title',
+                    'label' => 'Title',
+                    'name'  => 'title',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_numbered_steps_step_description',
+                    'label' => 'Description',
+                    'name'  => 'description',
+                    'type'  => 'textarea',
+                    'rows'  => 3,
+                ),
+            ),
+        ),
+        array(
+            'key'           => 'field_numbered_steps_options_heading',
+            'label'         => 'Options Panel Heading',
+            'name'          => 'options_heading',
+            'type'          => 'text',
+            'default_value' => 'Choose Your Delivery Path',
+        ),
+        array(
+            'key'          => 'field_numbered_steps_options',
+            'label'        => 'Options',
+            'name'         => 'options',
+            'type'         => 'repeater',
+            'layout'       => 'table',
+            'button_label' => 'Add Option',
+            'instructions' => 'Shown side by side in a light blue panel under the steps, with a divider between them.',
+            'sub_fields'   => array(
+                array(
+                    'key'   => 'field_numbered_steps_option_title',
+                    'label' => 'Title',
+                    'name'  => 'title',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_numbered_steps_option_description',
+                    'label' => 'Description',
+                    'name'  => 'description',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+            ),
+        ),
+    ),
 )
 );
 

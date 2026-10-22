@@ -14,6 +14,33 @@ return array(
         'display'    => 'block',
         'sub_fields' => array(
             array(
+                'key'           => 'field_cards_carousel_layout_style',
+                'label'         => 'Layout',
+                'name'          => 'layout_style',
+                'type'          => 'select',
+                'instructions'  => 'Expanding is the 2026 home page "What we do" carousel (Figma 7974:42702): one wide bright card with its image, description and button link, the rest narrow and dark; the arrows (or a click) widen the next card. It uses each card\'s Title, Description, Image and Button, set Card Type to "Background image + title + button". Partner logos are not shown in it.',
+                'choices'       => array(
+                    'default'   => 'Carousel',
+                    'expanding' => 'Expanding cards',
+                ),
+                'default_value' => 'default',
+            ),
+            array(
+                'key'               => 'field_cards_carousel_eyebrow',
+                'label'             => 'Eyebrow',
+                'name'              => 'eyebrow',
+                'type'              => 'text',
+                'conditional_logic' => array(
+                    array(
+                        array(
+                            'field'    => 'field_cards_carousel_layout_style',
+                            'operator' => '==',
+                            'value'    => 'expanding',
+                        ),
+                    ),
+                ),
+            ),
+            array(
                 'key'           => 'field_cards_carousel_heading',
                 'label'         => 'Heading',
                 'name'          => 'heading',
@@ -556,6 +583,18 @@ return array(
         'label'      => 'CTA Container',
         'display'    => 'block',
         'sub_fields' => array(
+            array(
+                'key'           => 'field_cta_layout_style',
+                'label'         => 'Layout',
+                'name'          => 'layout_style',
+                'type'          => 'select',
+                'instructions'  => 'Panel is the 2026 home page "Business Partner" box (Figma 7974:43035): a soft orange rounded panel, title and description on the left, the Primary Button on the right. It uses Title, Description (blank lines start a new paragraph) and Primary Button only.',
+                'choices'       => array(
+                    'default' => 'CTA container',
+                    'panel'   => 'Panel',
+                ),
+                'default_value' => 'default',
+            ),
             array(
                 'key'           => 'field_cta_badge',
                 'label'         => 'Badge Text',
@@ -2111,6 +2150,40 @@ return array(
         'display'    => 'block',
         'sub_fields' => array(
             array(
+                'key'           => 'field_hover_accordion_layout_style',
+                'label'         => 'Layout',
+                'name'          => 'layout_style',
+                'type'          => 'select',
+                'instructions'  => 'Panels is the 2026 home page layout (Resources, Figma 7974:42919, and Human Element, 7974:43006): heading beside the description, then one wide card in colour with its text and the rest narrow and greyscale; hovering or tapping a card widens it. It uses each item\'s Image, Full Title, Description and Link.',
+                'choices'       => array(
+                    'default' => 'Hover accordion',
+                    'panels'  => 'Panels',
+                ),
+                'default_value' => 'default',
+                'wrapper'       => array( 'width' => '50' ),
+            ),
+            array(
+                'key'               => 'field_hover_accordion_theme',
+                'label'             => 'Panels Theme',
+                'name'              => 'theme',
+                'type'              => 'select',
+                'choices'           => array(
+                    'blue'   => 'Blue (Resources: rounded cards, button on the open card)',
+                    'orange' => 'Orange (Human Element: square cards, text strip on the open card)',
+                ),
+                'default_value'     => 'blue',
+                'wrapper'           => array( 'width' => '50' ),
+                'conditional_logic' => array(
+                    array(
+                        array(
+                            'field'    => 'field_hover_accordion_layout_style',
+                            'operator' => '==',
+                            'value'    => 'panels',
+                        ),
+                    ),
+                ),
+            ),
+            array(
                 'key'           => 'field_hover_accordion_badge',
                 'label'         => 'Badge',
                 'name'          => 'badge',
@@ -2172,6 +2245,13 @@ return array(
                         'name'  => 'description',
                         'type'  => 'textarea',
                         'rows'  => 2,
+                    ),
+                    array(
+                        'key'          => 'field_hover_accordion_item_link',
+                        'label'        => 'Link',
+                        'name'         => 'link',
+                        'type'         => 'link',
+                        'instructions' => 'Panels layout, Blue theme: the button on the open card (e.g. "Learn More").',
                     ),
                 ),
                 'default_value' => array(

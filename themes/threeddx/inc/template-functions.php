@@ -29,7 +29,24 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'has-glossy-header';
 	}
 
-	return $classes;
+	// Hero Banner's "Home" layout (2026 home page, Figma 7974:42662): the video runs up under the
+	// header, which takes the dark glossy glass when the hero's "Dark Glossy Header" is on.
+	if ( is_singular() ) {
+		$page_id = get_queried_object_id();
+		$layouts = get_post_meta( $page_id, 'page_builder', true );
+
+		if ( is_array( $layouts ) && ! empty( $layouts[0] ) && 'hero_banner' === $layouts[0]
+			&& 'home' === get_post_meta( $page_id, 'page_builder_0_layout_style', true ) ) {
+			$classes[] = 'has-full-bleed-hero';
+			$classes[] = 'has-home-hero';
+
+			if ( (bool) get_post_meta( $page_id, 'page_builder_0_glossy_header', true ) ) {
+				$classes[] = 'has-glossy-header';
+			}
+		}
+	}
+
+	return array_unique( $classes );
 }
 add_filter( 'body_class', 'threeddx_body_classes' );
 

@@ -10,6 +10,12 @@
  * @package threeddx
  */
 
+// "Panel" (2026 home page Business Partner box, Figma 7974:43035); see cta-container-panel.php.
+if ( 'panel' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/cta-container-panel.php';
+	return;
+}
+
 $badge_text       = get_sub_field( 'badge_text' );
 $title            = get_sub_field( 'title' );
 $subheading       = get_sub_field( 'subheading' );

@@ -10,6 +10,12 @@
  * @package threeddx
  */
 
+// "Expanding cards" (2026 home page "What we do", Figma 7974:42702); see carousel-expanding.php.
+if ( 'expanding' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/carousel-expanding.php';
+	return;
+}
+
 $heading          = get_sub_field( 'heading' );
 $description      = get_sub_field( 'description' );
 $cards            = get_sub_field( 'cards' );

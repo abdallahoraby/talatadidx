@@ -73,12 +73,13 @@ export default function initTitleReveal() {
 	// (see components/motion.js), and the new home page (.home-v2) runs its
 	// mockup's own word reveal (see components/home-v2.js), as does the
 	// MagnetiX Redesign template (.mx, assets/magnetix-v2/magnetix-v2.js), so
-	// all three are left out of this one.
+	// all three are left out of this one. So are the 2026 home page modules
+	// (.hf-section), which fade their headings up instead (home-final.js).
 	const titles = Array.from(
 		document.querySelectorAll(
 			'.site-main h1:not(.entry-title):not(.page-title), .site-main h2:not(.entry-title):not(.page-title)'
 		)
-	).filter( ( title ) => ! title.closest( '[data-motion-section], .home-v2, .mx' ) );
+	).filter( ( title ) => ! title.closest( '[data-motion-section], .home-v2, .mx, .hf-section' ) );
 
 	if ( ! titles.length ) {
 		return;

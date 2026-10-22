@@ -17,6 +17,12 @@ $button          = get_sub_field( 'button' );
 $corner_class    = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $heading_tag = $is_h1 ? 'h1' : 'h2';
+
+// "Home" (2026 home page, Figma 7974:42662): full-height video hero; see banner-home.php.
+if ( 'home' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/banner-home.php';
+	return;
+}
 ?>
 <section class="relative flex min-h-[600px] items-end overflow-hidden md:min-h-[720px] <?php echo esc_attr( $corner_class ); ?>">
 

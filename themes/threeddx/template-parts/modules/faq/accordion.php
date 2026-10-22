@@ -9,6 +9,12 @@
  * @package threeddx
  */
 
+// "Split" (2026 home page FAQ, Figma 7974:43041); see accordion-split.php.
+if ( 'split' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/accordion-split.php';
+	return;
+}
+
 $eyebrow        = get_sub_field( 'eyebrow' );
 $heading        = get_sub_field( 'heading' );
 $faqs           = get_sub_field( 'faqs' );

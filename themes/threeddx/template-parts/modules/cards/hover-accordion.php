@@ -15,6 +15,12 @@
  * @package threeddx
  */
 
+// "Panels" (2026 home page Resources / Human Element, Figma 7974:42919 and 7974:43006); see hover-accordion-panels.php.
+if ( 'panels' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/hover-accordion-panels.php';
+	return;
+}
+
 $badge       = get_sub_field( 'badge' );
 $title       = get_sub_field( 'title' );
 $description = get_sub_field( 'description' );

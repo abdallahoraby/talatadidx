@@ -1,0 +1,1966 @@
+// 2026 home page modules ("Home (Final)", Figma 9BZbDsPn0IL0fq2rfGlkft,
+// frame 7974:42661). Every rule here is scoped to an .hf-* block rendered by
+// one of the module templates or layout variants listed below:
+//
+//   .hf-hero         hero/banner-home.php           (Hero Banner, Layout: Home)
+//   .hf-about        about/showcase.php             (About: Showcase)
+//   .hf-wwd          cards/carousel-expanding.php   (Cards Carousel, Layout: Expanding)
+//   .hf-steps        workflow/numbered-steps.php    (Workflow: Numbered Steps)
+//   .hf-event        banner/event-promo.php         (Event Promo, Wide)
+//   .hf-logos        logos/grid.php                 (Logos: Partner Grid)
+//   .hf-testi        testimonial/carousel-spotlight.php
+//   .hf-panels       cards/hover-accordion-panels.php
+//   .hf-image-banner banner/image.php
+//   .hf-cta-panel    cards/cta-container-panel.php
+//   .hf-faq          faq/accordion-split.php
+//
+// Breakpoints: phones below 768 get their own stacked layout; from 768 the
+// desktop arrangement applies and stretches up to the exact Figma pixel
+// values at 1440. Two tools do the stretching:
+//   fl(min, max)  a length that eases from min (at 768) to max (at 1440);
+//   --u           1px at 1440, shrinking in proportion below it, for
+//                 compositions that have to scale as one piece (the About
+//                 words + video); --uc is the same but never below 0.62px,
+//                 for card rows that overflow anyway.
+// Behaviour and animations: src/js/components/home-final.js.
+
+$hf-font: 'Inter', sans-serif;
+$hf-ease: cubic-bezier(0.45, 0, 0.55, 1); // ease-in-out (Figma smart animate)
+$hf-dur: 800ms;
+
+@function fl($min, $max) {
+	@return clamp(#{$min}px, calc(#{$min}px + #{$max - $min} * (100vw - 768px) / 672), #{$max}px);
+}
+
+@mixin md {
+	@media (min-width: 768px) {
+		@content;
+	}
+}
+
+@mixin phone {
+	@media (max-width: 767px) {
+		@content;
+	}
+}
+
+.hf-section {
+	--u: min(1px, calc(100vw / 1440));
+	--uc: clamp(0.62px, calc(100vw / 1440), 1px);
+	position: relative;
+	font-family: $hf-font;
+	font-optical-sizing: none;
+
+	h2,
+	h3,
+	h4,
+	p,
+	dl,
+	dd,
+	ol,
+	blockquote {
+		margin: 0;
+	}
+}
+
+// The site-wide 80px gap between sections (_section-spacing.scss) doesn't
+// apply: each of these modules carries the Figma spacing itself.
+.site-main > section ~ section.hf-section,
+.site-main > .hf-section {
+	margin-top: 0;
+}
+
+.has-home-hero .site-main > .hf-hero:first-child {
+	margin-top: calc(-5rem - 36px);
+}
+
+// ----------------------------------------------------------------- pills ---
+.hf-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px 24px;
+	border: 1px solid transparent;
+	border-radius: 9999px;
+	font: 500 16px / 1.4 $hf-font;
+	letter-spacing: -0.16px;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+	&:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+	}
+
+	&:focus-visible {
+		outline: 2px solid #35c3fc;
+		outline-offset: 3px;
+	}
+}
+
+.hf-pill--orange {
+	background: #f2701d;
+	color: #fff;
+
+	&:hover {
+		background: #d9600f;
+		color: #fff;
+	}
+}
+
+.hf-pill--outline {
+	border-color: #fff;
+	color: #fff;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.12);
+		color: #fff;
+	}
+}
+
+.hf-pill--cyan {
+	padding-block: 18px;
+	background: #00a1d5;
+	color: #fff;
+
+	&:hover {
+		background: #0089b5;
+		color: #fff;
+	}
+}
+
+.hf-pill--blue {
+	background: #188dba;
+	color: #fff;
+
+	&:hover {
+		background: #11729a;
+		color: #fff;
+	}
+}
+
+// ---------------------------------------------------------------- arrows ---
+.hf-arrows {
+	display: flex;
+	gap: 4px;
+}
+
+.hf-arrow {
+	display: block;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+
+	img {
+		display: block;
+		width: 63px;
+		height: 49px;
+	}
+
+	&:hover {
+		background: rgba(17, 111, 148, 0.12);
+	}
+
+	&--light:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	&:active {
+		transform: scale(0.96);
+	}
+
+	&:focus-visible {
+		outline: 2px solid #35c3fc;
+		outline-offset: 2px;
+	}
+}
+
+// Heading block beside an intro (testimonials, panels).
+.hf-split-head {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	@include md {
+		flex-direction: row;
+		gap: fl(40, 120);
+	}
+}
+
+// ------------------------------------------------------------------ hero ---
+// Figma 7974:42662: 1440 x 890 video; the copy block is the bottom 347px
+// (60 / 80 / 100 padding) on a fade from clear through #116F94 to #B8D4DF.
+.hf-hero {
+	display: flex;
+	align-items: flex-end;
+	min-height: 720px;
+	overflow: hidden;
+	background: #000;
+	color: #fff;
+
+	@include md {
+		min-height: max(640px, calc(890 * var(--u)));
+	}
+}
+
+.hf-hero__media {
+	position: absolute;
+	inset: 0;
+}
+
+.hf-hero__video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hf-hero__content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	width: 100%;
+	padding: 140px 16px 56px;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #116f94 52.885%, #b8d4df 100%);
+
+	@include md {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		padding: fl(60, 60) fl(32, 80) fl(56, 100);
+	}
+}
+
+.hf-hero__copy {
+	@include md {
+		flex: 1 1 520px;
+		max-width: 675px;
+	}
+}
+
+.hf-hero__title {
+	margin-bottom: 20px !important;
+	color: #f0f9ff;
+	font-size: fl(34, 52);
+	font-weight: 700;
+	line-height: 1.077;
+	letter-spacing: -2px;
+
+	@include phone {
+		font-size: 34px;
+		letter-spacing: -1px;
+	}
+}
+
+.hf-hero__lead {
+	color: #fff;
+	font-size: fl(17, 20);
+	font-weight: 500;
+	line-height: 1.4;
+
+	& + & {
+		margin-top: 1.4em !important;
+	}
+}
+
+.hf-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+
+	@include md {
+		flex-shrink: 0;
+		gap: 24px;
+	}
+}
+
+// ----------------------------------------------------------------- about ---
+// Figma 7974:42681: a white panel (100px top corners) on #B2D0DC, 1347 tall
+// at 1440; the words and video are placed on a 784px stage, the text row
+// starts at 784, and the product line-up overlaps the panel's last 60px.
+.hf-about {
+	--m: calc(100vw / 390);
+	background: #b2d0dc;
+}
+
+.hf-about__panel {
+	position: relative;
+	overflow: hidden;
+	padding-bottom: 72px;
+	border-radius: 40px 40px 0 0;
+	background: #fff;
+
+	@include md {
+		padding-bottom: calc(65 * var(--u));
+		border-radius: calc(100 * var(--u)) calc(100 * var(--u)) 0 0;
+	}
+}
+
+.hf-about__stage {
+	position: relative;
+	height: calc(500 * var(--m));
+
+	@include md {
+		height: calc(784 * var(--u));
+	}
+}
+
+.hf-about__media {
+	position: absolute;
+	top: calc(70 * var(--m));
+	left: 50%;
+	width: calc(300 * var(--m));
+	height: calc(380 * var(--m));
+	transform: translateX(-50%);
+
+	@include md {
+		top: calc(-241 * var(--u));
+		left: calc(399 * var(--u));
+		width: calc(735 * var(--u));
+		height: calc(1021 * var(--u));
+		transform: none;
+	}
+
+	video,
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.hf-about__words {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.hf-about__word {
+	position: absolute;
+	color: #032b3c;
+	font-size: calc(84 * var(--m));
+	font-weight: 700;
+	line-height: 1.156;
+	letter-spacing: -0.0413em;
+	white-space: nowrap;
+
+	@include md {
+		font-size: calc(160 * var(--u));
+	}
+}
+
+.hf-about__word--1 {
+	top: calc(4 * var(--m));
+	left: calc(16 * var(--m));
+
+	@include md {
+		top: calc(169 * var(--u));
+		left: calc(60 * var(--u));
+	}
+}
+
+.hf-about__word--2 {
+	top: calc(390 * var(--m));
+	right: calc(16 * var(--m));
+
+	@include md {
+		top: calc(429 * var(--u));
+		right: auto;
+		left: calc(919 * var(--u));
+	}
+}
+
+.hf-about__body {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	padding: 0 16px;
+
+	@include md {
+		flex-direction: row;
+		align-items: flex-end;
+		justify-content: center;
+		gap: calc(80 * var(--u));
+		padding: 0 calc(140 * var(--u)) 0 calc(60 * var(--u));
+	}
+}
+
+.hf-about__copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+
+	@include md {
+		flex: 0 1 759px;
+	}
+}
+
+.hf-about__text {
+	color: #525252;
+	font-size: fl(16, 20);
+	font-weight: 300;
+	line-height: 1.4;
+
+	@include phone {
+		font-size: 17px;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+
+	// The "Visuals chain" line is Inter Medium in Figma.
+	b {
+		font-weight: 500;
+	}
+}
+
+.hf-about__stats {
+	display: flex;
+	flex-direction: column;
+	gap: 36px;
+
+	@include phone {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 24px 40px;
+	}
+
+	@include md {
+		flex-shrink: 0;
+	}
+}
+
+.hf-about__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.hf-about__stat-value {
+	color: #f2711c;
+	font-size: fl(72, 112);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+
+	@include phone {
+		font-size: 64px;
+	}
+}
+
+.hf-about__stat-label {
+	color: #1e9bd7;
+	font-size: fl(22, 32);
+	font-weight: 700;
+	line-height: 1.1;
+
+	@include phone {
+		font-size: 22px;
+	}
+}
+
+.hf-about__lineup {
+	position: relative;
+	margin-top: -24px;
+
+	@include md {
+		margin-top: calc(-60 * var(--u));
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 1;
+		height: 54.5%;
+		background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 97.393%);
+		pointer-events: none;
+	}
+}
+
+// ------------------------------------------------------------ what we do ---
+// Figma 7974:42702: cards 598 tall, 2px apart; active 652 / #00A1D5,
+// others 448 / #0A2532; the row runs off the right edge of the page.
+.hf-wwd {
+	overflow: hidden;
+	padding: 48px 16px 0;
+	background: linear-gradient(-73.84deg, #032b3c 12.316%, #3d7e96 155.51%);
+	color: #fff;
+
+	@include md {
+		padding: fl(56, 80) fl(32, 60) 0;
+	}
+}
+
+.hf-wwd__head {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-bottom: 20px;
+
+	.hf-arrows {
+		align-self: flex-end;
+	}
+}
+
+.hf-wwd__heading {
+	padding-bottom: 28px;
+}
+
+.hf-wwd__eyebrow {
+	color: #78d9ef;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+}
+
+.hf-wwd__title {
+	color: #fff;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+}
+
+.hf-wwd__viewport {
+	@include phone {
+		margin: 0 -16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		padding: 0 16px;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	@include md {
+		overflow: hidden;
+		margin-right: calc(-1 * #{fl(32, 60)});
+	}
+}
+
+.hf-wwd__track {
+	display: flex;
+	gap: 8px;
+
+	@include md {
+		gap: 2px;
+		height: max(380px, calc(598 * var(--uc)));
+		transition: transform $hf-dur $hf-ease;
+		will-change: transform;
+	}
+}
+
+.hf-wwd__card {
+	position: relative;
+	flex: 0 0 auto;
+	overflow: hidden;
+	background: #0a2532;
+
+	@include phone {
+		flex-basis: 86%;
+		height: 520px;
+		scroll-snap-align: start;
+		background: #00a1d5;
+	}
+
+	@include md {
+		width: calc(448 * var(--uc));
+		height: 100%;
+		cursor: pointer;
+		transition: width $hf-dur $hf-ease, background-color $hf-dur $hf-ease;
+
+		&.is-active {
+			width: calc(652 * var(--uc));
+			background: #00a1d5;
+			cursor: default;
+		}
+	}
+}
+
+.hf-wwd__image {
+	position: absolute;
+	top: calc(116 * var(--uc));
+	left: calc(-50 * var(--uc));
+	width: calc(802 * var(--uc));
+	max-width: none;
+	height: auto;
+	transition: top $hf-dur $hf-ease, left $hf-dur $hf-ease;
+
+	@include phone {
+		top: 150px;
+		left: -40px;
+		width: 480px;
+	}
+
+	.is-active > & {
+		@include md {
+			top: calc(193 * var(--uc));
+			left: calc(-87 * var(--uc));
+		}
+	}
+}
+
+.hf-wwd__shade {
+	position: absolute;
+	inset: auto 0 0;
+	height: calc(470 * var(--uc));
+	background: linear-gradient(88.135deg, rgba(10, 37, 50, 0.2) 16.27%, rgba(10, 37, 50, 0.8) 128.75%);
+	pointer-events: none;
+
+	.is-active > &,
+	.hf-wwd__card > & {
+		@include phone {
+			inset: 0;
+			height: auto;
+			background: linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+		}
+	}
+
+	.is-active > & {
+		@include md {
+			inset: 0;
+			height: auto;
+			background: linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+		}
+	}
+}
+
+.hf-wwd__top {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 16px;
+	min-height: 150px;
+	padding: 24px;
+
+	@include md {
+		min-height: calc(185 * var(--uc));
+		padding: calc(24 * var(--uc)) calc(60 * var(--uc));
+	}
+}
+
+.hf-wwd__count {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+}
+
+.hf-wwd__card-title {
+	max-width: 328px;
+	color: #fff;
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.1;
+
+	@include md {
+		max-width: calc(328 * var(--uc));
+		font-size: calc(40 * var(--uc));
+	}
+}
+
+.hf-wwd__select {
+	all: unset;
+	cursor: inherit;
+
+	&:focus-visible {
+		outline: 2px solid #78d9ef;
+		outline-offset: 4px;
+	}
+}
+
+.hf-wwd__panel {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	width: 100%;
+	padding: 24px;
+	background: rgba(255, 255, 255, 0.5);
+	-webkit-backdrop-filter: blur(10.55px);
+	backdrop-filter: blur(10.55px);
+
+	@include md {
+		width: calc(652 * var(--uc));
+		padding: calc(28 * var(--uc)) calc(60 * var(--uc));
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(16px);
+		transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+
+		.is-active > & {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition: opacity 0.5s ease 0.45s, transform 0.5s ease 0.45s, visibility 0s;
+		}
+	}
+}
+
+.hf-wwd__desc {
+	color: #032b3c;
+	font-size: fl(15, 20);
+	font-weight: 500;
+	line-height: 1.4;
+
+	@include phone {
+		font-size: 16px;
+	}
+}
+
+.hf-wwd__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 0;
+	color: #116f94;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+	text-decoration: none;
+
+	img {
+		width: 8px;
+		height: 8px;
+		transition: transform 0.3s ease;
+	}
+
+	&:hover {
+		color: #084a65;
+
+		img {
+			transform: translate(2px, -2px);
+		}
+	}
+}
+
+// ------------------------------------------------------- numbered steps ---
+// Figma 7974:42753: four 290px steps 54px apart, even ones 88px lower,
+// a 185px gradient number with a -49px overlap, dividers 201px tall.
+.hf-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	padding: 48px 16px;
+	background: #f7fafb;
+
+	@include md {
+		gap: fl(32, 44);
+		padding: fl(40, 60) fl(32, 60);
+	}
+}
+
+.hf-steps__title {
+	color: #282828;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+}
+
+.hf-steps__list {
+	display: grid;
+	gap: 8px;
+	padding: 0;
+	list-style: none;
+
+	@include md {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		column-gap: fl(16, 54);
+		// Figma frames the steps at 393px and lets the dropped ones overhang it.
+		margin: calc(-24 * var(--u)) 0 calc(-41 * var(--u)) !important;
+	}
+}
+
+.hf-steps__step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 16px;
+	text-align: center;
+
+	@include md {
+		&:nth-child(even) {
+			margin-top: calc(88 * var(--u));
+		}
+
+		& + &::before {
+			content: '';
+			position: absolute;
+			top: calc(94 * var(--u));
+			left: calc(-0.5 * #{fl(16, 54)});
+			width: calc(201 * var(--u));
+			height: 1px;
+			background: var(--hf-step-divider) center / 100% 100% no-repeat;
+			transform: rotate(90deg);
+			transform-origin: 0 0;
+		}
+
+		&:nth-child(even)::before {
+			top: calc(6 * var(--u));
+		}
+	}
+}
+
+.hf-steps__num {
+	display: block;
+	margin-bottom: -0.264em;
+	background: linear-gradient(172deg, #00a1d5 13.868%, rgba(20, 165, 222, 0.02) 81.127%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-size: fl(120, 185.486);
+	font-weight: 700;
+	line-height: 1.077;
+	letter-spacing: -0.0385em;
+
+	@include phone {
+		font-size: 120px;
+	}
+}
+
+.hf-steps__step-title {
+	position: relative;
+	padding-top: 16px;
+	color: #35c3fc;
+	font-size: fl(20, 24);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.hf-steps__step-desc {
+	margin-top: 16px !important;
+	color: #3b3b3b;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.hf-steps__options {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 28px 16px;
+	border-radius: 24px;
+	background: #ddf3fe;
+
+	@include md {
+		padding: 28px 24px;
+	}
+}
+
+.hf-steps__options-title {
+	color: #084a65;
+	font-size: fl(24, 32);
+	font-weight: 700;
+	line-height: 1.1;
+	text-align: center;
+
+	@include phone {
+		font-size: 24px;
+	}
+}
+
+.hf-steps__options-row {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+
+	@include md {
+		flex-direction: row;
+		gap: 32px;
+		max-width: 1073px;
+	}
+}
+
+.hf-steps__option {
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 16px;
+	text-align: center;
+
+	@include md {
+		padding: 28px;
+
+		& + &::before {
+			content: '';
+			position: absolute;
+			top: calc(50% - 90.5px);
+			left: -16px;
+			width: 181px;
+			height: 1px;
+			background: var(--hf-option-divider) center / 100% 100% no-repeat;
+			transform: rotate(90deg);
+			transform-origin: 0 0;
+		}
+	}
+}
+
+.hf-steps__option-title {
+	color: #00a1d5;
+	font-size: fl(20, 24);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.hf-steps__option-desc {
+	color: #536f78;
+	font-size: fl(16, 20);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+// ---------------------------------------------------------- event banner ---
+// Figma 7974:42792: the shared Event Promo banner, 1320 wide (60px margins)
+// with 16px corners, on white.
+.hf-event {
+	padding: 0 16px;
+	background: #fff;
+
+	@include md {
+		padding: 0 fl(32, 60);
+	}
+
+	.ep {
+		border-radius: 16px;
+	}
+}
+
+// ----------------------------------------------------------------- logos ---
+.hf-logos {
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: #f7fafb;
+	text-align: center;
+}
+
+.hf-logos--rows {
+	gap: 40px;
+	padding: 64px 16px;
+
+	@include md {
+		gap: fl(40, 60);
+		padding: fl(80, 120) fl(32, 60);
+	}
+}
+
+.hf-logos--grid {
+	gap: 32px;
+	padding: 48px 16px;
+
+	@include md {
+		gap: 40px;
+		padding: fl(40, 60) fl(32, 60);
+	}
+}
+
+.hf-logos__bg {
+	position: absolute;
+	left: 50%;
+	z-index: -1;
+	max-width: none;
+	height: auto;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.hf-logos__bg--bottom {
+	bottom: max(-200px, calc(-541 * var(--u)));
+	width: max(900px, calc(2039 * var(--u)));
+}
+
+.hf-logos__bg--top {
+	top: calc(118.5 * var(--u));
+	width: max(700px, calc(1441.5 * var(--u)));
+}
+
+.hf-logos__title {
+	color: #282828;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+}
+
+.hf-logos__body {
+	width: 100%;
+	max-width: 1320px;
+}
+
+.hf-logos--rows .hf-logos__body {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+
+	@include phone {
+		gap: 24px;
+	}
+}
+
+.hf-logos--rows .hf-logos__row {
+	display: flex;
+	justify-content: center;
+	gap: 24px;
+
+	@include phone {
+		flex-wrap: wrap;
+		gap: 24px 16px;
+	}
+}
+
+.hf-logos--rows .hf-logos__item {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	height: fl(56, 80);
+
+	@include phone {
+		flex: 0 0 calc(50% - 8px);
+		height: 56px;
+	}
+
+	img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 100%;
+		object-fit: contain;
+	}
+}
+
+.hf-logos--grid .hf-logos__body {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14.43px;
+
+	@include md {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+.hf-logos--grid .hf-logos__row {
+	display: contents;
+}
+
+.hf-logos--grid .hf-logos__item {
+	display: block;
+	aspect-ratio: 327 / 161;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		mix-blend-mode: multiply;
+	}
+}
+
+.hf-logos__item {
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+a.hf-logos__item:hover {
+	transform: scale(1.04);
+}
+
+// ---------------------------------------------------------- testimonials ---
+// Figma 7974:42870: the focused card is 614 x 454 (radius 40.7) with a
+// 214.6px photo 107.8px over its top; side cards are the same card at 73.13%
+// (449 wide), blurred 4px, their centres 572.5px either side.
+.hf-testi {
+	overflow: hidden;
+	padding: 48px 16px 20px;
+	background: linear-gradient(-87.483deg, #032b3c 15.105%, #1f6078 104.28%);
+	color: #fff;
+
+	@include md {
+		padding: fl(40, 60) fl(32, 60) 20px;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 220px;
+		background: #f0f9ff;
+
+		@include md {
+			height: calc(314 * var(--uc));
+		}
+	}
+
+	> * {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+.hf-testi__heading {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	@include md {
+		flex: 1 1 0;
+	}
+}
+
+.hf-testi__eyebrow {
+	color: #bce7fe;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.hf-testi__title {
+	max-width: 465px;
+	color: #fff;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+}
+
+.hf-testi__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	color: #f0f9ff;
+	font-size: fl(17, 20);
+	font-weight: 500;
+	line-height: 1.4;
+
+	@include md {
+		flex: 1 1 0;
+	}
+}
+
+.hf-testi__stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+	margin-top: 104px;
+
+	@include md {
+		margin-top: calc(186 * var(--uc));
+	}
+}
+
+.hf-testi__track {
+	position: relative;
+	width: 100%;
+
+	@include phone {
+		display: grid;
+	}
+
+	@include md {
+		height: calc(454 * var(--uc));
+	}
+}
+
+.hf-testi__card {
+	--pos: 0;
+	--s: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 96px 24px 32px;
+	border: 1px solid transparent;
+	border-radius: 32px;
+	background: #fff;
+	box-shadow: 3px 2px 15px rgba(0, 0, 0, 0.06);
+	color: #1a1a1a;
+
+	@include phone {
+		grid-area: 1 / 1;
+		position: relative;
+		width: 100%;
+		max-width: 420px;
+		margin: 0 auto;
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+
+		&.is-center {
+			visibility: visible;
+			opacity: 1;
+			transition: opacity 0.5s ease, visibility 0s;
+		}
+	}
+
+	@include md {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		gap: calc(24.413 * var(--uc));
+		width: calc(614 * var(--uc));
+		min-height: calc(454 * var(--uc));
+		padding: calc(122 * var(--uc)) calc(38.654 * var(--uc)) calc(61 * var(--uc));
+		border-radius: calc(40.688 * var(--uc));
+		transform: translateX(-50%) translateX(calc(var(--pos) * 572.5 * var(--uc))) scale(var(--s));
+		transition: transform 700ms $hf-ease, filter 700ms $hf-ease, opacity 700ms $hf-ease, border-color 700ms $hf-ease;
+
+		&.is-side {
+			--s: 0.7313;
+			border-color: #bce7fe;
+			filter: blur(4px);
+			opacity: 0.9;
+			cursor: pointer;
+		}
+
+		&.is-hidden {
+			--s: 0.7313;
+			opacity: 0;
+			filter: blur(4px);
+			pointer-events: none;
+		}
+	}
+}
+
+.hf-testi__photo {
+	position: absolute;
+	top: -75px;
+	left: 50%;
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	object-fit: cover;
+	transform: translateX(-50%);
+
+	@include md {
+		top: calc(-107.82 * var(--uc));
+		width: calc(214.63 * var(--uc));
+		height: calc(214.63 * var(--uc));
+	}
+}
+
+.hf-testi__who {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.hf-testi__name {
+	color: #00a1d5;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.4;
+
+	@include md {
+		font-size: calc(32.55 * var(--uc));
+	}
+}
+
+.hf-testi__role {
+	color: #3b3b3b;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+
+	@include md {
+		font-size: calc(20.344 * var(--uc));
+	}
+}
+
+.hf-testi__quote {
+	position: relative;
+	padding-left: 16px;
+	color: #000;
+	font-size: 17px;
+	font-weight: 300;
+	line-height: 1.4;
+
+	@include md {
+		padding-left: calc(16.275 * var(--uc));
+		font-size: calc(20 * var(--uc));
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 1px;
+		background: var(--hf-quote-line) center / 100% 100% no-repeat;
+	}
+}
+
+// ---------------------------------------------------------------- panels ---
+// Resources (Figma 7974:42919): 566 tall, 12px gaps, 8px corners, the open
+// card 683 of 1320 (flex-grow 3.409 against 1 for the others).
+// Human Element (7974:43006): 479 tall, 2px gaps, square, open card 495
+// (flex-grow 1.813).
+.hf-panels {
+	--grow: 3.409;
+	--open-w: 683;
+	--row-h: 566;
+	--gap: 12px;
+	--radius: 8px;
+	--closed-bg: #0a2532;
+	--shade-w: 200;
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	padding: 48px 16px;
+	background: #f0f9ff;
+
+	@include md {
+		gap: fl(40, 60);
+		padding: fl(32, 40) fl(32, 60) fl(40, 60);
+	}
+}
+
+.hf-panels--orange {
+	--grow: 1.813;
+	--open-w: 495;
+	--row-h: 479;
+	--gap: 2px;
+	--radius: 0;
+	--closed-bg: #032b3c;
+	--shade-w: 276;
+	background: #fff4ef;
+
+	@include md {
+		gap: fl(32, 44);
+		padding: fl(40, 60) fl(32, 60) fl(32, 44);
+	}
+}
+
+.hf-panels__head {
+	@include md {
+		align-items: flex-end;
+
+		.hf-panels--orange & {
+			align-items: flex-start;
+		}
+	}
+}
+
+.hf-panels__heading {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	@include md {
+		flex: 0 1 600px;
+
+		.hf-panels--orange & {
+			flex: 1 1 0;
+		}
+	}
+}
+
+.hf-panels__eyebrow {
+	color: #35c3fc;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+
+	.hf-panels--orange & {
+		color: #f2701d;
+		font-size: fl(20, 24);
+		line-height: 1.2;
+	}
+}
+
+.hf-panels__title {
+	color: #084a65;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+
+	.hf-panels--orange & {
+		max-width: 511px;
+		color: #000;
+	}
+}
+
+.hf-panels__intro {
+	color: #282828;
+	font-size: fl(17, 20);
+	font-weight: 500;
+	line-height: 1.4;
+
+	@include md {
+		flex: 1 1 0;
+	}
+
+	.hf-panels--orange & {
+		font-size: 16px;
+		letter-spacing: -0.16px;
+
+		@include md {
+			flex: 0 1 600px;
+		}
+	}
+}
+
+.hf-panels__row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	@include md {
+		flex-direction: row;
+		gap: var(--gap);
+		height: max(380px, calc(var(--row-h) * var(--uc)));
+	}
+}
+
+.hf-panels__card {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	height: 96px;
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: var(--closed-bg);
+	cursor: pointer;
+	transition: flex-grow $hf-dur $hf-ease, height $hf-dur $hf-ease, background-color $hf-dur $hf-ease;
+
+	@include phone {
+		flex: none;
+	}
+
+	@include md {
+		height: auto;
+	}
+
+	&.is-active {
+		height: 440px;
+		background: #35c3fc;
+		cursor: default;
+
+		@include md {
+			flex-grow: var(--grow);
+			height: auto;
+		}
+	}
+
+	&:focus-visible {
+		outline: 3px solid #35c3fc;
+		outline-offset: 2px;
+	}
+
+	// Keeps the white title readable over a light photo once the card opens.
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 40%;
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+		opacity: 0;
+		transition: opacity $hf-dur $hf-ease;
+		pointer-events: none;
+	}
+
+	&.is-active::after {
+		opacity: 1;
+	}
+}
+
+.hf-panels__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(1);
+	transition: filter $hf-dur $hf-ease, transform $hf-dur $hf-ease;
+
+	.is-active > & {
+		filter: none;
+	}
+}
+
+.hf-panels__shade {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 100%;
+	background: var(--hf-shade) left top / 100% 100% no-repeat;
+	transition: opacity $hf-dur $hf-ease;
+	pointer-events: none;
+
+	@include md {
+		width: calc(var(--shade-w) * var(--uc));
+	}
+
+	.is-active > & {
+		opacity: 0;
+	}
+}
+
+.hf-panels__card-title {
+	position: absolute;
+	z-index: 1;
+	top: 24px;
+	left: 24px;
+	right: 24px;
+	color: #fff;
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.1;
+	transition: font-size $hf-dur $hf-ease, top $hf-dur $hf-ease;
+
+	@include md {
+		top: calc(33 * var(--uc));
+		max-width: calc(261 * var(--uc) - 48px);
+		font-size: calc(32 * var(--uc));
+	}
+
+	.is-active > & {
+		font-size: 32px;
+
+		@include md {
+			top: calc(40 * var(--uc));
+			max-width: none;
+			font-size: calc(40 * var(--uc));
+		}
+	}
+}
+
+.hf-panels__strip {
+	position: absolute;
+	z-index: 1;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	width: 100%;
+	padding: 24px;
+	background: rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+
+	@include md {
+		width: calc(var(--open-w) * var(--uc));
+	}
+
+	.is-active > & {
+		opacity: 1;
+		visibility: visible;
+		transition: opacity 0.5s ease 0.45s, visibility 0s;
+	}
+
+	.hf-panels--blue & {
+		background: rgba(111, 111, 111, 0.3);
+		-webkit-backdrop-filter: blur(5.5px);
+		backdrop-filter: blur(5.5px);
+
+		@include md {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 24px;
+			min-height: calc(148 * var(--uc));
+			padding: calc(32 * var(--uc)) 24px;
+		}
+	}
+}
+
+.hf-panels__desc {
+	color: #fff;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+
+	.hf-panels--blue & {
+		font-size: fl(16, 20);
+		letter-spacing: 0;
+
+		@include md {
+			max-width: 455px;
+		}
+	}
+}
+
+.hf-panels__button {
+	flex-shrink: 0;
+}
+
+// ----------------------------------------------------------- image banner ---
+.hf-image-banner {
+	padding: 0 16px 48px;
+	background: #fff;
+
+	@include md {
+		padding: 0 fl(32, 60) 60px;
+	}
+}
+
+.hf-image-banner__link {
+	display: block;
+	overflow: hidden;
+	border-radius: 16px;
+	transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+a.hf-image-banner__link:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(3, 43, 60, 0.18);
+}
+
+// -------------------------------------------------------------- cta panel ---
+// Figma 7974:43035, the foot of the Human Element section.
+.hf-cta-panel {
+	padding: 0 16px 48px;
+	background: #fff4ef;
+
+	@include md {
+		padding: 0 fl(32, 60) 60px;
+	}
+}
+
+.hf-cta-panel__box {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	padding: 24px;
+	border-radius: 24px;
+	background: #fee7dc;
+
+	@include md {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: 40px;
+	}
+}
+
+.hf-cta-panel__copy {
+	max-width: 951px;
+}
+
+.hf-cta-panel__title {
+	margin-bottom: 16px !important;
+	color: #000;
+	font-size: fl(20, 24);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.hf-cta-panel__text {
+	color: #525252;
+	font-size: fl(16, 20);
+	font-weight: 500;
+	line-height: 1.4;
+
+	& + & {
+		margin-top: 1.4em !important;
+	}
+}
+
+// -------------------------------------------------------------------- faq ---
+// Figma 7974:43041: a 440px intro column, 120px gap, questions with 24px
+// padding; the open one is a white card (12px corners, 0 4 60.6 shadow).
+.hf-faq {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	padding: 48px 16px;
+	background: #fff;
+
+	@include md {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: fl(40, 120);
+		padding: fl(40, 60) fl(32, 60);
+	}
+}
+
+.hf-faq__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 32px;
+
+	@include md {
+		flex: 0 0 fl(280, 440);
+		gap: fl(40, 80);
+	}
+}
+
+.hf-faq__intro-text {
+	max-width: 369px;
+}
+
+.hf-faq__eyebrow {
+	margin-bottom: 12px !important;
+	color: #00a1d5;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 19.21px;
+	letter-spacing: 0.196px;
+	text-transform: uppercase;
+}
+
+.hf-faq__title {
+	color: #032b3c;
+	font-size: fl(32, 48);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+
+	@include phone {
+		font-size: 32px;
+	}
+}
+
+.hf-faq__desc {
+	margin-top: 24px !important;
+	color: #032b3c;
+	font-size: fl(17, 20);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.hf-faq__list {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.hf-faq__item {
+	padding: 20px 16px;
+	border: 1px solid transparent;
+	border-bottom-color: #ddf3fe;
+	border-radius: 0;
+	transition: background-color 0.5s ease, box-shadow 0.5s ease, border-radius 0.5s ease, border-color 0.5s ease;
+
+	@include md {
+		padding: 24px;
+	}
+
+	&.is-open {
+		border-color: #fff;
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 4px 60.6px rgba(0, 0, 0, 0.1);
+	}
+}
+
+.hf-faq__q button {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: flex-start;
+	gap: 25px;
+	width: 100%;
+	color: #032b3c;
+	font: 500 fl(18, 24) / 1.4 $hf-font;
+	cursor: pointer;
+
+	@include phone {
+		font-size: 18px;
+	}
+
+	span {
+		flex: 1 1 auto;
+	}
+
+	.is-open & {
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #00a1d5;
+		outline-offset: 6px;
+		border-radius: 4px;
+	}
+}
+
+.hf-faq__icon {
+	flex-shrink: 0;
+	width: 23px;
+	height: 50px;
+	transition: transform 0.4s ease;
+
+	.is-open &--plus,
+	.hf-faq__item:not(.is-open) &--minus {
+		display: none;
+	}
+}
+
+.hf-faq__item:not(.is-open) .hf-faq__q button:hover .hf-faq__icon--plus {
+	transform: rotate(90deg);
+}
+
+.hf-faq__a {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.5s $hf-ease;
+
+	.is-open > & {
+		grid-template-rows: 1fr;
+	}
+}
+
+.hf-faq__a-inner {
+	overflow: hidden;
+	min-height: 0;
+
+	p {
+		color: #032b3c;
+		font-size: fl(16, 20);
+		font-weight: 300;
+		line-height: 1.4;
+
+		&:first-child {
+			padding-top: 25px;
+		}
+
+		& + p {
+			margin-top: 1em;
+		}
+	}
+}
+
+// ------------------------------------------------- header on the home hero ---
+// Figma "Header Tabs": the nav items ease their glass highlight in and out
+// (smart animate, 800ms ease-in-out).
+.has-home-hero .mega-tab {
+	transition: background-color $hf-dur $hf-ease, color $hf-dur $hf-ease, -webkit-backdrop-filter $hf-dur $hf-ease, backdrop-filter $hf-dur $hf-ease;
+
+	&:hover,
+	&:focus-visible {
+		-webkit-backdrop-filter: blur(11.45px);
+		backdrop-filter: blur(11.45px);
+	}
+}
+
+// At 390 the site header's logo + search + "My account" + menu need 417px,
+// more than the phone has, which scrolls the page sideways. On this page
+// the row tightens on phones so nothing overflows.
+@include phone {
+	.has-home-hero #masthead {
+		gap: 8px;
+		padding-inline: 16px;
+
+		.site-logo {
+			width: 140px;
+			height: auto;
+		}
+
+		> .flex.shrink-0 {
+			gap: 4px;
+
+			> a {
+				padding: 10px 12px;
+				font-size: 14px;
+			}
+		}
+	}
+}
+
+// --------------------------------------------------------------- reveals ---
+// Headings and blocks fade up as they scroll in. home-final.js adds
+// .hf-motion to <html> first, so nothing stays hidden without JS.
+.hf-motion [data-hf-reveal] {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	&.is-revealed {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hf-motion [data-hf-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.hf-section *,
+	.hf-section *::before,
+	.hf-section *::after {
+		transition-duration: 1ms !important;
+		transition-delay: 0s !important;
+	}
+}

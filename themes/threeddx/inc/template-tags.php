@@ -513,6 +513,54 @@ if ( ! function_exists( 'threeddx_button' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'threeddx_pill' ) ) :
+	/**
+	 * Pill link used by the 2026 home page modules (Figma "CTA Container"):
+	 * 24px / 16px padding, Inter 500 16px, fully rounded.
+	 *
+	 * @param array|null $link    ACF link array (url, title, target).
+	 * @param string     $variant orange | outline | cyan | blue.
+	 * @param string     $class   Extra classes.
+	 */
+	function threeddx_pill( $link, $variant = 'orange', $class = '' ) {
+		if ( empty( $link['url'] ) ) {
+			return;
+		}
+		$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
+		printf(
+			'<a class="hf-pill hf-pill--%1$s %2$s" href="%3$s" target="%4$s"%5$s>%6$s</a>',
+			esc_attr( $variant ),
+			esc_attr( $class ),
+			esc_url( $link['url'] ),
+			esc_attr( $target ),
+			'_blank' === $target ? ' rel="noopener noreferrer"' : '',
+			esc_html( ! empty( $link['title'] ) ? $link['title'] : __( 'Learn More', 'threeddx' ) )
+		);
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_paragraphs' ) ) :
+	/**
+	 * Plain-text field to escaped paragraphs: a blank line starts a new
+	 * paragraph, a single line break stays a <br>.
+	 *
+	 * @param string $text  Raw field value.
+	 * @param string $class Class for each <p>.
+	 * @return string Safe HTML.
+	 */
+	function threeddx_paragraphs( $text, $class = '' ) {
+		$text = trim( str_replace( "\r", '', (string) $text ) );
+		if ( '' === $text ) {
+			return '';
+		}
+		$out = '';
+		foreach ( preg_split( "/\n\s*\n/", $text ) as $para ) {
+			$out .= '<p' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . '>' . nl2br( esc_html( trim( $para ) ), false ) . '</p>';
+		}
+		return $out;
+	}
+endif;
+
 if ( ! function_exists( 'wp_body_open' ) ) :
 	/**
 	 * Shim for sites older than 5.2.

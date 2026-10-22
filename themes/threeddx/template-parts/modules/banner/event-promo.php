@@ -22,12 +22,14 @@ $date_line      = get_sub_field( 'date_line' );
 $badge_text     = get_sub_field( 'badge_text' );
 $speaker_name   = get_sub_field( 'speaker_name' );
 $summit_type    = (bool) get_sub_field( 'summit_type' );
+$is_wide        = (bool) get_sub_field( 'wide' );
 
 $bg_url    = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $speaker_name;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 md:px-10 xl:px-20 font-sans">
+<?php // Wide (2026 home page, Figma 7974:42792): 60px side margins at 1440 and 16px corners (_home-final.scss). ?>
+<section class="<?php echo $is_wide ? 'hf-section hf-event' : 'max-w-7xl mx-auto px-4 md:px-10 xl:px-20'; ?> font-sans">
 	<div
 		class="ep<?php echo $summit_type ? ' ep--summit' : ''; ?>"
 		<?php if ( $bg_url ) : ?>
