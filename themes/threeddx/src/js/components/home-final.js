@@ -70,6 +70,22 @@ function initCounters() {
 	}, 0.6 );
 }
 
+// About: the CSS hides the looping video for reduced motion (the poster still
+// shows instead); pause it too so it stops downloading and decoding.
+function initVideos() {
+	document.querySelectorAll( '[data-hf-video]' ).forEach( ( video ) => {
+		const sync = () => {
+			if ( reduceMotion() ) {
+				video.pause();
+			} else {
+				video.play().catch( () => {} );
+			}
+		};
+		sync();
+		window.matchMedia( '(prefers-reduced-motion: reduce)' ).addEventListener?.( 'change', sync );
+	} );
+}
+
 function initExpanding( section ) {
 	const track = section.querySelector( '[data-hf-track]' );
 	const cards = [ ...section.querySelectorAll( '[data-hf-item]' ) ];
@@ -250,6 +266,7 @@ function initFaq( list ) {
 export default function initHomeFinal() {
 	initReveals();
 	initCounters();
+	initVideos();
 	document.querySelectorAll( '[data-hf-expanding]' ).forEach( initExpanding );
 	document.querySelectorAll( '[data-hf-spotlight]' ).forEach( initSpotlight );
 	document.querySelectorAll( '[data-hf-panels]' ).forEach( initPanels );

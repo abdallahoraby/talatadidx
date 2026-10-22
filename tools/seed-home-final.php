@@ -58,6 +58,7 @@ $f = 'home-final/';
 $hero_video  = hf_media( 'home-v2/video/3ddx-website-header-2026.mp4' );
 $hero_poster = hf_media( $f . 'images/hero-poster.jpg', 'Dentist in mask and safety glasses' );
 $about_poster = hf_media( $f . 'images/implant-bars-poster.jpg', 'MagnetiX stackable guides and restoration over a jaw model' );
+$about_video  = hf_media( $f . 'video/magnetix-about.mp4' );
 $products    = hf_media( $f . 'images/products-services.png', '3DDX products and services line-up' );
 
 $wwd = array(
@@ -106,7 +107,7 @@ $rows = array(
 		'acf_fc_layout' => 'about_showcase',
 		'word_1'        => 'About',
 		'word_2'        => '3DDX',
-		'video'         => '',
+		'video'         => $about_video,
 		'poster'        => $about_poster,
 		'text'          => '<p><strong>3DDX</strong> With more than 20+ years of experience and more than 500000 services fulfilled,3DDX has been a market leader in digital dentistry and restorative solutions.</p><p>Our in-house teams of dentists, prosthodontists, and technicians have been committed to high-quality, customer-focused support, helping dental professionals worldwide achieve efficiency, accuracy, and better patient outcomes.</p><p>We always strive to innovate and adapt to advanced technologies in order to provide our clients with the most accurate and reliable digital dental solutions.</p><p>&nbsp;</p><p><b>Visuals chain: Key Products Journey</b></p><p>3D Conversions → Surgical Guides → 3DDX Kit™ → Restorations → Stackable Guides and Restorations → iSmile™ → MagnetiX™ → 3DDX Tapered Kit™ → Final Restorations → Photogrammetry - GFMP/FMP → 3DDX All-On-X Kit™ (Grammetry) → 3DDX AI™</p>',
 		'button'        => hf_button( 'Learn More' ),

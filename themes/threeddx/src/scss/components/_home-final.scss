@@ -335,6 +335,20 @@ $hf-dur: 800ms;
 		height: 100%;
 		object-fit: cover;
 	}
+
+	// The video sits over the poster still, which shows while it loads and
+	// in its place for reduced motion. The 16:9 clip is white around a
+	// centred model, so covering the portrait slot only trims white.
+	video {
+		position: absolute;
+		inset: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hf-about__media video {
+		display: none;
+	}
 }
 
 .hf-about__words {

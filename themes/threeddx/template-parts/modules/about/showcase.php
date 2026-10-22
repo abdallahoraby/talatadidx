@@ -28,13 +28,14 @@ $poster_url = ! empty( $poster['url'] ) ? $poster['url'] : '';
 	<div class="hf-about__panel">
 		<div class="hf-about__stage">
 			<?php if ( $video || $poster_url ) : ?>
-				<div class="hf-about__media" aria-hidden="true">
+				<div class="hf-about__media<?php echo $video ? ' hf-about__media--video' : ''; ?>" aria-hidden="true">
+					<?php if ( $poster_url ) : ?>
+						<img class="no-hover-zoom" src="<?php echo esc_url( $poster_url ); ?>" alt="" loading="lazy">
+					<?php endif; ?>
 					<?php if ( $video ) : ?>
-						<video autoplay muted loop playsinline preload="metadata" tabindex="-1"<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?>>
+						<video data-hf-video autoplay muted loop playsinline preload="metadata" tabindex="-1">
 							<source src="<?php echo esc_url( $video ); ?>" type="<?php echo esc_attr( str_ends_with( strtolower( $video ), '.webm' ) ? 'video/webm' : 'video/mp4' ); ?>">
 						</video>
-					<?php else : ?>
-						<img class="no-hover-zoom" src="<?php echo esc_url( $poster_url ); ?>" alt="" loading="lazy">
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
