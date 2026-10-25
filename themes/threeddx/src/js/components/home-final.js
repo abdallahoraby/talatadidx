@@ -3,6 +3,7 @@
  *
  *  - [data-hf-reveal]      fade-up as it scrolls into view;
  *  - [data-hf-count]       count up from 0 when it scrolls into view;
+ *  - [data-hf-frames]      About: a frame sequence that turns with the scroll;
  *  - [data-hf-expanding]   "What we do": prev/next (or a click) makes the next
  *                          card active, it widens and the row slides to it;
  *  - [data-hf-spotlight]   testimonials: one card in focus, neighbours either
@@ -84,6 +85,117 @@ function initVideos() {
 		sync();
 		window.matchMedia( '(prefers-reduced-motion: reduce)' ).addEventListener?.( 'change', sync );
 	} );
+}
+
+// About: [data-hf-frames] is a canvas that plays a WebP frame sequence with
+// the scroll. Its stage entering the bottom of the screen shows the first
+// frame and leaving the top shows the last, so scrolling down turns the model
+// one way, scrolling up turns it back, and it holds when the scroll stops.
+// The drawn frame eases toward the target so it stays smooth on a wheel.
+// Reduced motion keeps the poster still (the CSS hides the canvas).
+function initFrames( canvas ) {
+	const count = parseInt( canvas.dataset.count, 10 ) || 0;
+	const base = canvas.dataset.hfFrames;
+	// The words + model stage: its trip up the screen is one full turn.
+	const section = canvas.closest( '.hf-about__stage' ) || canvas.closest( '.hf-section' ) || canvas;
+	if ( ! count || ! base || reduceMotion() ) {
+		return;
+	}
+	const ctx = canvas.getContext( '2d' );
+	const frames = new Array( count );
+	let current = 0;
+	let drawn = -1;
+	let running = false;
+
+	const load = ( i ) => {
+		if ( frames[ i ] ) {
+			return frames[ i ];
+		}
+		const img = new Image();
+		img.decoding = 'async';
+		img.src = `${ base }f${ String( i ).padStart( 3, '0' ) }.webp`;
+		frames[ i ] = img;
+		return img;
+	};
+	const ready = ( i ) => frames[ i ] && frames[ i ].complete && frames[ i ].naturalWidth > 0;
+
+	// Nearest loaded frame, so a fast scroll never shows a blank canvas.
+	const draw = ( i ) => {
+		let pick = -1;
+		for ( let d = 0; d < count && pick < 0; d++ ) {
+			if ( ready( i - d ) ) {
+				pick = i - d;
+			} else if ( ready( i + d ) ) {
+				pick = i + d;
+			}
+		}
+		if ( pick < 0 || pick === drawn ) {
+			return;
+		}
+		ctx.drawImage( frames[ pick ], 0, 0, canvas.width, canvas.height );
+		drawn = pick;
+		canvas.classList.add( 'is-ready' );
+	};
+
+	const target = () => {
+		const r = section.getBoundingClientRect();
+		const vh = window.innerHeight;
+		const p = Math.min( 1, Math.max( 0, ( vh - r.top ) / ( vh + r.height ) ) );
+		return p * ( count - 1 );
+	};
+
+	const tick = () => {
+		const goal = target();
+		current += ( goal - current ) * 0.18;
+		if ( Math.abs( goal - current ) < 0.05 ) {
+			current = goal;
+		}
+		draw( Math.round( current ) );
+		if ( running ) {
+			requestAnimationFrame( tick );
+		}
+	};
+
+	// First frame straight away, then the rest in order once the section is
+	// near; the loop only runs while it is on screen.
+	current = target();
+	const first = load( Math.round( current ) );
+	first.addEventListener( 'load', () => draw( Math.round( current ) ) );
+
+	let queued = false;
+	const loadAll = () => {
+		if ( queued ) {
+			return;
+		}
+		queued = true;
+		for ( let i = 0; i < count; i++ ) {
+			load( i ).addEventListener( 'load', () => {
+				if ( ! running ) {
+					draw( Math.round( current ) );
+				}
+			} );
+		}
+	};
+
+	if ( ! ( 'IntersectionObserver' in window ) ) {
+		loadAll();
+		running = true;
+		requestAnimationFrame( tick );
+		return;
+	}
+	new IntersectionObserver( ( entries ) => {
+		entries.forEach( ( entry ) => {
+			if ( entry.isIntersecting ) {
+				loadAll();
+				if ( ! running ) {
+					running = true;
+					requestAnimationFrame( tick );
+				}
+			} else {
+				running = false;
+			}
+		} );
+	}, { rootMargin: '50% 0px' } ).observe( section );
 }
 
 function initExpanding( section ) {
@@ -267,6 +379,7 @@ export default function initHomeFinal() {
 	initReveals();
 	initCounters();
 	initVideos();
+	document.querySelectorAll( '[data-hf-frames]' ).forEach( initFrames );
 	document.querySelectorAll( '[data-hf-expanding]' ).forEach( initExpanding );
 	document.querySelectorAll( '[data-hf-spotlight]' ).forEach( initSpotlight );
 	document.querySelectorAll( '[data-hf-panels]' ).forEach( initPanels );

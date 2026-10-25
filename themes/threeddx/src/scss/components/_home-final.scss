@@ -342,33 +342,52 @@ $hf-dur: 800ms;
 	height: calc(380 * var(--m));
 	transform: translateX(-50%);
 
+	// Figma slot: 735 x 1021 at left 705 / top -237. In the prototype the
+	// model plays ~10% larger, its top piece 26px under the panel's edge,
+	// so the slot is scaled from its top centre and nudged down 5px.
 	@include md {
 		top: calc(-237 * var(--u));
 		left: calc(705 * var(--u));
 		width: calc(735 * var(--u));
 		height: calc(1021 * var(--u));
-		transform: none;
+		transform: translateY(calc(5 * var(--u))) scale(1.1);
+		transform-origin: 50% 0;
+		// The clip's white background melts into the panel, so the slot can
+		// overlap the text row without covering it.
+		mix-blend-mode: multiply;
 	}
 
 	video,
-	img {
+	img,
+	canvas {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 	}
 
-	// The video sits over the poster still, which shows while it loads and
-	// in its place for reduced motion. The 16:9 clip is white around a
-	// centred model, so covering the portrait slot only trims white.
-	video {
+	// The video / frames sit over the poster still, which shows while they
+	// load and in their place for reduced motion. The 16:9 clip is white
+	// around a centred model, so covering the portrait slot only trims white.
+	video,
+	canvas {
 		position: absolute;
 		inset: 0;
+	}
+
+	canvas {
+		opacity: 0;
+		transition: opacity 0.3s ease;
+
+		&.is-ready {
+			opacity: 1;
+		}
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hf-about__media video {
+	.hf-about__media video,
+	.hf-about__media canvas {
 		display: none;
 	}
 }

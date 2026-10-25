@@ -42,6 +42,20 @@ return array(
 				'wrapper'       => array( 'width' => '50' ),
 			),
 			array(
+				'key'           => 'field_about_showcase_scroll_frames',
+				'label'         => 'Scroll Animation',
+				'name'          => 'scroll_frames',
+				'type'          => 'select',
+				'choices'       => array(
+					''         => 'None (play the video on a loop)',
+					'magnetix' => 'MagnetiX (frames bundled with the theme)',
+				),
+				'default_value' => '',
+				'allow_null'    => 0,
+				'instructions'  => 'Ties the media to the scroll instead of playing the video: scrolling down turns the model one way, scrolling up turns it back, and it holds still when the scroll stops. The frames live in the theme (assets/home-final/frames/<name>/); the poster still shows until they load and for reduced motion.',
+				'wrapper'       => array( 'width' => '50' ),
+			),
+			array(
 				'key'           => 'field_about_showcase_poster',
 				'label'         => 'Media Poster Image',
 				'name'          => 'poster',
