@@ -99,8 +99,8 @@ $rows = array(
 		'heading_line_1'          => 'Revolutionising digital dentistry since 2005',
 		'heading_line_2'          => '',
 		'description'             => "What started as a CBCT 3D conversion solution company at the beginning of 2005 has evolved into a full digital dental partner, adapting to all available resources offered throughout the years.\n\nOur main focus is providing superior clinical outcomes via state of the art technology.",
-		'button'                  => hf_button( 'See how it works', '#what-we-do' ),
-		'secondary_button'        => hf_button( 'See how it works', '#ways-to-work' ),
+		'button'                  => hf_button( 'Get Started', '#what-we-do' ),
+		'secondary_button'        => hf_button( 'Learn More', '#ways-to-work' ),
 		'corner_rounding'         => 'none',
 	),
 	array(
@@ -122,7 +122,7 @@ $rows = array(
 		'layout_style'  => 'expanding',
 		'eyebrow'       => 'What we do',
 		'heading'       => "One workflow.\nMany Ways Forward",
-		'description'   => '',
+		'description'   => 'Explore our integrated digital dentistry solutions, combining advanced technology, clinical expertise, and streamlined workflows to support your practice from treatment planning to final restoration',
 		'cards'         => array_map(
 			fn( $c ) => array(
 				'card_type'        => 'image_title_button',
@@ -191,25 +191,11 @@ $rows = array(
 		'corner_rounding' => 'none',
 	),
 	array(
-		'acf_fc_layout' => 'cards_hover-accordion',
-		'layout_style'  => 'panels',
-		'theme'         => 'blue',
-		'badge'         => '3DDX Resources',
-		'title'         => "Keep the\nConversation Moving",
-		'description'   => 'Read clinical articles, revisit webinars, watch workflow guidance and study the stages of successful surgery.',
-		'items'         => array(
-			array( 'image' => hf_media( $f . 'images/res-blogs.png', 'Full arch implant surgery' ), 'short_title' => 'Blogs & Articles', 'full_title' => 'Blogs & Articles', 'description' => 'Discover recent insights and innovations from CBCT clarity importance to clinical perspectives on full arch restorations', 'link' => hf_link( 'Learn More' ) ),
-			array( 'image' => hf_media( $f . 'images/res-webinars.png', 'Webinar on a laptop' ), 'short_title' => 'Webinars', 'full_title' => 'Webinars', 'description' => 'Workflow guidance and product specifications', 'link' => hf_link( 'Learn More' ) ),
-			array( 'image' => hf_media( $f . 'images/res-videos.png', 'Surgical guide held by a clinician' ), 'short_title' => 'Videos', 'full_title' => 'Videos', 'description' => 'Principles and live cases from educational partners and in-house dentists', 'link' => hf_link( 'Learn More' ) ),
-			array( 'image' => hf_media( $f . 'images/res-case-studies.png', 'Smiling patient after treatment' ), 'short_title' => 'Case Studies', 'full_title' => 'Case Studies', 'description' => 'Step by step: what makes a surgery successful', 'link' => hf_link( 'Learn More' ) ),
-		),
-	),
-	array(
 		'acf_fc_layout'       => 'logos_grid',
 		'heading'             => 'Industry Partners',
 		'style'               => 'grid',
 		'row_sizes'           => '',
-		'background_image'    => hf_media( $f . 'images/globe.svg' ),
+		'background_image'    => hf_media( $f . 'images/world-map.svg' ),
 		'background_position' => 'top',
 		'logos'               => $logo_rows( $ind ),
 	),
@@ -218,6 +204,20 @@ $rows = array(
 		'image'         => hf_media( $f . 'images/ai-banner.png', '3DDX AI: 3D Diagnostix, first to bring AI-powered implant planning and human-in-the-loop expertise into one workflow. Start your AI plan.' ),
 		'mobile_image'  => '',
 		'link'          => hf_link( 'Start your AI plan' ),
+	),
+	array(
+		'acf_fc_layout' => 'cards_hover-accordion',
+		'layout_style'  => 'panels',
+		'theme'         => 'blue',
+		'badge'         => '3DDX Resources',
+		'title'         => "Keep the\nConversation Going",
+		'description'   => 'Read clinical articles, revisit webinars, watch workflow guidance and study the stages of successful surgery.',
+		'items'         => array(
+			array( 'image' => hf_media( $f . 'images/res-blogs.png', 'Full arch implant surgery' ), 'short_title' => 'Blogs & Articles', 'full_title' => 'Blogs & Articles', 'description' => 'Discover recent insights and innovations from CBCT clarity importance to clinical perspectives on full arch restorations', 'link' => hf_link( 'Learn More' ) ),
+			array( 'image' => hf_media( $f . 'images/res-webinars.png', 'Webinar on a laptop' ), 'short_title' => 'Webinars', 'full_title' => 'Webinars', 'description' => 'Workflow guidance and product specifications', 'link' => hf_link( 'Learn More' ) ),
+			array( 'image' => hf_media( $f . 'images/res-videos.png', 'Surgical guide held by a clinician' ), 'short_title' => 'Videos', 'full_title' => 'Videos', 'description' => 'Principles and live cases from educational partners and in-house dentists', 'link' => hf_link( 'Learn More' ) ),
+			array( 'image' => hf_media( $f . 'images/res-case-studies.png', 'Smiling patient after treatment' ), 'short_title' => 'Case Studies', 'full_title' => 'Case Studies', 'description' => 'Step by step: what makes a surgery successful', 'link' => hf_link( 'Learn More' ) ),
+		),
 	),
 	array(
 		'acf_fc_layout' => 'cards_hover-accordion',

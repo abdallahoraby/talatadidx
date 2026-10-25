@@ -54,6 +54,7 @@ return array(
                 'type'          => 'textarea',
                 'rows'          => 2,
                 'default_value' => 'Empowering dental professionals with precision-driven digital diagnostics.',
+                'instructions'  => 'In the Expanding layout this is the intro paragraph to the right of the heading; leave it empty to hide it.',
             ),
             array(
                 'key'          => 'field_cards_carousel_cards',

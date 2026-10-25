@@ -3,9 +3,9 @@
  * Cards: Carousel, "Expanding cards" layout (cards_carousel, layout_style = expanding).
  *
  * 2026 home page "What we do" (Figma 7974:42702): eyebrow + two-line heading
- * on a navy gradient, prev/next arrows on the right, then a row of 598px
- * cards running off the right edge. The active card is 652px wide, #00A1D5,
- * with its image at the bottom and a frosted panel holding the description
+ * on a navy gradient with the Description as an intro on the right, then a
+ * row of 598px cards running off the right edge, prev/next arrows centred
+ * below. The active card is 652px wide, #00A1D5, with its image at the bottom and a frosted panel holding the description
  * and an "Explore ..." link; the others are 448px, #0A2532, showing the
  * number, title and a darkened image. The arrows (or a click on a card)
  * make the next card active: it widens over 800ms ease-in-out and the row
@@ -17,6 +17,7 @@
 
 $eyebrow = get_sub_field( 'eyebrow' );
 $heading = get_sub_field( 'heading' );
+$intro   = get_sub_field( 'description' );
 $cards   = is_array( get_sub_field( 'cards' ) ) ? array_values( get_sub_field( 'cards' ) ) : array();
 $total   = count( $cards );
 $uid     = 'hf-wwd-' . get_row_index();
@@ -32,15 +33,8 @@ $uid     = 'hf-wwd-' . get_row_index();
 			<?php endif; ?>
 		</div>
 
-		<?php if ( $total > 1 ) : ?>
-			<div class="hf-arrows">
-				<button type="button" class="hf-arrow hf-arrow--light" data-hf-prev aria-label="<?php esc_attr_e( 'Previous solution', 'threeddx' ); ?>">
-					<img class="no-hover-zoom" src="<?php echo esc_url( get_template_directory_uri() . '/assets/home-final/icons/arrow-prev-light.svg' ); ?>" width="63" height="49" alt="">
-				</button>
-				<button type="button" class="hf-arrow hf-arrow--light" data-hf-next aria-label="<?php esc_attr_e( 'Next solution', 'threeddx' ); ?>">
-					<img class="no-hover-zoom" src="<?php echo esc_url( get_template_directory_uri() . '/assets/home-final/icons/arrow-next-light.svg' ); ?>" width="63" height="49" alt="">
-				</button>
-			</div>
+		<?php if ( $intro ) : ?>
+			<p class="hf-wwd__intro" data-hf-reveal><?php echo esc_html( $intro ); ?></p>
 		<?php endif; ?>
 	</div>
 
@@ -84,4 +78,15 @@ $uid     = 'hf-wwd-' . get_row_index();
 			<?php endforeach; ?>
 		</div>
 	</div>
+
+	<?php if ( $total > 1 ) : ?>
+		<div class="hf-arrows hf-wwd__arrows">
+			<button type="button" class="hf-arrow hf-arrow--light" data-hf-prev aria-label="<?php esc_attr_e( 'Previous solution', 'threeddx' ); ?>">
+				<img class="no-hover-zoom" src="<?php echo esc_url( get_template_directory_uri() . '/assets/home-final/icons/arrow-prev-light.svg' ); ?>" width="63" height="49" alt="">
+			</button>
+			<button type="button" class="hf-arrow hf-arrow--light" data-hf-next aria-label="<?php esc_attr_e( 'Next solution', 'threeddx' ); ?>">
+				<img class="no-hover-zoom" src="<?php echo esc_url( get_template_directory_uri() . '/assets/home-final/icons/arrow-next-light.svg' ); ?>" width="63" height="49" alt="">
+			</button>
+		</div>
+	<?php endif; ?>
 </section>
