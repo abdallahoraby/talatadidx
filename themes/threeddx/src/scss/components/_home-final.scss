@@ -306,9 +306,11 @@ $hf-dur: 800ms;
 // Figma 7974:42681: a white panel (100px top corners) on #B8D4DF, 1347 tall
 // at 1440; the words (stacked on the left) and the video (on the right) are
 // placed on a 784px stage, the text row starts at 784, and the product
-// line-up overlaps the panel's last 60px.
+// line-up overlaps the panel's last 60px. Below 768 the words and the model
+// stack (About / model / 3DDX) on a 390-wide grid, --m, which stops growing
+// at 1.3px so wide phones and small tablets don't blow it up.
 .hf-about {
-	--m: calc(100vw / 390);
+	--m: min(calc(100vw / 390), 1.3px);
 	background: #b8d4df;
 }
 
@@ -327,7 +329,7 @@ $hf-dur: 800ms;
 
 .hf-about__stage {
 	position: relative;
-	height: calc(500 * var(--m));
+	height: calc(540 * var(--m));
 
 	@include md {
 		height: calc(784 * var(--u));
@@ -427,7 +429,8 @@ $hf-dur: 800ms;
 }
 
 .hf-about__word--2 {
-	top: calc(390 * var(--m));
+	// Under the model (it ends ~420), never over it.
+	top: calc(430 * var(--m));
 	right: calc(16 * var(--m));
 
 	@include md {
