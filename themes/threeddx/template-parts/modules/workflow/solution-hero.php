@@ -37,7 +37,8 @@ if ( $full_bleed ) {
 }
 
 $button_class = function ( $style ) {
-	$base = 'inline-flex items-center justify-center gap-2.5 h-[46px] rounded-lg px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
+	// Batch 1 Figma (8630:8418): every hero button is a full pill.
+	$base = 'inline-flex items-center justify-center gap-2.5 h-[46px] rounded-full px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 	switch ( $style ) {
 		case 'outline':
 			return $base . ' border border-white text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-white/10';

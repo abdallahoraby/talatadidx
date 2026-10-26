@@ -2012,7 +2012,7 @@ a.hf-image-banner__link:hover {
 
 // Figma "My account" is a pill on this header; the shared header's button
 // keeps its 8px corners on every other page.
-.has-home-hero #masthead > .flex.shrink-0 > a {
+.has-home-hero #masthead .site-header__account a {
 	border-radius: 9999px;
 }
 
@@ -2029,13 +2029,13 @@ a.hf-image-banner__link:hover {
 			height: auto;
 		}
 
-		> .flex.shrink-0 {
+		.site-header__actions {
 			gap: 4px;
+		}
 
-			> a {
-				padding: 10px 12px;
-				font-size: 14px;
-			}
+		.site-header__account a {
+			padding: 10px 12px;
+			font-size: 14px;
 		}
 	}
 }

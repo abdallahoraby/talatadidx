@@ -74,7 +74,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 				<?php if ( $list_heading || ! empty( $items ) ) : ?>
 					<div class="flex flex-col gap-6">
 						<?php if ( $list_heading ) : ?>
-							<p class="text-xl font-bold leading-[1.4] text-neutral-700 md:text-2xl">
+							<p class="text-xl font-bold leading-[1.2] text-[#3B3B3B] md:text-[24px]">
 								<?php echo esc_html( $list_heading ); ?>
 							</p>
 						<?php endif; ?>

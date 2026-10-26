@@ -97,7 +97,7 @@ $grid_position_classes = array(
 										<?php endif; ?>
 
 										<?php if ( ! empty( $card['title'] ) ) : ?>
-											<h3 class="text-xl font-bold leading-[1.4] text-neutral-50 md:text-2xl">
+											<h3 class="text-xl font-bold leading-[1.2] text-neutral-50 md:text-[24px]">
 												<?php echo esc_html( $card['title'] ); ?>
 											</h3>
 										<?php endif; ?>
@@ -118,7 +118,7 @@ $grid_position_classes = array(
 								?>
 									<div class="relative flex flex-col gap-4">
 										<?php if ( ! empty( $section['title'] ) ) : ?>
-											<p class="text-xl font-medium leading-[1.4] md:text-2xl <?php echo esc_attr( $section_theme['text'] ); ?>">
+											<p class="text-xl font-medium leading-[1.4] md:text-[24px] <?php echo esc_attr( $section_theme['text'] ); ?>">
 												<?php echo esc_html( $section['title'] ); ?>
 											</p>
 										<?php endif; ?>

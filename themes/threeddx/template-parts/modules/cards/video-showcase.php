@@ -94,7 +94,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 
 	<?php if ( $action_heading || ! empty( $action_poster['url'] ) ) : ?>
 		<div
-			class="mt-20 flex flex-col gap-8 overflow-hidden rounded-[32px] bg-primary-50 bg-cover bg-center p-6 md:flex-row md:items-center md:p-10"
+			class="mt-20 flex flex-col gap-8 overflow-hidden rounded-[32px] bg-primary-50 bg-cover bg-center p-6 md:flex-row md:items-start md:p-10"
 			<?php if ( $action_bg_url ) : ?>
 				style="background-image: url('<?php echo esc_url( $action_bg_url ); ?>');"
 			<?php endif; ?>

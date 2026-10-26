@@ -17,7 +17,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
 <section class="bg-white px-6 md:px-16 xl:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
-	<div class="mx-auto grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-16">
+	<div class="mx-auto grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-8">
 
 		<?php // Pinned in view while the cards column scrolls past it at normal page speed, instead of both columns scrolling together (or the cards trapping scroll in their own inner box). ?>
 		<div class="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -60,7 +60,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php if ( ! empty( $video['url'] ) ) : ?>
 				<div class="pt-6 lg:pt-6">
 				<video
-					class="w-full rounded-[32px] object-cover xl:h-[496px]"
+					class="w-full rounded-[32px] object-cover xl:h-[486px]"
 					autoplay
 					muted
 					loop
@@ -75,7 +75,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="w-full rounded-[32px] object-cover xl:h-[496px]"
+						class="w-full rounded-[32px] object-cover xl:h-[486px]"
 						loading="lazy"
 					>
 				</div>
@@ -94,11 +94,11 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
-							<div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white">
+							<div class="inline-flex h-14 w-14 xl:h-[57.5px] xl:w-[57.5px] items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white">
 								<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 							</div>
 							<?php if ( $title ) : ?>
-								<h3 class="text-xl font-bold !leading-[1.4] text-primary-950 transition-colors duration-300 group-hover:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
+								<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 transition-colors duration-300 group-hover:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
 							<?php endif; ?>
 							<?php if ( $text ) : ?>
 								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white md:text-xl [&_strong]:font-medium"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>

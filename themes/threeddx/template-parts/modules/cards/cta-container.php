@@ -45,7 +45,8 @@ $is_light = empty( $text_color ) ? $has_bg : ( 'light' === $text_color );
 // (not a named function) so this file stays safe to include more than once
 // per page.
 $cta_button_class = function ( $style ) use ( $is_light ) {
-	$base = 'inline-flex h-[46px] items-center justify-center gap-2.5 rounded-lg px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
+	// Batch 1 Figma (8630:8418): CTA buttons are full pills.
+	$base = 'inline-flex h-[46px] items-center justify-center gap-2.5 rounded-full px-4 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 
 	switch ( $style ) {
 		case 'secondary':
