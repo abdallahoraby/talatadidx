@@ -71,7 +71,8 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 				<?php endif; ?>
 
 				<?php if ( $closing_text ) : ?>
-					<p class="text-[18px] font-medium leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php // Figma (Batch 1 8630:8452) ends the copy with a blank 28px line, so the copy column (537) is taller than the 528 photo and starts flush with the section top. ?>
+					<p class="text-[18px] font-medium leading-[1.4] md:text-xl lg:mb-7"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php echo nl2br( esc_html( $closing_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</p>
 				<?php endif; ?>

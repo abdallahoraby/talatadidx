@@ -113,13 +113,14 @@ $themes = array(
 
 						<div>
 							<?php if ( ! empty( $card['product_name'] ) ) : ?>
-								<h3 class="text-2xl font-bold !leading-[1.4] md:text-[32px] [&_br]:hidden min-[1024px]:[&_br]:inline <?php echo esc_attr( $theme['title'] ); ?>">
+								<?php // Batch 1 Figma: H3/Bold 32 / 1.1, then the H4/Bold 24 / 1.2 workflow title. ?>
+								<h3 class="text-2xl font-bold !leading-[1.1] md:text-[32px] [&_br]:hidden min-[1024px]:[&_br]:inline <?php echo esc_attr( $theme['title'] ); ?>">
 									<?php echo wp_kses_post( $card['product_name'] ); // Allows <br> (see Glow Backdrop). ?>
 								</h3>
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['workflow_title'] ) ) : ?>
-								<p class="mt-3 text-xl font-bold leading-[1.4] text-white md:text-2xl">
+								<p class="mt-3 text-xl font-bold !leading-[1.2] text-white md:text-[24px]">
 									<?php echo nl2br( esc_html( trim( $card['workflow_title'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</p>
 							<?php endif; ?>
@@ -213,7 +214,7 @@ $themes = array(
 									<a
 										href="<?php echo esc_url( $card['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $card['button']['target'] ?? '_self' ); ?>"
-										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white xl:w-[462px] px-4 <?php echo $glow_backdrop ? 'py-[11px]' : 'py-3'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 <?php echo esc_attr( $centred_buttons ? ( $button_hovers[ $card_theme_key ] ?? $button_hovers['primary'] ) : 'hover:bg-white/10' ); ?> min-[1024px]:mt-6"
+										class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-white xl:w-[462px] px-4 <?php echo $glow_backdrop ? 'py-[11px]' : 'py-3'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors duration-300 <?php echo esc_attr( $centred_buttons ? ( $button_hovers[ $card_theme_key ] ?? $button_hovers['primary'] ) : 'hover:bg-white/10' ); ?> min-[1024px]:mt-6"
 										<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 750, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									>
 										<?php echo esc_html( $card['button']['title'] ?? 'Learn More' ); ?>

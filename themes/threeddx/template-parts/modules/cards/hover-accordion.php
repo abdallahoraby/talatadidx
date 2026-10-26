@@ -97,7 +97,7 @@ $items       = get_sub_field( 'items' );
 							</span>
 							<div class="flex max-w-[512px] flex-col gap-2">
 								<?php if ( $full_title ) : ?>
-									<h3 class="text-xl leading-[1.4] text-[#EEEFF1] md:text-2xl">
+									<h3 class="text-xl leading-[1.4] text-[#EEEFF1] md:text-[24px]">
 										<span class="font-bold"><?php echo esc_html( $title_code ); ?></span>
 										<?php if ( $title_name ) : ?>
 											<span class="font-medium"><?php echo esc_html( $title_name ); ?></span>

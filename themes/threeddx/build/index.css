@@ -1777,6 +1777,8 @@ video {
   font-weight: 600;
 }.uppercase {
   text-transform: uppercase;
+}.\!leading-\[1\.1\] {
+  line-height: 1.1 !important;
 }.\!leading-\[1\.2\] {
   line-height: 1.2 !important;
 }.\!leading-\[1\.4\] {
@@ -2611,6 +2613,10 @@ video {
 
   .lg\:mb-16 {
     margin-bottom: 4rem;
+  }
+
+  .lg\:mb-7 {
+    margin-bottom: 1.75rem;
   }
 
   .lg\:flex {
