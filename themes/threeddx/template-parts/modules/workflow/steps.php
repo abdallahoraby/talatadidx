@@ -13,6 +13,7 @@ $video          = get_sub_field( 'video' );
 $video_poster   = get_sub_field( 'video_poster' );
 $steps          = get_sub_field( 'steps' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+$active_step    = (int) get_sub_field( 'active_step' );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
@@ -59,8 +60,9 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 			<?php if ( ! empty( $video['url'] ) ) : ?>
 				<div class="pt-6 lg:pt-6">
+				<?php // Batch 1 Figma: the MagnetiX video box is 496px tall (8630:9456); the Photogrammetry photo below is 486px (8630:9178). ?>
 				<video
-					class="w-full rounded-[32px] object-cover xl:h-[486px]"
+					class="w-full rounded-[32px] object-cover xl:h-[496px]"
 					autoplay
 					muted
 					loop
@@ -89,19 +91,21 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';
 					$text  = ! empty( $step['description'] ) ? $step['description'] : '';
+					// "Active Step" shows one card in its hover look at rest (group-[.is-active] mirrors every group-hover).
+					$is_active = $active_step === $index + 1;
 					?>
-					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]" data-card-outline="off">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
-						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true"></div>
+						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
-							<div class="inline-flex h-14 w-14 xl:h-[57.5px] xl:w-[57.5px] items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white">
+							<div class="inline-flex h-14 w-14 xl:h-[57.5px] xl:w-[57.5px] items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-[.is-active]:border-white group-[.is-active]:bg-white">
 								<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 							</div>
 							<?php if ( $title ) : ?>
-								<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 transition-colors duration-300 group-hover:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
+								<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 transition-colors duration-300 group-hover:text-white group-[.is-active]:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
 							<?php endif; ?>
 							<?php if ( $text ) : ?>
-								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white md:text-xl [&_strong]:font-medium"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white group-[.is-active]:font-medium group-[.is-active]:text-white md:text-xl [&_strong]:font-medium"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							<?php endif; ?>
 						</div>
 					</div>

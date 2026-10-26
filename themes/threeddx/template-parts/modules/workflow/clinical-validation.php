@@ -114,7 +114,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<a
 						href="<?php echo esc_url( $button['url'] ); ?>"
 						target="<?php echo esc_attr( $button['target'] ?: '_self' ); ?>"
-						class="flex h-[46px] items-center justify-center gap-2.5 rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+						class="flex h-[46px] items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
 					>
 						<?php echo esc_html( $button['title'] ?: 'Book a Fine-Tuning Session' ); ?>
 						<svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

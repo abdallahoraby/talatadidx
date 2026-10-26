@@ -274,6 +274,15 @@ return array(
 				),
 			),
 			array(
+				'key'           => 'field_workflow_steps_active_step',
+				'label'         => 'Active Step',
+				'name'          => 'active_step',
+				'type'          => 'number',
+				'min'           => 0,
+				'default_value' => 0,
+				'instructions'  => 'Shows this step (1, 2, ...) in its gradient hover look at rest, as the MagnetiX Figma does with step 2. 0 leaves every step plain until hovered.',
+			),
+			array(
 				'key'     => 'field_workflow_steps_corner_rounding',
 				'label'   => 'Corner Rounding',
 				'name'    => 'corner_rounding',

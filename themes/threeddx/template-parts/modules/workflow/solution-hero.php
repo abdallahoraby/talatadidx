@@ -88,8 +88,8 @@ $button_class = function ( $style ) {
 
 	<?php // The first section is pulled up behind the transparent floating header (_header-overlay.scss: 5rem, plus the 36px utility bar when that floats too), at every screen width -- so top padding is a flat value that clears it. With the full-bleed backdrop the breadcrumb starts 171px down at 1440, as in Figma. ?>
 	<?php // Tall paragraph block (Chairside Assistance, Batch 1 Figma 8630:8671): the breadcrumb starts 171px down (107px header + 64px) and the copy block is a fixed 268px, so the paragraphs keep a 99.4px box and the hero is 581px tall at 1440. ?>
-	<?php // Every solution hero now sits under the floating glass utility bar too, as on the home page, so the non-full-bleed paddings carry its extra 36px and the copy stays where it was below the header. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 <?php echo $full_bleed ? 'pt-[148px] xl:pt-[171px]' : ( $lead_box ? 'pt-[148px] xl:pt-[171px]' : 'pt-[148px] xl:pt-[180px]' ); ?>">
+	<?php // Every solution hero now sits under the floating glass utility bar too, as on the home page. Batch 1 Figma puts every breadcrumb 171px down (107px header + 64px), MagnetiX (8630:9391) included. ?>
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 <?php echo $full_bleed ? 'pt-[148px] xl:pt-[171px]' : ( $lead_box ? 'pt-[148px] xl:pt-[171px]' : 'pt-[148px] xl:pt-[171px]' ); ?>">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 

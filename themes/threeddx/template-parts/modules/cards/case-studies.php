@@ -108,14 +108,14 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 											<img
 												src="<?php echo esc_url( $case_study['icon']['url'] ); ?>"
 												alt="<?php echo esc_attr( $case_study['icon']['alt'] ?? '' ); ?>"
-												class="h-8 w-8 object-contain"
+												class="h-6 w-6 object-contain"
 												loading="lazy"
 											>
 										</span>
 									<?php endif; ?>
 
 									<?php if ( ! empty( $case_study['title'] ) ) : ?>
-										<h3 class="text-2xl font-bold !leading-[1.4] text-primary-950">
+										<h3 class="text-2xl font-bold !leading-[1.2] text-primary-950">
 											<?php echo esc_html( $case_study['title'] ); ?>
 										</h3>
 									<?php endif; ?>
@@ -144,7 +144,7 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 											<?php endif; ?>
 
 											<div class="leading-[1.4]">
-												<p class="text-[14px] font-medium leading-[1.4] text-neutral-700">
+												<p class="text-[14px] font-medium leading-[1.4] text-[#3B3B3B]">
 													<?php echo esc_html( $case_study['author_name'] ); ?>
 												</p>
 												<?php if ( ! empty( $case_study['author_title'] ) ) : ?>
@@ -161,7 +161,7 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 									<a
 										href="<?php echo esc_url( $case_study['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $case_study['button']['target'] ?: '_self' ); ?>"
-										class="flex h-[46px] items-center justify-center gap-2.5 rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600"
+										class="flex h-[46px] items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600"
 									>
 										<?php echo esc_html( $case_study['button']['title'] ?: 'Download' ); ?>
 										<svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
