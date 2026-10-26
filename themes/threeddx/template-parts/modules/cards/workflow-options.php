@@ -75,7 +75,8 @@ $themes = array(
 						<?php echo threeddx_card_outline( '#F2701D', '#CE5B17' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>
 				>
-					<div class="flex flex-col gap-8 min-[1100px]:flex-row min-[1100px]:items-center min-[1100px]:gap-10 xl:gap-20">
+					<?php // Figma (Batch 1 8630:9007): copy and boxes top-aligned. ?>
+					<div class="flex flex-col gap-8 min-[1100px]:flex-row min-[1100px]:items-start min-[1100px]:gap-10 xl:gap-20">
 
 						<div class="flex flex-col gap-4 text-left min-[1100px]:w-[38.25%] min-[1100px]:flex-none">
 							<?php if ( ! empty( $option['icon']['url'] ) ) : ?>
@@ -90,7 +91,7 @@ $themes = array(
 							<?php endif; ?>
 
 							<?php if ( ! empty( $option['title'] ) ) : ?>
-								<h3 class="text-2xl font-bold leading-[1.4] text-primary-950">
+								<h3 class="text-2xl font-bold leading-[1.2] text-primary-950">
 									<?php echo esc_html( $option['title'] ); ?>
 								</h3>
 							<?php endif; ?>

@@ -58,7 +58,14 @@ $button_class = function ( $style ) {
 		<?php if ( $bg_image ) : ?>
 			<?php
 			// Full-bleed backdrop (Figma 4215:42219): the image spans the full width, top-aligned, at 106.62% of the hero's height (the rounded frame clips the rest), and the load zoom settles back to 100% instead of staying at 108%.
-			$image_class  = $full_bleed ? 'absolute inset-x-0 top-0 h-[106.62%] w-full object-cover object-top' : 'h-full w-full object-cover';
+			// Batch 1 crops each page's photo its own way; "Photo Crop" picks it.
+			$photo_crops  = array(
+				'top'     => 'absolute inset-x-0 top-0 h-[106.62%] w-full object-cover object-top',
+				'cover'   => 'absolute inset-0 h-full w-full object-cover',
+				'centred' => 'absolute inset-x-0 top-[-1.37%] h-[102.74%] w-full object-cover',
+			);
+			$photo_crop   = get_sub_field( 'photo_crop' );
+			$image_class  = $full_bleed ? ( $photo_crops[ $photo_crop ] ?? $photo_crops['top'] ) : 'h-full w-full object-cover';
 			$image_motion = $full_bleed
 				? array( 'fade' => false, 'scale' => 1.08, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' )
 				: array( 'fade' => false, 'end_scale' => 1.08, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' );

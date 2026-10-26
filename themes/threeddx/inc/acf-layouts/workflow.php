@@ -959,6 +959,28 @@ array(
             'instructions'  => 'Photogrammetry-style hero: the header\'s top bar turns into a transparent glass strip over the image, the image keeps its natural crop (no lingering zoom), and a soft cyan glow sits behind the text.',
         ),
         array(
+            'key'               => 'field_sh_photo_crop',
+            'label'             => 'Photo Crop',
+            'name'              => 'photo_crop',
+            'type'              => 'select',
+            'choices'           => array(
+                'top'     => 'Top-aligned, 106.62% of the hero\'s height (Photogrammetry)',
+                'cover'   => 'Covers the hero exactly (Temporary Restorations)',
+                'centred' => '102.74% of the hero\'s height, centred (Final Restorations)',
+            ),
+            'default_value'     => 'top',
+            'instructions'      => 'How the full-bleed photo sits in the hero, as each Batch 1 Figma hero crops it.',
+            'conditional_logic' => array(
+                array(
+                    array(
+                        'field'    => 'field_sh_full_bleed',
+                        'operator' => '==',
+                        'value'    => '1',
+                    ),
+                ),
+            ),
+        ),
+        array(
             'key'           => 'field_sh_glossy_header',
             'label'         => 'Dark Glossy Header',
             'name'          => 'glossy_header',

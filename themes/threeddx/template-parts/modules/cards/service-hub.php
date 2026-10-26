@@ -72,8 +72,8 @@ if ( ! empty( $services ) && is_array( $services ) ) {
 			<div class="<?php echo esc_attr( $glow ); ?> left-1/2 top-[-604px]"></div>
 		</div>
 
-		<?php // Figma: text column 309px, diagram 806px, pushed to the ends and vertically centred against each other (stacked, text first, below 1200px). ?>
-		<div class="grid gap-10 min-[1200px]:grid-cols-[minmax(0,309fr)_minmax(0,806fr)] min-[1200px]:items-center min-[1200px]:gap-[37px]">
+		<?php // Figma: text column 309px, diagram 806px, pushed to the ends and vertically centred against each other; the copy keeps its full 309px from 1280 so it wraps like Figma (stacked, text first, below 1200px). ?>
+		<div class="grid gap-10 min-[1200px]:grid-cols-[minmax(0,309fr)_minmax(0,806fr)] min-[1200px]:items-center min-[1200px]:gap-[37px] xl:grid-cols-[309px_minmax(0,1fr)]">
 
 			<div class="sh-copy max-w-[25rem] min-[1200px]:max-w-none"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
