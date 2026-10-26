@@ -102,8 +102,8 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 							tabindex="-1"
 							aria-disabled="true"
 						<?php endif; ?>
-						<?php // The card takes the thumbnails' own shape (1280x601), so they show whole and unstretched; object-cover crops any other shape instead of stretching it. ?>
-						class="group relative flex aspect-[1280/601] items-center justify-center overflow-hidden rounded-[32px] bg-neutral-900"
+						<?php // Batch 1 Figma (8630:9782): 406x343 cards, so upload thumbnails at that shape (812x686) to show them whole; object-cover crops any other shape instead of stretching it. ?>
+						class="group relative flex aspect-[406/343] items-center justify-center overflow-hidden rounded-[32px] bg-neutral-900"
 					>
 						<?php if ( ! empty( $video['thumbnail']['url'] ) ) : ?>
 							<img
@@ -116,13 +116,13 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 						<span class="absolute inset-0 bg-black/25" aria-hidden="true"></span>
 
 						<?php if ( ! empty( $video['duration_label'] ) ) : ?>
-							<span class="absolute left-[23px] top-[21px] rounded-[15px] bg-white/50 px-[15px] py-px text-[12px] uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]">
+							<span class="absolute left-3 top-3 rounded-[15px] bg-white/50 px-[15px] py-px text-[12px] uppercase leading-[23px] tracking-[0.6px] text-[#031B4E] min-[1024px]:left-[23px] min-[1024px]:top-[21px]">
 								<?php echo esc_html( $video['duration_label'] ); ?>
 							</span>
 						<?php endif; ?>
 
 						<?php if ( ! empty( $video['is_featured'] ) ) : ?>
-							<span class="absolute right-[23px] top-[21px] flex h-7 items-center rounded-[15px] bg-secondary-500/60 px-5 text-[14px] font-medium leading-[1.4] text-neutral-50">
+							<span class="absolute right-3 top-3 flex h-7 items-center rounded-[15px] bg-secondary-500/60 px-3 text-[14px] font-medium leading-[1.4] text-neutral-50 min-[1024px]:right-[23px] min-[1024px]:top-[21px] min-[1024px]:px-5">
 								Featured
 							</span>
 						<?php endif; ?>

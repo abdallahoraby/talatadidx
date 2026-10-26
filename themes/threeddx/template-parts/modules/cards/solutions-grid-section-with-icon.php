@@ -14,6 +14,7 @@ $title = get_sub_field( 'title' );
 $cards = get_sub_field( 'cards' );
 
 $highlight_first = (bool) get_sub_field( 'highlight_first' );
+$two_line_titles = (bool) get_sub_field( 'two_line_titles' );
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
@@ -62,7 +63,7 @@ $highlight_first = (bool) get_sub_field( 'highlight_first' );
 					<?php endif; ?>
 
 					<?php if ( ! empty( $card['title'] ) ) : ?>
-						<h3 class="sg-card__title text-xl font-bold !leading-[1.4]">
+						<h3 class="sg-card__title text-xl font-bold !leading-[1.4]<?php echo $two_line_titles ? ' md:min-h-[2.8em]' : ''; ?>">
 							<?php echo esc_html( $card['title'] ); ?>
 						</h3>
 					<?php endif; ?>

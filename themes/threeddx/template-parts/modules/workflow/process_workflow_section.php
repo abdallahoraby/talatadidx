@@ -52,7 +52,7 @@ $image_after  = get_sub_field('image_after');
         <a
           href="<?php echo esc_url($button['url']); ?>"
           target="<?php echo esc_attr($button['target'] ?: '_self'); ?>"
-          class="inline-flex min-h-[46px] w-full max-w-[380px] items-center py-3 text-center justify-center gap-2.5 rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+          class="inline-flex min-h-[46px] w-full max-w-[380px] items-center py-3 text-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
         >
           <?php echo esc_html($button['title'] ?: 'Schedule An Induction Session'); ?>
           <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -92,7 +92,7 @@ $image_after  = get_sub_field('image_after');
 
                   <!-- Step Label -->
                   <?php if (!empty($step['title'])): ?>
-                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-neutral-600 md:text-xl xl:w-[170px]">
+                    <p class="w-[150px] text-[18px] font-medium leading-[1.4] text-[#525252] md:text-xl xl:w-[170px]">
                       <?php // Hyphenated words stay on one line so labels break between words, as in Figma. ?>
                       <?php echo preg_replace( '/\S+-\S+/u', '<span class="whitespace-nowrap">$0</span>', esc_html( $step['title'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     </p>
@@ -102,8 +102,8 @@ $image_after  = get_sub_field('image_after');
 
               <!-- Dashed Connecting Line (Renders between steps) -->
               <?php if (!$is_last): ?>
-                <?php // Negative margins pull the line to each circle's edge (27px of empty column beside a 96px circle; 38px beside the 116px desktop circle), and the top margin centres the 2px line on the circle's midline. ?>
-                <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block xl:mt-[57px] xl:-mx-[38px]" data-reveal-line></div>
+                <?php // Negative margins pull the line to each circle's edge (27px of empty column beside a 96px circle; 38px beside the 116px desktop circle), and the top margin centres the 2px line on the circle's midline. Below 1280 the 86px minimum keeps the 150px label columns 32px apart, so long labels ("Provisionalization") don't run into their neighbours. ?>
+                <div class="mt-[47px] -mx-[27px] hidden min-w-[32px] flex-1 border-t-2 border-dashed border-primary-500 md:block md:min-w-[86px] xl:mt-[57px] xl:-mx-[38px] xl:min-w-[32px]" data-reveal-line></div>
               <?php endif; ?>
             <?php endforeach; ?>
           </div>

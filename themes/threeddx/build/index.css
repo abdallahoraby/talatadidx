@@ -595,8 +595,6 @@ video {
   left: 1.5rem;
 }.left-\[23\.4\%\] {
   left: 23.4%;
-}.left-\[23px\] {
-  left: 23px;
 }.left-\[calc\(50\%\+794px\)\] {
   left: calc(50% + 794px);
 }.left-\[calc\(50\%-454px\)\] {
@@ -605,14 +603,14 @@ video {
   right: 0px;
 }.right-1 {
   right: 0.25rem;
+}.right-3 {
+  right: 0.75rem;
 }.right-4 {
   right: 1rem;
 }.right-6 {
   right: 1.5rem;
 }.right-8 {
   right: 2rem;
-}.right-\[23px\] {
-  right: 23px;
 }.top-0 {
   top: 0px;
 }.top-1\/2 {
@@ -723,8 +721,6 @@ video {
   display: contents;
 }.hidden {
   display: none;
-}.aspect-\[1280\/601\] {
-  aspect-ratio: 1280/601;
 }.aspect-\[1280\/602\] {
   aspect-ratio: 1280/602;
 }.aspect-\[13\/9\] {
@@ -737,6 +733,8 @@ video {
   aspect-ratio: 4/5;
 }.aspect-\[406\/331\] {
   aspect-ratio: 406/331;
+}.aspect-\[406\/343\] {
+  aspect-ratio: 406/343;
 }.aspect-\[513\/254\] {
   aspect-ratio: 513/254;
 }.aspect-\[546\/518\] {
@@ -1855,6 +1853,9 @@ video {
 }.text-\[\#4D4D4D\] {
   --tw-text-opacity: 1;
   color: rgb(77 77 77 / var(--tw-text-opacity, 1));
+}.text-\[\#525252\] {
+  --tw-text-opacity: 1;
+  color: rgb(82 82 82 / var(--tw-text-opacity, 1));
 }.text-\[\#56666E\] {
   --tw-text-opacity: 1;
   color: rgb(86 102 110 / var(--tw-text-opacity, 1));
@@ -2322,6 +2323,10 @@ video {
     min-height: 130px;
   }
 
+  .md\:min-h-\[2\.8em\] {
+    min-height: 2.8em;
+  }
+
   .md\:min-h-\[560px\] {
     min-height: 560px;
   }
@@ -2344,6 +2349,10 @@ video {
 
   .md\:w-\[45\%\] {
     width: 45%;
+  }
+
+  .md\:min-w-\[86px\] {
+    min-width: 86px;
   }
 
   .md\:max-w-\[669px\] {
@@ -2825,6 +2834,18 @@ video {
   }
 }@media (min-width: 1024px) {
 
+  .min-\[1024px\]\:left-\[23px\] {
+    left: 23px;
+  }
+
+  .min-\[1024px\]\:right-\[23px\] {
+    right: 23px;
+  }
+
+  .min-\[1024px\]\:top-\[21px\] {
+    top: 21px;
+  }
+
   .min-\[1024px\]\:col-span-1 {
     grid-column: span 1 / span 1;
   }
@@ -2887,6 +2908,11 @@ video {
 
   .min-\[1024px\]\:gap-y-0 {
     row-gap: 0px;
+  }
+
+  .min-\[1024px\]\:px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }@media (min-width: 1100px) {
 
@@ -3096,6 +3122,10 @@ video {
 
   .xl\:w-\[574px\] {
     width: 574px;
+  }
+
+  .xl\:min-w-\[32px\] {
+    min-width: 32px;
   }
 
   .xl\:flex-none {

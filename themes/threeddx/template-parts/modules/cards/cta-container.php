@@ -97,7 +97,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $subheading ) : ?>
-				<p class="mt-5 text-xl font-bold leading-[1.4] md:text-2xl <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-neutral-900'; ?>">
+				<p class="mt-5 text-xl font-bold !leading-[1.2] md:text-2xl <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-neutral-900'; ?>">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>

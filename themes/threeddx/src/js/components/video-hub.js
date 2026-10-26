@@ -2,11 +2,12 @@
  * Video Hub (Cards: Video Hub): one large player plus a grid of video cards.
  *
  * Each card's link is read here, not on the server, so a card can be a YouTube
- * or Vimeo link or a direct video file. The large player starts on the first
- * card that has a playable link and switches to whichever card is clicked.
+ * or Vimeo link or a direct video file. The large player starts on the featured
+ * video (or the first playable card) and switches to whichever card is clicked.
  *
- * - Nothing plays on its own: the player shows the first video's thumbnail and
- *   play button, and starts that video, with sound, only when it is clicked.
+ * - Nothing plays on its own: the player shows its play button over the
+ *   featured video's poster (Featured Video Link), or else the first card's
+ *   thumbnail, and starts that video, with sound, only when it is clicked.
  * - Clicking a card plays it with sound and, if the player is off screen,
  *   scrolls back up to it.
  * - A card whose link can't be embedded, a modified click (new tab, etc.) and
@@ -40,7 +41,15 @@ function initHub( hub ) {
 		return;
 	}
 
-	let current = playable[ 0 ];
+	// The featured video (the stage's own link and poster) comes first; no card
+	// is "now playing" until one is picked. Without one, the first card is.
+	const playButton = stage.querySelector( '[data-video-play]' );
+	const featuredVideo = playButton ? parseVideo( playButton.getAttribute( 'href' ) ) : null;
+	const featured = featuredVideo
+		? { element: null, video: featuredVideo, title: '', poster: poster ? poster.getAttribute( 'src' ) : '' }
+		: null;
+
+	let current = featured || playable[ 0 ];
 
 	const markCurrent = ( card ) => {
 		cards.forEach( ( other ) => {
@@ -78,7 +87,7 @@ function initHub( hub ) {
 		}
 	};
 
-	// Until something plays, the player shows the first video's own thumbnail.
+	// Until something plays, the player shows the current video's own poster.
 	if ( poster && current.poster ) {
 		poster.src = current.poster;
 	}
@@ -86,8 +95,6 @@ function initHub( hub ) {
 	markCurrent( current );
 
 	// The large play button plays the selected video, with sound.
-	const playButton = stage.querySelector( '[data-video-play]' );
-
 	if ( playButton ) {
 		playButton.addEventListener( 'click', ( event ) => {
 			event.preventDefault();

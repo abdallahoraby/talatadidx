@@ -755,6 +755,15 @@ return array(
                 'instructions'  => 'Shows the first card with the cyan gradient at rest, as in the Final Restorations Figma. Off: every card gets the gradient on hover only.',
             ),
             array(
+                'key'           => 'field_solutions_icon_two_line_titles',
+                'label'         => 'Two-Line Titles',
+                'name'          => 'two_line_titles',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'From 768, every card title takes at least two lines, so a one-line title leaves a blank line above the text, as in the MagnetiX Figma (8630:9791). Off: a row of one-line titles stays short.',
+            ),
+            array(
                 'key'          => 'field_solutions_icon_cards',
                 'label'        => 'Solution Cards',
                 'name'         => 'cards',
