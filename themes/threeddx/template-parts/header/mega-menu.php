@@ -39,14 +39,32 @@ $icons = get_template_directory_uri() . '/assets/images/mega-menu';
 $has_url = static function ( $url ) {
 	return $url && '#' !== $url;
 };
+
+// Figma (Batch 1, 8630:8418) shows the tab whose menu holds the current page
+// in its open look (cyan-500, Inter 700), e.g. "Solutions" on every solution page.
+$current_id    = (int) get_queried_object_id();
+$holds_current = static function ( $items ) use ( &$holds_current, $current_id ) {
+	foreach ( $items as $child ) {
+		if ( $current_id && $current_id === $child['object_id'] ) {
+			return true;
+		}
+		if ( ! empty( $child['children'] ) && $holds_current( $child['children'] ) ) {
+			return true;
+		}
+	}
+	return false;
+};
 ?>
 <ul class="mega-tabs">
 	<?php foreach ( $tree as $mi => $item ) : ?>
-		<?php $has_children = ! empty( $item['children'] ); ?>
+		<?php
+		$has_children = ! empty( $item['children'] );
+		$is_current   = $has_children && $holds_current( $item['children'] );
+		?>
 		<li data-mega-item>
 			<?php if ( $has_children ) : ?>
 
-				<button type="button" class="mega-tab" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-<?php echo esc_attr( $mi ); ?>">
+				<button type="button" class="mega-tab<?php echo $is_current ? ' is-current' : ''; ?>" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-<?php echo esc_attr( $mi ); ?>">
 					<?php echo esc_html( $item['title'] ); ?>
 				</button>
 

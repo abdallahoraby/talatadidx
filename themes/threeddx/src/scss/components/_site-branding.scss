@@ -30,3 +30,32 @@
 		height: 3rem;
 	}
 }
+
+// Phones: logo, search, account button and hamburger need about 470px at the
+// sizes above, so a 390px row overflowed sideways. Below 480 the row and its
+// actions tighten up, and below 400 the logo shrinks a little more.
+@media (max-width: 479px) {
+	header.site-header {
+		padding-inline: 1rem;
+		gap: 0.5rem;
+	}
+
+	div.site-header__actions {
+		gap: 0.25rem;
+	}
+
+	.site-header__account a {
+		padding: 0.5rem 0.75rem;
+		font-size: 14px;
+	}
+
+	.site-branding img {
+		height: 2rem;
+	}
+}
+
+@media (max-width: 399px) {
+	.site-branding img {
+		height: 1.75rem;
+	}
+}

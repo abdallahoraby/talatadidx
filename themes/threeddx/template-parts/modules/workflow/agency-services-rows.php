@@ -18,7 +18,8 @@ $row_button_label = get_sub_field( 'row_button_label' );
 $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 'threeddx' );
 ?>
 
-<section class="agency-services agency-services--rows font-sans">
+<?php // Figma (Batch 1, 8630:9995): the whole block sits on a #F9FAFB panel straight under the hero, 60px of it above the intro and 80px below the CTA; the footer follows with no gap (see _agency-services.scss). ?>
+<section class="agency-services agency-services--rows bg-[#F9FAFB] pb-10 pt-10 font-sans md:pb-20 xl:pt-[60px]">
 
 	<?php if ( $heading || $description ) : ?>
 		<?php // Figma: 60px side margins (vs 80 for the rows), heading 574 wide, description 669 wide, pushed apart. ?>
@@ -78,7 +79,7 @@ $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 
 								</h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<p class="text-lg font-medium leading-[1.4] text-[#56666E] md:text-xl xl:text-2xl">
+								<p class="text-lg font-medium leading-[1.4] text-[#56666E] md:text-xl xl:text-[24px] xl:leading-[1.4]">
 									<?php echo esc_html( trim( $card['description'] ) ); ?>
 								</p>
 							<?php endif; ?>
@@ -89,7 +90,7 @@ $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 
 								href="<?php echo esc_url( $link['url'] ); ?>"
 								target="<?php echo esc_attr( ! empty( $link['target'] ) ? $link['target'] : '_self' ); ?>"
 								<?php echo '_blank' === ( $link['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
-								class="inline-flex h-[46px] items-center justify-center rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+								class="inline-flex h-[46px] items-center justify-center rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
 								<?php if ( ! empty( $card['title'] ) ) : ?>
 									aria-label="<?php echo esc_attr( $row_button_label . ': ' . $card['title'] ); ?>"
 								<?php endif; ?>
@@ -105,10 +106,10 @@ $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 
 	<?php endif; ?>
 
 	<?php if ( $cta_heading || $cta_bg_url ) : ?>
-		<?php // Figma: 68px under the last row, 1280 × 413 banner with 32px corners, copy 759 wide. ?>
-		<div class="mx-auto mt-10 max-w-[1440px] px-4 md:px-8 xl:mt-[68px] xl:px-20">
+		<?php // Figma: 68px under the rows block (78 under the last row, the block has 10px padding), 1280 × 413 banner with 32px corners, copy 759 wide. Figma's content is 16px taller than 413 minus its 49px paddings, so it stays centred at a fixed 413. ?>
+		<div class="mx-auto mt-10 max-w-[1440px] px-4 md:px-8 xl:mt-[78px] xl:px-20">
 			<div
-				class="relative flex flex-col items-center justify-center gap-10 overflow-hidden rounded-[32px] bg-primary-950 bg-cover bg-center px-6 py-12 text-center md:px-20 md:py-[49px] xl:min-h-[413px]"
+				class="relative flex flex-col items-center justify-center gap-10 overflow-hidden rounded-[32px] bg-primary-950 bg-cover bg-center px-6 py-12 text-center md:px-20 md:py-[49px] xl:h-[413px] xl:py-0"
 				<?php if ( $cta_bg_url ) : ?>
 					style="background-image: url('<?php echo esc_url( $cta_bg_url ); ?>');"
 				<?php endif; ?>
@@ -140,7 +141,7 @@ $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 
 						href="<?php echo esc_url( $cta_button['url'] ); ?>"
 						target="<?php echo esc_attr( ! empty( $cta_button['target'] ) ? $cta_button['target'] : '_self' ); ?>"
 						<?php echo '_blank' === ( $cta_button['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
-						class="inline-flex h-[46px] items-center justify-center rounded-lg bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+						class="inline-flex h-[46px] items-center justify-center rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
 					>
 						<?php echo esc_html( ! empty( $cta_button['title'] ) ? $cta_button['title'] : 'Learn More' ); ?>
 					</a>

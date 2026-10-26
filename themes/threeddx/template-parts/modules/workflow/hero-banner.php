@@ -29,7 +29,7 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 
 <?php if ( $full_bleed ) : ?>
 
-	<?php // Full-bleed backdrop (All-on-X hub, Figma 6912:14444): the whole header (utility bar + nav) floats over the photo, which spans the full width, top-aligned at 112.67% of the hero's height under a rgba(5,33,43,.26) veil. Below the 107px header the copy is centred both ways with 80px padding, so the hero is 600px tall at 1440. ?>
+	<?php // Full-bleed backdrop (All-on-X hub, Figma Batch 1 8630:9990): the whole header (utility bar + nav) floats over the photo, which covers the 600px hero under a rgba(5,33,43,.1) veil. Below the 107px header the copy sits at the bottom of an 80px-padded box, and Figma's copy ends with a blank 28px line, so its last text line sits 108px above the hero's bottom at 1440. ?>
 	<section class="relative flex flex-col overflow-hidden text-center min-h-[520px] md:min-h-[560px] xl:min-h-[600px] <?php echo esc_attr( $corner_class ); ?>">
 
 		<div class="absolute inset-0 bg-[#071c26]" aria-hidden="true">
@@ -37,15 +37,15 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 				<img
 					src="<?php echo esc_url( $bg_image['url'] ); ?>"
 					alt=""
-					class="absolute inset-x-0 top-0 h-[112.67%] w-full object-cover object-top"
+					class="absolute inset-0 h-full w-full object-cover"
 					fetchpriority="high"
 					loading="eager"
 				>
 			<?php endif; ?>
-			<div class="absolute inset-0 bg-[rgba(5,33,43,0.26)]"></div>
+			<div class="absolute inset-0 bg-[rgba(5,33,43,0.1)]"></div>
 		</div>
 
-		<div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[148px] md:px-10 md:pb-20 xl:p-20 xl:pt-[187px]">
+		<div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[148px] md:px-10 md:pb-20 xl:items-end xl:p-20 xl:pb-[108px] xl:pt-[187px]">
 			<div class="mx-auto w-full max-w-[879px]">
 
 				<?php if ( $heading || $heading_accent ) : ?>
@@ -66,12 +66,13 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 						<?php endif; ?>
 						<?php if ( $description ) : ?>
 							<?php // Figma leaves a blank 24px line between the two. ?>
-							<p class="<?php echo $subheading ? 'mt-6 md:mt-[33.6px]' : ''; ?> text-lg leading-[1.4] md:text-xl md:leading-[1.4]"><?php echo esc_html( $description ); ?></p>
+							<?php // Phones: 18px, under the 20px subheading (text-lg is 24px in this theme). ?>
+							<p class="<?php echo $subheading ? 'mt-6 md:mt-[33.6px]' : ''; ?> text-[18px] leading-[1.4] md:text-xl md:leading-[1.4]"><?php echo esc_html( $description ); ?></p>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 
-				<?php if ( $button ) : ?>
+				<?php if ( ! empty( $button['link']['url'] ) ) : ?>
 					<div class="mt-8 flex justify-center">
 						<?php threeddx_button( $button ); ?>
 					</div>

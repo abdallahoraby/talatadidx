@@ -309,13 +309,13 @@
 }
 
 // "Alternating Rows" layout (agency-services-rows.php, All-on-X hub Figma
-// 7671:14182): the intro sits 60px under the hero in Figma rather than the
-// standard 80px section gap (40px on phones).
+// Batch 1 8630:9995): a #F9FAFB panel that starts right under the hero (the
+// 60px above the intro is its own padding) and runs down to the footer,
+// which follows with no gap.
 .site-main > section ~ section.agency-services--rows {
-	margin-top: 40px;
-
-	@media (min-width: 768px) {
-		margin-top: 60px;
-	}
+	margin-top: 0;
 }
 
+body:has(.site-main > section.agency-services--rows:last-of-type) .site-footer {
+	margin-top: 0;
+}

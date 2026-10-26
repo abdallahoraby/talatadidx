@@ -139,7 +139,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 
-	<div class="flex shrink-0 items-center gap-2 md:gap-3">
+	<div class="site-header__actions flex shrink-0 items-center gap-2 md:gap-3">
 		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:h-9 min-[1100px]:w-9" data-search-toggle aria-label="<?php esc_attr_e( 'Search', 'threeddx' ); ?>">
 			<span class="h-4 w-4"><?php echo threeddx_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</button>
@@ -148,7 +148,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 			<span class="h-4 w-4"><?php echo threeddx_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</span>
 		<?php if ( $account_button ) : ?>
-			<?php threeddx_button( $account_button ); ?>
+			<span class="site-header__account"><?php threeddx_button( $account_button ); ?></span>
 		<?php endif; ?>
 		<button
 			type="button"
