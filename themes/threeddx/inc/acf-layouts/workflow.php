@@ -947,7 +947,7 @@ array(
             'type'          => 'true_false',
             'ui'            => 1,
             'default_value' => 0,
-            'instructions'  => 'Reserves 130px for the paragraphs on desktop, as in the Chairside Assistance Figma hero, so the hero keeps its designed height when the text is short.',
+            'instructions'  => 'Reserves 99.4px for the paragraphs on desktop, as in the Chairside Assistance Figma hero (Batch 1), so the hero keeps its designed 581px height when the text is short.',
         ),
         array(
             'key'           => 'field_sh_full_bleed',

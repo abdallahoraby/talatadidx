@@ -56,9 +56,10 @@ $glow     = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 
 					<div class="flex flex-col gap-6 rounded-[32px] border border-white/[0.08] bg-white/[0.04] p-6 md:p-10">
 
 						<?php if ( ! empty( $card['title'] ) || ! empty( $card['subtitle'] ) ) : ?>
-							<div>
+							<?php // Batch 1 Figma (8630:8695): titles are 32 / 1.1 on one line; a card without a subtitle keeps a blank 24px line instead, so the photos line up. ?>
+							<div<?php echo empty( $card['subtitle'] ) ? ' class="md:min-h-[59.2px]"' : ''; ?>>
 								<?php if ( ! empty( $card['title'] ) ) : ?>
-									<h3 class="text-2xl font-bold leading-[1.4] text-primary-500 md:text-[32px]">
+									<h3 class="text-2xl font-bold leading-[1.1] text-primary-500 md:text-[32px] xl:whitespace-nowrap">
 										<?php echo esc_html( trim( $card['title'] ) ); ?>
 									</h3>
 								<?php endif; ?>

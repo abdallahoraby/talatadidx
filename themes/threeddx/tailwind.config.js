@@ -47,7 +47,7 @@ module.exports = {
 				primary: {
 					50: '#F0F9FF',
 					100: '#DDF3FE',
-					200: '#BCE4FE',
+					200: '#BCE7FE', // Figma cyan/200
 					300: '#8BD7FD',
 					400: '#35C3FC',
 					500: '#00A1D5',

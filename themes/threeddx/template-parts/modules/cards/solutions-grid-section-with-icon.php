@@ -62,7 +62,7 @@ $highlight_first = (bool) get_sub_field( 'highlight_first' );
 					<?php endif; ?>
 
 					<?php if ( ! empty( $card['title'] ) ) : ?>
-						<h3 class="sg-card__title min-h-[56px] text-xl font-bold !leading-[1.4]">
+						<h3 class="sg-card__title text-xl font-bold !leading-[1.4]">
 							<?php echo esc_html( $card['title'] ); ?>
 						</h3>
 					<?php endif; ?>

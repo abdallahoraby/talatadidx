@@ -67,3 +67,16 @@
 		transition: none;
 	}
 }
+
+// From 768 each card is a 3-row subgrid (icon / title / text), so the cards in
+// one row share their title height: a row of one-line titles stays short and
+// a row with a two-line title lines every card's text up beneath it, as the
+// Batch 1 Figma "Key Benefits" rows do (8630:8779, 8630:9360).
+@media (min-width: 768px) {
+	.sg-grid > .sg-card {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 16px;
+	}
+}

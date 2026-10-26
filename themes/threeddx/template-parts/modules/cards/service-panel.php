@@ -28,7 +28,7 @@ $arrows = array(
 );
 
 $button_class = function ( $style ) {
-	$base = 'inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-lg px-5 py-2.5 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
+	$base = 'inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 	switch ( $style ) {
 		case 'secondary':
 			return $base . ' bg-primary-500 text-white hover:bg-primary-600';
