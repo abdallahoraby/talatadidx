@@ -79,10 +79,12 @@ $hf-dur: 800ms;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 16px 24px;
+	// Figma draws the 1px stroke inside the 16/24 padding, so the border
+	// takes 1px of it: 15 + 1 + 22.4 + 1 + 15 = 54px tall.
+	padding: 15px 23px;
 	border: 1px solid transparent;
 	border-radius: 9999px;
-	font: 500 16px / 20px $hf-font; // 54px tall with the padding and border
+	font: 500 16px / 1.4 $hf-font;
 	letter-spacing: -0.16px;
 	white-space: nowrap;
 	text-decoration: none;
@@ -119,8 +121,13 @@ $hf-dur: 800ms;
 	}
 }
 
+// FAQ "View all FAQs": a 160x55 link with an 18/24 padding, a 112px text box
+// and auto line height (19px).
 .hf-pill--cyan {
-	padding-block: 18px;
+	min-width: 160px;
+	padding: 17px 23px;
+	border-radius: 100px;
+	line-height: 19px;
 	background: #00a1d5;
 	color: #fff;
 
@@ -2001,6 +2008,12 @@ a.hf-image-banner__link:hover {
 		-webkit-backdrop-filter: blur(11.45px);
 		backdrop-filter: blur(11.45px);
 	}
+}
+
+// Figma "My account" is a pill on this header; the shared header's button
+// keeps its 8px corners on every other page.
+.has-home-hero #masthead > .flex.shrink-0 > a {
+	border-radius: 9999px;
 }
 
 // At 390 the site header's logo + search + "My account" + menu need 417px,
