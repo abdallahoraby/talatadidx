@@ -120,7 +120,7 @@ $image_after  = get_sub_field('image_after');
 
         <img
           src="<?php echo esc_url($image_before['url']); ?>"
-          alt="<?php echo esc_attr($image_before['alt'] ?: 'Before'); ?>"
+          alt="<?php echo esc_attr(threeddx_image_alt($image_before, trim(wp_strip_all_tags((string) $title) . ': before'))); ?>"
           width="<?php echo esc_attr($image_before['width'] ?? ''); ?>"
           height="<?php echo esc_attr($image_before['height'] ?? ''); ?>"
           class="no-hover-zoom block h-auto w-full xl:h-full xl:object-cover"
@@ -131,7 +131,7 @@ $image_after  = get_sub_field('image_after');
         <!-- After Image (Clipped Overlay) -->
         <img
           src="<?php echo esc_url($image_after['url']); ?>"
-          alt="<?php echo esc_attr($image_after['alt'] ?: 'After'); ?>"
+          alt="<?php echo esc_attr(threeddx_image_alt($image_after, trim(wp_strip_all_tags((string) $title) . ': after'))); ?>"
           class="no-hover-zoom compare-after absolute inset-0 h-full w-full object-cover"
           draggable="false"
           loading="lazy"

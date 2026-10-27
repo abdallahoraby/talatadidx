@@ -76,7 +76,7 @@ $items       = get_sub_field( 'items' );
 					<?php if ( ! empty( $item['image']['url'] ) ) : ?>
 						<img
 							src="<?php echo esc_url( $item['image']['url'] ); ?>"
-							alt="<?php echo esc_attr( $item['image']['alt'] ?? '' ); ?>"
+							alt="<?php echo esc_attr( threeddx_image_alt( $item['image'], $full_title ) ); ?>"
 							class="absolute inset-0 h-full w-full object-cover"
 							loading="lazy"
 						>

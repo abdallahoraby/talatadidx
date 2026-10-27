@@ -48,7 +48,7 @@ $uid     = 'hf-wwd-' . get_row_index();
 				?>
 				<article class="hf-wwd__card<?php echo $is_active ? ' is-active' : ''; ?>" data-hf-item aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d / %d', $i + 1, $total ) ); ?>">
 					<?php if ( ! empty( $image['url'] ) ) : ?>
-						<img class="hf-wwd__image no-hover-zoom" src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>" loading="lazy">
+						<img class="hf-wwd__image no-hover-zoom" src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $card['title'] ?? '' ) ); ?>" loading="lazy">
 					<?php endif; ?>
 					<div class="hf-wwd__shade" aria-hidden="true"></div>
 

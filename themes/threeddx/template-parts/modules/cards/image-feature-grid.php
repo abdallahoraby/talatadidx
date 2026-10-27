@@ -56,7 +56,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 						<div class="mb-4 aspect-[406/331] overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
 							<img
 								src="<?php echo esc_url( $item['image']['url'] ); ?>"
-								alt="<?php echo esc_attr( $item['image']['alt'] ?? '' ); ?>"
+								alt="<?php echo esc_attr( threeddx_image_alt( $item['image'], $item['title'] ?? '' ) ); ?>"
 								class="h-full w-full object-cover transition-transform duration-500 ease-out card-img-zoom no-hover-zoom"
 								style="--img-scale: <?php echo esc_attr( $scale ); ?>;"
 								loading="lazy"

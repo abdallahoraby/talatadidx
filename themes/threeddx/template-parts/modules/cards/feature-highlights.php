@@ -100,7 +100,7 @@ $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg
 			<div class="<?php echo esc_attr( $media_class ); ?>">
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
-					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
 					class="h-full w-full object-cover"
 					loading="lazy"
 				>

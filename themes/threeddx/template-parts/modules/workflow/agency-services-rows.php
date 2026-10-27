@@ -54,7 +54,7 @@ $row_button_label = $row_button_label ? $row_button_label : __( 'Explore more', 
 						<?php if ( $image_url ) : ?>
 							<img
 								src="<?php echo esc_url( $image_url ); ?>"
-								alt="<?php echo esc_attr( ! empty( $card['image']['alt'] ) ? $card['image']['alt'] : '' ); ?>"
+								alt="<?php echo esc_attr( threeddx_image_alt( $card['image'], $card['title'] ?? '' ) ); ?>"
 								class="absolute inset-0 h-full w-full object-cover"
 								loading="lazy"
 							>

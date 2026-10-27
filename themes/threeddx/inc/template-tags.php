@@ -561,6 +561,34 @@ if ( ! function_exists( 'threeddx_paragraphs' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'threeddx_image_alt' ) ) :
+	/**
+	 * Alt text for an ACF image: the Media Library alt, else the fallback
+	 * (usually the card or section title next to the image), else ''.
+	 *
+	 * Reads the attachment's alt directly when the ACF array has an ID, so a
+	 * stale or missing 'alt' key in the array can't hide it.
+	 *
+	 * @param array|int|null $image    ACF image array or attachment ID.
+	 * @param string         $fallback Text to use when the image has no alt (HTML is stripped).
+	 * @return string Plain text, not escaped.
+	 */
+	function threeddx_image_alt( $image, $fallback = '' ) {
+		$id  = is_array( $image ) ? (int) ( $image['ID'] ?? $image['id'] ?? 0 ) : (int) $image;
+		$alt = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
+
+		if ( '' === trim( $alt ) && is_array( $image ) ) {
+			$alt = (string) ( $image['alt'] ?? '' );
+		}
+
+		if ( '' === trim( $alt ) ) {
+			$alt = (string) $fallback;
+		}
+
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $alt ) ) );
+	}
+endif;
+
 if ( ! function_exists( 'wp_body_open' ) ) :
 	/**
 	 * Shim for sites older than 5.2.

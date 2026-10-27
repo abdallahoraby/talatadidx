@@ -62,7 +62,7 @@ $render_card = function ( $card, $index, $extra_class = '' ) use ( $corner_class
 		<?php if ( ! empty( $card['image']['url'] ) ) : ?>
 			<img
 				src="<?php echo esc_url( $card['image']['url'] ); ?>"
-				alt=""
+				alt="<?php echo esc_attr( threeddx_image_alt( $card['image'], $card['title'] ?? '' ) ); ?>"
 				class="agency-card__image no-hover-zoom"
 				loading="lazy"
 			>

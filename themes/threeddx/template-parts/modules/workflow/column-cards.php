@@ -76,7 +76,7 @@ $glow     = 'pointer-events-none absolute h-[1030px] w-[934px] -translate-x-1/2 
 							<div class="aspect-[270/190] overflow-hidden rounded-2xl bg-neutral-100">
 								<img
 									src="<?php echo esc_url( $card['image']['url'] ); ?>"
-									alt="<?php echo esc_attr( $card['image']['alt'] ?? '' ); ?>"
+									alt="<?php echo esc_attr( threeddx_image_alt( $card['image'], $card['title'] ?? '' ) ); ?>"
 									class="h-full w-full object-cover"
 									loading="lazy"
 								>

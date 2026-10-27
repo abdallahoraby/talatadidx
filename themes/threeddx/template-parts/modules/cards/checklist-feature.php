@@ -98,7 +98,7 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
-					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
 					class="h-full w-full object-cover"
 					loading="lazy"
 				>

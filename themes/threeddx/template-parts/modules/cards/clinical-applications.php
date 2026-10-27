@@ -107,7 +107,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 					<div class="aspect-[513/254] overflow-hidden rounded-2xl border border-[#BCE7FE] bg-neutral-100">
 						<img
 							src="<?php echo esc_url( $image_main['url'] ); ?>"
-							alt="<?php echo esc_attr( $image_main['alt'] ?? '' ); ?>"
+							alt="<?php echo esc_attr( threeddx_image_alt( $image_main, $heading ) ); ?>"
 							class="no-hover-zoom block h-full w-full object-cover"
 							loading="lazy"
 						>
@@ -120,7 +120,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 							<div class="h-[160px] min-w-0 overflow-hidden rounded-2xl border border-[#BCE7FE] bg-neutral-100 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:h-[218px]" style="flex: <?php echo esc_attr( count( $secondary_images ) > 1 ? $secondary_flex[ $i ] : '1 1 0%' ); ?>">
 								<img
 									src="<?php echo esc_url( $image['url'] ); ?>"
-									alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+									alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
 									class="no-hover-zoom block h-full w-full object-cover"
 									loading="lazy"
 								>

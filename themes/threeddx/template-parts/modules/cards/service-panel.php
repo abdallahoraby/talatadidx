@@ -83,7 +83,7 @@ $button_class = function ( $style ) {
 			<div class="relative aspect-[671/765] bg-neutral-100 lg:aspect-auto<?php echo $image_zoom ? ' sp-image-zoom' : ''; ?>">
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
-					alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
 					class="absolute inset-0 h-full w-full object-cover<?php echo $image_zoom ? ' no-hover-zoom' : ''; ?>"
 					loading="lazy"
 				>
