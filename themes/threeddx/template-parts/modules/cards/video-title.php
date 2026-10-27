@@ -216,6 +216,7 @@ if ( 'image' === $media_type ) {
 				muted
 				loop
 				playsinline
+				<?php echo threeddx_video_label( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php echo ! empty( $video_poster['url'] ) ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
 			>
 				<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">

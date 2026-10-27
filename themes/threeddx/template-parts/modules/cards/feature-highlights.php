@@ -91,6 +91,7 @@ $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg
 					muted
 					loop
 					playsinline
+					<?php echo threeddx_video_label( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo ! empty( $image['url'] ) ? 'poster="' . esc_url( $image['url'] ) . '"' : ''; ?>
 				>
 					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">

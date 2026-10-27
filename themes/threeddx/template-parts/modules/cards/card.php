@@ -76,6 +76,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
                         muted
                         loop
                         playsinline
+                        <?php echo threeddx_video_label( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                         <?php echo $video_poster ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
                     >
                         <source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">

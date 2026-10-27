@@ -89,6 +89,7 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 					muted
 					loop
 					playsinline
+					<?php echo threeddx_video_label( $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo ! empty( $image['url'] ) ? 'poster="' . esc_url( $image['url'] ) . '"' : ''; ?>
 				>
 					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">

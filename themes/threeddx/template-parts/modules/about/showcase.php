@@ -30,17 +30,21 @@ $poster_url = ! empty( $poster['url'] ) ? $poster['url'] : '';
 $frames_name  = sanitize_key( (string) get_sub_field( 'scroll_frames' ) );
 $frames_count = $frames_name ? count( (array) glob( get_template_directory() . "/assets/home-final/frames/$frames_name/f*.webp" ) ) : 0;
 $frames_base  = get_template_directory_uri() . "/assets/home-final/frames/$frames_name/";
+$frames_label = 'magnetix' === $frames_name
+	? __( 'MagnetiX™ stackable guide system: prosthesis and guide layers stacking onto implants in the jaw', 'threeddx' )
+	: trim( wp_strip_all_tags( "$word_1 $word_2" ) );
 ?>
 <section class="hf-section hf-about">
 	<div class="hf-about__panel">
 		<div class="hf-about__stage">
 			<?php if ( $video || $poster_url || $frames_count ) : ?>
-				<div class="hf-about__media<?php echo $frames_count ? ' hf-about__media--frames' : ''; ?>" aria-hidden="true">
+				<?php // The scroll-frame canvas carries the product picture, so it is labelled; a poster/video on its own is decorative. ?>
+				<div class="hf-about__media<?php echo $frames_count ? ' hf-about__media--frames' : ''; ?>"<?php echo $frames_count ? '' : ' aria-hidden="true"'; ?>>
 					<?php if ( $poster_url ) : ?>
 						<img class="no-hover-zoom" src="<?php echo esc_url( $poster_url ); ?>" alt="" loading="lazy">
 					<?php endif; ?>
 					<?php if ( $frames_count ) : ?>
-						<canvas data-hf-frames="<?php echo esc_url( $frames_base ); ?>" data-count="<?php echo esc_attr( $frames_count ); ?>" width="1102" height="1531"></canvas>
+						<canvas role="img" aria-label="<?php echo esc_attr( $frames_label ); ?>" data-hf-frames="<?php echo esc_url( $frames_base ); ?>" data-count="<?php echo esc_attr( $frames_count ); ?>" width="1102" height="1531"></canvas>
 					<?php elseif ( $video ) : ?>
 						<video data-hf-video autoplay muted loop playsinline preload="metadata" tabindex="-1">
 							<source src="<?php echo esc_url( $video ); ?>" type="<?php echo esc_attr( str_ends_with( strtolower( $video ), '.webm' ) ? 'video/webm' : 'video/mp4' ); ?>">

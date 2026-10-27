@@ -67,6 +67,7 @@ $active_step    = (int) get_sub_field( 'active_step' );
 					muted
 					loop
 					playsinline
+					<?php echo threeddx_video_label( trim( $heading_line_1 . " " . $heading_line_2 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo ! empty( $video_poster['url'] ) ? 'poster="' . esc_url( $video_poster['url'] ) . '"' : ''; ?>
 				>
 					<source src="<?php echo esc_url( $video['url'] ); ?>" type="video/mp4">

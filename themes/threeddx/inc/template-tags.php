@@ -585,7 +585,25 @@ if ( ! function_exists( 'threeddx_image_alt' ) ) :
 			$alt = (string) $fallback;
 		}
 
-		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $alt ) ) );
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( preg_replace( '/<br\s*\/?>/i', ' ', $alt ) ) ) );
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_video_label' ) ) :
+	/**
+	 * aria-label attribute for a muted, looping section video, named after
+	 * the section it illustrates. Empty when there's no heading to use.
+	 *
+	 * @param string $heading Section heading or title (may contain HTML).
+	 * @return string Safe attribute string with a leading space, or ''.
+	 */
+	function threeddx_video_label( $heading ) {
+		$heading = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( preg_replace( '/<br\s*\/?>/i', ' ', (string) $heading ) ) ) );
+		if ( '' === $heading ) {
+			return '';
+		}
+		/* translators: %s: section heading */
+		return ' aria-label="' . esc_attr( sprintf( __( 'Video: %s', 'threeddx' ), $heading ) ) . '"';
 	}
 endif;
 
