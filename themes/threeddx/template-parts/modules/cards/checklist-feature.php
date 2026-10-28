@@ -12,7 +12,8 @@
 $heading      = get_sub_field( 'heading' );
 $subheading   = get_sub_field( 'subheading' );
 $intro        = get_sub_field( 'intro' );
-$items        = get_sub_field( 'items' );
+// Blank rows are dropped, so a section without a checklist (Implant-Supported intro) shows no stray tick.
+$items        = array_filter( (array) get_sub_field( 'items' ), fn( $item ) => ! empty( $item['text'] ) );
 $closing_text = get_sub_field( 'closing_text' );
 $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );

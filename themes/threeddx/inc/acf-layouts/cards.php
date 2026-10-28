@@ -1984,7 +1984,7 @@ return array(
                 'type'         => 'repeater',
                 'layout'       => 'table',
                 'button_label' => 'Add Item',
-                'min'          => 1,
+                'min'          => 0,
                 'sub_fields'   => array(
                     array(
                         'key'   => 'field_checklist_feature_item_text',
