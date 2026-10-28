@@ -1519,6 +1519,13 @@ return array(
                         'instructions' => 'Optional paragraph shown when the item is open (instead of, or above, the points).',
                     ),
                     array(
+                        'key'          => 'field_systems_accordion_item_points_label',
+                        'label'        => 'Points Label',
+                        'name'         => 'points_label',
+                        'type'         => 'text',
+                        'instructions' => 'Optional bold line above the points.',
+                    ),
+                    array(
                         'key'          => 'field_systems_accordion_item_points',
                         'label'        => 'Points',
                         'name'         => 'points',

@@ -196,3 +196,19 @@
 .sa--b2 [data-systems-item] {
 	border-radius: 16px;
 }
+
+// A bold label can sit above an item's points (Implant-Supported "Retention
+// Options", Figma 6811:12488): 16px #F0F9FF, 24px under the header, with the
+// points 20px under it.
+.sa-points-label {
+	padding: 24px 0 0 calc(var(--sa-badge) + var(--sa-gap));
+	color: theme('colors.primary.50');
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+}
+
+.sa-points-label + .sa-points {
+	padding-top: 20px;
+}

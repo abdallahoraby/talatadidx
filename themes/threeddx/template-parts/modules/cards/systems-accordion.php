@@ -107,6 +107,9 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 									<?php if ( ! empty( $item['text'] ) ) : ?>
 										<p class="sa-text"><?php echo esc_html( $item['text'] ); ?></p>
 									<?php endif; ?>
+									<?php if ( ! empty( $item['points_label'] ) ) : ?>
+										<p class="sa-points-label"><?php echo esc_html( $item['points_label'] ); ?></p>
+									<?php endif; ?>
 									<?php if ( ! empty( $item['points'] ) && is_array( $item['points'] ) ) : ?>
 										<ul class="sa-points"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 											<?php foreach ( $item['points'] as $point ) : ?>
