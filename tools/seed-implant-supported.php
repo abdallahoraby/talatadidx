@@ -61,6 +61,7 @@ $rows = array(
 	),
 	array(
 		'acf_fc_layout' => 'workflow_route-steps',
+		'route_gap'     => 'loose',
 		'badge'         => 'WORKFLOW PATHWAY',
 		'heading'       => 'How the 3DDX Implant Restoration Workflow Works',
 		'description'   => 'From implant records to final prosthesis, 3DDX supports the restorative process at every stage.',

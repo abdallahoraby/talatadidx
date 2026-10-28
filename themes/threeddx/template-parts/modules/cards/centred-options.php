@@ -10,6 +10,11 @@
  * corners, 25px padding, a 46px number chip, a bold 20px title and a 16px
  * #999 description. Phones stack the cards.
  *
+ * "Photo" cards (Night Guards "Occlusal Appliances Designed for the Clinical
+ * Objective", Figma 7518:40974): a soft-shadowed white card, 24px corners and
+ * 25px padding, holding a 574x328 photo, the number chip beside a bold 24px
+ * title, #666 copy and a cyan-labelled checklist, 16px apart.
+ *
  * @package threeddx
  */
 
@@ -18,6 +23,9 @@ $heading = get_sub_field( 'heading' );
 $intro   = get_sub_field( 'intro' );
 $cards   = get_sub_field( 'cards' );
 $closing = get_sub_field( 'closing' );
+$photo   = 'photo' === get_sub_field( 'card_style' );
+
+$check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3 4.5 8.5 2 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 $cards = is_array( $cards ) ? array_values( $cards ) : array();
 $cols  = min( max( count( $cards ), 1 ), 3 );
@@ -50,6 +58,47 @@ $cols  = min( max( count( $cards ), 1 ), 3 );
 		<?php if ( $cards ) : ?>
 			<div class="grid w-full gap-6 text-left md:gap-8 <?php echo 3 === $cols ? 'md:grid-cols-3' : ( 2 === $cols ? 'md:grid-cols-2' : '' ); ?>"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $index => $card ) : ?>
+					<?php if ( $photo ) : ?>
+						<?php $points = ! empty( $card['points'] ) && is_array( $card['points'] ) ? $card['points'] : array(); ?>
+						<article class="flex flex-col gap-4 rounded-3xl border border-[#F3F4F6] bg-white p-[25px] shadow-[3px_2px_15px_rgba(0,0,0,0.06)]">
+							<?php if ( ! empty( $card['image']['url'] ) ) : ?>
+								<div class="aspect-[574/328] overflow-hidden rounded-2xl bg-neutral-100">
+									<img src="<?php echo esc_url( $card['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $card['image'], $card['title'] ?? '' ) ); ?>" class="h-full w-full object-cover" loading="lazy">
+								</div>
+							<?php endif; ?>
+							<div class="flex items-center gap-4">
+								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14] text-xl font-bold leading-7 text-primary-500">
+									<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
+								</span>
+								<?php if ( ! empty( $card['title'] ) ) : ?>
+									<h3 class="text-xl font-bold leading-[1.2] text-neutral-900 md:text-2xl"><?php echo esc_html( $card['title'] ); ?></h3>
+								<?php endif; ?>
+							</div>
+							<?php if ( ! empty( $card['text'] ) ) : ?>
+								<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#666666]"><?php echo esc_html( $card['text'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( ! empty( $card['points_label'] ) || $points ) : ?>
+								<div class="flex flex-col gap-3">
+									<?php if ( ! empty( $card['points_label'] ) ) : ?>
+										<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500"><?php echo esc_html( $card['points_label'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( $points ) : ?>
+										<ul class="flex flex-col gap-3">
+											<?php foreach ( $points as $point ) : ?>
+												<li class="flex gap-3">
+													<span class="flex h-7 flex-none items-center">
+														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-500/[0.18] text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+													</span>
+													<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#333333]"><?php echo esc_html( $point['text'] ?? '' ); ?></span>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</div>
+							<?php endif; ?>
+						</article>
+						<?php continue; ?>
+					<?php endif; ?>
 					<article class="flex flex-col gap-4 rounded-3xl border border-[#E6E6E6] bg-white p-[25px]">
 						<span class="flex h-[46px] w-[46px] items-center justify-center rounded-xl bg-primary-500/[0.14] text-xl font-bold leading-7 text-primary-500">
 							<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>

@@ -23,6 +23,7 @@ $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40437): the copy column is 759px wide with a 130px minimum height.
 $batch2           = 'batch2' === get_sub_field( 'design' );
 $copy_width       = (int) get_sub_field( 'copy_width' );
+$padding_top      = (int) get_sub_field( 'padding_top' );
 $copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
 
 // Figma rounds the full-bleed hero's bottom corners at 32px at every width.
@@ -56,7 +57,7 @@ $button_class = function ( $style ) {
 ?>
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
-<section class="relative overflow-hidden text-left <?php echo esc_attr( $corner_class ); ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[600px]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $padding_top ? ' style="--hero-pt: ' . $padding_top . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>
@@ -93,7 +94,7 @@ $button_class = function ( $style ) {
 	<?php // The first section is pulled up behind the transparent floating header (_header-overlay.scss: 5rem, plus the 36px utility bar when that floats too), at every screen width -- so top padding is a flat value that clears it. With the full-bleed backdrop the breadcrumb starts 171px down at 1440, as in Figma. ?>
 	<?php // Tall paragraph block (Chairside Assistance, Batch 1 Figma 8630:8671): the breadcrumb starts 171px down (107px header + 64px) and the copy block is a fixed 268px, so the paragraphs keep a 99.4px box and the hero is 581px tall at 1440. ?>
 	<?php // Every solution hero now sits under the floating glass utility bar too, as on the home page. Batch 1 Figma puts every breadcrumb 171px down (107px header + 64px), MagnetiX (8630:9391) included. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 <?php echo $full_bleed ? 'pt-[148px] xl:pt-[171px]' : ( $lead_box ? 'pt-[148px] xl:pt-[171px]' : 'pt-[148px] xl:pt-[171px]' ); ?>">
+	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 pt-[148px] xl:pt-[var(--hero-pt,171px)]">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 

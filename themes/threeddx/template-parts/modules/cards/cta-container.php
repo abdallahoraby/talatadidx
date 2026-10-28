@@ -24,6 +24,7 @@ $text_color       = get_sub_field( 'text_color' );
 $is_wide          = (bool) get_sub_field( 'wide' );
 $is_medium        = ! $is_wide && (bool) get_sub_field( 'medium' );
 $figma_padding    = (bool) get_sub_field( 'figma_padding' );
+$copy_width       = (int) get_sub_field( 'copy_width' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
 $tertiary_button  = get_sub_field( 'tertiary_button' );
@@ -103,7 +104,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="<?php echo $is_wide ? 'mt-4' : 'mt-5'; ?> text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>">
+				<p class="<?php echo $is_wide ? 'mt-4' : 'mt-5'; ?> text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>"<?php echo $copy_width ? ' style="max-width:' . esc_attr( $copy_width ) . 'px"' : ''; ?>>
 					<?php echo nl2br( esc_html( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</p>
 			<?php endif; ?>

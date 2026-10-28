@@ -1075,6 +1075,15 @@ array(
             'preview_size'  => 'medium',
         ),
         array(
+            'key'          => 'field_sh_padding_top',
+            'label'        => 'Top Padding at 1440 (px)',
+            'name'         => 'padding_top',
+            'type'         => 'number',
+            'min'          => 120,
+            'max'          => 300,
+            'instructions' => 'Optional. Where the breadcrumb starts at full desktop width (171 by default, 153 on Night Guards). Leave empty for the default.',
+        ),
+        array(
             'key'          => 'field_sh_copy_width',
             'label'        => 'Copy Width (px)',
             'name'         => 'copy_width',
@@ -1630,6 +1639,18 @@ array(
                     ),
                 ),
             ),
+        ),
+        array(
+            'key'           => 'field_route_steps_route_gap',
+            'label'         => 'Space Above the Route',
+            'name'          => 'route_gap',
+            'type'          => 'button_group',
+            'choices'       => array(
+                'tight' => '24px',
+                'loose' => '64px',
+            ),
+            'default_value' => 'tight',
+            'instructions'  => 'At 1440. The Figma pages differ: 24px on Crowns & Bridges and Night Guards, 64px on Implant-Supported.',
         ),
         array(
             'key'   => 'field_route_steps_button',

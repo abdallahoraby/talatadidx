@@ -751,6 +751,8 @@ video {
   aspect-ratio: 546/518;
 }.aspect-\[565\/557\] {
   aspect-ratio: 565/557;
+}.aspect-\[574\/328\] {
+  aspect-ratio: 574/328;
 }.aspect-\[632\/527\] {
   aspect-ratio: 632/527;
 }.aspect-\[633\/528\] {
@@ -3357,6 +3359,10 @@ video {
     grid-template-columns: 520px 240px 520px;
   }
 
+  .xl\:grid-rows-\[400px\] {
+    grid-template-rows: 400px;
+  }
+
   .xl\:items-start {
     align-items: flex-start;
   }
@@ -3454,10 +3460,6 @@ video {
     padding-top: 137px;
   }
 
-  .xl\:pt-\[171px\] {
-    padding-top: 171px;
-  }
-
   .xl\:pt-\[187px\] {
     padding-top: 187px;
   }
@@ -3476,6 +3478,10 @@ video {
 
   .xl\:pt-\[78px\] {
     padding-top: 78px;
+  }
+
+  .xl\:pt-\[var\(--hero-pt\2c 171px\)\] {
+    padding-top: var(--hero-pt,171px);
   }
 
   .xl\:text-6xl {

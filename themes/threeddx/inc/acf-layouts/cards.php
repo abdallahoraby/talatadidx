@@ -633,6 +633,16 @@ return array(
                 'instructions'  => 'Lets the title and description run up to 962px wide, with 20px before the description, so three buttons fit on one row (e.g. the Chairside Assistance closing CTA). Ignored when Wide Title is on.',
             ),
             array(
+                'key'          => 'field_cta_copy_width',
+                'label'        => 'Description Width',
+                'name'         => 'copy_width',
+                'type'         => 'number',
+                'min'          => 320,
+                'max'          => 1200,
+                'append'       => 'px',
+                'instructions' => 'Optional. Caps the description at this width (e.g. 796 on Night Guards). Empty keeps the default.',
+            ),
+            array(
                 'key'           => 'field_cta_figma_padding',
                 'label'         => 'Figma Padding',
                 'name'          => 'figma_padding',
@@ -3021,6 +3031,15 @@ return array(
                 'instructions' => 'Numbered 01, 02… automatically; up to three side by side.',
                 'sub_fields'   => array(
                     array(
+                        'key'           => 'field_centred_options_card_image',
+                        'label'         => 'Photo',
+                        'name'          => 'image',
+                        'type'          => 'image',
+                        'return_format' => 'array',
+                        'preview_size'  => 'medium',
+                        'instructions'  => 'Photo cards only. Shown at 574 x 328.',
+                    ),
+                    array(
                         'key'   => 'field_centred_options_card_title',
                         'label' => 'Title',
                         'name'  => 'title',
@@ -3033,7 +3052,41 @@ return array(
                         'type'  => 'textarea',
                         'rows'  => 3,
                     ),
+                    array(
+                        'key'          => 'field_centred_options_card_points_label',
+                        'label'        => 'Points Label',
+                        'name'         => 'points_label',
+                        'type'         => 'text',
+                        'instructions' => 'Photo cards only, e.g. "Common applications:".',
+                    ),
+                    array(
+                        'key'          => 'field_centred_options_card_points',
+                        'label'        => 'Points',
+                        'name'         => 'points',
+                        'type'         => 'repeater',
+                        'layout'       => 'table',
+                        'button_label' => 'Add Point',
+                        'sub_fields'   => array(
+                            array(
+                                'key'   => 'field_centred_options_card_point_text',
+                                'label' => 'Text',
+                                'name'  => 'text',
+                                'type'  => 'text',
+                            ),
+                        ),
+                    ),
                 ),
+            ),
+            array(
+                'key'           => 'field_centred_options_card_style',
+                'label'         => 'Card Style',
+                'name'          => 'card_style',
+                'type'          => 'button_group',
+                'choices'       => array(
+                    'compact' => 'Compact (number, title, text)',
+                    'photo'   => 'Photo (photo, number + title, text, points)',
+                ),
+                'default_value' => 'compact',
             ),
             array(
                 'key'   => 'field_centred_options_closing',
