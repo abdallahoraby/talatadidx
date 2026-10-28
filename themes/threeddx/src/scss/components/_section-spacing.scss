@@ -54,3 +54,9 @@ body:has(.site-main > section.section-panel:last-of-type) .site-footer {
 .site-main > section.route-steps + section {
 	margin-top: 0;
 }
+
+// A solid route panel (Removable Restorations, Figma 7518:41340) has a hard
+// bottom edge, so the next section keeps the usual 80px gap.
+.site-main > section.route-steps.route-steps--solid + section {
+	margin-top: 80px;
+}

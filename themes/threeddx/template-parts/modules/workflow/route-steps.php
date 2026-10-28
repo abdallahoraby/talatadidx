@@ -30,6 +30,7 @@ $light_lead  = 'light' === get_sub_field( 'description_style' );
 $steps       = get_sub_field( 'steps' );
 $button      = get_sub_field( 'button' );
 $loose_gap   = 'loose' === get_sub_field( 'route_gap' );
+$solid_bg    = 'solid' === get_sub_field( 'background' );
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
 
@@ -40,7 +41,7 @@ $route_in  = 'M640 0C610 70 580 140 640 200';
 $route_out = 'M640 200C700 260 670 330 640 400';
 ?>
 
-<section class="route-steps bg-gradient-to-b from-primary-50 to-white px-4 py-16 font-sans md:px-10 xl:px-20"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="route-steps <?php echo $solid_bg ? 'route-steps--solid bg-primary-50' : 'bg-gradient-to-b from-primary-50 to-white'; ?> px-4 py-16 font-sans md:px-10 xl:px-20"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto max-w-[1280px]">
 
 		<?php if ( $badge || $heading || $description ) : ?>

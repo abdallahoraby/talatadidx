@@ -49,13 +49,13 @@ function rs_link( $title, $url = '#' ) {
 
 $f = 'batch2/restorative-solutions/';
 
-// Row buttons point at '#' until the Batch 2 detail pages exist.
+// Each row links to its Batch 2 detail page (the slug is the last column).
 $rows_data = array(
-	array( 'Crowns & Bridges', 'For single and multi-unit teeth supported restorations that are engineered for precise fit, natural esthetics, and long-term durability.', 'row-crowns-bridges.jpg', 'Zirconia crown and bridge beside a printed model' ),
-	array( 'Implant-Supported Restorations', 'For fully customizable implant supported restorations and components, fabricated to ensure predictable prognosis, passive fit and optimal function.', 'row-implant-supported.jpg', 'Implant-supported crowns on a model with abutments' ),
-	array( 'Night Guards & Bite Splints', 'Precision-driven occlusal appliances that protect existing restorations, manage bruxism, stabilize occlusion, and support restorative treatment planning.', 'row-night-guards.jpg', 'Clear night guard' ),
-	array( 'Veneers', 'Minimally invasive esthetic restorations digitally designed to enhance smile harmony while preserving natural tooth structure.', 'row-veneers.jpg', 'Full set of veneers on a stone model' ),
-	array( 'Removable Restorations', 'Accurately designed complete dentures, removable partial dentures, Essix retainers, and diagnostic appliances supporting transitional restorative workflows.', 'row-removable.jpg', 'Complete dentures and a clear retainer' ),
+	array( 'Crowns & Bridges', 'For single and multi-unit teeth supported restorations that are engineered for precise fit, natural esthetics, and long-term durability.', 'row-crowns-bridges.jpg', 'Zirconia crown and bridge beside a printed model', 'crowns-bridges' ),
+	array( 'Implant-Supported Restorations', 'For fully customizable implant supported restorations and components, fabricated to ensure predictable prognosis, passive fit and optimal function.', 'row-implant-supported.jpg', 'Implant-supported crowns on a model with abutments', 'implant-supported-restorations' ),
+	array( 'Night Guards & Bite Splints', 'Precision-driven occlusal appliances that protect existing restorations, manage bruxism, stabilize occlusion, and support restorative treatment planning.', 'row-night-guards.jpg', 'Clear night guard', 'night-guards-splints' ),
+	array( 'Veneers', 'Minimally invasive esthetic restorations digitally designed to enhance smile harmony while preserving natural tooth structure.', 'row-veneers.jpg', 'Full set of veneers on a stone model', 'veneers' ),
+	array( 'Removable Restorations', 'Accurately designed complete dentures, removable partial dentures, Essix retainers, and diagnostic appliances supporting transitional restorative workflows.', 'row-removable.jpg', 'Complete dentures and a clear retainer', 'removable-restorations' ),
 );
 
 $rows = array(
@@ -86,7 +86,7 @@ $rows = array(
 				'description' => $r[1],
 				'image'       => rs_media( $f . $r[2], $r[3] ),
 				'icon'        => '',
-				'link'        => rs_link( 'Explore more' ),
+				'link'        => rs_link( 'Explore more', home_url( '/' . $r[4] . '/' ) ),
 			),
 			$rows_data
 		),

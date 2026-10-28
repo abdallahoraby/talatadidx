@@ -1676,6 +1676,18 @@ array(
             'instructions'  => 'At 1440. The Figma pages differ: 24px on Crowns & Bridges and Night Guards, 64px on Implant-Supported.',
         ),
         array(
+            'key'           => 'field_route_steps_background',
+            'label'         => 'Background',
+            'name'          => 'background',
+            'type'          => 'button_group',
+            'choices'       => array(
+                'fade'  => 'Light blue fading to white (next section sits right under it)',
+                'solid' => 'Solid light blue panel (the usual 80px gap after it)',
+            ),
+            'default_value' => 'fade',
+            'instructions'  => 'Solid is the Removable Restorations look (Figma 7518:41340).',
+        ),
+        array(
             'key'   => 'field_route_steps_button',
             'label' => 'Button',
             'name'  => 'button',
