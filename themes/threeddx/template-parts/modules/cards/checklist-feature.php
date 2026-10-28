@@ -19,6 +19,11 @@ $video        = get_sub_field( 'video' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40441): 597px copy beside a 632x527 photo, both top-aligned; the intro sits 16px under the heading, the list is #333 and the closing line is light #4D4D4D like the intro.
 $batch2       = 'batch2' === get_sub_field( 'design' );
+$badge        = get_sub_field( 'badge' );
+$button       = get_sub_field( 'button' );
+// Implant-Supported "Review the Design" (Figma 7518:40846): the image and its button sit at the bottom of the row.
+$media_bottom = $batch2 && 'bottom' === get_sub_field( 'media_align' );
+$copy_width   = (int) get_sub_field( 'copy_width' );
 
 // Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
 $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] xl:h-[528px]' ) . ' w-full overflow-hidden bg-neutral-100 xl:aspect-auto ' . ( $corner_class ?: 'rounded-[32px]' );
@@ -28,9 +33,15 @@ $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] x
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<?php // Figma: a 586px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
-	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:items-start lg:gap-[51px]' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
+	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:gap-[51px] ' . ( $media_bottom ? 'lg:items-end' : 'lg:items-start' ) . '' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
 
-		<div class="text-left"<?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="text-left"<?php echo $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+
+			<?php if ( $badge ) : ?>
+				<span class="mb-4 inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
+					<?php echo esc_html( $badge ); ?>
+				</span>
+			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
 				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -45,11 +56,11 @@ $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] x
 			<?php endif; ?>
 
 			<?php // Body: 24px below the lead, 24px between the intro, the list and the closing line, all #666. ?>
-			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6">
+			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D] [&_strong]:font-medium [&_strong]:text-[#333333]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6">
 
 				<?php if ( $intro ) : ?>
 					<p class="text-[18px] font-light leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-						<?php echo nl2br( esc_html( $intro ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo nl2br( wp_kses( $intro, array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</p>
 				<?php endif; ?>
 
@@ -75,7 +86,7 @@ $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] x
 				<?php if ( $closing_text ) : ?>
 					<?php // Figma (Batch 1 8630:8452) ends the copy with a blank 28px line, so the copy column (537) is taller than the 528 photo and starts flush with the section top. ?>
 					<p class="text-[18px] leading-[1.4] md:text-xl <?php echo $batch2 ? 'font-light' : 'font-medium lg:mb-7'; ?>"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-						<?php echo nl2br( esc_html( $closing_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo nl2br( wp_kses( $closing_text, array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</p>
 				<?php endif; ?>
 
@@ -98,6 +109,8 @@ $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] x
 				</video>
 			</div>
 		<?php elseif ( ! empty( $image['url'] ) ) : ?>
+			<?php // With a button, the image and button stack 24px apart in the media column. ?>
+			<?php if ( ! empty( $button['url'] ) ) : ?><div class="flex flex-col gap-6"><?php endif; ?>
 			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
@@ -106,6 +119,18 @@ $media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] x
 					loading="lazy"
 				>
 			</div>
+			<?php if ( ! empty( $button['url'] ) ) : ?>
+				<a
+					href="<?php echo esc_url( $button['url'] ); ?>"
+					target="<?php echo esc_attr( ! empty( $button['target'] ) ? $button['target'] : '_self' ); ?>"
+					<?php echo '_blank' === ( $button['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
+					class="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 py-3 text-center text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+				>
+					<?php echo esc_html( ! empty( $button['title'] ) ? $button['title'] : __( 'Learn More', 'threeddx' ) ); ?>
+					<svg class="h-[18px] w-[18px] flex-none" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12m-4.5 4.5L15 9l-4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+			</div>
+			<?php endif; ?>
 		<?php endif; ?>
 
 	</div>

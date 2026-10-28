@@ -26,13 +26,16 @@ $bottom_title       = get_sub_field( 'bottom_title' );
 $bottom_description = get_sub_field( 'bottom_description' );
 $bottom_background  = get_sub_field( 'bottom_background' );
 $bottom_bg_wave     = (bool) get_sub_field( 'bottom_bg_wave' );
+$description        = get_sub_field( 'description' );
+// Batch 2 (Implant-Supported "Solutions for Single & Multi-Unit Implant Cases", Figma 7518:40767): a lead under the heading, 16px card corners, items open onto a paragraph, and a 654x494 photo at the top of the row instead of one stretched to the list's height.
+$batch2             = 'batch2' === get_sub_field( 'design' );
 
 $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'] : null;
 ?>
 
-<section id="compatible-systems" class="max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
+<section<?php echo $batch2 ? '' : ' id="compatible-systems"'; ?> class="<?php echo $batch2 ? 'sa--b2 ' : ''; ?>max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
-	<?php if ( $badge || $heading ) : ?>
+	<?php if ( $badge || $heading || $description ) : ?>
 		<div class="flex flex-col items-start gap-4">
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
@@ -45,6 +48,12 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>
+
+			<?php if ( $description ) : ?>
+				<p class="text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
+					<?php echo esc_html( $description ); ?>
+				</p>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 
@@ -52,7 +61,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 
 		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
 			<?php // Figma (Batch 1 8630:9235): 593px list, 40px gap, the photo takes the rest (646 at 1440). ?>
-			<div class="grid gap-16 text-left lg:grid-cols-[minmax(0,593fr)_minmax(0,646fr)] lg:gap-10" data-systems-accordion>
+			<div class="grid gap-16 text-left <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,593fr)_minmax(0,654fr)] lg:items-start lg:gap-8' : 'lg:grid-cols-[minmax(0,593fr)_minmax(0,646fr)] lg:gap-10'; ?>" data-systems-accordion>
 
 				<div class="flex flex-col gap-6">
 					<?php foreach ( $items as $index => $item ) :
@@ -95,6 +104,9 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 								data-systems-panel
 							>
 								<div class="min-h-0 overflow-hidden">
+									<?php if ( ! empty( $item['text'] ) ) : ?>
+										<p class="sa-text"><?php echo esc_html( $item['text'] ); ?></p>
+									<?php endif; ?>
 									<?php if ( ! empty( $item['points'] ) && is_array( $item['points'] ) ) : ?>
 										<ul class="sa-points"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 											<?php foreach ( $item['points'] as $point ) : ?>
@@ -118,7 +130,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 				</div>
 
 				<?php // Fixed frame: Figma crops each photo to it (655:458 on its own, the accordion's full height beside it). ?>
-				<div class="relative aspect-[655/458] overflow-hidden rounded-3xl bg-neutral-100 lg:aspect-auto lg:h-full">
+				<div class="relative overflow-hidden rounded-3xl bg-neutral-100 <?php echo $batch2 ? 'aspect-[654/494] lg:sticky lg:top-28' : 'aspect-[655/458] lg:aspect-auto lg:h-full'; ?>">
 					<?php foreach ( $items as $index => $item ) :
 						if ( empty( $item['image']['url'] ) ) {
 							continue;

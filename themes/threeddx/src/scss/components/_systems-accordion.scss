@@ -174,3 +174,25 @@
 		transition: none;
 	}
 }
+
+// -- Paragraph and Batch 2 ----------------------------------------------------
+// An item can open onto a paragraph instead of a checklist (Implant-Supported,
+// Figma 7518:40767: 20px medium white, 24px under the header, lined up with
+// the title). Batch 2 cards have 16px corners.
+.sa-text {
+	padding: 24px 0 0 calc(var(--sa-badge) + var(--sa-gap));
+	color: #fff;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+	.sa-text {
+		font-size: 20px;
+	}
+}
+
+.sa--b2 [data-systems-item] {
+	border-radius: 16px;
+}

@@ -16,6 +16,7 @@
 
 $badge        = get_sub_field( 'badge' );
 $title        = get_sub_field( 'title' );
+$subtitle     = get_sub_field( 'subtitle' );
 $points_label = get_sub_field( 'points_label' );
 $points       = get_sub_field( 'points' );
 $video        = get_sub_field( 'video' );
@@ -38,7 +39,7 @@ ob_start();
 	<?php if ( $figma ) : ?>
 		<?php // Figma Style (Final Restorations 2846:24496 / 4877:12502): standard pill, 16px to a 48/1.2 heading, 40px to a check list (rows 8px apart, a 20px cyan 18% chip in a 28px row box, 12px to #1A1A1A text). Above a full-width video (Temporary Restorations 2846:24068) the list sits 24px below the heading, under an optional cyan label 8px above it. ?>
 		<div class="flex flex-col <?php echo $video_beside ? 'gap-10' : 'gap-6'; ?>">
-			<?php if ( $badge || $title ) : ?>
+			<?php if ( $badge || $title || $subtitle ) : ?>
 				<div class="flex flex-col items-start gap-4">
 					<?php if ( $badge ) : ?>
 						<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
@@ -49,6 +50,10 @@ ob_start();
 						<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]">
 							<?php echo nl2br( wp_kses_post( trim( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</h2>
+					<?php endif; ?>
+					<?php if ( $subtitle ) : ?>
+						<?php // Implant-Supported (Figma 7518:40838): a medium 20px #4D4D4D line 16px under the heading. ?>
+						<p class="text-lg font-medium leading-[1.4] text-[#4D4D4D] md:text-xl"><?php echo esc_html( $subtitle ); ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

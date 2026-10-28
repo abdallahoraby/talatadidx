@@ -1075,6 +1075,15 @@ array(
             'preview_size'  => 'medium',
         ),
         array(
+            'key'          => 'field_sh_copy_width',
+            'label'        => 'Copy Width (px)',
+            'name'         => 'copy_width',
+            'type'         => 'number',
+            'min'          => 400,
+            'max'          => 1280,
+            'instructions' => 'Optional. Batch 2 heroes set their text column per page (759 Crowns & Bridges, 808 Implant-Supported). Leave empty for the default.',
+        ),
+        array(
             'key'     => 'field_sh_design',
             'label'   => 'Design',
             'name'    => 'design',

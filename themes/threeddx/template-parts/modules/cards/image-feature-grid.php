@@ -21,11 +21,14 @@ $items        = get_sub_field( 'items' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges "Designed Around the Case", Figma 7518:40526): the lead runs the full width, titles are bold with 16px to a light #525252 description that keeps its line breaks (<strong> reads medium).
 $batch2       = 'batch2' === get_sub_field( 'design' );
+$subheading   = get_sub_field( 'subheading' );
+// Boxed cards (Implant-Supported "Restorative Materials", Figma 7518:40771): a 1px #E9EAEA frame with 16px corners and padding around each card, #3B3B3B copy.
+$boxed        = 'boxed' === get_sub_field( 'card_style' );
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
-	<?php if ( $badge || $heading || $description ) : ?>
+	<?php if ( $badge || $heading || $description || $subheading ) : ?>
 		<div class="mb-10 flex flex-col items-start gap-4">
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
@@ -44,6 +47,13 @@ $batch2       = 'batch2' === get_sub_field( 'design' );
 					<?php echo esc_html( $description ); ?>
 				</p>
 			<?php endif; ?>
+
+			<?php if ( $subheading ) : ?>
+				<?php // Figma leaves two blank 28px lines between the description and this line. ?>
+				<p class="mt-6 text-xl font-bold leading-[1.2] text-[#4D4D4D] md:mt-10 md:text-2xl">
+					<?php echo esc_html( $subheading ); ?>
+				</p>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 
@@ -52,10 +62,10 @@ $batch2       = 'batch2' === get_sub_field( 'design' );
 			<?php foreach ( $items as $item ) :
 				$scale = is_numeric( $item['image_scale'] ?? null ) ? (float) $item['image_scale'] : 1;
 			?>
-				<div class="group text-left">
+				<div class="group text-left<?php echo $boxed ? ' rounded-2xl border border-neutral-200 p-4' : ''; ?>">
 
 					<?php if ( ! empty( $item['image']['url'] ) ) : ?>
-						<div class="mb-4 aspect-[406/331] overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
+						<div class="mb-4 <?php echo $boxed ? 'aspect-[374/331]' : 'aspect-[406/331]'; ?> overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
 							<img
 								src="<?php echo esc_url( $item['image']['url'] ); ?>"
 								alt="<?php echo esc_attr( threeddx_image_alt( $item['image'], $item['title'] ?? '' ) ); ?>"
@@ -74,7 +84,7 @@ $batch2       = 'batch2' === get_sub_field( 'design' );
 
 					<?php if ( ! empty( $item['description'] ) ) : ?>
 						<?php if ( $batch2 ) : ?>
-							<p class="text-lg font-light leading-[1.4] text-[#525252] md:text-xl [&_strong]:font-medium">
+							<p class="text-lg font-light leading-[1.4] <?php echo $boxed ? 'text-[#3B3B3B]' : 'text-[#525252]'; ?> md:text-xl [&_strong]:font-medium">
 								<?php echo nl2br( wp_kses( trim( $item['description'] ), array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</p>
 						<?php else : ?>

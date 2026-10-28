@@ -11,6 +11,9 @@
  * Every row draws its own piece of the route: the curve between two dots is
  * a symmetric S, so cut at the row boundary each row holds the same shape
  * (top half in, dot, bottom half out) and rows can grow with their card.
+ * At 1440 every row is Figma's fixed 400px, so the dots sit 400px apart and a
+ * taller card spills over its row (Implant-Supported, Figma 7518:40703); the
+ * route starts 64px under the header to leave room for that.
  *
  * Phones and tablets stack the cards with the phase name above each one.
  * From 1024 the route sits in a 160px centre column; exact Figma sizes (520px columns,
@@ -59,7 +62,7 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 		<?php endif; ?>
 
 		<?php if ( $steps ) : ?>
-			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:mt-6 min-[1024px]:gap-0"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:mt-6 min-[1024px]:gap-0 xl:mt-16"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$card_left  = 0 === $index % 2;
@@ -70,7 +73,7 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 					$two_cols   = 'two' === ( $step['list_columns'] ?? 'one' );
 					$number     = $index + 1;
 					?>
-					<li class="route-step grid min-[1024px]:min-h-[400px] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
+					<li class="route-step grid min-[1024px]:min-h-[400px] xl:h-[400px] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">

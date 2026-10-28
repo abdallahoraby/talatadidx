@@ -22,6 +22,8 @@ $bg_image         = get_sub_field( 'background_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40437): the copy column is 759px wide with a 130px minimum height.
 $batch2           = 'batch2' === get_sub_field( 'design' );
+$copy_width       = (int) get_sub_field( 'copy_width' );
+$copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
 
 // Figma rounds the full-bleed hero's bottom corners at 32px at every width.
 if ( $full_bleed && 'bottom' === get_sub_field( 'corner_rounding' ) ) {
@@ -117,7 +119,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<h1 class="max-w-[775px] text-3xl font-bold leading-tight text-white md:text-4xl xl:text-[52px] xl:leading-[56px] xl:tracking-[-2px]">
+			<h1 class="<?php echo $batch2 ? '' : 'max-w-[775px]'; ?> text-3xl font-bold leading-tight text-white md:text-4xl xl:text-[52px] xl:leading-[56px] xl:tracking-[-2px]">
 				<?php if ( $heading_line_1 ) : ?>
 					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
@@ -128,7 +130,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
-			<div class="mt-5 <?php echo $batch2 ? 'max-w-[759px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mt-5 <?php echo $batch2 ? 'max-w-[759px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
 						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base'; ?> font-medium leading-[1.4] tracking-[-0.16px] text-white">
