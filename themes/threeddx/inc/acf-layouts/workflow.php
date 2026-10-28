@@ -847,6 +847,27 @@ array(
             'instructions'  => 'All-on-X hub style (Figma 6912:14444): the whole header floats over the image as a glass strip, the image is top-aligned under a light teal veil, and the copy is centred in a 600px hero (24px subheading, 20px description).',
         ),
         array(
+            'key'               => 'field_wh_backdrop',
+            'label'             => 'Backdrop Style',
+            'name'              => 'backdrop',
+            'type'              => 'button_group',
+            'choices'           => array(
+                'veil' => 'Light veil, copy low (All-on-X)',
+                'glow' => 'Dark fade + cyan glow, copy centred (Batch 2)',
+            ),
+            'default_value'     => 'veil',
+            'instructions'      => 'Glow (Restorations hub, Figma 8086:63651): the photo fades to black at the bottom under a soft cyan glow, the copy sits in the middle and the subheading matches the 20px description.',
+            'conditional_logic' => array(
+                array(
+                    array(
+                        'field'    => 'field_wh_full_bleed',
+                        'operator' => '==',
+                        'value'    => '1',
+                    ),
+                ),
+            ),
+        ),
+        array(
             'key'          => 'field_wh_button',
             'label'        => 'Button',
             'name'         => 'button',

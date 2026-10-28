@@ -33,3 +33,17 @@
 .site-main > section ~ [data-section-lead] {
 	margin-top: 80px;
 }
+
+// Batch 2 "panel" sections (Column: Section Intro, Cards: Alternating Rows,
+// Banner: Photo CTA) each paint their own background and carry Figma's exact
+// top padding, so they sit flush against whatever comes before them and
+// read as one continuous #F9FAFB panel (Restorations hub, Figma 8074:63349).
+// Like the All-on-X rows block, a panel that ends the page meets the footer
+// with no gap.
+.site-main > section ~ section.section-panel {
+	margin-top: 0;
+}
+
+body:has(.site-main > section.section-panel:last-of-type) .site-footer {
+	margin-top: 0;
+}
