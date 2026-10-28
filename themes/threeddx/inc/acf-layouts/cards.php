@@ -1487,6 +1487,29 @@ return array(
                 'instructions' => 'Optional line under the heading (Batch 2).',
             ),
             array(
+                'key'           => 'field_systems_accordion_header_align',
+                'label'         => 'Header Alignment',
+                'name'          => 'header_align',
+                'type'          => 'button_group',
+                'choices'       => array(
+                    'left'   => 'Left',
+                    'centre' => 'Centred',
+                ),
+                'default_value' => 'left',
+            ),
+            array(
+                'key'           => 'field_systems_accordion_open_text_size',
+                'label'         => 'Open Item Text',
+                'name'          => 'open_text_size',
+                'type'          => 'button_group',
+                'choices'       => array(
+                    'large' => 'Large (20px, 24px under the title)',
+                    'small' => 'Small (16px, right under the title)',
+                ),
+                'default_value' => 'large',
+                'instructions'  => 'Small is the Veneers "Product Types" look (Figma 7518:41512). Blank lines in an item text start a new paragraph.',
+            ),
+            array(
                 'key'          => 'field_systems_accordion_items',
                 'label'        => 'Systems',
                 'name'         => 'items',

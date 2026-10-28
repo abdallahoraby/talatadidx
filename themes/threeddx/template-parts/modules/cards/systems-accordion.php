@@ -29,14 +29,17 @@ $bottom_bg_wave     = (bool) get_sub_field( 'bottom_bg_wave' );
 $description        = get_sub_field( 'description' );
 // Batch 2 (Implant-Supported "Solutions for Single & Multi-Unit Implant Cases", Figma 7518:40767): a lead under the heading, 16px card corners, items open onto a paragraph, and a 654x494 photo at the top of the row instead of one stretched to the list's height.
 $batch2             = 'batch2' === get_sub_field( 'design' );
+// Veneers "Designed for Individual Teeth or Complete Smile Transformations" (Figma 7518:41512): a centred header and 16px item copy right under the title.
+$centred            = 'centre' === get_sub_field( 'header_align' );
+$small_text         = 'small' === get_sub_field( 'open_text_size' );
 
 $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'] : null;
 ?>
 
-<section<?php echo $batch2 ? '' : ' id="compatible-systems"'; ?> class="<?php echo $batch2 ? 'sa--b2 ' : ''; ?>max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
+<section<?php echo $batch2 ? '' : ' id="compatible-systems"'; ?> class="<?php echo $batch2 ? 'sa--b2 ' : ''; ?><?php echo $small_text ? 'sa--small ' : ''; ?>max-w-7xl mx-auto flex scroll-mt-28 flex-col gap-10 px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 
 	<?php if ( $badge || $heading || $description ) : ?>
-		<div class="flex flex-col items-start gap-4">
+		<div class="flex flex-col gap-4 <?php echo $centred ? 'items-center text-center' : 'items-start'; ?>">
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 					<?php echo esc_html( $badge ); ?>
@@ -105,7 +108,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 							>
 								<div class="min-h-0 overflow-hidden">
 									<?php if ( ! empty( $item['text'] ) ) : ?>
-										<p class="sa-text"><?php echo esc_html( $item['text'] ); ?></p>
+										<p class="sa-text"><?php echo nl2br( esc_html( trim( $item['text'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 									<?php endif; ?>
 									<?php if ( ! empty( $item['points_label'] ) ) : ?>
 										<p class="sa-points-label"><?php echo esc_html( $item['points_label'] ); ?></p>

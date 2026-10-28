@@ -16,6 +16,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $active_step    = (int) get_sub_field( 'active_step' );
 // Batch 2 (Crowns & Bridges materials, Figma 7518:40515): the photo is 496px tall.
 $batch2         = 'batch2' === get_sub_field( 'design' );
+$cards_bottom   = 'bottom' === get_sub_field( 'cards_align' );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
@@ -89,7 +90,7 @@ $batch2         = 'batch2' === get_sub_field( 'design' );
 
 		<?php if ( ! empty( $steps ) ) : ?>
 			<?php // Grows to its own natural height and scrolls with the page, same as the video/copy column beside it. ?>
-			<div class="space-y-4 lg:space-y-6"<?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="space-y-4 lg:space-y-6<?php echo $cards_bottom ? ' lg:self-end' : ''; ?>"<?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';

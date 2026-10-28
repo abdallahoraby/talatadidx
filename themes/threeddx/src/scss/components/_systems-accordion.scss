@@ -212,3 +212,24 @@
 .sa-points-label + .sa-points {
 	padding-top: 20px;
 }
+
+// Small item copy (Veneers "Product Types", Figma 7518:41512): 16px medium
+// white straight under the header row, the points label 24px below it and
+// the points 16px under the label, on #F0F9FF check chips.
+.sa--small .sa-text {
+	padding-top: 0;
+	font-size: 16px;
+	letter-spacing: -0.16px;
+}
+
+.sa--small .sa-text + .sa-points-label {
+	padding-top: 24px;
+}
+
+.sa--small .sa-points-label + .sa-points {
+	padding-top: 16px;
+}
+
+.sa--small .sa-point__icon {
+	background: theme('colors.primary.50');
+}

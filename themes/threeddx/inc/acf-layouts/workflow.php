@@ -292,6 +292,18 @@ return array(
 				'instructions'  => 'Shows this step (1, 2, ...) in its gradient hover look at rest, as the MagnetiX Figma does with step 2. 0 leaves every step plain until hovered.',
 			),
 			array(
+				'key'           => 'field_workflow_steps_cards_align',
+				'label'         => 'Cards Alignment',
+				'name'          => 'cards_align',
+				'type'          => 'button_group',
+				'choices'       => array(
+					'top'    => 'Top',
+					'bottom' => 'Bottom (end with the photo)',
+				),
+				'default_value' => 'top',
+				'instructions'  => 'Desktop only. Bottom lines the last card up with the photo, as on Veneers (Figma 7518:41153).',
+			),
+			array(
 				'key'     => 'field_workflow_steps_design',
 				'label'   => 'Design',
 				'name'    => 'design',
@@ -1548,6 +1560,17 @@ array(
             'name'  => 'description',
             'type'  => 'textarea',
             'rows'  => 2,
+        ),
+        array(
+            'key'           => 'field_route_steps_description_style',
+            'label'         => 'Description Style',
+            'name'          => 'description_style',
+            'type'          => 'button_group',
+            'choices'       => array(
+                'dark'  => 'Medium, dark',
+                'light' => 'Light grey, 500px wide (Veneers)',
+            ),
+            'default_value' => 'dark',
         ),
         array(
             'key'          => 'field_route_steps_steps',

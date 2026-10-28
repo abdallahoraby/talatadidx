@@ -25,6 +25,8 @@
 $badge       = get_sub_field( 'badge' );
 $heading     = get_sub_field( 'heading' );
 $description = get_sub_field( 'description' );
+// Veneers (Figma 7518:41153) sets the lead in light #4D4D4D, wrapped at about 500px.
+$light_lead  = 'light' === get_sub_field( 'description_style' );
 $steps       = get_sub_field( 'steps' );
 $button      = get_sub_field( 'button' );
 $loose_gap   = 'loose' === get_sub_field( 'route_gap' );
@@ -55,7 +57,7 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 					</h2>
 				<?php endif; ?>
 				<?php if ( $description ) : ?>
-					<p class="text-lg font-medium leading-[1.4] text-neutral-900 md:text-xl md:leading-[1.4]">
+					<p class="text-lg leading-[1.4] md:text-xl md:leading-[1.4] <?php echo $light_lead ? 'max-w-[500px] font-light text-[#4D4D4D]' : 'font-medium text-neutral-900'; ?>">
 						<?php echo esc_html( $description ); ?>
 					</p>
 				<?php endif; ?>
@@ -129,7 +131,8 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 													<span class="flex h-7 flex-none items-center">
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
-													<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#333333]"><?php echo esc_html( $item['text'] ?? '' ); ?></span>
+													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
+													<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#333333] [&_strong]:font-semibold [&_strong]:text-neutral-900"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>
