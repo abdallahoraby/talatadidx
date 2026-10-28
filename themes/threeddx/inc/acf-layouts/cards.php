@@ -1422,6 +1422,21 @@ return array(
                 'wrapper'       => array( 'width' => '33' ),
             ),
             array(
+                'key'          => 'field_clinical_apps_button',
+                'label'        => 'Button',
+                'name'         => 'button',
+                'type'         => 'link',
+                'instructions' => 'Optional full-width button under the images (Crowns & Bridges design review).',
+            ),
+            array(
+                'key'     => 'field_clinical_apps_design',
+                'label'   => 'Design',
+                'name'    => 'design',
+                'type'    => 'clone',
+                'clone'   => array( 'field_component_design' ),
+                'display' => 'seamless',
+            ),
+            array(
                 'key'     => 'field_clinical_apps_corner_rounding',
                 'label'   => 'Corner Rounding',
                 'name'    => 'corner_rounding',
@@ -1939,6 +1954,14 @@ return array(
                 'return_format' => 'array',
                 'mime_types'    => 'mp4',
                 'instructions'  => 'Optional. MP4 file. Plays muted, looped, and inline in place of the static image.',
+            ),
+            array(
+                'key'     => 'field_checklist_feature_design',
+                'label'   => 'Design',
+                'name'    => 'design',
+                'type'    => 'clone',
+                'clone'   => array( 'field_component_design' ),
+                'display' => 'seamless',
             ),
             array(
                 'key'     => 'field_checklist_feature_corner_rounding',
@@ -2605,6 +2628,14 @@ return array(
                         'description' => 'Precision-milled frameworks engineered for long-term stability and passive fit.',
                     ),
                 ),
+            ),
+            array(
+                'key'     => 'field_image_feature_grid_design',
+                'label'   => 'Design',
+                'name'    => 'design',
+                'type'    => 'clone',
+                'clone'   => array( 'field_component_design' ),
+                'display' => 'seamless',
             ),
             array(
                 'key'     => 'field_image_feature_grid_corner_rounding',

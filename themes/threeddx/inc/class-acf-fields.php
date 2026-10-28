@@ -160,6 +160,18 @@ class Threeddx_ACF_Fields {
 						),
 						'default_value' => 'none',
 					),
+					array(
+						'key'           => 'field_component_design',
+						'label'         => 'Design',
+						'name'          => 'design',
+						'type'          => 'button_group',
+						'instructions'  => 'Batch 2 applies the 2026 "Final Version" Figma sizes and colours where they differ from the Batch 1 pages.',
+						'choices'       => array(
+							'batch1' => 'Batch 1',
+							'batch2' => 'Batch 2',
+						),
+						'default_value' => 'batch1',
+					),
 				),
 				'location' => array(
 					array(

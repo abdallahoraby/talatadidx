@@ -24,6 +24,9 @@ $items             = get_sub_field( 'items' );
 $image_main        = get_sub_field( 'image_main' );
 $image_secondary_1 = get_sub_field( 'image_secondary_1' );
 $image_secondary_2 = get_sub_field( 'image_secondary_2' );
+$button            = get_sub_field( 'button' );
+// Batch 2 (Crowns & Bridges "Review the Design", Figma 7518:40592): the copy keeps its blank lines between paragraphs, the checklist sits 24px under it, and the image column (with an optional button under it) is bottom-aligned.
+$batch2            = 'batch2' === get_sub_field( 'design' );
 
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 
@@ -44,10 +47,10 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<div class="grid gap-10 lg:grid-cols-[minmax(0,599fr)_minmax(0,513fr)] lg:items-start">
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,599fr)_minmax(0,513fr)] <?php echo $batch2 ? 'lg:items-end' : 'lg:items-start'; ?>">
 
 			<!-- Text + Applications Checklist -->
-			<div class="flex flex-col gap-10 text-left">
+			<div class="flex flex-col <?php echo $batch2 ? 'gap-6' : 'gap-10'; ?> text-left">
 
 				<?php if ( $badge || $heading || $description ) : ?>
 					<div class="flex flex-col items-start gap-4">
@@ -64,9 +67,17 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 						<?php endif; ?>
 
 						<?php if ( $description ) : ?>
-							<p class="text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
-								<?php echo esc_html( $description ); ?>
-							</p>
+							<?php if ( $batch2 ) : ?>
+								<div class="flex flex-col gap-[25.2px] text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:gap-7 md:text-xl">
+									<?php foreach ( preg_split( '/\R\s*\R/', trim( $description ) ) as $paragraph ) : ?>
+										<p><?php echo esc_html( $paragraph ); ?></p>
+									<?php endforeach; ?>
+								</div>
+							<?php else : ?>
+								<p class="text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
+									<?php echo esc_html( $description ); ?>
+								</p>
+							<?php endif; ?>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
@@ -127,6 +138,18 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 							</div>
 						<?php endforeach; ?>
 					</div>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $button['url'] ) ) : ?>
+					<a
+						href="<?php echo esc_url( $button['url'] ); ?>"
+						target="<?php echo esc_attr( ! empty( $button['target'] ) ? $button['target'] : '_self' ); ?>"
+						<?php echo '_blank' === ( $button['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
+						class="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 py-3 text-center text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600 hover:shadow-lg"
+					>
+						<?php echo esc_html( ! empty( $button['title'] ) ? $button['title'] : __( 'Learn More', 'threeddx' ) ); ?>
+						<svg class="h-[18px] w-[18px] flex-none" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12m-4.5 4.5L15 9l-4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</a>
 				<?php endif; ?>
 			</div>
 

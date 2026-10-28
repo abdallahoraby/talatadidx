@@ -17,16 +17,18 @@ $closing_text = get_sub_field( 'closing_text' );
 $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+// Batch 2 (Crowns & Bridges, Figma 7518:40441): 597px copy beside a 632x527 photo, both top-aligned; the intro sits 16px under the heading, the list is #333 and the closing line is light #4D4D4D like the intro.
+$batch2       = 'batch2' === get_sub_field( 'design' );
 
 // Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
-$media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect-auto xl:h-[528px] ' . ( $corner_class ?: 'rounded-[32px]' );
+$media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] xl:h-[528px]' ) . ' w-full overflow-hidden bg-neutral-100 xl:aspect-auto ' . ( $corner_class ?: 'rounded-[32px]' );
 ?>
 
 <?php // Motion spec section 02: text enters from the left, media from the right, plays once at 15% visibility. ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<?php // Figma: a 586px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
-	<div class="grid gap-10 lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]">
+	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:items-start lg:gap-[51px]' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
 
 		<div class="text-left"<?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
@@ -43,7 +45,7 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 			<?php endif; ?>
 
 			<?php // Body: 24px below the lead, 24px between the intro, the list and the closing line, all #666. ?>
-			<div class="mt-6 flex flex-col gap-6 text-[#666666]">
+			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6">
 
 				<?php if ( $intro ) : ?>
 					<p class="text-[18px] font-light leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -53,7 +55,7 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 
 				<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
 					<?php // Figma check rows: 8px apart, a 20px cyan 18% chip with a 12px check in a 28px box, 12px to the text; multi-line rows stay top-aligned. ?>
-					<ul class="flex flex-col gap-2">
+					<ul class="flex flex-col gap-2<?php echo $batch2 ? ' text-[#333333]' : ''; ?>">
 						<?php foreach ( $items as $item_index => $item ) : ?>
 							<?php $item_delay = 260 + ( $item_index * 80 ); ?>
 							<li class="flex gap-3"<?php echo threeddx_motion( array( 'x' => 16, 'delay' => $item_delay, 'duration' => 400 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -72,7 +74,7 @@ $media_class = 'aspect-[633/528] w-full overflow-hidden bg-neutral-100 xl:aspect
 
 				<?php if ( $closing_text ) : ?>
 					<?php // Figma (Batch 1 8630:8452) ends the copy with a blank 28px line, so the copy column (537) is taller than the 528 photo and starts flush with the section top. ?>
-					<p class="text-[18px] font-medium leading-[1.4] md:text-xl lg:mb-7"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<p class="text-[18px] leading-[1.4] md:text-xl <?php echo $batch2 ? 'font-light' : 'font-medium lg:mb-7'; ?>"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 520, 'duration' => 550 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php echo nl2br( esc_html( $closing_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</p>
 				<?php endif; ?>

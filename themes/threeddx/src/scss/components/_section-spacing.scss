@@ -47,3 +47,10 @@
 body:has(.site-main > section.section-panel:last-of-type) .site-footer {
 	margin-top: 0;
 }
+
+// Workflow: Route Steps ends on its own 64px of padding and fades to white,
+// so the next section starts right under it (Crowns & Bridges, Figma
+// 7518:40452 -> 7518:40460).
+.site-main > section.route-steps + section {
+	margin-top: 0;
+}

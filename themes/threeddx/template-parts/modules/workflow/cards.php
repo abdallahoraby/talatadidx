@@ -18,6 +18,8 @@ $cards            = get_sub_field( 'cards_workflow' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $glow_backdrop    = (bool) get_sub_field( 'glow_backdrop' );
 $centred_buttons  = (bool) get_sub_field( 'centred_buttons' );
+// Batch 2 (Crowns & Bridges "Two Ways to Work With 3DDX", Figma 7518:40460): 80px panel padding, the lead runs the full 1120px at 20px #E6E6E6, list headings are bold and the description sits 24px under the card titles.
+$batch2           = 'batch2' === get_sub_field( 'design' );
 
 // "Centred Card Buttons": the button sits centred in its card and fills with the card's accent colour on hover.
 $button_hovers = array(
@@ -42,7 +44,7 @@ $themes = array(
 
 <?php // Motion spec section 03: plays once at 15% visibility. ?>
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="relative overflow-hidden rounded-[32px] text-center <?php echo $glow_backdrop ? 'isolate bg-black p-6 md:p-10 xl:p-16' : 'px-6 py-16 md:p-16'; ?> <?php echo esc_attr( $corner_class ); ?>">
+	<div class="relative overflow-hidden rounded-[32px] text-center <?php echo $glow_backdrop ? ( $batch2 ? 'isolate bg-black p-6 md:p-10 xl:p-20' : 'isolate bg-black p-6 md:p-10 xl:p-16' ) : 'px-6 py-16 md:p-16'; ?> <?php echo esc_attr( $corner_class ); ?>">
 		<?php if ( $glow_backdrop ) : ?>
 			<?php // Glow Backdrop: the dotted wave fills the top 419px (image 103.13% wide), with glows above, below-left and below-right, so the panel reads dark teal and brightens towards its edges at any height. ?>
 			<div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -63,7 +65,7 @@ $themes = array(
 		<div class="relative z-10">
 
 			<?php if ( $badge || $heading || $subheading || $description ) : ?>
-				<div class="mx-auto mb-10 max-w-[759px] text-center"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="mx-auto mb-10 <?php echo $batch2 ? '' : 'max-w-[759px]'; ?> text-center"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<?php if ( $badge ) : ?>
 						<span class="inline-flex items-center rounded-[40px] border border-white/[0.12] bg-white/[0.08] px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-md">
@@ -72,7 +74,7 @@ $themes = array(
 					<?php endif; ?>
 
 					<?php if ( $heading ) : ?>
-						<h2 class="mt-4 text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[48px]">
+						<h2 class="<?php echo ( $batch2 && ! $badge ) ? '' : 'mt-4'; ?> text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[48px]">
 							<?php echo esc_html( $heading ); ?>
 						</h2>
 					<?php endif; ?>
@@ -84,7 +86,7 @@ $themes = array(
 					<?php endif; ?>
 
 					<?php if ( $description ) : ?>
-						<div class="mt-4 text-white/80">
+						<div class="<?php echo $batch2 ? 'mt-5 text-lg font-medium leading-[1.4] text-[#E6E6E6] md:text-xl' : 'mt-4 text-white/80'; ?>">
 							<?php echo wp_kses_post( $description ); ?>
 						</div>
 					<?php endif; ?>
@@ -126,7 +128,7 @@ $themes = array(
 							<?php endif; ?>
 
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<div class="mt-4 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
+								<div class="<?php echo $batch2 ? 'mt-6' : 'mt-4'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
 									<?php
 										// Rows line up through the subgrid, so trailing blank paragraphs editors added as spacers only push the image down.
 										echo wp_kses_post( preg_replace( '#(\s*<p>(\s|&nbsp;|\x{00A0})*</p>)+\s*$#u', '', $card['description'] ) );
@@ -155,7 +157,7 @@ $themes = array(
 
 											<div>
 												<?php if ( ! empty( $section['heading'] ) ) : ?>
-													<h4 class="mb-2 text-base font-medium leading-[1.4] tracking-[-0.16px] <?php echo esc_attr( $theme['label'] ); ?>">
+													<h4 class="mb-2 text-base <?php echo $batch2 ? 'font-bold' : 'font-medium'; ?> leading-[1.4] tracking-[-0.16px] <?php echo esc_attr( $theme['label'] ); ?>">
 														<?php echo esc_html( $section['heading'] ); ?>
 													</h4>
 												<?php endif; ?>

@@ -14,6 +14,8 @@ $video_poster   = get_sub_field( 'video_poster' );
 $steps          = get_sub_field( 'steps' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $active_step    = (int) get_sub_field( 'active_step' );
+// Batch 2 (Crowns & Bridges materials, Figma 7518:40515): the photo is 496px tall.
+$batch2         = 'batch2' === get_sub_field( 'design' );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
@@ -78,7 +80,7 @@ $active_step    = (int) get_sub_field( 'active_step' );
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="w-full rounded-[32px] object-cover xl:h-[486px]"
+						class="w-full rounded-[32px] object-cover <?php echo $batch2 ? 'xl:h-[496px]' : 'xl:h-[486px]'; ?>"
 						loading="lazy"
 					>
 				</div>
@@ -100,7 +102,11 @@ $active_step    = (int) get_sub_field( 'active_step' );
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
 							<div class="inline-flex h-14 w-14 xl:h-[57.5px] xl:w-[57.5px] items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-[.is-active]:border-white group-[.is-active]:bg-white">
-								<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+								<?php if ( ! empty( $step['icon']['url'] ) ) : ?>
+									<img src="<?php echo esc_url( $step['icon']['url'] ); ?>" alt="" width="24" height="24" class="h-6 w-6" loading="lazy">
+								<?php else : ?>
+									<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+								<?php endif; ?>
 							</div>
 							<?php if ( $title ) : ?>
 								<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 transition-colors duration-300 group-hover:text-white group-[.is-active]:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>

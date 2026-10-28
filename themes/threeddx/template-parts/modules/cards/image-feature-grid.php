@@ -19,6 +19,8 @@ $heading      = get_sub_field( 'heading' );
 $description  = get_sub_field( 'description' );
 $items        = get_sub_field( 'items' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+// Batch 2 (Crowns & Bridges "Designed Around the Case", Figma 7518:40526): the lead runs the full width, titles are bold with 16px to a light #525252 description that keeps its line breaks (<strong> reads medium).
+$batch2       = 'batch2' === get_sub_field( 'design' );
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
@@ -38,7 +40,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="max-w-[860px] text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
+				<p class="<?php echo $batch2 ? '' : 'max-w-[860px]'; ?> text-[18px] font-medium leading-[1.4] text-[#4D4D4D] md:text-xl">
 					<?php echo esc_html( $description ); ?>
 				</p>
 			<?php endif; ?>
@@ -65,15 +67,21 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 					<?php endif; ?>
 
 					<?php if ( ! empty( $item['title'] ) ) : ?>
-						<h3 class="text-xl font-medium leading-[1.4] text-primary-950">
+						<h3 class="text-xl <?php echo $batch2 ? 'mb-4 font-bold' : 'font-medium'; ?> leading-[1.4] text-primary-950">
 							<?php echo esc_html( $item['title'] ); ?>
 						</h3>
 					<?php endif; ?>
 
 					<?php if ( ! empty( $item['description'] ) ) : ?>
-						<p class="text-xl font-light leading-[1.4] text-neutral-500">
-							<?php echo esc_html( trim( $item['description'] ) ); ?>
-						</p>
+						<?php if ( $batch2 ) : ?>
+							<p class="text-lg font-light leading-[1.4] text-[#525252] md:text-xl [&_strong]:font-medium">
+								<?php echo nl2br( wp_kses( trim( $item['description'] ), array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</p>
+						<?php else : ?>
+							<p class="text-xl font-light leading-[1.4] text-neutral-500">
+								<?php echo esc_html( trim( $item['description'] ) ); ?>
+							</p>
+						<?php endif; ?>
 					<?php endif; ?>
 
 				</div>
