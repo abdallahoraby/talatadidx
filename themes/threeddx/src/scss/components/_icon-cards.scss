@@ -79,4 +79,10 @@
 		grid-template-rows: subgrid;
 		row-gap: 16px;
 	}
+
+	// "Text Under Its Title" (Guided Surgery, Figma 8202:35990): no shared rows.
+	.sg-grid--hug > .sg-card {
+		display: flex;
+		grid-row: auto;
+	}
 }

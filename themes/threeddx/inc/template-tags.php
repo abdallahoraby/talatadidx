@@ -607,6 +607,33 @@ if ( ! function_exists( 'threeddx_video_label' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'threeddx_band' ) ) :
+	/**
+	 * Batch 3 "band" spacing (Guided Surgery, Figma 8202:35328). The Batch 3
+	 * pages are a stack of full-width bands, each with its own top and bottom
+	 * padding (96, 56, 48...), instead of the uniform 80px gap between
+	 * sections. A layout with the Band Padding fields (threeddx_band_fields())
+	 * set becomes a .band: it sits flush against its neighbours and pads
+	 * itself, at Figma's values from 1440, capped at 64px on tablets and 48px
+	 * on phones (_section-spacing.scss).
+	 *
+	 * @return array { @type string $class Classes for the <section>. @type string $style Inline custom properties, or ''. }
+	 */
+	function threeddx_band() {
+		$top    = get_sub_field( 'band_top' );
+		$bottom = get_sub_field( 'band_bottom' );
+
+		if ( '' === $top || null === $top || false === $top ) {
+			return array( 'class' => '', 'style' => '' );
+		}
+
+		return array(
+			'class' => 'band',
+			'style' => '--band-pt:' . max( 0, (int) $top ) . 'px;--band-pb:' . max( 0, (int) $bottom ) . 'px;',
+		);
+	}
+endif;
+
 if ( ! function_exists( 'wp_body_open' ) ) :
 	/**
 	 * Shim for sites older than 5.2.

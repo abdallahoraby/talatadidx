@@ -30,6 +30,9 @@ $secondary_button = get_sub_field( 'secondary_button' );
 $tertiary_button  = get_sub_field( 'tertiary_button' );
 $bg_image         = get_sub_field( 'bg_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
+// Batch 3 (Guided Surgery, Figma 8202:36005): the panel is a fixed 551px at 1440 with the copy centred in it, 20px under the heading.
+$min_height       = (int) get_sub_field( 'min_height' );
+$band             = threeddx_band();
 
 $bg_url      = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 $has_bg      = ! empty( $bg_url );
@@ -72,9 +75,9 @@ $arrows = array(
 );
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
+<section class="<?php echo esc_attr( $band['class'] ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $min_height ? ' style="' . esc_attr( $band['style'] . ( $min_height ? '--cta-min-h:' . $min_height . 'px' : '' ) ) . '"' : ''; ?>>
 	<div
-		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
+		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] <?php echo $min_height ? 'flex flex-col justify-center xl:min-h-[var(--cta-min-h)]' : ''; ?> <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		<?php if ( $has_bg ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
@@ -104,7 +107,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="<?php echo $is_wide ? 'mt-4' : 'mt-5'; ?> text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>"<?php echo $copy_width ? ' style="max-width:' . esc_attr( $copy_width ) . 'px"' : ''; ?>>
+				<p class="<?php echo $is_wide && ! $min_height ? 'mt-4' : 'mt-5'; ?> text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>"<?php echo $copy_width ? ' style="max-width:' . esc_attr( $copy_width ) . 'px"' : ''; ?>>
 					<?php echo nl2br( esc_html( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</p>
 			<?php endif; ?>

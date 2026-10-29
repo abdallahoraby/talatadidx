@@ -19,6 +19,12 @@
  * From 1024 the route sits in a 160px centre column; exact Figma sizes (520px columns,
  * 400px rows, 28px cards) at 1440.
  *
+ * Batch 3 (Guided Surgery, Figma 8202:35392): a left-aligned header (640px,
+ * 20/30 lead), rows of a per-page height (451px on Guided Surgery) with the
+ * card and phase centred in them, lighter card copy, optional 2-column
+ * option tiles inside a card, and a last "finale" step drawn as a wide cyan
+ * card the route runs into.
+ *
  * @package threeddx
  */
 
@@ -31,6 +37,10 @@ $steps       = get_sub_field( 'steps' );
 $button      = get_sub_field( 'button' );
 $loose_gap   = 'loose' === get_sub_field( 'route_gap' );
 $solid_bg    = 'solid' === get_sub_field( 'background' );
+$mist_bg     = 'mist' === get_sub_field( 'background' );
+$b3          = 'batch3' === get_sub_field( 'design' );
+$row_h       = $b3 ? max( 200, (int) get_sub_field( 'row_height' ) ?: 400 ) : 400;
+$band        = threeddx_band();
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
 
@@ -41,12 +51,23 @@ $route_in  = 'M640 0C610 70 580 140 640 200';
 $route_out = 'M640 200C700 260 670 330 640 400';
 ?>
 
-<section class="route-steps <?php echo $solid_bg ? 'route-steps--solid bg-primary-50' : 'bg-gradient-to-b from-primary-50 to-white'; ?> px-4 py-16 font-sans md:px-10 xl:px-20"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php
+if ( $solid_bg ) {
+	$bg_class = 'route-steps--solid bg-primary-50';
+} elseif ( $mist_bg ) {
+	// Batch 3: white, #EAF4F8 halfway, white again (Figma "Option 2 Route").
+	$bg_class = 'overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#EAF4F8_50%,#fff_100%)]';
+} else {
+	$bg_class = 'bg-gradient-to-b from-primary-50 to-white';
+}
+?>
+<section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] ); ?> px-4 py-16 font-sans md:px-10 xl:px-20" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto max-w-[1280px]">
 
 		<?php if ( $badge || $heading || $description ) : ?>
 			<?php // Figma: label, 16px, heading, 16px, 20px lead; the route starts 24px below. ?>
-			<div class="flex flex-col items-center gap-4 text-center"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php // Batch 3: left-aligned, 640px, 22px between the heading and the lead. ?>
+			<div class="flex flex-col <?php echo $b3 ? 'max-w-[640px] items-start gap-[22px] text-left' : 'items-center gap-4 text-center'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
 					<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 						<?php echo esc_html( $badge ); ?>
@@ -58,7 +79,7 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 					</h2>
 				<?php endif; ?>
 				<?php if ( $description ) : ?>
-					<p class="text-lg leading-[1.4] md:text-xl md:leading-[1.4] <?php echo $light_lead ? 'max-w-[500px] font-light text-[#4D4D4D]' : 'font-medium text-neutral-900'; ?>">
+					<p class="text-lg leading-[1.4] md:text-xl <?php echo $b3 ? 'md:leading-[30px] text-[#4D4D4D]' : ( $light_lead ? 'md:leading-[1.4] max-w-[500px] font-light text-[#4D4D4D]' : 'md:leading-[1.4] font-medium text-neutral-900' ); ?>">
 						<?php echo esc_html( $description ); ?>
 					</p>
 				<?php endif; ?>
@@ -66,7 +87,7 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 		<?php endif; ?>
 
 		<?php if ( $steps ) : ?>
-			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:mt-6 min-[1024px]:gap-0 <?php echo $loose_gap ? 'xl:mt-16' : ''; ?>"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:gap-0 <?php echo $b3 ? 'min-[1024px]:mt-0' : 'min-[1024px]:mt-6'; ?> <?php echo $loose_gap ? 'xl:mt-16' : ''; ?>"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$card_left  = 0 === $index % 2;
@@ -76,13 +97,42 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 					$options    = ! empty( $step['options'] ) && is_array( $step['options'] ) ? $step['options'] : array();
 					$two_cols   = 'two' === ( $step['list_columns'] ?? 'one' );
 					$number     = $index + 1;
+					$tiles      = $b3 && ! empty( $step['option_cards'] ) && is_array( $step['option_cards'] ) ? $step['option_cards'] : array();
+					$grey_tiles = 'grey' === ( $step['option_tone'] ?? 'blue' );
+					$is_finale  = $b3 && $is_last && ! empty( $step['finale'] );
+					// The row before a finale still draws the route out of its dot, down into the finale card.
+					$route_last = $is_last && ! $is_finale;
 					?>
-					<li class="route-step grid min-[1024px]:min-h-[400px] xl:h-[400px] xl:grid-rows-[400px] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
+					<?php if ( $is_finale ) : ?>
+						<?php // Finale (Figma "Step 06 finale"): a 960px cyan card, 40px under the row top, with the route running into its top edge. ?>
+						<li class="route-step route-step--finale relative min-[1024px]:pb-[72px] min-[1024px]:pt-10">
+							<svg class="absolute left-[calc(50%-40px)] top-0 hidden h-10 w-12 min-[1024px]:block" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+								<path d="M40 0 10 40" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+								<path d="M40 0 10 40" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
+							</svg>
+							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8">
+								<span class="flex-none text-[96px] font-bold leading-none text-white/90 md:w-24 md:text-center md:text-[130px] md:leading-[130px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
+								<div class="flex min-w-0 flex-1 flex-col gap-3">
+									<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-[#BFF0FF]">
+										<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
+									</p>
+									<?php if ( ! empty( $step['title'] ) ) : ?>
+										<h3 class="text-[28px] font-bold leading-[1.2] tracking-[-0.7px] text-white md:text-[34px] md:leading-[41px]"><?php echo esc_html( $step['title'] ); ?></h3>
+									<?php endif; ?>
+									<?php if ( ! empty( $step['description'] ) ) : ?>
+										<p class="max-w-[523px] text-base leading-[1.5] text-[#E6F8FF] md:text-[18px] md:leading-7"><?php echo esc_html( $step['description'] ); ?></p>
+									<?php endif; ?>
+								</div>
+							</article>
+						</li>
+						<?php continue; ?>
+					<?php endif; ?>
+					<li class="route-step grid <?php echo $b3 ? 'min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)]' : 'min-[1024px]:min-h-[400px] xl:h-[400px] xl:grid-rows-[400px]'; ?> min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">
 							<svg class="absolute inset-0 h-full w-full" viewBox="560 0 160 400" preserveAspectRatio="none" fill="none">
-								<?php foreach ( array_filter( array( $is_first ? '' : $route_in, $is_last ? '' : $route_out ) ) as $piece ) : ?>
+								<?php foreach ( array_filter( array( $is_first ? '' : $route_in, $route_last ? '' : $route_out ) ) as $piece ) : ?>
 									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 								<?php endforeach; ?>
@@ -96,22 +146,22 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 						<div class="mb-3 flex items-baseline gap-3 min-[1024px]:row-start-1 min-[1024px]:mb-0 min-[1024px]:block <?php echo $card_left ? 'min-[1024px]:col-start-3' : 'min-[1024px]:col-start-1 min-[1024px]:text-right'; ?>">
 							<span class="text-[48px] font-bold leading-none text-primary-500/[0.16] min-[1024px]:relative min-[1024px]:-top-3 min-[1024px]:block min-[1024px]:h-[150px] min-[1024px]:text-[120px] min-[1024px]:leading-[150px] xl:text-[150px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 							<?php if ( ! empty( $step['phase'] ) ) : ?>
-								<span class="text-xl font-bold leading-[1.2] text-primary-950 min-[1024px]:mt-1 min-[1024px]:block min-[1024px]:text-2xl"><?php echo esc_html( $step['phase'] ); ?></span>
+								<span class="text-xl leading-[1.2] text-primary-950 min-[1024px]:mt-1 min-[1024px]:block <?php echo $b3 ? 'font-semibold tracking-[-0.2px] min-[1024px]:text-[22px] min-[1024px]:leading-[27px]' : 'font-bold min-[1024px]:text-2xl'; ?>"><?php echo esc_html( $step['phase'] ); ?></span>
 							<?php endif; ?>
 						</div>
 
 						<?php // Card: 28px corners, 32px padding, 14px between its parts. ?>
-						<article class="flex flex-col gap-[14px] rounded-[28px] border border-[#DCEAF0] bg-white p-6 shadow-[0_24px_24px_rgba(3,43,60,0.28)] min-[1024px]:row-start-1 md:p-8 <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>">
+						<article class="flex flex-col gap-[14px] rounded-[28px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>">
 							<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-primary-500">
 								<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 							</p>
 							<?php if ( ! empty( $step['title'] ) ) : ?>
-								<h3 class="text-2xl font-bold leading-[1.2] tracking-[-0.56px] text-primary-950 md:text-[28px] md:leading-[33.6px]">
+								<h3 class="text-2xl font-bold leading-[1.2] <?php echo $b3 ? 'text-black' : 'tracking-[-0.56px] text-primary-950 md:text-[28px] md:leading-[33.6px]'; ?>">
 									<?php echo esc_html( $step['title'] ); ?>
 								</h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $step['description'] ) ) : ?>
-								<div class="flex flex-col gap-[24.8px] text-base leading-[24.8px] text-[#4D4D4D]">
+								<div class="flex flex-col text-base <?php echo $b3 ? 'gap-[22px] font-light leading-[1.4] tracking-[-0.16px] text-[#3B3B3B]' : 'gap-[24.8px] leading-[24.8px] text-[#4D4D4D]'; ?>">
 									<?php foreach ( preg_split( '/\R\s*\R/', trim( $step['description'] ) ) as $paragraph ) : ?>
 										<p><?php echo esc_html( $paragraph ); ?></p>
 									<?php endforeach; ?>
@@ -139,6 +189,22 @@ $route_out = 'M640 200C700 260 670 330 640 400';
 										</ul>
 									<?php endif; ?>
 								</div>
+							<?php endif; ?>
+
+							<?php if ( $tiles ) : ?>
+								<?php // Batch 3 option tiles: two columns, 10px apart; 16px corners, 14/16px padding, bold 15px title over 13/19 text. ?>
+								<ul class="grid gap-[10px] min-[480px]:grid-cols-2">
+									<?php foreach ( $tiles as $tile ) : ?>
+										<li class="flex flex-col gap-[5px] rounded-2xl border px-4 py-[14px] <?php echo $grey_tiles ? 'border-[#DCEAF0] bg-[#F4F9FB]' : 'border-primary-100 bg-primary-50'; ?>">
+											<?php if ( ! empty( $tile['title'] ) ) : ?>
+												<p class="text-[15px] font-bold leading-normal text-black"><?php echo esc_html( $tile['title'] ); ?></p>
+											<?php endif; ?>
+											<?php if ( ! empty( $tile['text'] ) ) : ?>
+												<p class="text-[13px] leading-[19px] text-[#3B3B3B]"><?php echo esc_html( $tile['text'] ); ?></p>
+											<?php endif; ?>
+										</li>
+									<?php endforeach; ?>
+								</ul>
 							<?php endif; ?>
 
 							<?php if ( $options ) : ?>

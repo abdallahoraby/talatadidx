@@ -19,22 +19,26 @@ $image        = get_sub_field( 'image' );
 $video        = get_sub_field( 'video' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40441): 597px copy beside a 632x527 photo, both top-aligned; the intro sits 16px under the heading, the list is #333 and the closing line is light #4D4D4D like the intro.
-$batch2       = 'batch2' === get_sub_field( 'design' );
+// Batch 3 (Guided Surgery, Figma 8202:35339) keeps the Batch 2 sizes.
+$batch2       = in_array( get_sub_field( 'design' ), array( 'batch2', 'batch3' ), true );
 $badge        = get_sub_field( 'badge' );
 $button       = get_sub_field( 'button' );
 // Implant-Supported "Review the Design" (Figma 7518:40846): the image and its button sit at the bottom of the row.
 $media_bottom = $batch2 && 'bottom' === get_sub_field( 'media_align' );
+// Guided Surgery intro (Figma 8202:35350): the 632x568 photo is exactly as tall as the copy beside it.
+$media_fill   = $batch2 && 'stretch' === get_sub_field( 'media_align' );
+$band         = threeddx_band();
 $copy_width   = (int) get_sub_field( 'copy_width' );
 
 // Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
-$media_class = ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] xl:h-[528px]' ) . ' w-full overflow-hidden bg-neutral-100 xl:aspect-auto ' . ( $corner_class ?: 'rounded-[32px]' );
+$media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min-h-[400px]' : ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] xl:h-[528px]' ) ) . ' w-full overflow-hidden bg-neutral-100 xl:aspect-auto ' . ( $corner_class ?: 'rounded-[32px]' );
 ?>
 
 <?php // Motion spec section 02: text enters from the left, media from the right, plays once at 15% visibility. ?>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="<?php echo esc_attr( $band['class'] ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<?php // Figma: a 586px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
-	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:gap-[51px] ' . ( $media_bottom ? 'lg:items-end' : 'lg:items-start' ) . '' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
+	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:gap-[51px] ' . ( $media_bottom ? 'lg:items-end' : ( $media_fill ? 'lg:items-stretch' : 'lg:items-start' ) ) . '' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
 
 		<div class="text-left"<?php echo $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 

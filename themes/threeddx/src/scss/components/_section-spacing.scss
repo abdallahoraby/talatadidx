@@ -60,3 +60,34 @@ body:has(.site-main > section.section-panel:last-of-type) .site-footer {
 .site-main > section.route-steps.route-steps--solid + section {
 	margin-top: 80px;
 }
+
+// Batch 3 bands (threeddx_band(), Guided Surgery Figma 8202:35328): each
+// section is a full-width band carrying Figma's own top and bottom padding,
+// so bands sit flush against each other and against the hero. Padding is
+// Figma's from 1440, capped at 64px on tablets and 48px on phones.
+.site-main > section.band {
+	padding-top: min(var(--band-pt, 0px), 48px);
+	padding-bottom: min(var(--band-pb, 0px), 48px);
+
+	@media (min-width: 768px) {
+		padding-top: min(var(--band-pt, 0px), 64px);
+		padding-bottom: min(var(--band-pb, 0px), 64px);
+	}
+
+	@media (min-width: 1440px) {
+		padding-top: var(--band-pt, 0px);
+		padding-bottom: var(--band-pb, 0px);
+	}
+}
+
+.site-main > section ~ section.band,
+.site-main > section.band + section.band,
+.site-main > section.route-steps.route-steps--solid + section.band {
+	margin-top: 0;
+}
+
+// A page that ends on a band meets the footer with no gap (the band's own
+// bottom padding is the space).
+body:has(.site-main > section.band:last-of-type) .site-footer {
+	margin-top: 0;
+}

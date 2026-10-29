@@ -1661,6 +1661,49 @@ array(
                         ),
                     ),
                 ),
+                array(
+                    'key'          => 'field_route_steps_step_option_cards',
+                    'label'        => 'Option Tiles',
+                    'name'         => 'option_cards',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Tile',
+                    'instructions' => 'Batch 3 only: small boxed choices in two columns (Guided Surgery "Choose Your Planning Path").',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_route_steps_step_option_card_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_route_steps_step_option_card_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                    ),
+                ),
+                array(
+                    'key'           => 'field_route_steps_step_option_tone',
+                    'label'         => 'Tile Colour',
+                    'name'          => 'option_tone',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'blue' => 'Light blue',
+                        'grey' => 'Blue-grey',
+                    ),
+                    'default_value' => 'blue',
+                ),
+                array(
+                    'key'          => 'field_route_steps_step_finale',
+                    'label'        => 'Finale',
+                    'name'         => 'finale',
+                    'type'         => 'true_false',
+                    'ui'           => 1,
+                    'instructions' => 'Batch 3, last step only: drawn as a wide cyan card the route runs into. Uses the Title and Description.',
+                ),
             ),
         ),
         array(
@@ -1683,6 +1726,7 @@ array(
             'choices'       => array(
                 'fade'  => 'Light blue fading to white (next section sits right under it)',
                 'solid' => 'Solid light blue panel (the usual 80px gap after it)',
+                'mist'  => 'White, light blue-grey midway, white (Batch 3)',
             ),
             'default_value' => 'fade',
             'instructions'  => 'Solid is the Removable Restorations look (Figma 7518:41340).',
@@ -1693,6 +1737,24 @@ array(
             'name'  => 'button',
             'type'  => 'link',
         ),
+        array(
+            'key'     => 'field_route_steps_design',
+            'label'   => 'Design',
+            'name'    => 'design',
+            'type'    => 'clone',
+            'clone'   => array( 'field_component_design' ),
+            'display' => 'seamless',
+        ),
+        array(
+            'key'          => 'field_route_steps_row_height',
+            'label'        => 'Row Height (px)',
+            'name'         => 'row_height',
+            'type'         => 'number',
+            'min'          => 200,
+            'max'          => 800,
+            'instructions' => 'Batch 3 only: each row\'s height at 1440 (Figma: 451 Guided Surgery, 299 CBCT, 403 iSmile, 507 Digital Design). Batch 1/2 rows are 400.',
+        ),
+        ...threeddx_band_fields( 'route_steps' ),
     ),
 )
 );

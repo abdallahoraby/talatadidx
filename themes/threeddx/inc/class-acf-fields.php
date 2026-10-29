@@ -165,10 +165,11 @@ class Threeddx_ACF_Fields {
 						'label'         => 'Design',
 						'name'          => 'design',
 						'type'          => 'button_group',
-						'instructions'  => 'Batch 2 applies the 2026 "Final Version" Figma sizes and colours where they differ from the Batch 1 pages.',
+						'instructions'  => 'Batch 2 applies the 2026 "Final Version" Figma sizes and colours where they differ from the Batch 1 pages; Batch 3 the "New Design" pages (Guided Surgery, CBCT...). Only modules that list a Batch 3 look use it; set Batch 2 on the others.',
 						'choices'       => array(
 							'batch1' => 'Batch 1',
 							'batch2' => 'Batch 2',
+							'batch3' => 'Batch 3',
 						),
 						'default_value' => 'batch1',
 					),
@@ -532,3 +533,32 @@ class Threeddx_ACF_Fields {
 }
 
 new Threeddx_ACF_Fields();
+
+/**
+ * The two Band Padding fields read by threeddx_band(), for a layout's
+ * sub_fields. Leave Top empty for the usual 80px gap between sections.
+ *
+ * @param string $prefix Unique key prefix, e.g. 'route_steps'.
+ * @return array[] ACF field definitions.
+ */
+function threeddx_band_fields( $prefix ) {
+	return array(
+		array(
+			'key'          => 'field_' . $prefix . '_band_top',
+			'label'        => 'Band Padding Top (px)',
+			'name'         => 'band_top',
+			'type'         => 'number',
+			'min'          => 0,
+			'wrapper'      => array( 'width' => '50' ),
+			'instructions' => 'Batch 3: the section sits flush with its neighbours and pads itself by this much at 1440 (64px max on tablets, 48px on phones). Empty: the usual 80px gap.',
+		),
+		array(
+			'key'     => 'field_' . $prefix . '_band_bottom',
+			'label'   => 'Band Padding Bottom (px)',
+			'name'    => 'band_bottom',
+			'type'    => 'number',
+			'min'     => 0,
+			'wrapper' => array( 'width' => '50' ),
+		),
+	);
+}
