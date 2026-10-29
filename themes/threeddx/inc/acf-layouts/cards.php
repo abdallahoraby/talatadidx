@@ -3591,4 +3591,76 @@ return array(
             threeddx_band_fields( 'delivery_pathways' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_icon-list-split',
+        'name'       => 'cards_icon-list-split',
+        'label'      => 'Cards: Icon List Split',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_icon_list_split_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'       => 'field_icon_list_split_heading',
+                    'label'     => 'Heading',
+                    'name'      => 'heading',
+                    'type'      => 'textarea',
+                    'rows'      => 2,
+                    'new_lines' => '',
+                ),
+                array(
+                    'key'   => 'field_icon_list_split_description',
+                    'label' => 'Description',
+                    'name'  => 'description',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'           => 'field_icon_list_split_image',
+                    'label'         => 'Photo',
+                    'name'          => 'image',
+                    'type'          => 'image',
+                    'return_format' => 'array',
+                    'instructions'  => 'Shown square under the heading.',
+                ),
+                array(
+                    'key'          => 'field_icon_list_split_items',
+                    'label'        => 'Items',
+                    'name'         => 'items',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Item',
+                    'sub_fields'   => array(
+                        array(
+                            'key'           => 'field_icon_list_split_item_icon',
+                            'label'         => 'Icon',
+                            'name'          => 'icon',
+                            'type'          => 'image',
+                            'return_format' => 'array',
+                            'preview_size'  => 'thumbnail',
+                        ),
+                        array(
+                            'key'   => 'field_icon_list_split_item_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_icon_list_split_item_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'icon_list_split' )
+        ),
+    ),
 );

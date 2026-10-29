@@ -20,7 +20,7 @@ $band        = fn( $top, $bottom ) => array( 'band_top' => $top, 'band_bottom' =
 $rows = array(
 	array(
 		'acf_fc_layout'    => 'workflow_solution-hero',
-		'design'           => 'batch2',
+		'design'           => 'batch3',
 		'breadcrumbs'      => array(
 			array( 'label' => 'Home', 'url' => home_url( '/' ) ),
 			array( 'label' => 'Solutions', 'url' => '' ),

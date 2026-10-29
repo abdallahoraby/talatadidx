@@ -1754,6 +1754,15 @@ array(
             'max'          => 800,
             'instructions' => 'Batch 3 only: each row\'s height at 1440 (Figma: 451 Guided Surgery, 299 CBCT, 403 iSmile, 507 Digital Design). Batch 1/2 rows are 400.',
         ),
+        array(
+            'key'          => 'field_route_steps_header_width',
+            'label'        => 'Header Width (px)',
+            'name'         => 'header_width',
+            'type'         => 'number',
+            'min'          => 400,
+            'max'          => 1280,
+            'instructions' => 'Batch 3 only: the left-aligned heading and lead wrap at this width (Figma: 640 Guided Surgery, 900 CBCT). Empty: 640.',
+        ),
         ...threeddx_band_fields( 'route_steps' ),
     ),
 )

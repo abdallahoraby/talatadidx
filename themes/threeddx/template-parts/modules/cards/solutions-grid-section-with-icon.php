@@ -21,7 +21,8 @@ $hug_text        = (bool) get_sub_field( 'hug_text' );
 $band            = threeddx_band();
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $first_row_min ? ' style="' . esc_attr( $band['style'] . ( $first_row_min ? '--sg-row1-h:' . $first_row_min . 'px' : '' ) ) . '"' : ''; ?>>
+<?php // Batch 3 bands follow Figma's Inter, drawn without optical sizing. ?>
+<section class="<?php echo esc_attr( $band['class'] ? $band['class'] . ' [font-optical-sizing:none]' : '' ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $first_row_min ? ' style="' . esc_attr( $band['style'] . ( $first_row_min ? '--sg-row1-h:' . $first_row_min . 'px' : '' ) ) . '"' : ''; ?>>
 	<?php if ( ! empty( $badge ) || ! empty( $title ) ) : ?>
 		<div class="mb-10 flex flex-col items-start gap-4 <?php echo $band['class'] ? 'max-w-[960px]' : 'max-w-[759px]'; ?>">
 			<?php if ( ! empty( $badge ) ) : ?>

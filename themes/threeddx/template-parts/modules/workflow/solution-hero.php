@@ -21,7 +21,9 @@ $secondary_button = get_sub_field( 'secondary_button' );
 $bg_image         = get_sub_field( 'background_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40437): the copy column is 759px wide with a 130px minimum height.
-$batch2           = 'batch2' === get_sub_field( 'design' );
+// Batch 3 (Guided Surgery, CBCT...) keeps the Batch 2 sizes and, like Figma, draws Inter without optical sizing, so the lines wrap where Figma's do.
+$batch3           = 'batch3' === get_sub_field( 'design' );
+$batch2           = $batch3 || 'batch2' === get_sub_field( 'design' );
 $copy_width       = (int) get_sub_field( 'copy_width' );
 $padding_top      = (int) get_sub_field( 'padding_top' );
 $copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
@@ -57,7 +59,7 @@ $button_class = function ( $style ) {
 ?>
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
-<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[600px]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $padding_top ? ' style="--hero-pt: ' . $padding_top . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[600px]' : ''; ?><?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $padding_top ? ' style="--hero-pt: ' . $padding_top . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>

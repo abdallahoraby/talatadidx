@@ -41,6 +41,7 @@ $mist_bg     = 'mist' === get_sub_field( 'background' );
 $b3          = 'batch3' === get_sub_field( 'design' );
 $row_h       = $b3 ? max( 200, (int) get_sub_field( 'row_height' ) ?: 400 ) : 400;
 $band        = threeddx_band();
+$header_w    = $b3 ? ( (int) get_sub_field( 'header_width' ) ?: 640 ) : 0;
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
 
@@ -61,13 +62,13 @@ if ( $solid_bg ) {
 	$bg_class = 'bg-gradient-to-b from-primary-50 to-white';
 }
 ?>
-<section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] ); ?> px-4 py-16 font-sans md:px-10 xl:px-20" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] . ( $b3 ? ' [font-optical-sizing:none]' : '' ) ); ?> px-4 py-16 font-sans md:px-10 xl:px-20" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto max-w-[1280px]">
 
 		<?php if ( $badge || $heading || $description ) : ?>
 			<?php // Figma: label, 16px, heading, 16px, 20px lead; the route starts 24px below. ?>
 			<?php // Batch 3: left-aligned, 640px, 22px between the heading and the lead. ?>
-			<div class="flex flex-col <?php echo $b3 ? 'max-w-[640px] items-start gap-[22px] text-left' : 'items-center gap-4 text-center'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="flex flex-col <?php echo $b3 ? 'items-start gap-[22px] text-left' : 'items-center gap-4 text-center'; ?>"<?php echo $header_w ? ' style="max-width:' . (int) $header_w . 'px"' : ''; ?><?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
 					<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 						<?php echo esc_html( $badge ); ?>
