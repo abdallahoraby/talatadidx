@@ -104,11 +104,12 @@ $button_class = function ( $style ) {
 					$is_last = $index === count( $breadcrumbs ) - 1;
 				?>
 					<?php if ( ! empty( $crumb['url'] ) && ! $is_last ) : ?>
-						<a href="<?php echo esc_url( $crumb['url'] ); ?>" class="transition-colors hover:text-white">
+						<?php // 24px tall on phones so the links are easy to tap; the row height is unchanged from 768 up. ?>
+						<a href="<?php echo esc_url( $crumb['url'] ); ?>" class="inline-flex min-h-[24px] items-center transition-colors hover:text-white md:min-h-0">
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</a>
 					<?php else : ?>
-						<span class="<?php echo $is_last ? 'font-medium' : ''; ?>">
+						<span class="<?php echo $is_last ? 'font-medium' : ''; ?>"<?php echo $is_last ? ' aria-current="page"' : ''; ?>>
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</span>
 					<?php endif; ?>

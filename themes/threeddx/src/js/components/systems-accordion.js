@@ -11,6 +11,8 @@ export default function initSystemsAccordion() {
 	document.querySelectorAll( '[data-systems-accordion]' ).forEach( ( group ) => {
 		const items = group.querySelectorAll( '[data-systems-item]' );
 		const images = group.querySelectorAll( '[data-systems-image]' );
+		// Batch 2 accordions always keep one step open, so the photo beside them always matches a visible step.
+		const keepOne = !! group.closest( '.sa--b2' );
 
 		const setOpen = ( item, isOpen ) => {
 			const panel = item.querySelector( '[data-systems-panel]' );
@@ -47,6 +49,10 @@ export default function initSystemsAccordion() {
 
 			trigger.addEventListener( 'click', () => {
 				const wasOpen = item.getAttribute( 'data-open' ) === 'true';
+
+				if ( wasOpen && keepOne ) {
+					return;
+				}
 
 				items.forEach( ( other ) => setOpen( other, false ) );
 

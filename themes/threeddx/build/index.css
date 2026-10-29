@@ -889,6 +889,8 @@ video {
   min-height: 1.75rem;
 }.min-h-\[220px\] {
   min-height: 220px;
+}.min-h-\[24px\] {
+  min-height: 24px;
 }.min-h-\[280px\] {
   min-height: 280px;
 }.min-h-\[28px\] {
@@ -2187,6 +2189,8 @@ video {
           mask-image: radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 0.5px));
 }.\[mix-blend-mode\:plus-lighter\] {
   mix-blend-mode: plus-lighter;
+}.\[text-wrap\:balance\] {
+  text-wrap: balance;
 }@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-regular.ff70a33b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/inter-variable.416b4cd0.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}body {
   font-family: "Inter", sans-serif;
   --tw-text-opacity: 1;
@@ -2414,6 +2418,10 @@ video {
 
   .md\:h-\[450px\] {
     height: 450px;
+  }
+
+  .md\:min-h-0 {
+    min-height: 0px;
   }
 
   .md\:min-h-\[130px\] {

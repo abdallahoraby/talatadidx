@@ -92,7 +92,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] md:text-[48px] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] [text-wrap:balance] md:text-[40px] xl:text-[48px] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
 					<?php echo nl2br( $title );?>
 				</h2>
 			<?php endif; ?>
