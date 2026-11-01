@@ -3715,6 +3715,17 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'           => 'field_split_lead_variant',
+                    'label'         => 'Variant',
+                    'name'          => 'variant',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'default' => 'White, photo centred (iSmile)',
+                        'tint'    => 'Pale blue band, copy at the photo foot (Mobile Lab)',
+                    ),
+                    'default_value' => 'default',
+                ),
+                array(
                     'key'   => 'field_split_lead_badge',
                     'label' => 'Badge',
                     'name'  => 'badge',
@@ -3752,6 +3763,129 @@ return array(
                 ),
             ),
             threeddx_band_fields( 'split_lead' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_workflow-deliver',
+        'name'       => 'cards_workflow-deliver',
+        'label'      => 'Cards: Workflow Deliver',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'       => 'field_workflow_deliver_heading',
+                    'label'     => 'Heading',
+                    'name'      => 'heading',
+                    'type'      => 'textarea',
+                    'rows'      => 2,
+                    'new_lines' => '',
+                ),
+                array(
+                    'key'   => 'field_workflow_deliver_text',
+                    'label' => 'Text',
+                    'name'  => 'text',
+                    'type'  => 'textarea',
+                    'rows'  => 4,
+                ),
+                array(
+                    'key'           => 'field_workflow_deliver_image',
+                    'label'         => 'Photo',
+                    'name'          => 'image',
+                    'type'          => 'image',
+                    'return_format' => 'array',
+                ),
+                array(
+                    'key'          => 'field_workflow_deliver_workflows',
+                    'label'        => 'Workflows',
+                    'name'         => 'workflows',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'max'          => 2,
+                    'button_label' => 'Add Workflow',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_workflow_deliver_workflow_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_workflow_deliver_workflow_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                    ),
+                ),
+                array(
+                    'key'          => 'field_workflow_deliver_deliver_heading',
+                    'label'        => 'Panel Heading',
+                    'name'         => 'deliver_heading',
+                    'type'         => 'text',
+                    'instructions' => 'Wrap words in <span class="text-primary-500">…</span> to colour them cyan.',
+                ),
+                array(
+                    'key'          => 'field_workflow_deliver_steps',
+                    'label'        => 'Panel Steps',
+                    'name'         => 'steps',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Step',
+                    'collapsed'    => 'field_workflow_deliver_step_title',
+                    'instructions' => 'Split evenly into two columns, the first column taking the extra step.',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_workflow_deliver_step_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_workflow_deliver_step_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                        array(
+                            'key'          => 'field_workflow_deliver_step_points',
+                            'label'        => 'Checklist',
+                            'name'         => 'points',
+                            'type'         => 'repeater',
+                            'layout'       => 'table',
+                            'button_label' => 'Add Point',
+                            'sub_fields'   => array(
+                                array(
+                                    'key'   => 'field_workflow_deliver_step_point_text',
+                                    'label' => 'Text',
+                                    'name'  => 'text',
+                                    'type'  => 'text',
+                                ),
+                            ),
+                        ),
+                        array(
+                            'key'          => 'field_workflow_deliver_step_tags',
+                            'label'        => 'Tags',
+                            'name'         => 'tags',
+                            'type'         => 'repeater',
+                            'layout'       => 'table',
+                            'button_label' => 'Add Tag',
+                            'instructions' => 'Pills joined by arrows.',
+                            'sub_fields'   => array(
+                                array(
+                                    'key'   => 'field_workflow_deliver_step_tag_text',
+                                    'label' => 'Text',
+                                    'name'  => 'text',
+                                    'type'  => 'text',
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'workflow_deliver' )
         ),
     ),
 );
