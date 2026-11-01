@@ -1730,6 +1730,13 @@ array(
                     'instructions' => 'Optional, at 1440: the least height of this card.',
                 ),
                 array(
+                    'key'          => 'field_route_steps_step_title_min_height',
+                    'label'        => 'Title Height (px)',
+                    'name'         => 'title_min_height',
+                    'type'         => 'number',
+                    'instructions' => 'Optional: the least height of the title, which sets the gap to the text below it.',
+                ),
+                array(
                     'key'          => 'field_route_steps_step_finale_tags',
                     'label'        => 'Finale Tags',
                     'name'         => 'finale_tags',
@@ -1811,6 +1818,7 @@ array(
             'type'          => 'button_group',
             'choices'       => array(
                 'default' => '28px corners',
+                'rounded' => '24px corners (Digital Design)',
                 'compact' => '24px corners, medium lists, small tiles (AI Planning)',
             ),
             'default_value' => 'default',

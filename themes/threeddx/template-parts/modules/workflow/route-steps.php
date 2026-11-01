@@ -43,6 +43,9 @@ $row_h       = $b3 ? max( 200, (int) get_sub_field( 'row_height' ) ?: 400 ) : 40
 $band        = threeddx_band();
 // AI Planning (Figma 9123:47192): 24px card corners, medium list text, smaller tile text.
 $compact     = $b3 && 'compact' === get_sub_field( 'card_style' );
+$rounded     = $compact || ( $b3 && 'rounded' === get_sub_field( 'card_style' ) );
+// Digital Design (Figma 9123:47598): a roomier finale, 56px in from the sides, its route curving in.
+$wide_finale = $rounded && ! $compact;
 $header_w    = $b3 ? ( (int) get_sub_field( 'header_width' ) ?: 640 ) : 0;
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
@@ -105,17 +108,18 @@ if ( $solid_bg ) {
 					$is_finale  = $b3 && $is_last && ! empty( $step['finale'] );
 					$tags       = array_values( array_filter( (array) ( $step['finale_tags'] ?? array() ), fn( $t ) => ! empty( $t['text'] ) ) );
 					$card_min   = (int) ( $step['min_height'] ?? 0 );
+					$title_min  = (int) ( $step['title_min_height'] ?? 0 );
 					// The row before a finale still draws the route out of its dot, down into the finale card.
 					$route_last = $is_last && ! $is_finale;
 					?>
 					<?php if ( $is_finale ) : ?>
 						<?php // Finale (Figma "Step 06 finale"): a 960px cyan card, 40px under the row top, with the route running into its top edge. ?>
-						<li class="route-step route-step--finale relative min-[1024px]:pt-10 <?php echo $tags ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]'; ?>">
+						<li class="route-step route-step--finale relative min-[1024px]:pt-10 <?php echo $compact ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]'; ?>">
 							<svg class="absolute left-[calc(50%-40px)] top-0 hidden h-10 w-12 min-[1024px]:block" viewBox="0 0 48 40" fill="none" aria-hidden="true">
-								<path d="M40 0 10 40" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
-								<path d="M40 0 10 40" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
+								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
 							</svg>
-							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8">
+							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8<?php echo $wide_finale ? ' md:px-14' : ''; ?>">
 								<span class="flex-none text-[96px] font-bold leading-none text-white/90 md:w-24 md:text-center md:text-[130px] md:leading-[130px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 								<div class="flex min-w-0 flex-1 flex-col gap-3">
 									<p class="text-[13px] font-bold leading-[15px] tracking-[2.08px] text-[#BFF0FF]">
@@ -125,7 +129,7 @@ if ( $solid_bg ) {
 										<h3 class="text-[28px] font-bold leading-[1.2] tracking-[-0.7px] text-white md:text-[34px] md:leading-[41px]"><?php echo esc_html( $step['title'] ); ?></h3>
 									<?php endif; ?>
 									<?php if ( ! empty( $step['description'] ) ) : ?>
-										<p class="text-base text-[#E6F8FF] <?php echo $tags ? 'font-medium leading-[1.4]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
+										<p class="text-base text-[#E6F8FF] <?php echo $compact ? 'font-medium leading-[1.4]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( $tags ) : ?>
 										<?php // Glass pills, 8px apart, joined by arrows. ?>
@@ -167,19 +171,19 @@ if ( $solid_bg ) {
 						</div>
 
 						<?php // Card: 28px corners, 32px padding, 14px between its parts. ?>
-						<article class="flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $compact ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
+						<article class="flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $rounded ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
 							<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-primary-500">
 								<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 							</p>
 							<?php if ( ! empty( $step['title'] ) ) : ?>
-								<h3 class="text-2xl font-bold leading-[1.2] <?php echo $b3 ? 'text-black' : 'tracking-[-0.56px] text-primary-950 md:text-[28px] md:leading-[33.6px]'; ?>">
+								<h3 class="text-2xl font-bold leading-[1.2] <?php echo $b3 ? 'text-black' : 'tracking-[-0.56px] text-primary-950 md:text-[28px] md:leading-[33.6px]'; ?>"<?php echo $title_min ? ' style="min-height:' . $title_min . 'px"' : ''; ?>>
 									<?php echo esc_html( $step['title'] ); ?>
 								</h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $step['description'] ) ) : ?>
 								<div class="flex flex-col text-base <?php echo $b3 ? 'gap-[22px] font-light leading-[1.4] tracking-[-0.16px] text-[#3B3B3B]' : 'gap-[24.8px] leading-[24.8px] text-[#4D4D4D]'; ?>">
 									<?php foreach ( preg_split( '/\R\s*\R/', trim( $step['description'] ) ) as $paragraph ) : ?>
-										<p><?php echo esc_html( $paragraph ); ?></p>
+										<p><?php echo $b3 ? nl2br( esc_html( $paragraph ) ) : esc_html( $paragraph ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 									<?php endforeach; ?>
 								</div>
 							<?php endif; ?>
@@ -195,11 +199,11 @@ if ( $solid_bg ) {
 										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 && ! $compact ? '-mt-0.5 grid gap-2' : ( $compact ? 'grid gap-2' : 'grid gap-[6px]' ) ); ?>">
 											<?php foreach ( $list_items as $item ) : ?>
 												<li class="flex gap-3<?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
-													<span class="flex flex-none items-center <?php echo $b3 && ! $compact ? 'h-[22px]' : 'h-7'; ?>">
+													<span class="flex flex-none items-center <?php echo $b3 && ! $rounded ? 'h-[22px]' : 'h-7'; ?>">
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
 													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
-													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' : 'py-[3px] font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
+													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' . ( $rounded ? ' py-[3px]' : '' ) : 'py-[3px] font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>

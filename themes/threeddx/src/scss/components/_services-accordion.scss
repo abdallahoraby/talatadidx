@@ -1,0 +1,92 @@
+// Cards: Services Accordion (template-parts/modules/cards/services-accordion.php,
+// Digital Design Services, Figma 9123:47728). Native <details>, so the open
+// state needs no script: the open card turns #F0F9FF with a #BCE7FE border and
+// a soft shadow, drops its icon tile, and its chevron tile turns cyan.
+.svc-acc {
+	border: 1px solid #e9eaea;
+	border-radius: 24px;
+	background: #fff;
+	transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+	&[open] {
+		border-color: #bce7fe;
+		background: #f0f9ff;
+		box-shadow: 0 24px 48px -24px rgba(3, 43, 60, 0.28);
+	}
+}
+
+.svc-acc__head {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 24px;
+	list-style: none;
+	cursor: pointer;
+
+	@media (min-width: 768px) {
+		padding: 24px 32px;
+	}
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #00a1d5;
+		outline-offset: -4px;
+		border-radius: 24px;
+	}
+}
+
+.svc-acc__icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 54px;
+	height: 54px;
+	border: 1px solid #f3f4f6;
+	border-radius: 16px;
+	background: #fff;
+
+	.svc-acc[open] & {
+		display: none;
+	}
+}
+
+.svc-acc__toggle {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #f0f9ff;
+	color: #116f94;
+	transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+
+	.svc-acc[open] & {
+		background: #00a1d5;
+		color: #fff;
+		transform: rotate(180deg);
+	}
+}
+
+// Phones: a closed card's text takes the full width under its icon and chevron.
+@media (max-width: 767.98px) {
+	.svc-acc:not([open]) {
+		.svc-acc__head {
+			flex-wrap: wrap;
+		}
+
+		.svc-acc__text {
+			flex-basis: 100%;
+			order: 3;
+		}
+
+		.svc-acc__toggle {
+			margin-left: auto;
+		}
+	}
+}

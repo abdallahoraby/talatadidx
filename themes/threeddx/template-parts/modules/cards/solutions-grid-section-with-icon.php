@@ -25,7 +25,7 @@ $band            = threeddx_band();
 <?php // Batch 3 bands follow Figma's Inter, drawn without optical sizing. ?>
 <section class="<?php echo esc_attr( $band['class'] ? $band['class'] . ' [font-optical-sizing:none]' : '' ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $first_row_min ? ' style="' . esc_attr( $band['style'] . ( $first_row_min ? '--sg-row1-h:' . $first_row_min . 'px' : '' ) ) . '"' : ''; ?>>
 	<?php if ( ! empty( $badge ) || ! empty( $title ) ) : ?>
-		<div class="mb-10 flex flex-col items-start gap-4 <?php echo $band['class'] ? 'max-w-[960px]' : 'max-w-[759px]'; ?>">
+		<div class="mb-10 flex flex-col items-start gap-4 <?php echo $band['class'] ? 'max-w-[960px] xl:max-w-[1040px]' : 'max-w-[759px]'; ?>">
 			<?php if ( ! empty( $badge ) ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
 					<?php echo esc_html( $badge ); ?>
@@ -48,7 +48,7 @@ $band            = threeddx_band();
 		<?php // The gradient appears on the hovered card only; no card is highlighted by default unless "Highlight First Card" is on (see components/_icon-cards.scss). ?>
 		<div class="sg-grid<?php echo $hug_text ? ' sg-grid--hug' : ''; ?> grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $cards as $card_index => $card ) : ?>
-				<div class="sg-card<?php echo ( $highlight_first && 0 === $card_index ) ? ' sg-card--active' : ''; ?><?php echo ( $first_row_min && $card_index < 3 ) ? ' md:min-h-[var(--sg-row1-h)]' : ''; ?> relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]" data-card-outline="off">
+				<div class="sg-card<?php echo ( $highlight_first && 0 === $card_index ) ? ' sg-card--active' : ''; ?><?php echo ( $first_row_min && $card_index < 3 ) ? ' md:min-h-[var(--sg-row1-h)]' : ''; ?> relative flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[#E6E6E6] bg-white p-[25px]<?php echo $hug_text ? ' pr-[22px] xl:max-h-[var(--sg-row1-h)]' : ''; ?>" data-card-outline="off">
 					<span class="sg-card__bg" aria-hidden="true"></span>
 
 					<?php if ( ! empty( $card['icon'] ) && 'image/svg+xml' === ( $card['icon']['mime_type'] ?? '' ) ) : ?>

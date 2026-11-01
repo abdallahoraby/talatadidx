@@ -3992,4 +3992,178 @@ return array(
             threeddx_band_fields( 'bento_tiles' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_services-accordion',
+        'name'       => 'cards_services-accordion',
+        'label'      => 'Cards: Services Accordion',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_services_accordion_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'       => 'field_services_accordion_heading',
+                    'label'     => 'Heading',
+                    'name'      => 'heading',
+                    'type'      => 'textarea',
+                    'rows'      => 2,
+                    'new_lines' => '',
+                ),
+                array(
+                    'key'          => 'field_services_accordion_items',
+                    'label'        => 'Items',
+                    'name'         => 'items',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Item',
+                    'collapsed'    => 'field_services_accordion_item_title',
+                    'instructions' => 'The first opens by default; opening one closes the others.',
+                    'sub_fields'   => array(
+                        array(
+                            'key'           => 'field_services_accordion_item_icon',
+                            'label'         => 'Icon',
+                            'name'          => 'icon',
+                            'type'          => 'image',
+                            'return_format' => 'array',
+                            'instructions'  => '24px line icon (SVG), shown while closed.',
+                        ),
+                        array(
+                            'key'   => 'field_services_accordion_item_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_services_accordion_item_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                        array(
+                            'key'           => 'field_services_accordion_item_image',
+                            'label'         => 'Photo',
+                            'name'          => 'image',
+                            'type'          => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'           => 'field_services_accordion_item_list_heading',
+                            'label'         => 'List Heading',
+                            'name'          => 'list_heading',
+                            'type'          => 'text',
+                            'default_value' => 'Available Designs:',
+                        ),
+                        array(
+                            'key'          => 'field_services_accordion_item_points',
+                            'label'        => 'Points',
+                            'name'         => 'points',
+                            'type'         => 'repeater',
+                            'layout'       => 'table',
+                            'button_label' => 'Add Point',
+                            'sub_fields'   => array(
+                                array(
+                                    'key'   => 'field_services_accordion_item_point_text',
+                                    'label' => 'Text',
+                                    'name'  => 'text',
+                                    'type'  => 'text',
+                                ),
+                            ),
+                        ),
+                        array(
+                            'key'   => 'field_services_accordion_item_note',
+                            'label' => 'Note',
+                            'name'  => 'note',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'services_accordion' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_numbered-cards',
+        'name'       => 'cards_numbered-cards',
+        'label'      => 'Cards: Numbered Cards',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_numbered_cards_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'       => 'field_numbered_cards_heading',
+                    'label'     => 'Heading',
+                    'name'      => 'heading',
+                    'type'      => 'textarea',
+                    'rows'      => 2,
+                    'new_lines' => '',
+                ),
+                array(
+                    'key'          => 'field_numbered_cards_cards',
+                    'label'        => 'Cards',
+                    'name'         => 'cards',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Card',
+                    'collapsed'    => 'field_numbered_cards_card_title',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_numbered_cards_card_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_numbered_cards_card_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 3,
+                        ),
+                        array(
+                            'key'   => 'field_numbered_cards_card_label',
+                            'label' => 'List Label',
+                            'name'  => 'label',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'          => 'field_numbered_cards_card_points',
+                            'label'        => 'Points',
+                            'name'         => 'points',
+                            'type'         => 'repeater',
+                            'layout'       => 'table',
+                            'button_label' => 'Add Point',
+                            'sub_fields'   => array(
+                                array(
+                                    'key'   => 'field_numbered_cards_card_point_text',
+                                    'label' => 'Text',
+                                    'name'  => 'text',
+                                    'type'  => 'text',
+                                ),
+                            ),
+                        ),
+                        array(
+                            'key'   => 'field_numbered_cards_card_link',
+                            'label' => 'Link',
+                            'name'  => 'link',
+                            'type'  => 'link',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'numbered_cards' )
+        ),
+    ),
 );
