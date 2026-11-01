@@ -162,6 +162,14 @@ return array(
 				'instructions'  => 'Small floating avatar bubble at the bottom of the section.',
 			),
 			array(
+				'key'           => 'field_faq_visual',
+				'label'         => 'Visual',
+				'name'          => 'visual',
+				'type'          => 'image',
+				'return_format' => 'array',
+				'instructions'  => 'Split layout only: makes the section a pale blue band with this photo in its bottom-left corner, 780x700 at 1440, already faded into #F0F9FF (iSmile). Hidden on phones.',
+			),
+			array(
 				'key'           => 'field_faq_corner_rounding',
 				'label'         => 'Corner Rounding',
 				'name'          => 'corner_rounding',

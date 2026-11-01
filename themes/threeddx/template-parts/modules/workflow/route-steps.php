@@ -114,7 +114,7 @@ if ( $solid_bg ) {
 							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8">
 								<span class="flex-none text-[96px] font-bold leading-none text-white/90 md:w-24 md:text-center md:text-[130px] md:leading-[130px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 								<div class="flex min-w-0 flex-1 flex-col gap-3">
-									<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-[#BFF0FF]">
+									<p class="text-[13px] font-bold leading-[15px] tracking-[2.08px] text-[#BFF0FF]">
 										<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 									</p>
 									<?php if ( ! empty( $step['title'] ) ) : ?>
@@ -132,7 +132,7 @@ if ( $solid_bg ) {
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">
-							<svg class="absolute inset-0 h-full w-full" viewBox="560 0 160 400" preserveAspectRatio="none" fill="none">
+							<svg class="absolute inset-y-0 left-1/2 h-full -translate-x-1/2 <?php echo $b3 ? 'w-40' : 'w-full'; ?>" viewBox="560 0 160 400" preserveAspectRatio="none" fill="none">
 								<?php foreach ( array_filter( array( $is_first ? '' : $route_in, $route_last ? '' : $route_out ) ) as $piece ) : ?>
 									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -177,14 +177,14 @@ if ( $solid_bg ) {
 									<?php endif; ?>
 									<?php if ( $list_items ) : ?>
 										<?php // Two columns fill top to bottom, as in Figma (3 + 3), 6px apart. ?>
-										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : 'grid gap-[6px]'; ?>">
+										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 ? '-mt-0.5 grid gap-2' : 'grid gap-[6px]' ); ?>">
 											<?php foreach ( $list_items as $item ) : ?>
 												<li class="flex gap-3<?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
-													<span class="flex h-7 flex-none items-center">
+													<span class="flex flex-none items-center <?php echo $b3 ? 'h-[22px]' : 'h-7'; ?>">
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
 													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
-													<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#333333] [&_strong]:font-semibold [&_strong]:text-neutral-900"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
+													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $b3 ? 'font-light text-[#3B3B3B]' : 'py-[3px] font-medium text-[#333333]'; ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>

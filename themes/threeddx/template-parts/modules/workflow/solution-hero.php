@@ -27,6 +27,8 @@ $batch2           = $batch3 || 'batch2' === get_sub_field( 'design' );
 $copy_width       = (int) get_sub_field( 'copy_width' );
 $padding_top      = (int) get_sub_field( 'padding_top' );
 $copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
+$min_height       = (int) get_sub_field( 'min_height' );
+$section_style    = ( $padding_top ? '--hero-pt: ' . $padding_top . 'px;' : '' ) . ( $min_height ? '--hero-min-h: ' . $min_height . 'px;' : '' );
 
 // Figma rounds the full-bleed hero's bottom corners at 32px at every width.
 if ( $full_bleed && 'bottom' === get_sub_field( 'corner_rounding' ) ) {
@@ -59,7 +61,7 @@ $button_class = function ( $style ) {
 ?>
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
-<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[600px]' : ''; ?><?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $padding_top ? ' style="--hero-pt: ' . $padding_top . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[var(--hero-min-h,600px)]' : ''; ?><?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $section_style ? ' style="' . esc_attr( $section_style ) . '"' : ''; ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="absolute inset-0">
 		<?php if ( $bg_image ) : ?>
@@ -111,7 +113,7 @@ $button_class = function ( $style ) {
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</a>
 					<?php else : ?>
-						<span class="<?php echo $is_last ? 'font-medium' : ''; ?>"<?php echo $is_last ? ' aria-current="page"' : ''; ?>>
+						<span class="<?php echo $is_last && ! $batch3 ? 'font-medium' : ''; ?>"<?php echo $is_last ? ' aria-current="page"' : ''; ?>>
 							<?php echo esc_html( $crumb['label'] ); ?>
 						</span>
 					<?php endif; ?>

@@ -1096,6 +1096,15 @@ array(
             'instructions' => 'Optional. Where the breadcrumb starts at full desktop width (171 by default, 153 on Night Guards). Leave empty for the default.',
         ),
         array(
+            'key'          => 'field_sh_min_height',
+            'label'        => 'Hero Height (px)',
+            'name'         => 'min_height',
+            'type'         => 'number',
+            'min'          => 400,
+            'max'          => 900,
+            'instructions' => 'Optional, at 1440, Batch 2/3 designs: the least height of the hero (608 on iSmile). Empty: 600.',
+        ),
+        array(
             'key'          => 'field_sh_copy_width',
             'label'        => 'Copy Width (px)',
             'name'         => 'copy_width',

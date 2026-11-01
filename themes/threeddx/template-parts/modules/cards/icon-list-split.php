@@ -13,6 +13,11 @@
  * the copy, and a #E9EAEA rule under every row but the last. Stacked below
  * 768, photo under the header.
  *
+ * "Cards" (iSmile "More Than Straightening Teeth", Figma 9123:46936): a grey
+ * #F9FAFB band, a 540x410 photo, and a 676px stack of white cards, 8px apart,
+ * each 32/24px padded with 16px corners, a white icon tile and a bold 24px
+ * title 8px above its text.
+ *
  * @package threeddx
  */
 
@@ -22,10 +27,11 @@ $description = get_sub_field( 'description' );
 $image       = get_sub_field( 'image' );
 $items       = get_sub_field( 'items' );
 $band        = threeddx_band();
+$cards       = 'cards' === get_sub_field( 'list_style' );
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> mx-auto max-w-7xl px-4 font-sans [font-optical-sizing:none] sm:px-6 md:px-10 xl:px-20"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="grid gap-10 lg:grid-cols-[minmax(0,560fr)_minmax(0,656fr)] lg:gap-10 xl:gap-16">
+<section class="<?php echo esc_attr( $band['class'] . ( $cards ? ' bg-neutral-50' : '' ) ); ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:px-10 lg:gap-10 xl:gap-16 xl:px-20 <?php echo $cards ? 'lg:grid-cols-[minmax(0,540fr)_minmax(0,676fr)]' : 'lg:grid-cols-[minmax(0,560fr)_minmax(0,656fr)]'; ?>">
 
 		<div class="flex flex-col gap-10">
 			<?php if ( $badge || $heading || $description ) : ?>
@@ -47,7 +53,7 @@ $band        = threeddx_band();
 			<?php endif; ?>
 
 			<?php if ( ! empty( $image['url'] ) ) : ?>
-				<div class="aspect-square overflow-hidden rounded-3xl bg-neutral-100"<?php echo threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="<?php echo $cards ? 'aspect-[540/410]' : 'aspect-square'; ?> overflow-hidden rounded-3xl bg-neutral-100"<?php echo threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<img
 						src="<?php echo esc_url( $image['url'] ); ?>"
 						alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
@@ -59,17 +65,17 @@ $band        = threeddx_band();
 		</div>
 
 		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-			<ul class="flex flex-col"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<ul class="flex flex-col <?php echo $cards ? 'gap-2' : ''; ?>"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $items as $item ) : ?>
-					<li class="flex gap-4 border-b border-neutral-200 py-6 last:border-b-0 md:gap-6">
+					<li class="flex gap-4 md:gap-6 <?php echo $cards ? 'rounded-2xl bg-white p-6 md:py-8' : 'border-b border-neutral-200 py-6 last:border-b-0'; ?>">
 						<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
-							<span class="flex h-[54px] w-[54px] flex-none items-center justify-center rounded-2xl border border-[#F3F4F6] bg-primary-50">
+							<span class="flex h-[54px] w-[54px] flex-none items-center justify-center rounded-2xl border border-[#F3F4F6] <?php echo $cards ? 'bg-white' : 'bg-primary-50'; ?>">
 								<img src="<?php echo esc_url( $item['icon']['url'] ); ?>" alt="" class="h-6 w-6" loading="lazy">
 							</span>
 						<?php endif; ?>
-						<div class="flex flex-col gap-1">
+						<div class="flex flex-col <?php echo $cards ? 'gap-2' : 'gap-1'; ?>">
 							<?php if ( ! empty( $item['title'] ) ) : ?>
-								<h3 class="text-xl font-bold leading-[1.4] text-primary-950"><?php echo esc_html( $item['title'] ); ?></h3>
+								<h3 class="text-xl font-bold text-primary-950 <?php echo $cards ? '!leading-[1.2] md:text-2xl' : 'leading-[1.4]'; ?>"><?php echo esc_html( $item['title'] ); ?></h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $item['text'] ) ) : ?>
 								<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $item['text'] ); ?></p>

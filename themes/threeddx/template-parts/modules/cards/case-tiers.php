@@ -17,6 +17,12 @@
  * @package threeddx
  */
 
+// "Plan columns" (iSmile, Figma 9123:46882); see case-tiers-plans.php.
+if ( 'plans' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/case-tiers-plans.php';
+	return;
+}
+
 $image       = get_sub_field( 'background_image' );
 $badge       = get_sub_field( 'badge' );
 $heading     = get_sub_field( 'heading' );

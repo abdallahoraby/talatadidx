@@ -766,6 +766,12 @@ return array(
                 'instructions'  => 'Supports standard text or HTML (e.g. <span> wrapper for highlighted text).',
             ),
             array(
+                'key'   => 'field_solutions_icon_subtitle',
+                'label' => 'Line Under the Title',
+                'name'  => 'subtitle',
+                'type'  => 'text',
+            ),
+            array(
                 'key'           => 'field_solutions_icon_highlight_first',
                 'label'         => 'Highlight First Card',
                 'name'          => 'highlight_first',
@@ -3198,6 +3204,17 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'           => 'field_case_tiers_layout_style',
+                    'label'         => 'Layout',
+                    'name'          => 'layout_style',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'tiers' => 'Three tiers',
+                        'plans' => 'Plan columns (iSmile)',
+                    ),
+                    'default_value' => 'tiers',
+                ),
+                array(
                     'key'           => 'field_case_tiers_background_image',
                     'label'         => 'Corner Photo',
                     'name'          => 'background_image',
@@ -3242,11 +3259,19 @@ return array(
                             'type'  => 'text',
                         ),
                         array(
+                            'key'          => 'field_case_tiers_tier_title_note',
+                            'label'        => 'Title Note',
+                            'name'         => 'title_note',
+                            'type'         => 'text',
+                            'instructions' => 'Plan columns: the lighter text after the title, e.g. "- Up to 10 aligners".',
+                        ),
+                        array(
                             'key'           => 'field_case_tiers_tier_label',
                             'label'         => 'Label',
                             'name'          => 'label',
                             'type'          => 'text',
                             'default_value' => 'Typically include:',
+                            'instructions'  => 'Plan columns: the line of text under the title.',
                         ),
                         array(
                             'key'          => 'field_case_tiers_tier_points',
@@ -3263,6 +3288,13 @@ return array(
                                     'type'  => 'text',
                                 ),
                             ),
+                        ),
+                        array(
+                            'key'          => 'field_case_tiers_tier_note_lead',
+                            'label'        => 'Note Bold Lead',
+                            'name'         => 'note_lead',
+                            'type'         => 'text',
+                            'instructions' => 'Plan columns: opens the note in bold, e.g. "Ideal for:".',
                         ),
                         array(
                             'key'   => 'field_case_tiers_tier_note',
@@ -3600,6 +3632,17 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'           => 'field_icon_list_split_list_style',
+                    'label'         => 'List Style',
+                    'name'          => 'list_style',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'rows'  => 'Rows with hairlines, on white',
+                        'cards' => 'White cards, on a grey band (iSmile)',
+                    ),
+                    'default_value' => 'rows',
+                ),
+                array(
                     'key'   => 'field_icon_list_split_badge',
                     'label' => 'Badge',
                     'name'  => 'badge',
@@ -3661,6 +3704,54 @@ return array(
                 ),
             ),
             threeddx_band_fields( 'icon_list_split' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_split-lead',
+        'name'       => 'cards_split-lead',
+        'label'      => 'Cards: Split Lead',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_split_lead_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'       => 'field_split_lead_heading',
+                    'label'     => 'Heading',
+                    'name'      => 'heading',
+                    'type'      => 'textarea',
+                    'rows'      => 2,
+                    'new_lines' => '',
+                ),
+                array(
+                    'key'   => 'field_split_lead_lead',
+                    'label' => 'Lead',
+                    'name'  => 'lead',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'          => 'field_split_lead_body',
+                    'label'        => 'Body',
+                    'name'         => 'body',
+                    'type'         => 'textarea',
+                    'rows'         => 5,
+                    'instructions' => 'Leave a blank line between paragraphs.',
+                ),
+                array(
+                    'key'           => 'field_split_lead_image',
+                    'label'         => 'Photo',
+                    'name'          => 'image',
+                    'type'          => 'image',
+                    'return_format' => 'array',
+                ),
+            ),
+            threeddx_band_fields( 'split_lead' )
         ),
     ),
 );

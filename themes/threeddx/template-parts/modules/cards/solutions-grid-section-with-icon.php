@@ -11,6 +11,7 @@
 
 $badge = get_sub_field( 'badge' );
 $title = get_sub_field( 'title' );
+$subtitle = get_sub_field( 'subtitle' );
 $cards = get_sub_field( 'cards' );
 
 $highlight_first = (bool) get_sub_field( 'highlight_first' );
@@ -35,6 +36,10 @@ $band            = threeddx_band();
 				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
 					<?php echo wp_kses_post( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $subtitle ) ) : ?>
+				<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $subtitle ); ?></p>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>

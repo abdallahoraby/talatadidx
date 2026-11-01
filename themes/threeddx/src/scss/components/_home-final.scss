@@ -1847,6 +1847,55 @@ a.hf-image-banner__link:hover {
 	}
 }
 
+// iSmile (Figma 9123:46983): a pale blue band with a faded photo in its
+// bottom-left corner, behind a 471px intro. The photo is dropped on phones.
+.hf-faq--visual {
+	position: relative;
+	overflow: hidden;
+	background: #f0f9ff;
+	font-optical-sizing: none;
+
+	.hf-faq__title {
+		line-height: 1.2 !important;
+	}
+
+	.hf-faq__item:not(.is-open) {
+		border-bottom-color: #bce7fe;
+	}
+
+	.hf-faq__item.is-open .hf-faq__q span {
+		max-width: 600px;
+	}
+
+	.hf-faq__intro,
+	.hf-faq__list {
+		position: relative;
+	}
+
+	.hf-faq__intro-text {
+		max-width: none;
+	}
+
+	@include md {
+		.hf-faq__intro {
+			flex-basis: fl(280, 471);
+		}
+	}
+}
+
+.hf-faq__visual {
+	display: none;
+
+	@include md {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		display: block;
+		width: 54.17%;
+		max-width: 780px;
+	}
+}
+
 .hf-faq__intro {
 	display: flex;
 	flex-direction: column;

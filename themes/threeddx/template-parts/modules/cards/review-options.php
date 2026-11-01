@@ -78,7 +78,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 							<?php endif; ?>
 							<div class="flex flex-col gap-2">
 								<?php if ( ! empty( $option['title'] ) ) : ?>
-									<h3 class="text-xl font-bold leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $option['title'] ); ?></h3>
+									<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $option['title'] ); ?></h3>
 								<?php endif; ?>
 								<?php if ( ! empty( $option['text'] ) ) : ?>
 									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $option['text'] ); ?></p>

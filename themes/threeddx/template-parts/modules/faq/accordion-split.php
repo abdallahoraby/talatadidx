@@ -9,6 +9,10 @@
  * time (the one marked "Open by default", else the first), the answer's
  * height eases open. Behaviour: src/js/components/home-final.js.
  *
+ * With a Visual (iSmile, Figma 9123:46983) the section is a pale blue band
+ * that sits flush with its neighbours, a faded 780x700 photo fills its
+ * bottom-left corner under a wider 471px intro.
+ *
  * @package threeddx
  */
 
@@ -19,6 +23,7 @@ $button      = get_sub_field( 'button' );
 $faqs        = is_array( get_sub_field( 'faqs' ) ) ? array_values( array_filter( get_sub_field( 'faqs' ), fn( $f ) => ! empty( $f['question'] ) ) ) : array();
 $uid         = 'hf-faq-' . get_row_index();
 $icons       = get_template_directory_uri() . '/assets/home-final/icons/';
+$visual      = get_sub_field( 'visual' );
 
 $open = 0;
 foreach ( $faqs as $i => $faq ) {
@@ -28,7 +33,10 @@ foreach ( $faqs as $i => $faq ) {
 	}
 }
 ?>
-<section class="hf-section hf-faq">
+<section class="hf-section hf-faq<?php echo ! empty( $visual['url'] ) ? ' hf-faq--visual section-panel' : ''; ?>">
+	<?php if ( ! empty( $visual['url'] ) ) : ?>
+		<img class="hf-faq__visual no-hover-zoom" src="<?php echo esc_url( $visual['url'] ); ?>" alt="" loading="lazy" aria-hidden="true">
+	<?php endif; ?>
 	<div class="hf-faq__intro">
 		<div class="hf-faq__intro-text" data-hf-reveal>
 			<?php if ( $eyebrow ) : ?>

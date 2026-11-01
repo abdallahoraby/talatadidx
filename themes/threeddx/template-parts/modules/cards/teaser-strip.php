@@ -30,7 +30,7 @@ $band   = threeddx_band();
 			<?php endif; ?>
 			<div class="flex flex-col gap-[6px]">
 				<?php if ( $title ) : ?>
-					<h2 class="text-xl font-bold leading-[1.2] text-[#141A26] md:text-2xl"><?php echo esc_html( $title ); ?></h2>
+					<h2 class="text-xl font-bold !leading-[1.2] text-[#141A26] md:text-2xl"><?php echo esc_html( $title ); ?></h2>
 				<?php endif; ?>
 				<?php if ( $text ) : ?>
 					<p class="text-base font-medium leading-[1.2] text-[#4D5766]"><?php echo esc_html( $text ); ?></p>
