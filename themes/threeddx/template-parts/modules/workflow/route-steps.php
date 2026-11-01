@@ -41,6 +41,8 @@ $mist_bg     = 'mist' === get_sub_field( 'background' );
 $b3          = 'batch3' === get_sub_field( 'design' );
 $row_h       = $b3 ? max( 200, (int) get_sub_field( 'row_height' ) ?: 400 ) : 400;
 $band        = threeddx_band();
+// AI Planning (Figma 9123:47192): 24px card corners, medium list text, smaller tile text.
+$compact     = $b3 && 'compact' === get_sub_field( 'card_style' );
 $header_w    = $b3 ? ( (int) get_sub_field( 'header_width' ) ?: 640 ) : 0;
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
@@ -80,7 +82,7 @@ if ( $solid_bg ) {
 					</h2>
 				<?php endif; ?>
 				<?php if ( $description ) : ?>
-					<p class="text-lg leading-[1.4] md:text-xl <?php echo $b3 ? 'md:leading-[30px] text-[#4D4D4D]' : ( $light_lead ? 'md:leading-[1.4] max-w-[500px] font-light text-[#4D4D4D]' : 'md:leading-[1.4] font-medium text-neutral-900' ); ?>">
+					<p class="text-lg leading-[1.4] md:text-xl <?php echo $b3 ? 'md:leading-[30px] ' . ( $compact ? 'text-[#3B3B3B]' : 'text-[#4D4D4D]' ) : ( $light_lead ? 'md:leading-[1.4] max-w-[500px] font-light text-[#4D4D4D]' : 'md:leading-[1.4] font-medium text-neutral-900' ); ?>">
 						<?php echo esc_html( $description ); ?>
 					</p>
 				<?php endif; ?>
@@ -101,12 +103,14 @@ if ( $solid_bg ) {
 					$tiles      = $b3 && ! empty( $step['option_cards'] ) && is_array( $step['option_cards'] ) ? $step['option_cards'] : array();
 					$grey_tiles = 'grey' === ( $step['option_tone'] ?? 'blue' );
 					$is_finale  = $b3 && $is_last && ! empty( $step['finale'] );
+					$tags       = array_values( array_filter( (array) ( $step['finale_tags'] ?? array() ), fn( $t ) => ! empty( $t['text'] ) ) );
+					$card_min   = (int) ( $step['min_height'] ?? 0 );
 					// The row before a finale still draws the route out of its dot, down into the finale card.
 					$route_last = $is_last && ! $is_finale;
 					?>
 					<?php if ( $is_finale ) : ?>
 						<?php // Finale (Figma "Step 06 finale"): a 960px cyan card, 40px under the row top, with the route running into its top edge. ?>
-						<li class="route-step route-step--finale relative min-[1024px]:pb-[72px] min-[1024px]:pt-10">
+						<li class="route-step route-step--finale relative min-[1024px]:pt-10 <?php echo $tags ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]'; ?>">
 							<svg class="absolute left-[calc(50%-40px)] top-0 hidden h-10 w-12 min-[1024px]:block" viewBox="0 0 48 40" fill="none" aria-hidden="true">
 								<path d="M40 0 10 40" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
 								<path d="M40 0 10 40" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
@@ -121,7 +125,18 @@ if ( $solid_bg ) {
 										<h3 class="text-[28px] font-bold leading-[1.2] tracking-[-0.7px] text-white md:text-[34px] md:leading-[41px]"><?php echo esc_html( $step['title'] ); ?></h3>
 									<?php endif; ?>
 									<?php if ( ! empty( $step['description'] ) ) : ?>
-										<p class="max-w-[523px] text-base leading-[1.5] text-[#E6F8FF] md:text-[18px] md:leading-7"><?php echo esc_html( $step['description'] ); ?></p>
+										<p class="text-base text-[#E6F8FF] <?php echo $tags ? 'font-medium leading-[1.4]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( $tags ) : ?>
+										<?php // Glass pills, 8px apart, joined by arrows. ?>
+										<ul class="flex flex-wrap items-center gap-2">
+											<?php foreach ( $tags as $tag_index => $tag ) : ?>
+												<li class="rounded-[40px] border border-white/[0.24] bg-white/[0.14] px-3 py-1 text-sm font-medium leading-[1.4] text-[#E6F8FF]"><?php echo esc_html( $tag['text'] ); ?></li>
+												<?php if ( $tag_index < count( $tags ) - 1 ) : ?>
+													<li class="text-sm font-medium leading-[1.4] text-[#E6F8FF]" aria-hidden="true">→</li>
+												<?php endif; ?>
+											<?php endforeach; ?>
+										</ul>
 									<?php endif; ?>
 								</div>
 							</article>
@@ -152,7 +167,7 @@ if ( $solid_bg ) {
 						</div>
 
 						<?php // Card: 28px corners, 32px padding, 14px between its parts. ?>
-						<article class="flex flex-col gap-[14px] rounded-[28px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>">
+						<article class="flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $compact ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
 							<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-primary-500">
 								<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 							</p>
@@ -177,14 +192,14 @@ if ( $solid_bg ) {
 									<?php endif; ?>
 									<?php if ( $list_items ) : ?>
 										<?php // Two columns fill top to bottom, as in Figma (3 + 3), 6px apart. ?>
-										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 ? '-mt-0.5 grid gap-2' : 'grid gap-[6px]' ); ?>">
+										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 && ! $compact ? '-mt-0.5 grid gap-2' : ( $compact ? 'grid gap-2' : 'grid gap-[6px]' ) ); ?>">
 											<?php foreach ( $list_items as $item ) : ?>
 												<li class="flex gap-3<?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
-													<span class="flex flex-none items-center <?php echo $b3 ? 'h-[22px]' : 'h-7'; ?>">
+													<span class="flex flex-none items-center <?php echo $b3 && ! $compact ? 'h-[22px]' : 'h-7'; ?>">
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
 													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
-													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $b3 ? 'font-light text-[#3B3B3B]' : 'py-[3px] font-medium text-[#333333]'; ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
+													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' : 'py-[3px] font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>
@@ -201,7 +216,7 @@ if ( $solid_bg ) {
 												<p class="text-[15px] font-bold leading-normal text-black"><?php echo esc_html( $tile['title'] ); ?></p>
 											<?php endif; ?>
 											<?php if ( ! empty( $tile['text'] ) ) : ?>
-												<p class="text-[13px] leading-[19px] text-[#3B3B3B]"><?php echo esc_html( $tile['text'] ); ?></p>
+												<p class="text-[#3B3B3B] <?php echo $compact ? 'text-xs font-medium leading-[1.4]' : 'text-[13px] leading-[19px]'; ?>"><?php echo esc_html( $tile['text'] ); ?></p>
 											<?php endif; ?>
 										</li>
 									<?php endforeach; ?>

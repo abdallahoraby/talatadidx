@@ -747,6 +747,8 @@ video {
   aspect-ratio: 1280/602;
 }.aspect-\[13\/9\] {
   aspect-ratio: 13/9;
+}.aspect-\[16\/10\] {
+  aspect-ratio: 16/10;
 }.aspect-\[270\/190\] {
   aspect-ratio: 270/190;
 }.aspect-\[337\/363\] {
@@ -761,6 +763,8 @@ video {
   aspect-ratio: 406/343;
 }.aspect-\[513\/254\] {
   aspect-ratio: 513/254;
+}.aspect-\[518\/252\] {
+  aspect-ratio: 518/252;
 }.aspect-\[540\/410\] {
   aspect-ratio: 540/410;
 }.aspect-\[546\/518\] {
@@ -1468,6 +1472,8 @@ video {
 }.border-white {
   --tw-border-opacity: 1;
   border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}.border-white\/25 {
+  border-color: rgb(255 255 255 / 0.25);
 }.border-white\/30 {
   border-color: rgb(255 255 255 / 0.3);
 }.border-white\/50 {
@@ -1476,6 +1482,8 @@ video {
   border-color: rgb(255 255 255 / 0.08);
 }.border-white\/\[0\.12\] {
   border-color: rgb(255 255 255 / 0.12);
+}.border-white\/\[0\.24\] {
+  border-color: rgb(255 255 255 / 0.24);
 }.bg-\[\#071c26\] {
   --tw-bg-opacity: 1;
   background-color: rgb(7 28 38 / var(--tw-bg-opacity, 1));
@@ -1539,6 +1547,9 @@ video {
 }.bg-primary-200 {
   --tw-bg-opacity: 1;
   background-color: rgb(188 231 254 / var(--tw-bg-opacity, 1));
+}.bg-primary-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(53 195 252 / var(--tw-bg-opacity, 1));
 }.bg-primary-50 {
   --tw-bg-opacity: 1;
   background-color: rgb(240 249 255 / var(--tw-bg-opacity, 1));
@@ -1604,12 +1615,16 @@ video {
   background-color: rgb(255 255 255 / 0.04);
 }.bg-white\/\[0\.08\] {
   background-color: rgb(255 255 255 / 0.08);
+}.bg-white\/\[0\.14\] {
+  background-color: rgb(255 255 255 / 0.14);
 }.bg-\[conic-gradient\(from_200deg\2c rgba\(53\2c 195\2c 252\2c 0\.35\)\2c rgba\(255\2c 120\2c 200\2c 0\.3\)\2c rgba\(255\2c 255\2c 255\2c 0\)_45\%\2c rgba\(53\2c 195\2c 252\2c 0\.3\)_75\%\2c rgba\(53\2c 195\2c 252\2c 0\.35\)\)\] {
   background-image: conic-gradient(from 200deg,rgba(53,195,252,0.35),rgba(255,120,200,0.3),rgba(255,255,255,0) 45%,rgba(53,195,252,0.3) 75%,rgba(53,195,252,0.35));
 }.bg-\[linear-gradient\(180deg\2c \#fff_0\%\2c \#EAF4F8_50\%\2c \#fff_100\%\)\] {
   background-image: linear-gradient(180deg,#fff 0%,#EAF4F8 50%,#fff 100%);
 }.bg-\[linear-gradient\(180deg\2c rgba\(0\2c 0\2c 0\2c 0\)_21\.16\%\2c \#000_96\.63\%\)\] {
   background-image: linear-gradient(180deg,rgba(0,0,0,0) 21.16%,#000 96.63%);
+}.bg-\[linear-gradient\(180deg\2c rgba\(3\2c 43\2c 60\2c 0\)_30\%\2c rgba\(3\2c 43\2c 60\2c 0\.5\)_100\%\)\] {
+  background-image: linear-gradient(180deg,rgba(3,43,60,0) 30%,rgba(3,43,60,0.5) 100%);
 }.bg-\[linear-gradient\(to_bottom_right\2c \#00A1D5\2c \#0A6F94\)\] {
   background-image: linear-gradient(to bottom right,#00A1D5,#0A6F94);
 }.bg-\[radial-gradient\(120\%_120\%_at_25\%_20\%\2c rgba\(255\2c 255\2c 255\2c 0\.55\)_0\%\2c rgba\(255\2c 255\2c 255\2c 0\.12\)_45\%\2c rgba\(255\2c 255\2c 255\2c 0\)_70\%\)\] {
@@ -1755,6 +1770,9 @@ video {
 }.px-\[13px\] {
   padding-left: 13px;
   padding-right: 13px;
+}.px-\[14px\] {
+  padding-left: 14px;
+  padding-right: 14px;
 }.px-\[15px\] {
   padding-left: 15px;
   padding-right: 15px;
@@ -3483,6 +3501,10 @@ video {
     padding-right: 1.25rem;
   }
 
+  .min-\[1024px\]\:pb-8 {
+    padding-bottom: 2rem;
+  }
+
   .min-\[1024px\]\:pb-\[72px\] {
     padding-bottom: 72px;
   }
@@ -3604,6 +3626,10 @@ video {
     right: 4rem;
   }
 
+  .xl\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
   .xl\:-mx-\[38px\] {
     margin-left: -38px;
     margin-right: -38px;
@@ -3721,12 +3747,20 @@ video {
     min-height: 459px;
   }
 
+  .xl\:min-h-\[460px\] {
+    min-height: 460px;
+  }
+
   .xl\:min-h-\[600px\] {
     min-height: 600px;
   }
 
   .xl\:min-h-\[99\.4px\] {
     min-height: 99.4px;
+  }
+
+  .xl\:min-h-\[var\(--card-min-h\)\] {
+    min-height: var(--card-min-h);
   }
 
   .xl\:min-h-\[var\(--cta-min-h\)\] {
@@ -3751,6 +3785,10 @@ video {
 
   .xl\:w-\[192px\] {
     width: 192px;
+  }
+
+  .xl\:w-\[280px\] {
+    width: 280px;
   }
 
   .xl\:w-\[337px\] {
@@ -3814,6 +3852,10 @@ video {
     grid-template-columns: 309px minmax(0,1fr);
   }
 
+  .xl\:grid-cols-\[520fr_192fr_520fr\] {
+    grid-template-columns: 520fr 192fr 520fr;
+  }
+
   .xl\:grid-cols-\[520px_240px_520px\] {
     grid-template-columns: 520px 240px 520px;
   }
@@ -3828,6 +3870,10 @@ video {
 
   .xl\:grid-rows-\[var\(--row-h\)\] {
     grid-template-rows: var(--row-h);
+  }
+
+  .xl\:flex-row {
+    flex-direction: row;
   }
 
   .xl\:items-start {
@@ -3852,6 +3898,10 @@ video {
 
   .xl\:gap-24 {
     gap: 6rem;
+  }
+
+  .xl\:gap-y-8 {
+    row-gap: 2rem;
   }
 
   .xl\:self-start {
@@ -3946,6 +3996,10 @@ video {
 
   .xl\:pb-\[58px\] {
     padding-bottom: 58px;
+  }
+
+  .xl\:pb-\[var\(--copy-pb\2c 0px\)\] {
+    padding-bottom: var(--copy-pb,0px);
   }
 
   .xl\:pl-16 {

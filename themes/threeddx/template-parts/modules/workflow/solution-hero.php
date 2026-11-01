@@ -28,6 +28,7 @@ $copy_width       = (int) get_sub_field( 'copy_width' );
 $padding_top      = (int) get_sub_field( 'padding_top' );
 $copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
 $min_height       = (int) get_sub_field( 'min_height' );
+$tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
 $section_style    = ( $padding_top ? '--hero-pt: ' . $padding_top . 'px;' : '' ) . ( $min_height ? '--hero-min-h: ' . $min_height . 'px;' : '' );
 
 // Figma rounds the full-bleed hero's bottom corners at 32px at every width.
@@ -149,6 +150,20 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) ) : ?>
+			<?php if ( $tags ) : ?>
+				<?php // AI Planning (Figma 9123:47163): 24px under the copy; glass pills joined by arrows. ?>
+				<ul class="mt-6 flex flex-wrap items-center gap-x-1 gap-y-2"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 520, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php foreach ( $tags as $tag_index => $tag ) : ?>
+						<li class="flex items-center gap-1 text-sm font-medium leading-[1.4] text-white">
+							<span class="rounded-[40px] border border-white/25 bg-white/[0.14] px-[14px] py-1.5 backdrop-blur-md"><?php echo esc_html( $tag['text'] ); ?></span>
+							<?php if ( $tag_index < count( $tags ) - 1 ) : ?>
+								<span aria-hidden="true">→</span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+
 			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
 
 				<?php if ( ! empty( $button['link']['url'] ) ) : ?>

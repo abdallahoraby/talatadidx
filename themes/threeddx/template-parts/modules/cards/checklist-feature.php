@@ -28,6 +28,9 @@ $media_bottom = $batch2 && 'bottom' === get_sub_field( 'media_align' );
 // Guided Surgery intro (Figma 8202:35350): the 632x568 photo is exactly as tall as the copy beside it.
 $media_fill   = $batch2 && 'stretch' === get_sub_field( 'media_align' );
 $band         = threeddx_band();
+// AI Planning (Figma 9123:47183, 9123:47440): an empty 52px under the copy, and a pill pair closing it.
+$copy_bottom  = (int) get_sub_field( 'copy_bottom' );
+$copy_buttons = array_filter( array( get_sub_field( 'copy_button' ), get_sub_field( 'copy_button_secondary' ) ), fn( $b ) => ! empty( $b['url'] ) );
 $copy_width   = (int) get_sub_field( 'copy_width' );
 
 // Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
@@ -40,7 +43,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 	<?php // Figma: a 586px text column and the 633px media pushed to the row's ends, bottom-aligned (stacked, text first, on phones). ?>
 	<div class="grid gap-10 <?php echo $batch2 ? 'lg:grid-cols-[minmax(0,597fr)_minmax(0,632fr)] lg:gap-[51px] ' . ( $media_bottom ? 'lg:items-end' : ( $media_fill ? 'lg:items-stretch' : 'lg:items-start' ) ) . '' : 'lg:grid-cols-[minmax(0,586fr)_minmax(0,633fr)] lg:items-end lg:gap-[61px]'; ?>">
 
-		<div class="text-left"<?php echo $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="text-left"<?php echo $copy_width || $copy_bottom ? ' style="' . ( $copy_width ? 'max-width: ' . $copy_width . 'px;' : '' ) . ( $copy_bottom ? '--copy-pb: ' . $copy_bottom . 'px' : '' ) . '"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'x' => -32, 'duration' => 700 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 			<?php if ( $badge ) : ?>
 				<span class="mb-4 inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
@@ -61,7 +64,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 			<?php endif; ?>
 
 			<?php // Body: 24px below the lead, 24px between the intro, the list and the closing line, all #666. ?>
-			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D] [&_strong]:font-medium [&_strong]:text-[#333333]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6">
+			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D] [&_strong]:font-medium [&_strong]:text-[#333333]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6 xl:pb-[var(--copy-pb,0px)]">
 
 				<?php if ( $intro ) : ?>
 					<p class="text-[18px] font-light leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -86,6 +89,21 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 							</li>
 						<?php endforeach; ?>
 					</ul>
+				<?php endif; ?>
+
+				<?php if ( $copy_buttons ) : ?>
+					<div class="flex flex-wrap gap-4">
+						<?php foreach ( array_values( $copy_buttons ) as $button_index => $copy_button ) : ?>
+							<a
+								href="<?php echo esc_url( $copy_button['url'] ); ?>"
+								target="<?php echo esc_attr( ! empty( $copy_button['target'] ) ? $copy_button['target'] : '_self' ); ?>"
+								<?php echo '_blank' === ( $copy_button['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
+								class="inline-flex h-[46px] items-center justify-center rounded-full text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300 <?php echo $button_index ? 'border border-primary-500 px-4 text-primary-500 hover:bg-primary-500 hover:text-white' : 'bg-secondary-500 px-5 text-white hover:bg-secondary-600'; ?>"
+							>
+								<?php echo esc_html( $copy_button['title'] ); ?>
+							</a>
+						<?php endforeach; ?>
+					</div>
 				<?php endif; ?>
 
 				<?php if ( $closing_text ) : ?>

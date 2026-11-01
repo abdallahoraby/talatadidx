@@ -1096,6 +1096,23 @@ array(
             'instructions' => 'Optional. Where the breadcrumb starts at full desktop width (171 by default, 153 on Night Guards). Leave empty for the default.',
         ),
         array(
+            'key'          => 'field_sh_tags',
+            'label'        => 'Workflow Tags',
+            'name'         => 'tags',
+            'type'         => 'repeater',
+            'layout'       => 'table',
+            'button_label' => 'Add Tag',
+            'instructions' => 'Optional glass pills joined by arrows, between the copy and the buttons (AI Planning).',
+            'sub_fields'   => array(
+                array(
+                    'key'   => 'field_sh_tag_text',
+                    'label' => 'Text',
+                    'name'  => 'text',
+                    'type'  => 'text',
+                ),
+            ),
+        ),
+        array(
             'key'          => 'field_sh_min_height',
             'label'        => 'Hero Height (px)',
             'name'         => 'min_height',
@@ -1706,6 +1723,30 @@ array(
                     'default_value' => 'blue',
                 ),
                 array(
+                    'key'          => 'field_route_steps_step_min_height',
+                    'label'        => 'Card Height (px)',
+                    'name'         => 'min_height',
+                    'type'         => 'number',
+                    'instructions' => 'Optional, at 1440: the least height of this card.',
+                ),
+                array(
+                    'key'          => 'field_route_steps_step_finale_tags',
+                    'label'        => 'Finale Tags',
+                    'name'         => 'finale_tags',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Tag',
+                    'instructions' => 'Finale only: glass pills joined by arrows under the text.',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_route_steps_step_finale_tag_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'text',
+                        ),
+                    ),
+                ),
+                array(
                     'key'          => 'field_route_steps_step_finale',
                     'label'        => 'Finale',
                     'name'         => 'finale',
@@ -1762,6 +1803,18 @@ array(
             'min'          => 200,
             'max'          => 800,
             'instructions' => 'Batch 3 only: each row\'s height at 1440 (Figma: 451 Guided Surgery, 299 CBCT, 403 iSmile, 507 Digital Design). Batch 1/2 rows are 400.',
+        ),
+        array(
+            'key'           => 'field_route_steps_card_style',
+            'label'         => 'Card Style',
+            'name'          => 'card_style',
+            'type'          => 'button_group',
+            'choices'       => array(
+                'default' => '28px corners',
+                'compact' => '24px corners, medium lists, small tiles (AI Planning)',
+            ),
+            'default_value' => 'default',
+            'instructions'  => 'Batch 3 only.',
         ),
         array(
             'key'          => 'field_route_steps_header_width',
