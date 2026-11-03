@@ -103,20 +103,21 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 ?>
 <div class="site-header-wrapper"<?php echo $header_section; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-<div class="site-header-bar bg-neutral-950 px-6 py-2 text-caption text-neutral-300 md:px-8"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php // Figma "Frame 8": 32px tall from tablet up, 40px side padding; 30px social frames 6px apart around 16px icons; Inter 500 14px white links. ?>
+<div class="site-header-bar bg-neutral-950 px-6 py-[3px] text-caption text-white md:px-10 md:py-px"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex items-center justify-between gap-4">
-		<div class="flex items-center gap-3">
+		<div class="flex items-center gap-1.5">
 			<?php foreach ( $utility_socials as $social ) : ?>
 				<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
-				<a href="<?php echo esc_url( $social['url'] ); ?>" class="h-4 w-4 text-white" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
-					<?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<a href="<?php echo esc_url( $social['url'] ); ?>" class="flex h-[30px] w-[30px] items-center justify-center text-white" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
+					<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<div class="hidden flex-wrap items-center gap-5 md:flex">
+		<div class="hidden flex-wrap items-center gap-5 font-medium md:flex">
 			<?php foreach ( $utility_links as $i => $link ) : ?>
 				<?php if ( ! $link['label'] ) : continue; endif; ?>
-				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="flex items-center gap-1.5 hover:text-white">
+				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="flex items-center gap-1.5 hover:text-primary-300">
 					<?php if ( ! empty( $link['icon'] ) && 'none' !== $link['icon'] ) : ?>
 						<span class="h-3.5 w-3.5"><?php echo threeddx_icon( $link['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<?php endif; ?>
@@ -127,7 +128,8 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 	</div>
 </div>
 
-<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent md:gap-6 px-6 py-4 transition-colors duration-300 md:px-8"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php // Figma "Frame 21": a 75px row from tablet up, 24px side padding (_header-overlay.scss pulls the first section up by the same 75px). ?>
+<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent px-6 py-4 transition-colors duration-300 md:min-h-[75px] md:gap-6 md:py-0"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="site-branding shrink-0">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>" width="<?php echo esc_attr( $logo_width ); ?>" height="<?php echo esc_attr( $logo_height ); ?>" class="site-logo">
@@ -144,8 +146,9 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 			<span class="h-4 w-4"><?php echo threeddx_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</button>
 		<?php // Decorative only, per user confirmation -- not a functional light/dark toggle. ?>
-		<span class="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white md:flex" aria-hidden="true">
-			<span class="h-4 w-4"><?php echo threeddx_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+		<?php // Figma: 42.5px badge with a 20px icon, 24px before My account. ?>
+		<span class="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white md:mr-3 md:flex xl:h-[42.5px] xl:w-[42.5px]" aria-hidden="true">
+			<span class="h-4 w-4 xl:h-5 xl:w-5"><?php echo threeddx_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</span>
 		<?php if ( $account_button ) : ?>
 			<span class="site-header__account"><?php threeddx_button( $account_button ); ?></span>

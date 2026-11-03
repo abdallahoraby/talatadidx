@@ -24,10 +24,22 @@
 	}
 }
 
-// Desktop.
+// Desktop: Figma logo group is 215 x 48.
 @media (min-width: 1440px) {
 	.site-branding img {
-		height: 3rem;
+		width: 215px;
+		height: auto;
+	}
+}
+
+// Figma "My account" (1075:4940): 46px tall, Inter 500 16px / 22.4px,
+// -0.16px tracking.
+@media (min-width: 768px) {
+	.site-header__account a {
+		height: 46px;
+		padding-block: 0;
+		line-height: 22.4px;
+		letter-spacing: -0.16px;
 	}
 }
 

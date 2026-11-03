@@ -109,6 +109,7 @@ if ( $solid_bg ) {
 					$tags       = array_values( array_filter( (array) ( $step['finale_tags'] ?? array() ), fn( $t ) => ! empty( $t['text'] ) ) );
 					$card_min   = (int) ( $step['min_height'] ?? 0 );
 					$title_min  = (int) ( $step['title_min_height'] ?? 0 );
+					$muted      = ! $b3 && ! empty( $step['muted'] );
 					// The row before a finale still draws the route out of its dot, down into the finale card.
 					$route_last = $is_last && ! $is_finale;
 					?>
@@ -166,22 +167,23 @@ if ( $solid_bg ) {
 						<div class="mb-3 flex items-baseline gap-3 min-[1024px]:row-start-1 min-[1024px]:mb-0 min-[1024px]:block <?php echo $card_left ? 'min-[1024px]:col-start-3' : 'min-[1024px]:col-start-1 min-[1024px]:text-right'; ?>">
 							<span class="text-[48px] font-bold leading-none text-primary-500/[0.16] min-[1024px]:relative min-[1024px]:-top-3 min-[1024px]:block min-[1024px]:h-[150px] min-[1024px]:text-[120px] min-[1024px]:leading-[150px] xl:text-[150px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 							<?php if ( ! empty( $step['phase'] ) ) : ?>
-								<span class="text-xl leading-[1.2] text-primary-950 min-[1024px]:mt-1 min-[1024px]:block <?php echo $b3 ? 'font-semibold tracking-[-0.2px] min-[1024px]:text-[22px] min-[1024px]:leading-[27px]' : 'font-bold min-[1024px]:text-2xl'; ?>"><?php echo esc_html( $step['phase'] ); ?></span>
+								<span class="text-xl leading-[1.2] text-primary-950 min-[1024px]:mt-1 min-[1024px]:block <?php echo $b3 ? 'font-semibold tracking-[-0.2px] min-[1024px]:text-[22px] min-[1024px]:leading-[27px]' : 'font-bold min-[1024px]:text-2xl min-[1024px]:!leading-[1.2]'; ?>"><?php echo esc_html( $step['phase'] ); ?></span>
 							<?php endif; ?>
 						</div>
 
 						<?php // Card: 28px corners, 32px padding, 14px between its parts. ?>
 						<article class="flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $rounded ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
-							<p class="text-[13px] font-bold leading-normal tracking-[2.08px] text-primary-500">
+							<p class="text-[13px] font-bold tracking-[2.08px] text-primary-500 <?php echo $b3 ? 'leading-normal' : 'leading-[normal]'; ?>">
 								<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 							</p>
 							<?php if ( ! empty( $step['title'] ) ) : ?>
-								<h3 class="text-2xl font-bold leading-[1.2] <?php echo $b3 ? 'text-black' : 'tracking-[-0.56px] text-primary-950 md:text-[28px] md:leading-[33.6px]'; ?>"<?php echo $title_min ? ' style="min-height:' . $title_min . 'px"' : ''; ?>>
+								<h3 class="text-2xl font-bold leading-[1.2] <?php echo $b3 ? 'text-black' : 'text-primary-950'; ?>"<?php echo $title_min ? ' style="min-height:' . $title_min . 'px"' : ''; ?>>
 									<?php echo esc_html( $step['title'] ); ?>
 								</h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $step['description'] ) ) : ?>
-								<div class="flex flex-col text-base <?php echo $b3 ? 'gap-[22px] font-light leading-[1.4] tracking-[-0.16px] text-[#3B3B3B]' : 'gap-[24.8px] leading-[24.8px] text-[#4D4D4D]'; ?>">
+								<?php // Batch 1/2 (Figma 8039:15943): Inter 300 16 / 22.4, -0.16px, #4D4D4D (#666 on the review step), a blank line between paragraphs. ?>
+									<div class="flex flex-col text-base font-light leading-[1.4] tracking-[-0.16px] <?php echo $b3 ? 'gap-[22px] text-[#3B3B3B]' : 'gap-[22.4px] ' . ( $muted ? 'text-[#666666]' : 'text-[#4D4D4D]' ); ?>">
 									<?php foreach ( preg_split( '/\R\s*\R/', trim( $step['description'] ) ) as $paragraph ) : ?>
 										<p><?php echo $b3 ? nl2br( esc_html( $paragraph ) ) : esc_html( $paragraph ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 									<?php endforeach; ?>
@@ -192,7 +194,7 @@ if ( $solid_bg ) {
 								<?php // Figma: 24px under a single-column list's heading, 12px under a two-column one. ?>
 								<div class="flex flex-col <?php echo $two_cols ? 'gap-3' : 'gap-6'; ?>">
 									<?php if ( ! empty( $step['list_heading'] ) ) : ?>
-										<p class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-500"><?php echo esc_html( $step['list_heading'] ); ?></p>
+										<p class="text-base leading-[1.4] tracking-[-0.16px] text-primary-500 <?php echo $muted ? 'font-medium' : 'font-bold'; ?>"><?php echo esc_html( $step['list_heading'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( $list_items ) : ?>
 										<?php // Two columns fill top to bottom, as in Figma (3 + 3), 6px apart. ?>

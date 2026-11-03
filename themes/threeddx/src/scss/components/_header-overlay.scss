@@ -1,17 +1,32 @@
+// Header heights the hero pull-ups below rely on. Phones: an 80px main row
+// and a 36px utility bar. From 768 the Figma header (107px): a 75px row
+// under a 32px bar (template-parts/header/site-header.php).
+:root {
+	--header-row: 5rem;
+	--header-bar: 36px;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--header-row: 75px;
+		--header-bar: 32px;
+	}
+}
+
 // The header's main row is transparent and floats over the page's first
 // section (see template-parts/header/site-header.php) -- pull that first
 // section up behind it by exactly the transparent row's height. Targets
 // "whichever module rendered first" generically via the wrapper in
 // page.php, rather than editing every module template individually.
 .site-main > :first-child {
-	margin-top: -5rem;
+	margin-top: calc(-1 * var(--header-row));
 }
 
 // Full-bleed hero ("Full-Bleed Backdrop" on the solution hero, e.g.
 // Photogrammetry, Figma 4215:42219): the utility bar floats over the image
 // too, as a glass strip -- 10% black, 7.5px backdrop blur, 1px white 10%
 // bottom rule -- so the hero starts at the very top of the page. The bar is
-// held at 36px so the pull-up is exact at every width. Once the page scrolls
+// held at --header-bar so the pull-up is exact at every width. Once the page scrolls
 // the bar turns to a darker glass, matching the main row's dark glass
 // (_sticky-header.scss).
 .has-full-bleed-hero {
@@ -19,7 +34,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		height: 36px;
+		height: var(--header-bar);
 		padding-top: 0;
 		padding-bottom: 0;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -36,7 +51,7 @@
 	}
 
 	.site-main > :first-child {
-		margin-top: calc(-5rem - 36px);
+		margin-top: calc(-1 * (var(--header-row) + var(--header-bar)));
 	}
 }
 

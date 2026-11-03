@@ -304,6 +304,15 @@ return array(
 				'instructions'  => 'Desktop only. Bottom lines the last card up with the photo, as on Veneers (Figma 7518:41153).',
 			),
 			array(
+				'key'           => 'field_workflow_steps_medium_heading',
+				'label'         => 'Medium Heading',
+				'name'          => 'medium_heading',
+				'type'          => 'true_false',
+				'ui'            => 1,
+				'default_value' => 0,
+				'instructions'  => 'Heading in medium weight, 48/48 with no tracking, as on Veneers "Veneer Materials" (Figma I7518:41291;2301:30005).',
+			),
+			array(
 				'key'     => 'field_workflow_steps_design',
 				'label'   => 'Design',
 				'name'    => 'design',
@@ -380,6 +389,15 @@ return array(
 				'ui'            => 1,
 				'default_value' => 0,
 				'instructions'  => 'Centres each card button in its card, and on hover fills it with the card accent colour (orange on an orange card, cyan on a cyan one) instead of the faint white tint.',
+			),
+			array(
+				'key'           => 'field_workflow_cards_bold_labels',
+				'label'         => 'Bold List Headings',
+				'name'          => 'bold_labels',
+				'type'          => 'true_false',
+				'ui'            => 1,
+				'default_value' => 0,
+				'instructions'  => 'Batch 2 only: "Ideal For" / "Turnaround Time" headings in bold (Crowns & Bridges). Off, they are medium weight as on the other Batch 2 pages.',
 			),
 			array(
 				'key'          => 'field_workflow_cards',
@@ -1629,6 +1647,14 @@ array(
                     'rows'         => 3,
                     'new_lines'    => '',
                     'instructions' => 'Leave a blank line between paragraphs.',
+                ),
+                array(
+                    'key'          => 'field_route_steps_step_muted',
+                    'label'        => 'Muted Copy',
+                    'name'         => 'muted',
+                    'type'         => 'true_false',
+                    'ui'           => 1,
+                    'instructions' => 'Batch 1/2 review step (Figma "Doctor Review" / "Design Validation"): #666 description and a medium-weight list heading.',
                 ),
                 array(
                     'key'   => 'field_route_steps_step_list_heading',

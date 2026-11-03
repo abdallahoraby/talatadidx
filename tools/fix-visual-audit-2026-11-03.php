@@ -1,0 +1,60 @@
+<?php
+/**
+ * Content changes from the 2026-11-03 desktop visual audit (the template
+ * changes are in the theme). Idempotent:
+ *   docker cp tools/fix-visual-audit-2026-11-03.php threeddx_app:/tmp/
+ *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/fix-visual-audit-2026-11-03.php
+ */
+
+/** Index of the first $layout row on a page, or -1. */
+function fva_row( $post_id, $layout ) {
+	foreach ( (array) get_post_meta( $post_id, 'page_builder', true ) as $i => $name ) {
+		if ( $name === $layout ) {
+			return (int) $i;
+		}
+	}
+	return -1;
+}
+
+/** Sets one page-builder sub field, with ACF's field-key reference. */
+function fva_set( $post_id, $name, $value, $field_key ) {
+	update_post_meta( $post_id, $name, $value );
+	update_post_meta( $post_id, '_' . $name, $field_key );
+	WP_CLI::log( "$post_id $name" );
+}
+
+// Chairside Assistance: its event banner is the Summit type (Figma 8630:8772).
+$i = fva_row( 540, 'banner_event-promo' );
+fva_set( 540, "page_builder_{$i}_summit_type", 1, 'field_banner_event_summit_type' );
+
+// Batch 2 route steps: step 3 (Doctor Review / Design Validation) has muted copy.
+foreach ( array( 953, 969, 985, 1002, 1019 ) as $id ) {
+	$i = fva_row( $id, 'workflow_route-steps' );
+	fva_set( $id, "page_builder_{$i}_steps_2_muted", 1, 'field_route_steps_step_muted' );
+}
+
+// Crowns & Bridges keeps bold "Ideal For" headings (Figma 7518:40460).
+$i = fva_row( 953, 'workflow_cards' );
+fva_set( 953, "page_builder_{$i}_bold_labels", 1, 'field_workflow_cards_bold_labels' );
+
+// Veneers "Veneer Materials": medium 48/48 heading.
+$i = fva_row( 1002, 'workflow_steps' );
+fva_set( 1002, "page_builder_{$i}_medium_heading", 1, 'field_workflow_steps_medium_heading' );
+
+// Final Restorations CTA: Figma breaks after "the".
+$i   = fva_row( 477, 'cards_cta-container' );
+$key = "page_builder_{$i}_title";
+$old = (string) get_post_meta( 477, $key, true );
+$new = preg_replace( '/Ready to Move Into the\s*<span/', "Ready to Move Into the\n<span", $old );
+if ( $new !== $old ) {
+	update_post_meta( 477, $key, $new );
+	WP_CLI::log( "477 $key" );
+}
+
+// Restorative Solutions hub: Figma breaks the implant row before "ensure".
+foreach ( get_post_meta( 936 ) as $key => $values ) {
+	if ( false !== strpos( (string) $values[0], 'fabricated to ensure' ) ) {
+		update_post_meta( 936, $key, str_replace( 'fabricated to ensure', "fabricated to\nensure", $values[0] ) );
+		WP_CLI::log( "936 $key" );
+	}
+}

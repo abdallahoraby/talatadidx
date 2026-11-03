@@ -83,8 +83,3 @@ $photo_alt = ! empty( $middle_image['alt'] ) ? $middle_image['alt'] : (string) $
 	</div>
 </section>
 
-<style>
-.speaker-card__desc {
-	color: #E6E6E6 ;
-					}
-	</style>

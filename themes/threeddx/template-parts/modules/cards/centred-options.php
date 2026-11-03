@@ -60,18 +60,19 @@ $cols  = min( max( count( $cards ), 1 ), 3 );
 				<?php foreach ( $cards as $index => $card ) : ?>
 					<?php if ( $photo ) : ?>
 						<?php $points = ! empty( $card['points'] ) && is_array( $card['points'] ) ? $card['points'] : array(); ?>
-						<article class="flex flex-col gap-4 rounded-3xl border border-[#F3F4F6] bg-white p-[25px] shadow-[3px_2px_15px_rgba(0,0,0,0.06)]">
+						<?php // Figma children sit 25px in from the outer edge, 1px border included. ?>
+						<article class="flex flex-col gap-4 rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_15px_rgba(0,0,0,0.06)]">
 							<?php if ( ! empty( $card['image']['url'] ) ) : ?>
 								<div class="aspect-[574/328] overflow-hidden rounded-2xl bg-neutral-100">
 									<img src="<?php echo esc_url( $card['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $card['image'], $card['title'] ?? '' ) ); ?>" class="h-full w-full object-cover" loading="lazy">
 								</div>
 							<?php endif; ?>
 							<div class="flex items-center gap-4">
-								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14] text-xl font-bold leading-7 text-primary-500">
+								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14] font-grotesk text-xl font-bold leading-7 text-primary-500">
 									<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
 								</span>
 								<?php if ( ! empty( $card['title'] ) ) : ?>
-									<h3 class="text-xl font-bold leading-[1.2] text-neutral-900 md:text-2xl"><?php echo esc_html( $card['title'] ); ?></h3>
+									<h3 class="text-xl font-bold leading-[1.2] text-neutral-900 md:text-2xl md:!leading-[1.2]"><?php echo esc_html( $card['title'] ); ?></h3>
 								<?php endif; ?>
 							</div>
 							<?php if ( ! empty( $card['text'] ) ) : ?>
@@ -100,7 +101,7 @@ $cols  = min( max( count( $cards ), 1 ), 3 );
 						<?php continue; ?>
 					<?php endif; ?>
 					<article class="flex flex-col gap-4 rounded-3xl border border-[#E6E6E6] bg-white p-[25px]">
-						<span class="flex h-[46px] w-[46px] items-center justify-center rounded-xl bg-primary-500/[0.14] text-xl font-bold leading-7 text-primary-500">
+						<span class="flex h-[46px] w-[46px] items-center justify-center rounded-xl bg-primary-500/[0.14] font-grotesk text-xl font-bold leading-7 text-primary-500">
 							<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
 						</span>
 						<?php if ( ! empty( $card['title'] ) ) : ?>

@@ -59,6 +59,8 @@
 	border-radius: 12px;
 	background: rgba(0, 161, 213, 0.1);
 	color: theme('colors.primary.500');
+	// Figma number component (3157:28341): Space Grotesk Bold.
+	font-family: 'Space Grotesk', 'Inter', sans-serif;
 	font-size: 18px;
 	font-weight: 700;
 	line-height: 28px;
@@ -232,4 +234,11 @@
 
 .sa--small .sa-point__icon {
 	background: theme('colors.primary.50');
+}
+
+// Veneers open title (Figma I7518:41174;6811:13991): 24px / 28.8px.
+@media (min-width: 768px) {
+	.sa--small [data-systems-item][data-open='true'] .sa-title {
+		line-height: 1.2;
+	}
 }

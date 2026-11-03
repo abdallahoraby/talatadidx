@@ -18,8 +18,9 @@ $cards            = get_sub_field( 'cards_workflow' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $glow_backdrop    = (bool) get_sub_field( 'glow_backdrop' );
 $centred_buttons  = (bool) get_sub_field( 'centred_buttons' );
-// Batch 2 (Crowns & Bridges "Two Ways to Work With 3DDX", Figma 7518:40460): 80px panel padding, the lead runs the full 1120px at 20px #E6E6E6, list headings are bold and the description sits 24px under the card titles.
+// Batch 2 (Crowns & Bridges "Two Ways to Work With 3DDX", Figma 7518:40460): 80px panel padding, the lead runs the full 1120px at 20px #E6E6E6, list headings are medium (bold on Crowns & Bridges, "Bold List Headings") and the description sits 24px under the card titles.
 $batch2           = 'batch2' === get_sub_field( 'design' );
+$bold_labels      = $batch2 && (bool) get_sub_field( 'bold_labels' );
 
 // "Centred Card Buttons": the button sits centred in its card and fills with the card's accent colour on hover.
 $button_hovers = array(
@@ -157,7 +158,7 @@ $themes = array(
 
 											<div>
 												<?php if ( ! empty( $section['heading'] ) ) : ?>
-													<h4 class="mb-2 text-base <?php echo $batch2 ? 'font-bold' : 'font-medium'; ?> leading-[1.4] tracking-[-0.16px] <?php echo esc_attr( $theme['label'] ); ?>">
+													<h4 class="mb-2 text-base <?php echo $bold_labels ? 'font-bold' : 'font-medium'; ?> leading-[1.4] tracking-[-0.16px] <?php echo esc_attr( $theme['label'] ); ?>">
 														<?php echo esc_html( $section['heading'] ); ?>
 													</h4>
 												<?php endif; ?>

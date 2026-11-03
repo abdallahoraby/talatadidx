@@ -123,7 +123,7 @@ if ( empty( $columns ) ) {
 							placeholder="Your Email Address"
 							disabled
 						>
-						<button type="button" class="flex-none whitespace-nowrap rounded-full bg-primary-500 px-4 py-2 font-['Poppins',Inter,sans-serif] text-sm font-normal leading-[1.4] text-white" disabled>
+						<button type="button" class="flex-none whitespace-nowrap rounded-full bg-primary-500 px-4 py-2 font-poppins text-sm font-normal leading-[1.4] text-white" disabled>
 							<?php esc_html_e( 'Subscribe', 'threeddx' ); ?>
 						</button>
 					</div>
@@ -142,8 +142,9 @@ if ( empty( $columns ) ) {
 						<ul class="flex flex-col gap-[6px]">
 							<?php foreach ( $column['links'] as $link ) : ?>
 								<?php if ( ! $link['label'] ) : continue; endif; ?>
-								<li>
-									<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white transition-colors hover:text-primary-400">
+								<?php // 22px rows, so links sit 28px apart as in Figma (not the body's 24px line box). ?>
+								<li class="text-base leading-[22px]">
+									<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="text-base font-light leading-[22px] tracking-[-0.16px] text-white transition-colors hover:text-primary-400">
 										<?php echo esc_html( $link['label'] ); ?>
 									</a>
 								</li>
@@ -167,7 +168,7 @@ if ( empty( $columns ) ) {
 					<?php endif; ?>
 
 					<div class="flex flex-col gap-2">
-						<p class="text-xs font-medium leading-[1.4] text-[#F9FAFB]"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
+						<p class="font-poppins text-xs font-medium leading-[18px] text-[#F9FAFB]"><?php esc_html_e( 'Follow us:', 'threeddx' ); ?></p>
 						<div class="flex flex-wrap gap-3">
 							<?php foreach ( $socials as $social ) : ?>
 								<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>

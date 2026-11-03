@@ -42,7 +42,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
 	<div
-		class="overflow-hidden rounded-[32px] border border-[#BCE7FE] bg-primary-50 bg-cover bg-top p-6 md:p-16"
+		class="overflow-hidden rounded-[32px] border border-[#BCE7FE] bg-primary-50 bg-cover bg-top p-6 md:p-16 xl:p-[63px]"
 		<?php if ( $bg_url ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>

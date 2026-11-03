@@ -17,6 +17,7 @@ $active_step    = (int) get_sub_field( 'active_step' );
 // Batch 2 (Crowns & Bridges materials, Figma 7518:40515): the photo is 496px tall.
 $batch2         = 'batch2' === get_sub_field( 'design' );
 $cards_bottom   = 'bottom' === get_sub_field( 'cards_align' );
+$medium_heading = (bool) get_sub_field( 'medium_heading' );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
@@ -33,7 +34,7 @@ $cards_bottom   = 'bottom' === get_sub_field( 'cards_align' );
 			<?php endif; ?>
 
 			<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-4xl xl:text-[48px]">
+				<h2 class="text-3xl !leading-[1.2] text-primary-950 md:text-4xl xl:text-[48px] <?php echo $medium_heading ? 'font-medium xl:!leading-none' : 'font-bold tracking-[-0.03em]'; ?>">
 					<?php foreach ( array( $heading_line_1, $heading_line_2 ) as $line ) : ?>
 						<?php
 						if ( ! $line ) {

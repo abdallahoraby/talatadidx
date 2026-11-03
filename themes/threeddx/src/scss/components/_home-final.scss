@@ -71,7 +71,7 @@ $hf-dur: 800ms;
 }
 
 .has-home-hero .site-main > .hf-hero:first-child {
-	margin-top: calc(-5rem - 36px);
+	margin-top: calc(-1 * (var(--header-row) + var(--header-bar)));
 }
 
 // ----------------------------------------------------------------- pills ---

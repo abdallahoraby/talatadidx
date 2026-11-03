@@ -78,8 +78,9 @@ if ( ! $rows ) {
 						</h3>
 					<?php endif; ?>
 					<?php if ( ! empty( $row['description'] ) ) : ?>
-						<p class="text-lg font-medium leading-[1.4] text-[#56666E] md:text-xl xl:text-[24px] xl:leading-[1.4]">
-							<?php echo esc_html( trim( $row['description'] ) ); ?>
+						<?php // A line break in the text is a Figma hand break: kept at 1440 only. ?>
+						<p class="text-lg font-medium leading-[1.4] text-[#56666E] md:text-xl xl:text-[24px] xl:leading-[1.4] [&_br]:hidden xl:[&_br]:inline">
+							<?php echo nl2br( esc_html( trim( $row['description'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</p>
 					<?php endif; ?>
 				</div>

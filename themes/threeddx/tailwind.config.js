@@ -117,6 +117,8 @@ module.exports = {
 			fontFamily: {
 				display: [ '"Bebas Neue"', 'sans-serif' ],
 				sans: [ '"Inter"', 'sans-serif' ],
+				poppins: [ '"Poppins"', '"Inter"', 'sans-serif' ],
+				grotesk: [ '"Space Grotesk"', '"Inter"', 'sans-serif' ],
 			},
 			fontSize: {
 				// Bumped so text-lg renders at a consistent, larger 1.5rem.

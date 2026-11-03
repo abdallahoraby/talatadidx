@@ -311,8 +311,9 @@ $ep-font-sans: 'Inter', sans-serif;
 		white-space: nowrap;
 	}
 
-	// "Summit Type" (Final Restorations 2846:24592): line 1 Inter 700 48 / 1.2,
-	// -1.44px; line 2 Inter 300 40 / 1.4, #F1F1F1; date Bebas Neue 40 / 1.
+	// "Summit Type" (Final Restorations 8630:8998, Chairside 8630:8772): line 1
+	// Inter 700 48 / 1.2, -1.44px; line 2 Inter 300 40 / 1.4, #F1F1F1; date
+	// Inter 600 40 / 1.
 	.ep--summit .ep__line--1 {
 		line-height: 1.2;
 		letter-spacing: calc(var(--u) * -1.44);
@@ -325,9 +326,8 @@ $ep-font-sans: 'Inter', sans-serif;
 	}
 
 	.ep--summit .ep__date {
-		font-family: 'Bebas Neue', sans-serif;
 		font-size: calc(var(--u) * 40);
-		font-weight: 400;
+		font-weight: 600;
 		line-height: 1;
 		letter-spacing: 0;
 	}

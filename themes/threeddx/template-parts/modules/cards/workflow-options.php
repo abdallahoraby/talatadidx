@@ -119,7 +119,7 @@ $themes = array(
 
 										<div class="flex flex-col gap-2">
 											<?php if ( ! empty( $panel['heading'] ) ) : ?>
-												<p class="text-base font-bold leading-[1.4] text-[#1A1A1A]">
+												<p class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-[#1A1A1A]">
 													<?php echo esc_html( $panel['heading'] ); ?>
 												</p>
 											<?php endif; ?>
