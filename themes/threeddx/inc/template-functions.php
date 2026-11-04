@@ -59,3 +59,33 @@ function threeddx_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'threeddx_pingback_header' );
+
+/**
+ * Length of a YouTube video as the Figma "3 Min" pill text ("4 MIN", or
+ * "50 SEC" under a minute), read from the video's watch page and cached for
+ * a week. Empty for non-YouTube links or when YouTube can't be reached.
+ *
+ * @param string $url YouTube watch, youtu.be or embed link.
+ * @return string
+ */
+function threeddx_youtube_duration( $url ) {
+	if ( ! preg_match( '~(?:youtu\.be/|v=|embed/)([A-Za-z0-9_-]{11})~', (string) $url, $m ) ) {
+		return '';
+	}
+	$key     = 'threeddx_yt_len_' . $m[1];
+	$seconds = get_transient( $key );
+	if ( false === $seconds ) {
+		$seconds  = 0;
+		$response = wp_remote_get( 'https://www.youtube.com/watch?v=' . $m[1] . '&hl=en', array( 'timeout' => 8, 'user-agent' => 'Mozilla/5.0' ) );
+		if ( ! is_wp_error( $response ) && preg_match( '/"lengthSeconds":"(\d+)"/', wp_remote_retrieve_body( $response ), $len ) ) {
+			$seconds = (int) $len[1];
+		}
+		// A failed lookup is retried after an hour rather than a week.
+		set_transient( $key, $seconds, $seconds ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+	}
+	$seconds = (int) $seconds;
+	if ( ! $seconds ) {
+		return '';
+	}
+	return $seconds < 60 ? $seconds . ' SEC' : max( 1, (int) round( $seconds / 60 ) ) . ' MIN';
+}

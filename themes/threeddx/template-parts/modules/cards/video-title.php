@@ -29,6 +29,7 @@ $image_link   = get_sub_field( 'image_link' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $figma        = (bool) get_sub_field( 'figma_style' );
 $duration     = get_sub_field( 'duration' );
+// The pill shows the linked YouTube video's real length unless an editor typed one.
 $poster_cover = (bool) get_sub_field( 'poster_cover' );
 $has_points  = ! empty( $points ) && is_array( $points );
 $video_beside = $has_points && 'full_width' !== $video_layout;
@@ -170,6 +171,10 @@ if ( 'image' === $media_type ) {
 			$stage_class = 'group relative isolate w-full overflow-hidden rounded-[32px] bg-neutral-900 aspect-[1280/602] min-h-[220px]';
 		}
 
+		if ( $figma && ! $duration ) {
+			$duration = threeddx_youtube_duration( $video_link );
+		}
+
 		ob_start();
 		?>
 			<div data-video-stage data-video-inline data-video-title="<?php echo esc_attr( $embed_title ); ?>" class="<?php echo esc_attr( $stage_class ); ?>">
@@ -181,12 +186,12 @@ if ( 'image' === $media_type ) {
 						loading="lazy"
 					>
 				<?php endif; ?>
-				<!-- <?php if ( $figma ) : ?>
+				<?php if ( $figma ) : ?>
 					<span class="pointer-events-none absolute inset-0 bg-black/25" aria-hidden="true"></span>
 					<?php if ( $duration ) : ?>
 						<span class="pointer-events-none absolute left-5 top-[21px] z-10 inline-flex h-[24.4px] items-center rounded-[32px] bg-white/50 px-[15px] py-px font-['Sora',Inter,sans-serif] text-xs font-normal uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]"><?php echo esc_html( $duration ); ?></span>
 					<?php endif; ?>
-				<?php endif; ?> -->
+				<?php endif; ?>
 				<?php // Plays in place with JavaScript; without it (or for a link that can't be embedded) this opens the link in a new tab. ?>
 				<a
 					data-video-play

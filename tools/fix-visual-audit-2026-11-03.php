@@ -72,3 +72,12 @@ if ( 'Grammetry workflows X' === get_post_meta( 202, 'page_builder_4_cards_workf
 	update_post_meta( 202, 'page_builder_4_cards_workflow_1_sections_0_points_1_text', 'Grammetry workflows' );
 	WP_CLI::log( '202 Grammetry workflows' );
 }
+
+// Video pills now show the real YouTube length; the hand-typed "3 MIN" on Temporary
+// Restorations was wrong (the video is 4:11), so clear it and let the length show.
+foreach ( get_post_meta( 431 ) as $key => $values ) {
+	if ( preg_match( '/^page_builder_\d+_duration$/', $key ) && '3 MIN' === $values[0] ) {
+		update_post_meta( 431, $key, '' );
+		WP_CLI::log( "431 $key cleared" );
+	}
+}
