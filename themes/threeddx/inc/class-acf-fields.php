@@ -483,6 +483,7 @@ class Threeddx_ACF_Fields {
 									'none'     => 'None',
 									'mail'     => 'Mail',
 									'document' => 'Document',
+									'route'    => 'Route',
 									'phone'    => 'Phone',
 								),
 								'default_value' => 'none',
@@ -503,7 +504,7 @@ class Threeddx_ACF_Fields {
 						),
 						'default_value' => array(
 							array( 'icon' => 'mail', 'label' => 'Remote access', 'url' => '#' ),
-							array( 'icon' => 'document', 'label' => 'Join fine-tune', 'url' => '#' ),
+							array( 'icon' => 'route', 'label' => 'Join fine-tune', 'url' => '#' ),
 							array( 'icon' => 'mail', 'label' => 'info@3ddx.com', 'url' => 'mailto:info@3ddx.com' ),
 							array( 'icon' => 'phone', 'label' => '617-820-5279', 'url' => 'tel:6178205279' ),
 						),

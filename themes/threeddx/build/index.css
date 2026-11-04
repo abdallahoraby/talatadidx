@@ -660,6 +660,9 @@ video {
 }.-mx-\[27px\] {
   margin-left: -27px;
   margin-right: -27px;
+}.mx-\[-8\.75px\] {
+  margin-left: -8.75px;
+  margin-right: -8.75px;
 }.mx-auto {
   margin-left: auto;
   margin-right: auto;
@@ -849,6 +852,8 @@ video {
   height: 20rem;
 }.h-9 {
   height: 2.25rem;
+}.h-\[0\.5px\] {
+  height: 0.5px;
 }.h-\[100\.05\%\] {
   height: 100.05%;
 }.h-\[102\.74\%\] {
@@ -1150,6 +1155,9 @@ video {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.rotate-180 {
   --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}.rotate-90 {
+  --tw-rotate: 90deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }.-scale-x-100 {
   --tw-scale-x: -1;
@@ -2450,7 +2458,7 @@ video {
 }@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-regular.ff70a33b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/inter-variable.416b4cd0.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Poppins";src:url(fonts/poppins-400.405055dd.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Poppins";src:url(fonts/poppins-500.08491d3f.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-700.cde04f2b.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}body {
   font-family: "Inter", sans-serif;
   --tw-text-opacity: 1;
-  color: rgb(26 26 26 / var(--tw-text-opacity, 1));
+  color: rgb(26 26 26 / var(--tw-text-opacity, 1));font-optical-sizing:none;
 }h1,h2,h3,h4,h5 {
   font-family: "Inter", sans-serif;
   font-weight: 700;
@@ -3721,6 +3729,14 @@ video {
 
   .xl\:mb-8 {
     margin-bottom: 2rem;
+  }
+
+  .xl\:ml-\[133\.75px\] {
+    margin-left: 133.75px;
+  }
+
+  .xl\:mr-auto {
+    margin-right: auto;
   }
 
   .xl\:mt-16 {

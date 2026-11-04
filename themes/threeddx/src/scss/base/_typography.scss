@@ -1,5 +1,9 @@
+// Figma renders Inter without optical sizing; Chrome would otherwise switch
+// large type to Inter's tighter Display cut, so headings came out narrower
+// and lines wrapped at different words than the design.
 body {
 	@apply font-sans text-neutral-900;
+	font-optical-sizing: none;
 }
 
 // Headings use Inter (font-sans), per the design system.

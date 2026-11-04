@@ -84,13 +84,20 @@ foreach ( $utility_links as $link_row ) {
 if ( ! $has_link_content ) {
 	$utility_links = array(
 		array( 'icon' => 'mail', 'label' => 'Remote access', 'url' => '#' ),
-		array( 'icon' => 'document', 'label' => 'Join fine-tune', 'url' => '#' ),
+		array( 'icon' => 'route', 'label' => 'Join fine-tune', 'url' => '#' ),
 		array( 'icon' => 'mail', 'label' => 'info@3ddx.com', 'url' => 'mailto:info@3ddx.com' ),
 		array( 'icon' => 'phone', 'label' => '617-820-5279', 'url' => 'tel:6178205279' ),
 	);
 }
 
 $mega_menu_tree = Threeddx_Mega_Menu::get_tree( 'primary' );
+
+// Figma utility icons (16px, white strokes); other icon names fall back to the theme icon set.
+$utility_icon_files = array(
+	'mail'  => 'mail-03.svg',
+	'route' => 'route.svg',
+	'phone' => 'phone.svg',
+);
 ?>
 
 <?php
@@ -103,23 +110,30 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 ?>
 <div class="site-header-wrapper"<?php echo $header_section; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-<?php // Figma "Frame 8": 32px tall from tablet up, 40px side padding; 30px social frames 6px apart around 16px icons; Inter 500 14px white links. ?>
-<div class="site-header-bar bg-neutral-950 px-6 py-[3px] text-caption text-white md:px-10 md:py-px"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php // Figma "Frame 8": 32px tall from tablet up, 40px side padding; 30px social frames 6px apart around 12-14px glyphs; Inter 500 14px white links, 16px icons 8px from their label, 12px each side of an 18px white rule. ?>
+<div class="site-header-bar bg-neutral-950 px-6 py-[3px] text-caption text-white [font-optical-sizing:none] md:px-10 md:py-px"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex items-center justify-between gap-4">
 		<div class="flex items-center gap-1.5">
 			<?php foreach ( $utility_socials as $social ) : ?>
 				<?php if ( ! $social['url'] || ! $social['platform'] ) : continue; endif; ?>
 				<a href="<?php echo esc_url( $social['url'] ); ?>" class="flex h-[30px] w-[30px] items-center justify-center text-white" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
-					<span class="h-4 w-4"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="h-3.5 w-3.5"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<div class="hidden flex-wrap items-center gap-5 font-medium md:flex">
+		<div class="hidden flex-wrap items-center gap-3 font-medium md:flex">
+			<?php $utility_links = array_values( array_filter( $utility_links, fn( $l ) => ! empty( $l['label'] ) ) ); ?>
 			<?php foreach ( $utility_links as $i => $link ) : ?>
-				<?php if ( ! $link['label'] ) : continue; endif; ?>
-				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="flex items-center gap-1.5 hover:text-primary-300">
+				<?php if ( $i ) : ?>
+					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/header/menu-line.svg' ) ); ?>" alt="" width="18" height="0.5" class="mx-[-8.75px] block h-[0.5px] w-[18px] max-w-none rotate-90" aria-hidden="true">
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="flex items-center gap-2 hover:text-primary-300">
 					<?php if ( ! empty( $link['icon'] ) && 'none' !== $link['icon'] ) : ?>
-						<span class="h-3.5 w-3.5"><?php echo threeddx_icon( $link['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<?php if ( isset( $utility_icon_files[ $link['icon'] ] ) ) : ?>
+							<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/header/' . $utility_icon_files[ $link['icon'] ] ) ); ?>" alt="" width="16" height="16" class="block h-4 w-4 flex-none">
+						<?php else : ?>
+							<span class="h-4 w-4"><?php echo threeddx_icon( $link['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<?php endif; ?>
 					<?php endif; ?>
 					<?php echo esc_html( $link['label'] ); ?>
 				</a>
@@ -137,7 +151,8 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 	</div>
 
 	<?php // The desktop menu needs ~1000px; below 1100px the hamburger + mobile-menu.php panel take over. ?>
-	<nav id="site-navigation" class="main-navigation hidden min-[1100px]:block" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
+	<?php // At 1440 the tabs start where Figma has them (x 396.75: logo 24 + 215, the 24px gap, then 133.75), leaving the extra search button on the right. ?>
+	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[133.75px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 
