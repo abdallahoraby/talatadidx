@@ -20,7 +20,7 @@ export default function initCompareSlider() {
 		};
 
 		const currentSplit = () =>
-			parseFloat( slider.style.getPropertyValue( '--split' ) ) || 50;
+			parseFloat( slider.style.getPropertyValue( '--split' ) || getComputedStyle( slider ).getPropertyValue( '--split' ) ) || 50;
 
 		const percentFromPointer = ( clientX ) => {
 			const rect = slider.getBoundingClientRect();

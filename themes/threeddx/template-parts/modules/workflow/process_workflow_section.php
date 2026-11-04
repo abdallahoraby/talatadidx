@@ -123,19 +123,21 @@ $image_after  = get_sub_field('image_after');
           alt="<?php echo esc_attr(threeddx_image_alt($image_before, trim(wp_strip_all_tags((string) $title) . ': before'))); ?>"
           width="<?php echo esc_attr($image_before['width'] ?? ''); ?>"
           height="<?php echo esc_attr($image_before['height'] ?? ''); ?>"
-          class="no-hover-zoom block h-auto w-full xl:h-full xl:object-cover"
+          class="compare-before no-hover-zoom block h-auto w-full xl:h-full xl:object-cover"
           draggable="false"
           loading="lazy"
         />
 
         <!-- After Image (Clipped Overlay) -->
-        <img
-          src="<?php echo esc_url($image_after['url']); ?>"
-          alt="<?php echo esc_attr(threeddx_image_alt($image_after, trim(wp_strip_all_tags((string) $title) . ': after'))); ?>"
-          class="no-hover-zoom compare-after absolute inset-0 h-full w-full object-cover"
-          draggable="false"
-          loading="lazy"
-        />
+        <div class="compare-after absolute inset-0 overflow-hidden">
+          <img
+            src="<?php echo esc_url($image_after['url']); ?>"
+            alt="<?php echo esc_attr(threeddx_image_alt($image_after, trim(wp_strip_all_tags((string) $title) . ': after'))); ?>"
+            class="compare-after-img no-hover-zoom absolute inset-0 h-full w-full object-cover"
+            draggable="false"
+            loading="lazy"
+          />
+        </div>
 
         <!-- Divider Handle -->
         <div
@@ -195,6 +197,48 @@ $image_after  = get_sub_field('image_after');
     background: rgba(255, 255, 255, 0.85);
     transform: translateX(-50%);
     cursor: ew-resize;
+  }
+  /* Figma (8630:9712) at 1440: the split starts 450px into the 1152px slider, and the
+     divider is two 3px #00B4D8 -> #0077B6 lines, 4px apart. */
+  @media (min-width: 1440px) {
+    .compare-slider {
+      --split: 39.0625%;
+    }
+    .compare-handle {
+      width: 7px;
+      background: none;
+    }
+    .compare-handle::before,
+    .compare-handle::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #00b4d8 0%, #0077b6 100%);
+    }
+    .compare-handle::before { left: 0; }
+    .compare-handle::after { right: 0; }
+    /* Figma crops each photo inside the 1152 x 641 slider (Slider pre 1 / post 1):
+       the left photo at 1428 x 1066 from (-218, -105), the right one at
+       1148 x 765 from (12, -44). Both keep their own aspect ratio. */
+    .compare-slider .compare-after-img {
+      inset: auto;
+      left: -218.4px;
+      top: -104.6px;
+      width: 1428px;
+      height: 1065.8px;
+      max-width: none;
+      object-fit: fill;
+    }
+    .compare-slider .compare-before {
+      position: absolute;
+      left: 11.7px;
+      top: -43.7px;
+      width: 1148.3px;
+      height: 765px;
+      max-width: none;
+      object-fit: fill;
+    }
   }
   .compare-handle-dot {
     position: absolute;
