@@ -141,7 +141,7 @@ $button_class = function ( $style ) {
 			<div class="mt-5 <?php echo $batch2 ? 'max-w-[759px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
-						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base'; ?> font-medium leading-[1.4] tracking-[-0.16px] text-white">
+						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base tracking-[-0.16px]'; ?> font-medium leading-[1.4] text-white">
 							<?php echo esc_html( $paragraph['text'] ); ?>
 						</p>
 					<?php endif; ?>

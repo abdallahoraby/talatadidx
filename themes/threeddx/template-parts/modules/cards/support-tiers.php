@@ -83,7 +83,7 @@ $grid_position_classes = array(
 
 							<?php if ( ! empty( $card['title'] ) || ! empty( $card['description'] ) || ! empty( $card['icon']['url'] ) ) : ?>
 								<div class="relative flex flex-col gap-4">
-									<div class="flex items-center gap-3">
+									<div class="flex items-center gap-3 xl:gap-4">
 										<?php if ( ! empty( $card['icon']['url'] ) ) : ?>
 											<?php // Figma "Glassy" chip (4306:18188), exactly as defined there: #8BD7FD at 30% with a 0.4px white 30% rim and the glass effect's 4px backdrop blur. No added highlights or edges; Figma renders it as a soft, nearly flat tint. ?>
 											<span class="relative flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#8BD7FD]/30 shadow-[inset_0_0_0_0.4px_rgba(255,255,255,0.3)] [backdrop-filter:blur(4px)]">

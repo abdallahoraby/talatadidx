@@ -236,9 +236,9 @@
 	background: theme('colors.primary.50');
 }
 
-// Batch 2 open title (Veneers I7518:41174;6811:13991, Implant 8159:65005): 24px / 28.8px.
+// Open title on every accordion (Veneers I7518:41174;6811:13991, Implant 8159:65005, Photogrammetry): 24px / 28.8px.
 @media (min-width: 768px) {
-	.sa--b2 [data-systems-item][data-open='true'] .sa-title {
+	[data-systems-item][data-open='true'] .sa-title {
 		line-height: 1.2;
 	}
 }
