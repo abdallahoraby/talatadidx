@@ -66,3 +66,9 @@ if ( false === strpos( $old, '<br' ) ) {
 	update_post_meta( 337, $key, str_replace( '</span> Matters', '</span><br>Matters', $old ) );
 	WP_CLI::log( "337 $key" );
 }
+
+// MagnetiX pathways: a stray " X" after "Grammetry workflows" (Figma 8630:9507 has none).
+if ( 'Grammetry workflows X' === get_post_meta( 202, 'page_builder_4_cards_workflow_1_sections_0_points_1_text', true ) ) {
+	update_post_meta( 202, 'page_builder_4_cards_workflow_1_sections_0_points_1_text', 'Grammetry workflows' );
+	WP_CLI::log( '202 Grammetry workflows' );
+}
