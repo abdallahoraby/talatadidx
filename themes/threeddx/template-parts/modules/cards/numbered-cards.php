@@ -54,7 +54,7 @@ $check = '<svg class="h-[10px] w-[10px]" viewBox="0 0 10 10" fill="none" aria-hi
 						<p class="<?php echo $points ? 'mt-3' : 'mt-6'; ?> text-base font-light leading-[22px] tracking-[-0.16px] text-[#282828]"><?php echo esc_html( $card['text'] ); ?></p>
 					<?php endif; ?>
 					<?php if ( ! empty( $card['label'] ) ) : ?>
-						<p class="mt-[22px] text-base font-semibold leading-[1.4] tracking-[-0.16px] text-[#282828]"><?php echo esc_html( $card['label'] ); ?></p>
+						<p class="mt-[22px] text-base font-bold leading-[1.4] tracking-[-0.16px] text-[#282828]"><?php echo esc_html( $card['label'] ); ?></p>
 					<?php endif; ?>
 					<?php if ( $points ) : ?>
 						<ul class="mt-4 flex flex-col gap-2">
@@ -71,7 +71,7 @@ $check = '<svg class="h-[10px] w-[10px]" viewBox="0 0 10 10" fill="none" aria-hi
 							href="<?php echo esc_url( $link['url'] ); ?>"
 							target="<?php echo esc_attr( ! empty( $link['target'] ) ? $link['target'] : '_self' ); ?>"
 							<?php echo '_blank' === ( $link['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
-							class="mt-auto pt-6 text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-600 transition-colors hover:text-primary-700"
+							class="mt-auto pt-6 text-[15px] font-bold leading-[1.4] text-primary-600 transition-colors hover:text-primary-700"
 						>
 							<?php echo esc_html( $link['title'] ); ?> →
 						</a>

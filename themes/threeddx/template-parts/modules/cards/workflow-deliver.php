@@ -38,7 +38,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 				</h2>
 			<?php endif; ?>
 			<?php if ( $text ) : ?>
-				<div class="flex flex-col gap-7 text-[18px] font-light leading-[1.4] text-neutral-700 md:text-xl">
+				<div class="flex flex-col gap-7 text-[18px] font-light leading-[1.4] text-[#3B3B3B] md:text-xl">
 					<?php echo threeddx_paragraphs( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
@@ -67,7 +67,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 						<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $workflow['title'] ); ?></h3>
 					<?php endif; ?>
 					<?php if ( ! empty( $workflow['text'] ) ) : ?>
-						<p class="text-sm font-light leading-[1.4] text-neutral-600"><?php echo esc_html( $workflow['text'] ); ?></p>
+						<p class="text-sm font-light leading-[1.4] text-[#525252]"><?php echo esc_html( $workflow['text'] ); ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
@@ -95,14 +95,14 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 										<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $step['title'] ); ?></h3>
 									<?php endif; ?>
 									<?php if ( ! empty( $step['text'] ) ) : ?>
-										<p class="text-sm font-light leading-[1.4] text-neutral-600"><?php echo esc_html( $step['text'] ); ?></p>
+										<p class="text-sm font-light leading-[1.4] text-[#525252]"><?php echo esc_html( $step['text'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( $points ) : ?>
 										<ul class="flex flex-col gap-3">
 											<?php foreach ( $points as $point ) : ?>
 												<li class="flex items-center gap-3 first:min-h-[28px]">
 													<span class="flex h-5 w-5 flex-none items-center justify-center rounded-[10px] bg-primary-500/[0.18] text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-													<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $point['text'] ); ?></span>
+													<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $point['text'] ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>
@@ -113,7 +113,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 												<li class="flex items-center gap-1 text-sm font-medium leading-[1.4]">
 													<span class="rounded-[40px] border border-primary-300 px-[10px] py-1 text-primary-800"><?php echo esc_html( $tag['text'] ); ?></span>
 													<?php if ( $tag_index < count( $tags ) - 1 ) : ?>
-														<span class="text-neutral-600" aria-hidden="true">→</span>
+														<span class="text-[#525252]" aria-hidden="true">→</span>
 													<?php endif; ?>
 												</li>
 											<?php endforeach; ?>

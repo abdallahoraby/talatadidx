@@ -38,7 +38,7 @@ $band        = threeddx_band();
 					</h2>
 				<?php endif; ?>
 				<?php if ( $description ) : ?>
-					<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $description ); ?></p>
+					<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $description ); ?></p>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
@@ -113,7 +113,7 @@ $band        = threeddx_band();
 									<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $tile['title'] ); ?></h3>
 								<?php endif; ?>
 								<?php if ( ! empty( $tile['text'] ) ) : ?>
-									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $tile['text'] ); ?></p>
+									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $tile['text'] ); ?></p>
 								<?php endif; ?>
 							</div>
 						</article>

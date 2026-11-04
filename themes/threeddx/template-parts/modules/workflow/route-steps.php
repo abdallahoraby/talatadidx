@@ -130,7 +130,7 @@ if ( $solid_bg ) {
 										<h3 class="text-[28px] font-bold leading-[1.2] tracking-[-0.7px] text-white md:text-[34px] md:leading-[41px]"><?php echo esc_html( $step['title'] ); ?></h3>
 									<?php endif; ?>
 									<?php if ( ! empty( $step['description'] ) ) : ?>
-										<p class="text-base text-[#E6F8FF] <?php echo $compact ? 'font-medium leading-[1.4]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
+										<p class="text-base text-[#E6F8FF] <?php echo $compact ? 'font-medium leading-[1.4] tracking-[-0.16px]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( $tags ) : ?>
 										<?php // Glass pills, 8px apart, joined by arrows. ?>

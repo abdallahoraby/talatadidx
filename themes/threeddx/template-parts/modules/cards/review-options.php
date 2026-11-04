@@ -40,7 +40,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 				</h2>
 			<?php endif; ?>
 			<?php if ( $description ) : ?>
-				<div class="max-w-[720px] text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600">
+				<div class="max-w-[720px] text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]">
 					<?php echo threeddx_paragraphs( $description ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
@@ -81,7 +81,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 									<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $option['title'] ); ?></h3>
 								<?php endif; ?>
 								<?php if ( ! empty( $option['text'] ) ) : ?>
-									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $option['text'] ); ?></p>
+									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $option['text'] ); ?></p>
 								<?php endif; ?>
 							</div>
 						</div>

@@ -60,7 +60,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 					<span class="svc-acc__text flex min-w-0 flex-1 flex-col gap-2">
 						<span class="text-xl font-bold !leading-[1.2] text-black md:text-2xl"><?php echo esc_html( $item['title'] ?? '' ); ?></span>
 						<?php if ( ! empty( $item['text'] ) ) : ?>
-							<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-neutral-700"><?php echo esc_html( $item['text'] ); ?></span>
+							<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#3B3B3B]"><?php echo esc_html( $item['text'] ); ?></span>
 						<?php endif; ?>
 					</span>
 					<span class="svc-acc__toggle" aria-hidden="true">
@@ -84,13 +84,13 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 										<span class="flex h-7 flex-none items-center">
 											<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-500/[0.18] text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 										</span>
-										<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-neutral-700"><?php echo esc_html( $point['text'] ); ?></span>
+										<span class="py-[3px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#3B3B3B]"><?php echo esc_html( $point['text'] ); ?></span>
 									</li>
 								<?php endforeach; ?>
 							</ul>
 						<?php endif; ?>
 						<?php if ( ! empty( $item['note'] ) ) : ?>
-							<p class="text-sm font-light leading-[1.4] text-neutral-700"><?php echo esc_html( $item['note'] ); ?></p>
+							<p class="text-sm font-light leading-[1.4] text-[#3B3B3B]"><?php echo esc_html( $item['note'] ); ?></p>
 						<?php endif; ?>
 					</div>
 				</div>
