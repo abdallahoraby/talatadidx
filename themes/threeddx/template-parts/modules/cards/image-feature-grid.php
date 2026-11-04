@@ -50,7 +50,7 @@ $boxed        = 'boxed' === get_sub_field( 'card_style' );
 
 			<?php if ( $subheading ) : ?>
 				<?php // Figma leaves two blank 28px lines between the description and this line. ?>
-				<p class="mt-6 text-xl font-bold leading-[1.2] text-[#4D4D4D] md:mt-10 md:text-2xl">
+				<p class="mt-6 text-xl font-bold leading-[1.2] text-[#4D4D4D] md:mt-10 md:text-2xl md:!leading-[1.2]">
 					<?php echo esc_html( $subheading ); ?>
 				</p>
 			<?php endif; ?>

@@ -236,9 +236,9 @@
 	background: theme('colors.primary.50');
 }
 
-// Veneers open title (Figma I7518:41174;6811:13991): 24px / 28.8px.
+// Batch 2 open title (Veneers I7518:41174;6811:13991, Implant 8159:65005): 24px / 28.8px.
 @media (min-width: 768px) {
-	.sa--small [data-systems-item][data-open='true'] .sa-title {
+	.sa--b2 [data-systems-item][data-open='true'] .sa-title {
 		line-height: 1.2;
 	}
 }
