@@ -160,6 +160,7 @@ $ep-font-sans: 'Inter', sans-serif;
 		grid-column: 2;
 		grid-row: 1 / span 2;
 		align-self: stretch;
+		text-align: left;
 		position: relative;
 		overflow: hidden;
 	}
@@ -233,6 +234,8 @@ $ep-font-sans: 'Inter', sans-serif;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
+		// Lines start at the block's left edge, as Figma's left-aligned text boxes do.
+		align-self: stretch;
 	}
 
 	.ep__line {

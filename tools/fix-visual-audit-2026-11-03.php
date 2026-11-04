@@ -128,3 +128,12 @@ foreach ( $figma_steps as $pid => $heights ) {
 		}
 	}
 }
+
+// Temporary Restorations CTA: Figma (8630:8653) has only "Plan My Immediate Load Case";
+// the third "Request Chairside Assistance" button is not in the screen.
+$i   = fva_row( 431, 'cards_cta-container' );
+$key = "page_builder_{$i}_tertiary_button_link";
+if ( get_post_meta( 431, $key, true ) ) {
+	update_post_meta( 431, $key, '' );
+	WP_CLI::log( "431 $key cleared" );
+}
