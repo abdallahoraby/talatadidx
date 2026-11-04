@@ -58,3 +58,11 @@ foreach ( get_post_meta( 936 ) as $key => $values ) {
 		WP_CLI::log( "936 $key" );
 	}
 }
+
+// Pixel match (2026-11-04): Figma breaks the Photogrammetry intro heading before "Matters" (8630:9142).
+$key = 'page_builder_' . fva_row( 337, 'cards_feature-highlights' ) . '_heading';
+$old = (string) get_post_meta( 337, $key, true );
+if ( false === strpos( $old, '<br' ) ) {
+	update_post_meta( 337, $key, str_replace( '</span> Matters', '</span><br>Matters', $old ) );
+	WP_CLI::log( "337 $key" );
+}

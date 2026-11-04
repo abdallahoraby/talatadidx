@@ -3953,6 +3953,10 @@ video {
     width: 574px;
   }
 
+  .xl\:w-\[759px\] {
+    width: 759px;
+  }
+
   .xl\:min-w-\[32px\] {
     min-width: 32px;
   }
@@ -3998,6 +4002,14 @@ video {
     grid-template-columns: 520px 240px 520px;
   }
 
+  .xl\:grid-cols-\[588px_633px\] {
+    grid-template-columns: 588px 633px;
+  }
+
+  .xl\:grid-cols-\[683px_565px\] {
+    grid-template-columns: 683px 565px;
+  }
+
   .xl\:grid-rows-\[400px\] {
     grid-template-rows: 400px;
   }
@@ -4036,6 +4048,14 @@ video {
 
   .xl\:gap-24 {
     gap: 6rem;
+  }
+
+  .xl\:gap-8 {
+    gap: 2rem;
+  }
+
+  .xl\:gap-\[59px\] {
+    gap: 59px;
   }
 
   .xl\:gap-y-8 {
@@ -4296,6 +4316,15 @@ video {
 }.\[\&_strong\]\:text-neutral-900 strong {
   --tw-text-opacity: 1;
   color: rgb(26 26 26 / var(--tw-text-opacity, 1));
+}@media (min-width: 1440px) {
+
+  .xl\:\[\&_strong\]\:text-\[18px\] strong {
+    font-size: 18px;
+  }
+
+  .xl\:\[\&_strong\]\:font-normal strong {
+    font-weight: 400;
+  }
 }.\[\&_sup\]\:font-display sup {
   font-family: "Bebas Neue", sans-serif;
 }.\[\&_sup\]\:text-\[0\.5375em\] sup {

@@ -5,8 +5,10 @@
  * "Why Photogrammetry Matters" — a heading, a stack of icon+title+description
  * feature cards on the left, and a video (or image) on the right.
  *
- * At desktop the text and the media each take exactly half the row, 32px
- * apart (a design decision that overrides Figma's 588/633 split).
+ * From 768 the text and the media split the row 50/50; at 1440 they take
+ * Figma's widths: 588px text, 59px gap, 633px media (Photogrammetry
+ * 8630:9141), or for "Centred" 683px text top-aligned, 32px gap, 565px media
+ * (Chairside 8630:8678).
  *
  * Figma (2846:24819, at 1440px): media 528px tall, aligned to the row's
  * bottom edge; 40px from heading to
@@ -27,8 +29,9 @@ $centered     = (bool) get_sub_field( 'centered' );
 $media_class = $centered
 	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[557px]'
 	: 'aspect-[633/528] overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[528px]';
-// Both variants split the row 50/50 at desktop.
-$grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg:items-end';
+$grid_class  = $centered
+	? 'lg:grid-cols-2 lg:items-center xl:grid-cols-[683px_565px] xl:items-start xl:gap-8'
+	: 'lg:grid-cols-2 lg:items-end xl:grid-cols-[588px_633px] xl:gap-[59px]';
 ?>
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans [font-optical-sizing:none]">
@@ -38,7 +41,8 @@ $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg
 		<div class="flex flex-col gap-10 text-left">
 
 			<?php if ( $heading ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px]">
+				<?php // Figma's heading box is 759px, wider than the 588px column (the media starts lower). ?>
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[48px] <?php echo $centered ? '' : 'xl:w-[759px] xl:max-w-none'; ?>">
 					<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</h2>
 			<?php endif; ?>
@@ -65,7 +69,8 @@ $grid_class  = $centered ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-2 lg
 
 							<div class="flex min-w-0 flex-col gap-1">
 								<?php if ( ! empty( $item['title'] ) ) : ?>
-									<p class="text-xl !leading-[1.4] text-[#1A1A1A] <?php echo $has_description ? 'font-bold' : 'font-medium'; ?>">
+									<?php // Chairside (Figma I8630:8682): the product names inside a title are 18px regular, not bold. ?>
+									<p class="text-xl !leading-[1.4] text-[#1A1A1A] <?php echo $has_description ? 'font-bold' : 'font-medium xl:[&_strong]:text-[18px] xl:[&_strong]:font-normal'; ?>">
 										<?php echo wp_kses_post( $item['title'] ); ?>
 									</p>
 								<?php endif; ?>
