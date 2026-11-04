@@ -200,7 +200,8 @@ if ( $solid_bg ) {
 										<?php // Two columns fill top to bottom, as in Figma (3 + 3), 6px apart. ?>
 										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 && ! $compact ? '-mt-0.5 grid gap-2' : ( $compact ? 'grid gap-2' : 'grid gap-[6px]' ) ); ?>">
 											<?php foreach ( $list_items as $item ) : ?>
-												<li class="flex gap-3<?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
+												<?php // Batch 1/2 (Figma 'List'): 6px from the 20px check to its text. ?>
+												<li class="flex <?php echo $b3 ? 'gap-3' : 'gap-1.5'; ?><?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
 													<span class="flex flex-none items-center <?php echo $b3 && ! $rounded ? 'h-[22px]' : 'h-7'; ?>">
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>

@@ -68,7 +68,7 @@ $cols  = min( max( count( $cards ), 1 ), 3 );
 								</div>
 							<?php endif; ?>
 							<div class="flex items-center gap-4">
-								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14] font-grotesk text-xl font-bold leading-7 text-primary-500">
+								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14] font-grotesk text-xl font-bold leading-7 <?php echo 0 === $index ? 'text-primary-600' : 'text-primary-500'; ?>">
 									<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?>
 								</span>
 								<?php if ( ! empty( $card['title'] ) ) : ?>

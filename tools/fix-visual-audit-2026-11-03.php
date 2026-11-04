@@ -110,3 +110,21 @@ foreach ( $icons as $n => $file ) {
 		WP_CLI::log( "202 step $n icon => $id" );
 	}
 }
+
+// Batch 2 route steps: each card at least its Figma height (the frames 'Step 01'..'Step 05').
+$figma_steps = array(
+	953  => array( 393.6, 371, 292.4, 331.6, 289.9 ),
+	969  => array( 473.6, 293, 491.6, 353.6, 262.4 ),
+	985  => array( 441.6, 357, 292.4, 311.6, 262.4 ),
+	1002 => array( 435.6, 457, 292.4, 333.6, 262.4 ),
+	1019 => array( 435.6, 419, 292.4, 311.6, 262.4 ),
+);
+foreach ( $figma_steps as $pid => $heights ) {
+	$i = fva_row( $pid, 'workflow_route-steps' );
+	foreach ( $heights as $n => $h ) {
+		$h = (int) round( $h );
+		if ( (int) get_post_meta( $pid, "page_builder_{$i}_steps_{$n}_min_height", true ) !== $h ) {
+			fva_set( $pid, "page_builder_{$i}_steps_{$n}_min_height", $h, 'field_route_steps_step_min_height' );
+		}
+	}
+}
