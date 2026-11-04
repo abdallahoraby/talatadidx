@@ -30,7 +30,7 @@
   },
   "checks": [
     { "name": "Header: utility bar", "pages": "*", "selector": ".site-header-bar", "figma": "1075:4884", "expect": { "height": 32, "paddingLeft": 40 } },
-    { "name": "Header: utility links", "pages": "*", "selector": ".site-header-bar a.flex.gap-1\\.5", "all": true, "figma": "1075:4898", "expect": { "fontFamily": "Inter", "fontSize": 14, "fontWeight": 500, "color": "rgb(255, 255, 255)" } },
+    { "name": "Header: utility links", "pages": "*", "selector": ".site-header-bar a.flex.gap-2", "all": true, "figma": "1075:4898", "expect": { "fontFamily": "Inter", "fontSize": 14, "fontWeight": 500, "color": "rgb(255, 255, 255)" } },
     { "name": "Header: social link frames", "pages": "*", "selector": ".site-header-bar a[aria-label]", "all": true, "figma": "1075:4886", "expect": { "width": 30, "height": 30 } },
     { "name": "Header: menu row", "pages": "*", "selector": "#masthead", "figma": "1075:4911", "expect": { "height": 75, "paddingLeft": 24 } },
     { "name": "Header: logo", "pages": "*", "selector": "#masthead .site-branding img", "figma": "1576:7452", "expect": { "left": 24, "width": 215, "tol": 1 } },
