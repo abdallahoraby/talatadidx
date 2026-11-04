@@ -39,7 +39,7 @@ $band            = threeddx_band();
 			<?php endif; ?>
 
 			<?php if ( ! empty( $subtitle ) ) : ?>
-				<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $subtitle ); ?></p>
+				<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#4D4D4D]"><?php echo esc_html( $subtitle ); ?></p>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>

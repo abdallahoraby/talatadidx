@@ -10,5 +10,11 @@
   "implant-supported": "7518:40687",
   "night-guards": "7518:40963",
   "veneers": "7518:41153",
-  "removables": "7518:41325"
+  "removables": "7518:41325",
+  "guided-surgery": "9123:46105",
+  "cbct": "9123:46599",
+  "ismile": "9123:46765",
+  "mobile-lab": "9123:47048",
+  "ai-planning": "9123:47154",
+  "digital-design": "9123:47470"
 }

@@ -47,7 +47,7 @@ $cards       = 'cards' === get_sub_field( 'list_style' );
 						</h2>
 					<?php endif; ?>
 					<?php if ( $description ) : ?>
-						<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $description ); ?></p>
+						<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $description ); ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
@@ -78,7 +78,7 @@ $cards       = 'cards' === get_sub_field( 'list_style' );
 								<h3 class="text-xl font-bold text-primary-950 <?php echo $cards ? '!leading-[1.2] md:text-2xl' : 'leading-[1.4]'; ?>"><?php echo esc_html( $item['title'] ); ?></h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $item['text'] ) ) : ?>
-								<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-neutral-600"><?php echo esc_html( $item['text'] ); ?></p>
+								<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $item['text'] ); ?></p>
 							<?php endif; ?>
 						</div>
 					</li>

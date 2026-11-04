@@ -68,7 +68,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 							<h3 class="text-xl font-bold leading-[1.4] text-white">
 								<?php echo esc_html( $tier['title'] ); ?>
 								<?php if ( ! empty( $tier['title_note'] ) ) : ?>
-									<span class="text-base font-medium text-primary-200"><?php echo esc_html( $tier['title_note'] ); ?></span>
+									<span class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-200"><?php echo esc_html( $tier['title_note'] ); ?></span>
 								<?php endif; ?>
 							</h3>
 						<?php endif; ?>
