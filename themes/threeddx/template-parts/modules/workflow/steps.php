@@ -78,8 +78,8 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 				</video>
 				</div>
 			<?php elseif ( ! empty( $video_poster['url'] ) ) : ?>
-				<?php // Batch 2 (Figma 7518:40518): the photo sits 40px under the lead's box, which carries a trailing blank line (28px), so 68px under its last line. ?>
-				<div class="pt-6 <?php echo $batch2 ? 'xl:pt-[52px]' : ''; ?>">
+				<?php // 40px under the lead (Veneers 7518:41287). Crowns' Figma lead box carries a trailing blank line, not reproduced. ?>
+				<div class="pt-6 lg:pt-6">
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
