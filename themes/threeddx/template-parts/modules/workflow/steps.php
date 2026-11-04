@@ -100,7 +100,7 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 					// "Active Step" shows one card in its hover look at rest (group-[.is-active] mirrors every group-hover).
 					$is_active = $active_step === $index + 1;
 					?>
-					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 <?php echo $batch2 ? 'xl:p-[23px]' : ''; ?> shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 xl:p-[23px] shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
@@ -109,7 +109,7 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 								<?php if ( ! empty( $step['icon']['url'] ) ) : ?>
 									<img src="<?php echo esc_url( $step['icon']['url'] ); ?>" alt="" width="24" height="24" class="h-6 w-6" loading="lazy">
 								<?php else : ?>
-									<span class="text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+									<span class="font-grotesk text-xl font-bold leading-7"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 								<?php endif; ?>
 							</div>
 							<?php if ( $title ) : ?>
