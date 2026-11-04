@@ -37,7 +37,7 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 	// Each section's first heading: where it sits live, to find the same heading in Figma.
 	const anchors = await p.evaluate(() => [...document.querySelectorAll('.site-main > *, #colophon')].filter(e => e.offsetHeight > 20).map(e => {
 		const r = e.getBoundingClientRect(), hd = e.querySelector('h1,h2,h3,p') || e, hr = hd.getBoundingClientRect();
-		return { name: (hd.textContent || e.tagName).trim().replace(/s+/g, ' ').slice(0, 40), top: Math.round(r.top + scrollY), height: Math.round(r.height), hy: Math.round(hr.top + scrollY), hx: Math.max(0, Math.round(hr.left)), hw: Math.min(1440, Math.round(hr.width)) };
+		return { name: (hd.textContent || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40), top: Math.round(r.top + scrollY), height: Math.round(r.height), hy: Math.round(hr.top + scrollY), hx: Math.max(0, Math.round(hr.left)), hw: Math.min(1440, Math.round(hr.width)) };
 	}));
 	const livePng = path.join(OUT, key + '-live.png');
 	await p.screenshot({ path: livePng, fullPage: true });

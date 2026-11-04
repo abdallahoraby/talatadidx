@@ -4066,6 +4066,10 @@ video {
     padding: 5rem;
   }
 
+  .xl\:p-\[23px\] {
+    padding: 23px;
+  }
+
   .xl\:p-\[63px\] {
     padding: 63px;
   }
@@ -4160,6 +4164,10 @@ video {
 
   .xl\:pt-\[271px\] {
     padding-top: 271px;
+  }
+
+  .xl\:pt-\[52px\] {
+    padding-top: 52px;
   }
 
   .xl\:pt-\[60px\] {

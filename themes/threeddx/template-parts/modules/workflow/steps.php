@@ -78,7 +78,8 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 				</video>
 				</div>
 			<?php elseif ( ! empty( $video_poster['url'] ) ) : ?>
-				<div class="pt-6 lg:pt-6">
+				<?php // Batch 2 (Figma 7518:40518): the photo sits 40px under the lead's box, which carries a trailing blank line (28px), so 68px under its last line. ?>
+				<div class="pt-6 <?php echo $batch2 ? 'xl:pt-[52px]' : ''; ?>">
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
@@ -99,11 +100,12 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 					// "Active Step" shows one card in its hover look at rest (group-[.is-active] mirrors every group-hover).
 					$is_active = $active_step === $index + 1;
 					?>
-					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 <?php echo $batch2 ? 'xl:p-[23px]' : ''; ?> shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">
-							<div class="inline-flex h-14 w-14 xl:h-[57.5px] xl:w-[57.5px] items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-[.is-active]:border-white group-[.is-active]:bg-white">
+							<?php // Batch 1 icon box 57.5px; Batch 2 (Figma 7518:40523) 56px, the card's content 24px in from its outer edge. ?>
+							<div class="inline-flex h-14 w-14 <?php echo $batch2 ? '' : 'xl:h-[57.5px] xl:w-[57.5px]'; ?> items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white text-primary-500 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-[.is-active]:border-white group-[.is-active]:bg-white">
 								<?php if ( ! empty( $step['icon']['url'] ) ) : ?>
 									<img src="<?php echo esc_url( $step['icon']['url'] ); ?>" alt="" width="24" height="24" class="h-6 w-6" loading="lazy">
 								<?php else : ?>
