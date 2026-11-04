@@ -99,3 +99,14 @@ $img = seed_media( 'batch1/temporary-restorations/intro-poster.jpg', 'Patient de
 if ( (int) get_post_meta( 431, "page_builder_{$i}_image", true ) !== $img ) {
 	fva_set( 431, "page_builder_{$i}_image", $img, 'field_checklist_feature_image' );
 }
+
+// MagnetiX journey steps: Figma's own 48px icons (8630:9712), whose glyphs fill the box.
+$i     = fva_row( 202, 'workflow_process_workflow_section' );
+$icons = array( 'journey-1-clipboard.svg', 'journey-2-settings.svg', 'journey-3-layers.svg', 'journey-4-target.svg', 'journey-5-check-verified.svg' );
+foreach ( $icons as $n => $file ) {
+	$id = seed_media( 'batch1/magnetix/' . $file );
+	if ( $id && (int) get_post_meta( 202, "page_builder_{$i}_steps_{$n}_icon", true ) !== $id ) {
+		update_post_meta( 202, "page_builder_{$i}_steps_{$n}_icon", $id );
+		WP_CLI::log( "202 step $n icon => $id" );
+	}
+}

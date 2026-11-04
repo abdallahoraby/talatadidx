@@ -211,7 +211,8 @@ $themes = array(
 								<?php endif; ?>
 							</div>
 
-							<div<?php echo $centred_buttons ? ' class="flex justify-center"' : ''; ?>>
+							<?php // Figma 8630:9530: at 1440 the 462px button sits at the card's left text edge, not centred. ?>
+							<div<?php echo $centred_buttons ? ' class="flex justify-center xl:justify-start"' : ''; ?>>
 								<?php if ( ! empty( $card['button']['url'] ) ) : ?>
 
 									<a

@@ -4034,6 +4034,10 @@ video {
     align-items: flex-end;
   }
 
+  .xl\:justify-start {
+    justify-content: flex-start;
+  }
+
   .xl\:gap-12 {
     gap: 3rem;
   }
