@@ -116,7 +116,7 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 								<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 transition-colors duration-300 group-hover:text-white group-[.is-active]:text-white md:text-2xl"><?php echo esc_html( $title ); ?></h3>
 							<?php endif; ?>
 							<?php if ( $text ) : ?>
-								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white group-[.is-active]:font-medium group-[.is-active]:text-white md:text-xl [&_strong]:font-medium"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+								<p class="text-[18px] font-light leading-[1.4] text-[#4D4D4D] transition-colors duration-300 group-hover:font-medium group-hover:text-white group-[.is-active]:font-medium group-[.is-active]:text-white md:text-xl <?php echo $batch2 ? '[&_strong]:font-bold' : '[&_strong]:font-medium'; ?>"><?php echo nl2br( wp_kses_post( $text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							<?php endif; ?>
 						</div>
 					</div>

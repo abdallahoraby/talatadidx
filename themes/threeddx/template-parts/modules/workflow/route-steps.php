@@ -205,7 +205,7 @@ if ( $solid_bg ) {
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
 													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
-													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' . ( $rounded ? ' py-[3px]' : '' ) : 'py-[3px] font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
+													<span class="text-base leading-[1.4] tracking-[-0.16px] [&_strong]:font-semibold [&_strong]:text-neutral-900 <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' . ( $rounded ? ' py-[3px]' : '' ) : 'flex min-h-7 items-center font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>
