@@ -95,7 +95,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] [text-wrap:balance] md:text-[40px] xl:text-[48px] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] [text-wrap:balance] md:text-[40px] xl:text-[48px] xl:[text-wrap:wrap] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
 					<?php echo nl2br( $title );?>
 				</h2>
 			<?php endif; ?>
@@ -107,7 +107,8 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $description ) : ?>
-				<p class="<?php echo $is_wide && ! $min_height ? 'mt-4' : 'mt-5'; ?> text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>"<?php echo $copy_width ? ' style="max-width:' . esc_attr( $copy_width ) . 'px"' : ''; ?>>
+				<?php // Figma: 20px under the heading; at 1440 the heading wraps where Figma does (no balancing). ?>
+				<p class="mt-5 text-[18px] font-medium leading-[1.4] md:text-xl <?php echo $has_buttons ? 'mb-10' : ''; ?> <?php echo $is_light ? 'text-[#E6E6E6]' : 'text-[#4D4D4D]'; ?>"<?php echo $copy_width ? ' style="max-width:' . esc_attr( $copy_width ) . 'px"' : ''; ?>>
 					<?php echo nl2br( esc_html( $description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</p>
 			<?php endif; ?>

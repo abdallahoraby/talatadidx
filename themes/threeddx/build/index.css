@@ -4236,6 +4236,10 @@ video {
   .xl\:tracking-\[-2px\] {
     letter-spacing: -2px;
   }
+
+  .xl\:\[text-wrap\:wrap\] {
+    text-wrap: wrap;
+  }
 }.\[\&\.is-active\]\:border-\[\#0095C7\].is-active {
   --tw-border-opacity: 1;
   border-color: rgb(0 149 199 / var(--tw-border-opacity, 1));

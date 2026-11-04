@@ -34,6 +34,11 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 	const h = await p.evaluate(() => document.documentElement.scrollHeight);
 	await p.setViewport({ width: 1440, height: h });
 	await new Promise(r => setTimeout(r, 1500));
+	// Each section's first heading: where it sits live, to find the same heading in Figma.
+	const anchors = await p.evaluate(() => [...document.querySelectorAll('.site-main > *, #colophon')].filter(e => e.offsetHeight > 20).map(e => {
+		const r = e.getBoundingClientRect(), hd = e.querySelector('h1,h2,h3,p') || e, hr = hd.getBoundingClientRect();
+		return { name: (hd.textContent || e.tagName).trim().replace(/s+/g, ' ').slice(0, 40), top: Math.round(r.top + scrollY), height: Math.round(r.height), hy: Math.round(hr.top + scrollY), hx: Math.max(0, Math.round(hr.left)), hw: Math.min(1440, Math.round(hr.width)) };
+	}));
 	const livePng = path.join(OUT, key + '-live.png');
 	await p.screenshot({ path: livePng, fullPage: true });
 
@@ -41,7 +46,7 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 	const toData = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
 	const cmp = await b.newPage();
 	await cmp.setViewport({ width: 1440, height: 800 });
-	const res = await cmp.evaluate(async (fig, live, THRESH) => {
+	const res = await cmp.evaluate(async (fig, live, THRESH, anchors) => {
 		const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
 		const [A, B] = await Promise.all([load(fig), load(live)]);
 		const W = 1440, H = Math.max(A.height, B.height);
@@ -85,14 +90,29 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 			}
 			drift.push({ y: y0, dy: best.dy, pct: +(100 * best.err / (50 * SW / 2)).toFixed(1) });
 		}
-		return { drift, figmaH: A.height, liveH: B.height, pct: +(100 * total / (W * H)).toFixed(2), bands: bands.map((n, i) => ({ y: i * 100, pct: +(100 * n / (W * 100)).toFixed(1) })), diff: dc.toDataURL('image/png'), strips };
-	}, toData(figmaPng), toData(livePng), THRESH);
+		// Section map: find each live heading strip (40 rows) in Figma within ±400px.
+		const sections = anchors.map(an => {
+			let best = { dy: 0, err: Infinity };
+			const x0 = Math.floor(an.hx / k), x1 = Math.min(SW, Math.ceil((an.hx + Math.max(an.hw, 200)) / k));
+			for (let dy = -400; dy <= 400; dy++) {
+				const fy = an.hy + dy; if (fy < 0 || fy + 40 > A.height || an.hy + 40 > B.height) continue;
+				let err = 0;
+				for (let y = 0; y < 40; y += 2) for (let x = x0; x < x1; x++) err += Math.abs(ga[(fy + y) * SW + x] - gb[(an.hy + y) * SW + x]);
+				if (err < best.err) best = { dy, err };
+			}
+			return { ...an, figmaHy: an.hy + best.dy, shift: -best.dy };
+		});
+		return { sections, drift, figmaH: A.height, liveH: B.height, pct: +(100 * total / (W * H)).toFixed(2), bands: bands.map((n, i) => ({ y: i * 100, pct: +(100 * n / (W * 100)).toFixed(1) })), diff: dc.toDataURL('image/png'), strips };
+	}, toData(figmaPng), toData(livePng), THRESH, anchors);
 	await b.close();
 
 	const save = (f, du) => fs.writeFileSync(path.join(OUT, f), Buffer.from(du.split(',')[1], 'base64'));
 	save(key + '-diff.png', res.diff);
 	res.strips.forEach((s, i) => save(`${key}-sbs-${i}.png`, s));
-	const summary = { key, url, drift: res.drift, figmaHeight: res.figmaH, liveHeight: res.liveH, heightDrift: res.liveH - res.figmaH, mismatchPct: res.pct, worstBands: res.bands.filter(x => x.pct > 5).sort((x, y) => y.pct - x.pct).slice(0, 15), bands: res.bands };
+	// shift = live heading y - Figma heading y; a change from one section to the next is the previous section's extra height.
+	res.sections.forEach((sec, i) => { sec.heightDelta = i ? sec.shift - res.sections[i - 1].shift : sec.shift; });
+	console.log(res.sections.map(x => `  ${String(x.top).padStart(5)} h${String(x.height).padStart(5)}  shift ${String(x.shift).padStart(4)}  (${x.heightDelta >= 0 ? '+' : ''}${x.heightDelta} vs previous)  ${x.name}`).join('\n'));
+	const summary = { key, url, sections: res.sections, drift: res.drift, figmaHeight: res.figmaH, liveHeight: res.liveH, heightDrift: res.liveH - res.figmaH, mismatchPct: res.pct, worstBands: res.bands.filter(x => x.pct > 5).sort((x, y) => y.pct - x.pct).slice(0, 15), bands: res.bands };
 	fs.writeFileSync(path.join(OUT, key + '.json'), JSON.stringify(summary, null, 1));
 	console.log(`${key}: Figma ${res.figmaH}px, live ${res.liveH}px (drift ${summary.heightDrift}), ${res.pct}% pixels differ. Strips: qa-review/pixel/out/${key}-sbs-*.png`);
 })();
