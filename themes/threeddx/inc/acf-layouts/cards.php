@@ -2207,7 +2207,7 @@ return array(
                 'label'        => 'Duration Label',
                 'name'         => 'duration',
                 'type'         => 'text',
-                'instructions' => 'Shown as a small pill in the top-left corner of a video link when Figma Style is on. Leave empty to show the YouTube video\'s real length (e.g. "4 MIN"); type a value only to override it.',
+                'instructions' => 'Shown as a small pill in the top-left corner of a video link when Figma Style is on. It shows the YouTube video\'s real length (e.g. "4 MIN"); a typed value is used only when YouTube can\'t be reached.',
             ),
             array(
                 'key'           => 'field_video_title_poster_cover',
