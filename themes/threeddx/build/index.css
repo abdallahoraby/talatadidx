@@ -690,6 +690,8 @@ video {
   margin-bottom: 1rem;
 }.mb-5 {
   margin-bottom: 1.25rem;
+}.mb-7 {
+  margin-bottom: 1.75rem;
 }.mb-8 {
   margin-bottom: 2rem;
 }.mb-\[6px\] {
@@ -3174,6 +3176,10 @@ video {
     display: flex;
   }
 
+  .lg\:grid {
+    display: grid;
+  }
+
   .lg\:aspect-\[1280\/602\] {
     aspect-ratio: 1280/602;
   }
@@ -3310,6 +3316,10 @@ video {
     grid-template-columns: minmax(0,615fr) minmax(0,633fr);
   }
 
+  .lg\:grid-rows-subgrid {
+    grid-template-rows: subgrid;
+  }
+
   .lg\:flex-row {
     flex-direction: row;
   }
@@ -3380,6 +3390,10 @@ video {
 
   .lg\:gap-\[70px\] {
     gap: 70px;
+  }
+
+  .lg\:gap-y-0 {
+    row-gap: 0px;
   }
 
   .lg\:space-y-6 > :not([hidden]) ~ :not([hidden]) {

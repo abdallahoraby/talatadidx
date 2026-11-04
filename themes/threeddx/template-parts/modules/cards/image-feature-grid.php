@@ -58,11 +58,23 @@ $boxed        = 'boxed' === get_sub_field( 'card_style' );
 	<?php endif; ?>
 
 	<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
-		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-[29.52px]"<?php echo threeddx_reveal_group( 'card', '', 'face', 320 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<?php
+		// Batch 2: a blank line splits a description into paragraphs, and from 768 each card is a
+		// subgrid row set (image / title / paragraph 1 / paragraph 2 ...), so the same paragraph
+		// starts on the same line in every card, as Figma lines up "Ideal for:" (7518:40795).
+		$split = function ( $text ) {
+			return array_values( array_filter( array_map( 'trim', preg_split( '/\R\s*\R/',trim( (string) $text ) ) ) ) );
+		};
+		$para_rows = 1;
+		foreach ( $items as $it ) {
+			$para_rows = max( $para_rows, count( $split( $it['description'] ?? '' ) ) );
+		}
+		?>
+		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-[29.52px]<?php echo $batch2 ? ' lg:gap-y-0' : ''; ?>"<?php echo threeddx_reveal_group( 'card', '', 'face', 320 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $items as $item ) :
 				$scale = is_numeric( $item['image_scale'] ?? null ) ? (float) $item['image_scale'] : 1;
 			?>
-				<div class="group text-left<?php echo $boxed ? ' rounded-2xl border border-neutral-200 p-4' : ''; ?>">
+				<div class="group text-left<?php echo $boxed ? ' rounded-2xl border border-neutral-200 p-4' : ''; ?><?php echo $batch2 ? ' lg:grid lg:grid-rows-subgrid' : ''; ?>"<?php echo $batch2 ? ' style="grid-row: span ' . ( 2 + $para_rows ) . '"' : ''; ?>>
 
 					<?php if ( ! empty( $item['image']['url'] ) ) : ?>
 						<div class="mb-4 <?php echo $boxed ? 'aspect-[374/331]' : 'aspect-[406/331]'; ?> overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
@@ -84,9 +96,12 @@ $boxed        = 'boxed' === get_sub_field( 'card_style' );
 
 					<?php if ( ! empty( $item['description'] ) ) : ?>
 						<?php if ( $batch2 ) : ?>
-							<p class="text-lg font-light leading-[1.4] <?php echo $boxed ? 'text-[#3B3B3B]' : 'text-[#525252]'; ?> md:text-xl [&_strong]:font-medium">
-								<?php echo nl2br( wp_kses( trim( $item['description'] ), array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</p>
+							<?php $paras = $split( $item['description'] ); ?>
+							<?php foreach ( $paras as $pi => $para ) : ?>
+								<p class="text-lg font-light leading-[1.4] <?php echo $boxed ? 'text-[#3B3B3B]' : 'text-[#525252]'; ?> md:text-xl [&_strong]:font-medium<?php echo $pi < count( $paras ) - 1 ? ' mb-7' : ''; ?>"<?php echo $pi === count( $paras ) - 1 && count( $paras ) < $para_rows ? ' style="grid-row: span ' . ( $para_rows - $pi ) . '"' : ''; ?>>
+									<?php echo nl2br( wp_kses( $para, array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</p>
+							<?php endforeach; ?>
 						<?php else : ?>
 							<p class="text-xl font-light leading-[1.4] text-neutral-500">
 								<?php echo esc_html( trim( $item['description'] ) ); ?>
