@@ -137,3 +137,19 @@ if ( get_post_meta( 431, $key, true ) ) {
 	update_post_meta( 431, $key, '' );
 	WP_CLI::log( "431 $key cleared" );
 }
+
+// Final Restorations (text checker vs Figma 8630:8804):
+// - heading "Digital Zirconia™": the ™ is the Inter Medium glyph at heading size, not a Bebas "TM" superscript;
+// - "why passive fit matters for implant bridge" is light white in the verification panel, not bold #E6E6E6.
+$fr = array(
+	'page_builder_' . fva_row( 477, 'cards_workflow-options' ) . '_heading' => array( '<sup>TM</sup>', '<span class="font-medium">™</span>' ),
+	'page_builder_' . fva_row( 477, 'cards_service-hub' ) . '_description'  => array( '<span class="font-bold">why passive fit', '<span class="font-light text-white">why passive fit' ),
+);
+foreach ( $fr as $key => $pair ) {
+	$old = (string) get_post_meta( 477, $key, true );
+	$new = str_replace( $pair[0], $pair[1], $old );
+	if ( $new !== $old ) {
+		update_post_meta( 477, $key, $new );
+		WP_CLI::log( "477 $key" );
+	}
+}
