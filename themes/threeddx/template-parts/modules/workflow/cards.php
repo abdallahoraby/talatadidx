@@ -108,8 +108,8 @@ $themes = array(
 							$card_side  = ( 0 === $card_index % 2 ) ? -28 : 28;
 							$card_delay = 220 + ( $card_index * 100 );
 							$list_index = 0;
-							// Glow Backdrop cards with an image (Temporary Restorations) use the Figma check rows; image-less ones (Final Restorations) keep theirs.
-							$figma_rows = ( $glow_backdrop && ! empty( $card['image']['url'] ) ) || $batch2;
+							// Cards with an image (Temporary Restorations, MagnetiX 8630:9387) use the Figma check rows, so two-line points sit flush; image-less Glow Backdrop ones (Final Restorations) keep theirs.
+							$figma_rows = ! empty( $card['image']['url'] ) || $batch2;
 						?>
 						<?php // From 1024px the cards sit side by side and each is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
 						<article class="pw-card flex flex-col p-6 md:p-10 min-[1024px]:row-span-4 min-[1024px]:grid min-[1024px]:grid-rows-subgrid min-[1024px]:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
