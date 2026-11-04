@@ -81,3 +81,12 @@ foreach ( get_post_meta( 431 ) as $key => $values ) {
 		WP_CLI::log( "431 $key cleared" );
 	}
 }
+
+// MagnetiX journey title: Figma colours only "Planning" cyan; "Final Restoration" is navy.
+$key = 'page_builder_' . fva_row( 202, 'workflow_process_workflow_section' ) . '_title';
+$old = (string) get_post_meta( 202, $key, true );
+$new = str_replace( 'to <span class="text-primary-500">Final Restoration</span>', 'to Final Restoration', $old );
+if ( $new !== $old ) {
+	update_post_meta( 202, $key, $new );
+	WP_CLI::log( "202 $key" );
+}
