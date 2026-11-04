@@ -131,8 +131,8 @@ if ( empty( $columns ) ) {
 			</div>
 		</div>
 
-		<?php // Four equal columns, 24px apart (two per row on phones); 16px from each heading to its links, 6px between links. ?>
-		<div class="grid grid-cols-2 gap-6 md:flex">
+		<?php // Four equal columns, 24px apart (two per row on phones); 16px from each heading to its links, 6px between links. Figma centres the shorter link columns on the contact column. ?>
+		<div class="grid grid-cols-2 gap-6 md:flex md:items-center">
 			<?php foreach ( $columns as $column ) : ?>
 				<div class="flex min-w-[96px] flex-col gap-4 md:flex-1">
 					<?php if ( $column['title'] ) : ?>
