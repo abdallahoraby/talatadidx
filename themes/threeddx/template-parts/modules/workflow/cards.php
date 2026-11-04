@@ -109,7 +109,7 @@ $themes = array(
 							$card_delay = 220 + ( $card_index * 100 );
 							$list_index = 0;
 							// Glow Backdrop cards with an image (Temporary Restorations) use the Figma check rows; image-less ones (Final Restorations) keep theirs.
-							$figma_rows = $glow_backdrop && ! empty( $card['image']['url'] );
+							$figma_rows = ( $glow_backdrop && ! empty( $card['image']['url'] ) ) || $batch2;
 						?>
 						<?php // From 1024px the cards sit side by side and each is a 4-row subgrid (header / image / list / button) so both cards' rows share the same tracks and line up. ?>
 						<article class="pw-card flex flex-col p-6 md:p-10 min-[1024px]:row-span-4 min-[1024px]:grid min-[1024px]:grid-rows-subgrid min-[1024px]:gap-y-0"<?php echo threeddx_motion( array( 'x' => $card_side, 'delay' => $card_delay, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_card_outline( $theme['outline'], $theme['outline_mid'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -128,8 +128,9 @@ $themes = array(
 								</p>
 							<?php endif; ?>
 
+							<?php // Batch 2: Figma keeps a 4-line (88px) box for the description, so the lists line up across both cards. ?>
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<div class="<?php echo $batch2 ? 'mt-6' : 'mt-4'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
+								<div class="<?php echo $batch2 ? 'mt-6 xl:min-h-[88px]' : 'mt-4'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
 									<?php
 										// Rows line up through the subgrid, so trailing blank paragraphs editors added as spacers only push the image down.
 										echo wp_kses_post( preg_replace( '#(\s*<p>(\s|&nbsp;|\x{00A0})*</p>)+\s*$#u', '', $card['description'] ) );
@@ -165,7 +166,8 @@ $themes = array(
 
 												<?php if ( ! empty( $section['points'] ) && is_array( $section['points'] ) ) : ?>
 
-													<ul class="space-y-2">
+													<?php // Batch 2 (Figma 7518:40477): rows in a multi-item list hug their text on one line at 1440, even past the 462px column; a single-item list ("What You Receive") wraps. ?>
+													<ul class="space-y-2<?php echo $batch2 && count( $section['points'] ) > 1 ? ' xl:[&_li>span:last-child]:whitespace-nowrap' : ''; ?>">
 
 														<?php foreach ( $section['points'] as $point ) : ?>
 
