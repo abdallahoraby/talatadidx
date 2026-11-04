@@ -49,8 +49,9 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 	const res = await cmp.evaluate(async (fig, live, THRESH, anchors) => {
 		const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
 		const [A, B] = await Promise.all([load(fig), load(live)]);
-		const W = 1440, H = Math.max(A.height, B.height);
-		const ctx = img => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0); return x.getImageData(0, 0, W, H).data; };
+		// Figma caps an export at 4096px, so a tall frame comes back scaled down: draw it back at 1440 wide.
+		const W = 1440, sA = W / A.width, H = Math.max(Math.round(A.height * sA), B.height);
+		const ctx = img => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, Math.round(img.height * W / img.width)); return x.getImageData(0, 0, W, H).data; };
 		const a = ctx(A), bb = ctx(B);
 		const dc = document.createElement('canvas'); dc.width = W; dc.height = H;
 		const dx = dc.getContext('2d'); const d = dx.createImageData(W, H);

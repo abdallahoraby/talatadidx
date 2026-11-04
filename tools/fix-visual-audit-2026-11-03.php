@@ -153,3 +153,14 @@ foreach ( $fr as $key => $pair ) {
 		WP_CLI::log( "477 $key" );
 	}
 }
+
+// AI Planning (Figma 9123:47155) and Digital Design (9123:47471) heroes: the rendered Figma screens show
+// no workflow tags (the tag row sits hidden under the buttons), so the hero is 636 / 670 tall.
+// The tag rows stay in the database; set the count back to 5 to bring them back.
+foreach ( array( 1095, 1115 ) as $pid ) {
+	$i = fva_row( $pid, 'workflow_solution-hero' );
+	if ( $i >= 0 && (int) get_post_meta( $pid, "page_builder_{$i}_tags", true ) ) {
+		update_post_meta( $pid, "page_builder_{$i}_tags", 0 );
+		WP_CLI::log( "$pid hero tags hidden" );
+	}
+}
