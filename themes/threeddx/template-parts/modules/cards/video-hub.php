@@ -115,9 +115,11 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 						<?php endif; ?>
 						<span class="absolute inset-0 bg-black/25" aria-hidden="true"></span>
 
-						<?php if ( ! empty( $video['duration_label'] ) ) : ?>
-							<span class="absolute left-3 top-3 rounded-[15px] bg-white/50 px-[15px] py-px text-[12px] uppercase leading-[23px] tracking-[0.6px] text-[#031B4E] min-[1024px]:left-[23px] min-[1024px]:top-[21px]">
-								<?php echo esc_html( $video['duration_label'] ); ?>
+						<?php // The video's real YouTube length; the typed label only when YouTube can't be read. Figma pill: Sora 12 / 23, +0.6px. ?>
+						<?php $duration_label = threeddx_youtube_duration( $video['link'] ?? '' ) ?: ( $video['duration_label'] ?? '' ); ?>
+						<?php if ( $duration_label ) : ?>
+							<span class="absolute left-3 top-3 rounded-[15px] bg-white/50 px-[15px] py-px font-['Sora',Inter,sans-serif] text-[12px] uppercase leading-[23px] tracking-[0.6px] text-[#031B4E] min-[1024px]:left-[23px] min-[1024px]:top-[21px]">
+								<?php echo esc_html( $duration_label ); ?>
 							</span>
 						<?php endif; ?>
 

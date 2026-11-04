@@ -29,7 +29,7 @@ $image_link   = get_sub_field( 'image_link' );
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $figma        = (bool) get_sub_field( 'figma_style' );
 $duration     = get_sub_field( 'duration' );
-// The pill shows the linked YouTube video's real length unless an editor typed one.
+// The pill shows the linked YouTube video's real length; a typed one is used only when YouTube can't be read.
 $poster_cover = (bool) get_sub_field( 'poster_cover' );
 $has_points  = ! empty( $points ) && is_array( $points );
 $video_beside = $has_points && 'full_width' !== $video_layout;
@@ -171,8 +171,8 @@ if ( 'image' === $media_type ) {
 			$stage_class = 'group relative isolate w-full overflow-hidden rounded-[32px] bg-neutral-900 aspect-[1280/602] min-h-[220px]';
 		}
 
-		if ( $figma && ! $duration ) {
-			$duration = threeddx_youtube_duration( $video_link );
+		if ( $figma ) {
+			$duration = threeddx_youtube_duration( $video_link ) ?: $duration;
 		}
 
 		ob_start();
