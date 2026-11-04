@@ -3863,10 +3863,6 @@ video {
     min-height: 600px;
   }
 
-  .xl\:min-h-\[88px\] {
-    min-height: 88px;
-  }
-
   .xl\:min-h-\[99\.4px\] {
     min-height: 99.4px;
   }
@@ -4278,11 +4274,6 @@ video {
   height: 100%;
 }.\[\&_iframe\]\:w-full iframe {
   width: 100%;
-}@media (min-width: 1440px) {
-
-  .xl\:\[\&_li\>span\:last-child\]\:whitespace-nowrap li>span:last-child {
-    white-space: nowrap;
-  }
 }.\[\&_strong\]\:font-bold strong {
   font-weight: 700;
 }.\[\&_strong\]\:font-medium strong {

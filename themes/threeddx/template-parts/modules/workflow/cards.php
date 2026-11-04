@@ -128,9 +128,8 @@ $themes = array(
 								</p>
 							<?php endif; ?>
 
-							<?php // Batch 2: Figma keeps a 4-line (88px) box for the description, so the lists line up across both cards. ?>
 							<?php if ( ! empty( $card['description'] ) ) : ?>
-								<div class="<?php echo $batch2 ? 'mt-6 xl:min-h-[88px]' : 'mt-4'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
+								<div class="<?php echo $batch2 ? 'mt-6' : 'mt-4'; ?> text-base font-medium leading-[1.4] tracking-[-0.16px] text-white">
 									<?php
 										// Rows line up through the subgrid, so trailing blank paragraphs editors added as spacers only push the image down.
 										echo wp_kses_post( preg_replace( '#(\s*<p>(\s|&nbsp;|\x{00A0})*</p>)+\s*$#u', '', $card['description'] ) );
@@ -166,8 +165,7 @@ $themes = array(
 
 												<?php if ( ! empty( $section['points'] ) && is_array( $section['points'] ) ) : ?>
 
-													<?php // Batch 2 (Figma 7518:40477): rows in a multi-item list hug their text on one line at 1440, even past the 462px column; a single-item list ("What You Receive") wraps. ?>
-													<ul class="space-y-2<?php echo $batch2 && count( $section['points'] ) > 1 ? ' xl:[&_li>span:last-child]:whitespace-nowrap' : ''; ?>">
+													<ul class="space-y-2">
 
 														<?php foreach ( $section['points'] as $point ) : ?>
 
