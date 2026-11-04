@@ -90,3 +90,12 @@ if ( $new !== $old ) {
 	update_post_meta( 202, $key, $new );
 	WP_CLI::log( "202 $key" );
 }
+
+// Temporary Restorations intro: keep the video (Aia, 2026-11-04) and use Figma's still
+// (8630:8454) as its poster, shown until the video plays.
+require_once __DIR__ . '/seed-lib.php';
+$i   = fva_row( 431, 'cards_checklist-feature' );
+$img = seed_media( 'batch1/temporary-restorations/intro-poster.jpg', 'Patient dentition before full-arch treatment' );
+if ( (int) get_post_meta( 431, "page_builder_{$i}_image", true ) !== $img ) {
+	fva_set( 431, "page_builder_{$i}_image", $img, 'field_checklist_feature_image' );
+}
