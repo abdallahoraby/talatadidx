@@ -84,7 +84,7 @@ class Threeddx_Menu_Defaults {
 		$this->add_item( $menu_id, 'Photogrammetry Kits', $capital );
 		$this->add_item( $menu_id, '3D Printers', $capital );
 
-		$other = $this->add_item( $menu_id, 'other solutions', $solutions );
+		$other = $this->add_item( $menu_id, 'Other solutions', $solutions );
 		$this->add_item( $menu_id, 'Digital storage services', $other );
 		$this->add_item( $menu_id, 'Clear aligners (I-SMILE)', $other );
 		$this->add_item( $menu_id, 'CT Scans Analysis', $other );

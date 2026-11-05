@@ -164,3 +164,9 @@ foreach ( array( 1095, 1115 ) as $pid ) {
 		WP_CLI::log( "$pid hero tags hidden" );
 	}
 }
+
+// Solutions mega menu: "other solutions" starts with a capital like the other items (Aia, 2026-11-05).
+foreach ( get_posts( array( 'post_type' => 'nav_menu_item', 'numberposts' => -1, 'post_status' => 'any', 'title' => 'other solutions' ) ) as $item ) {
+	wp_update_post( array( 'ID' => $item->ID, 'post_title' => 'Other solutions' ) );
+	WP_CLI::log( "menu item {$item->ID} renamed" );
+}
