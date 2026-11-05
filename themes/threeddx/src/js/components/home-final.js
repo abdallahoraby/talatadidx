@@ -113,7 +113,9 @@ function initFrames( canvas ) {
 		}
 		const img = new Image();
 		img.decoding = 'async';
-		img.src = `${ base }f${ String( i ).padStart( 3, '0' ) }.webp`;
+		// A standalone HTML export (tools/inline-static.js) ships the frames inline as window.threeddxFrames[base].
+		const inline = window.threeddxFrames && window.threeddxFrames[ base ];
+		img.src = inline ? inline[ i ] : `${ base }f${ String( i ).padStart( 3, '0' ) }.webp`;
 		frames[ i ] = img;
 		return img;
 	};
