@@ -456,9 +456,10 @@ $hf-dur: 800ms;
 	@include md {
 		flex-direction: row;
 		align-items: flex-end;
-		justify-content: center;
+		// Figma: copy at x 80 (759 wide), stats 80px after it at x 919.
+		justify-content: flex-start;
 		gap: calc(80 * var(--u));
-		padding: 0 calc(140 * var(--u)) 0 calc(60 * var(--u));
+		padding: 0 calc(140 * var(--u)) 0 calc(80 * var(--u));
 	}
 }
 
@@ -2116,4 +2117,15 @@ a.hf-image-banner__link:hover {
 		transition-duration: 1ms !important;
 		transition-delay: 0s !important;
 	}
+}
+
+// Figma 7974:42661: the FAQ section's own bottom padding is the space above the footer.
+body:has(.hf-faq) .site-footer {
+	margin-top: 0;
+}
+
+// Figma: Home section headings are 1.2 (48/57.6, 24/28.8). The base h2 rule
+// forces 110% with !important, so this has to be important too.
+.hf-section h2 {
+	line-height: 1.2 !important;
 }
