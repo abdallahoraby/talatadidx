@@ -23,7 +23,8 @@
 		"ai-planning": "/3ddx-ai-planning/",
 		"digital-design": "/digital-design-services/",
 		"equipment-hub": "/equipment-solutions/",
-		"scanning": "/scanning-solutions/"
+		"scanning": "/scanning-solutions/",
+		"guided-surgery-kits": "/guided-surgery-kits/"
 	},
 	"groups": {
 		"batch2-detail": [

@@ -651,6 +651,23 @@ return array(
                 'max'          => 900,
                 'instructions' => 'Optional, at 1440: the panel is at least this tall with its copy centred, and 20px under the heading (551 on Guided Surgery). Empty keeps it hugging the copy.',
             ),
+            array(
+                'key'          => 'field_cta_container_tags',
+                'label'        => 'Tags',
+                'name'         => 'tags',
+                'type'         => 'repeater',
+                'layout'       => 'table',
+                'button_label' => 'Add Tag',
+                'instructions' => 'Small outlined pills under the buttons (e.g. related solutions).',
+                'sub_fields'   => array(
+                    array(
+                        'key'   => 'field_cta_container_tag_text',
+                        'label' => 'Text',
+                        'name'  => 'text',
+                        'type'  => 'text',
+                    ),
+                ),
+            ),
             ...threeddx_band_fields( 'cta' ),
             array(
                 'key'           => 'field_cta_figma_padding',
@@ -797,6 +814,15 @@ return array(
                 'min'          => 100,
                 'max'          => 600,
                 'instructions' => 'Optional, from 768: the first three cards are at least this tall (294 on Guided Surgery). Empty: cards hug their copy.',
+            ),
+            array(
+                'key'          => 'field_solutions_icon_other_rows_min_height',
+                'label'        => 'Other Rows Card Height (px)',
+                'name'         => 'other_rows_min_height',
+                'type'         => 'number',
+                'min'          => 100,
+                'max'          => 600,
+                'instructions' => 'Optional, from 768: cards after the first row are at least this tall (272 on Guided Surgery Kits). Empty: they hug their copy.',
             ),
             array(
                 'key'          => 'field_solutions_icon_hug_text',
@@ -4297,6 +4323,17 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'           => 'field_feature_band_design',
+                    'label'         => 'Design',
+                    'name'          => 'design',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'capabilities' => 'Capabilities (MetiSmile)',
+                        'choice'       => 'Two choices (Guided Surgery Kits)',
+                    ),
+                    'default_value' => 'capabilities',
+                ),
+                array(
                     'key'   => 'field_feature_band_badge',
                     'label' => 'Badge',
                     'name'  => 'badge',
@@ -4351,11 +4388,30 @@ return array(
                             'type'  => 'text',
                         ),
                         array(
+                            'key'   => 'field_feature_band_capability_tagline',
+                            'label' => 'Tagline',
+                            'name'  => 'tagline',
+                            'type'  => 'text',
+                        ),
+                        array(
                             'key'   => 'field_feature_band_capability_text',
                             'label' => 'Text',
                             'name'  => 'text',
                             'type'  => 'textarea',
                             'rows' => 2,
+                        ),
+                        array(
+                            'key'   => 'field_feature_band_capability_button',
+                            'label' => 'Button',
+                            'name'  => 'button',
+                            'type'  => 'link',
+                        ),
+                        array(
+                            'key'   => 'field_feature_band_capability_accent',
+                            'label' => 'Cyan Title',
+                            'name'  => 'accent',
+                            'type'  => 'true_false',
+                            'ui'    => 1,
                         ),
                     ),
                 ),
@@ -4371,6 +4427,26 @@ return array(
         'display'    => 'block',
         'sub_fields' => array_merge(
             array(
+                array(
+                    'key'           => 'field_support_grid_card_style',
+                    'label'         => 'Card Style',
+                    'name'          => 'card_style',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'row'     => 'Icon beside copy (Scanning)',
+                        'stacked' => 'Icon above copy, tint band (Guided Surgery Kits)',
+                    ),
+                    'default_value' => 'row',
+                ),
+                array(
+                    'key'               => 'field_support_grid_image',
+                    'label'             => 'Side Photo',
+                    'name'              => 'image',
+                    'type'              => 'image',
+                    'return_format'     => 'array',
+                    'instructions'      => 'Stacked style only: a 440px photo beside the cards, as tall as the grid.',
+                    'conditional_logic' => array( array( array( 'field' => 'field_support_grid_card_style', 'operator' => '==', 'value' => 'stacked' ) ) ),
+                ),
                 array(
                     'key'   => 'field_support_grid_heading',
                     'label' => 'Heading',
@@ -4424,6 +4500,95 @@ return array(
                 ),
             ),
             threeddx_band_fields( 'support_grid' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_kit-features',
+        'name'       => 'cards_kit-features',
+        'label'      => 'Cards: Kit Features (notes + components)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_kit_features_image',
+                    'label' => 'Photo',
+                    'name'  => 'image',
+                    'type'  => 'image',
+                    'return_format' => 'array',
+                ),
+                array(
+                    'key'   => 'field_kit_features_notes_title',
+                    'label' => 'Notes Title',
+                    'name'  => 'notes_title',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_kit_features_notes',
+                    'label'        => 'Notes',
+                    'name'         => 'notes',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Note',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_kit_features_note_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_kit_features_note_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows' => 2,
+                        ),
+                    ),
+                ),
+                array(
+                    'key'   => 'field_kit_features_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_kit_features_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_kit_features_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_kit_features_items',
+                    'label'        => 'Components',
+                    'name'         => 'items',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Component',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_kit_features_item_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_kit_features_item_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows' => 2,
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'kit_features' )
         ),
     ),
 );

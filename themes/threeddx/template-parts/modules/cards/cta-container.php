@@ -32,6 +32,8 @@ $bg_image         = get_sub_field( 'bg_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 3 (Guided Surgery, Figma 8202:36005): the panel is a fixed 551px at 1440 with the copy centred in it, 20px under the heading.
 $min_height       = (int) get_sub_field( 'min_height' );
+// Batch 4 (Guided Surgery Kits, Figma 9123:50414): related-solution tags under the buttons.
+$tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
 $band             = threeddx_band();
 
 $bg_url      = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
@@ -174,6 +176,15 @@ $arrows = array(
 					<?php endif; ?>
 
 				</div>
+			<?php endif; ?>
+
+			<?php if ( $tags ) : ?>
+				<?php // 40px under the buttons: 38px pills, 12px apart, 1px white at 20%, 14/1.4 medium. ?>
+				<ul class="mt-10 flex flex-wrap justify-center gap-3">
+					<?php foreach ( $tags as $tag ) : ?>
+						<li class="rounded-full border px-4 py-2 text-sm font-medium leading-[1.4] <?php echo $is_light ? 'border-white/20 text-white' : 'border-primary-950/20 text-primary-950'; ?>"><?php echo esc_html( $tag['text'] ); ?></li>
+					<?php endforeach; ?>
+				</ul>
 			<?php endif; ?>
 
 		</div>
