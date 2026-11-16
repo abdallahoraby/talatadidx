@@ -29,6 +29,15 @@ $webinars = array_values( (array) get_sub_field( 'webinars' ) );
 $per_page = max( 1, (int) get_sub_field( 'per_page' ) ?: 6 );
 $band     = threeddx_band();
 $pages    = max( 1, (int) ceil( count( $webinars ) / $per_page ) );
+// Workflow Hub "Workflow Videos" (Figma 9123:52394): white band, a 1280x544
+// feature video 48px over the cards, no tabs, no pager, title-only cards.
+$white    = (bool) get_sub_field( 'white_band' );
+$pager    = null === get_sub_field( 'show_pager' ) ? true : (bool) get_sub_field( 'show_pager' );
+$feature  = get_sub_field( 'feature' );
+$has_text = (bool) array_filter( $webinars, fn( $w ) => ! empty( $w['text'] ) );
+if ( ! $pager ) {
+	$per_page = max( 1, count( $webinars ) );
+}
 
 $slug  = fn( $s ) => sanitize_title( $s );
 $play  = '<svg class="h-7 w-7" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M25.667 14c0 6.443-5.224 11.667-11.667 11.667S2.333 20.443 2.333 14 7.557 2.333 14 2.333 25.667 7.557 25.667 14Zm-13.146 4.326 5.508-3.541c.406-.261.61-.392.68-.558a.583.583 0 0 0 0-.454c-.07-.166-.274-.297-.68-.558l-5.508-3.541c-.468-.301-.702-.452-.896-.438a.583.583 0 0 0-.426.232c-.116.155-.116.434-.116.99v7.082c0 .557 0 .835.116.99.102.136.257.221.426.233.194.014.428-.137.896-.438Z" stroke="#00A1D5" stroke-width="2.333" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -37,7 +46,7 @@ $tab   = 'rounded-full px-6 py-3 text-base font-bold leading-[1.4] tracking-[-0.
 $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font-bold leading-[1.4] tracking-[-0.16px] transition-colors duration-300 aria-[current=page]:bg-primary-950 aria-[current=page]:text-white [&:not([aria-current=page])]:border [&:not([aria-current=page])]:border-[#BCE7FE] [&:not([aria-current=page])]:bg-white [&:not([aria-current=page])]:text-primary-950 disabled:opacity-40 enabled:hover:bg-[#F0F9FF] aria-[current=page]:hover:bg-primary-950';
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-webinar-library data-per-page="<?php echo esc_attr( $per_page ); ?>">
+<section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $white ? 'bg-white' : 'bg-[#F0F9FF]'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-webinar-library data-per-page="<?php echo esc_attr( $per_page ); ?>">
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-12 md:px-10 xl:px-20">
 
 		<?php if ( $heading || $intro ) : ?>
@@ -49,6 +58,23 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 					<p class="text-lg font-light leading-[1.4] text-[#3B3B3B] md:w-[48.75%] md:flex-none md:text-xl"><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
 			</div>
+		<?php endif; ?>
+
+		<?php if ( ! empty( $feature['image']['url'] ) ) : ?>
+			<?php
+			$f_url = $feature['link']['url'] ?? '';
+			$f_tag = $f_url ? 'a href="' . esc_url( $f_url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), ( $feature['title'] ?? '' ) . ( $feature['subtitle'] ?? '' ) ) ) . '"' : 'div';
+			?>
+			<<?php echo $f_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[4/3] overflow-hidden rounded-[28px] bg-[#032B3D] md:aspect-[1280/544]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<img src="<?php echo esc_url( $feature['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $feature['image'], $feature['title'] ?? '' ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+				<span class="vg-play pointer-events-none absolute left-1/2 top-[42%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:top-1/2 md:h-[120px] md:w-[120px]" aria-hidden="true">
+					<span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
+					<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-10 [&_svg]:w-10 md:[&_svg]:h-[60px] md:[&_svg]:w-[60px]"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				</span>
+				<span class="absolute bottom-5 left-5 right-5 text-[0px] leading-none text-white md:bottom-7 md:left-7 md:right-auto md:w-[572px]">
+					<span class="text-2xl font-bold leading-[1.1] md:text-[32px]"><?php echo esc_html( $feature['title'] ?? '' ); ?></span><span class="text-base font-light leading-[1.4] text-white/70 md:text-xl"><?php echo esc_html( $feature['subtitle'] ?? '' ); ?></span>
+				</span>
+			</<?php echo $f_url ? 'a' : 'div'; ?>>
 		<?php endif; ?>
 
 		<div class="flex flex-col gap-10">
@@ -69,7 +95,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) );
 					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
-					<article class="flex flex-col gap-4 xl:h-[451px]" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
+					<article class="flex flex-col gap-4<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
 						<<?php echo $cover; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[411/231] flex-none overflow-hidden rounded-[20px] bg-[#032B3D]">
 							<?php if ( ! empty( $w['image']['url'] ) ) : ?>
 								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
@@ -92,6 +118,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 				<?php endforeach; ?>
 			</div>
 
+			<?php if ( $pager ) : ?>
 			<nav class="flex justify-center gap-2" aria-label="<?php esc_attr_e( 'Webinar pages', 'threeddx' ); ?>" data-wl-pager>
 				<button type="button" class="<?php echo esc_attr( $disc ); ?>" data-wl-prev disabled aria-label="<?php esc_attr_e( 'Previous page', 'threeddx' ); ?>"><span class="rotate-180"><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></button>
 				<span class="flex gap-2" data-wl-pages>
@@ -101,6 +128,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 				</span>
 				<button type="button" class="<?php echo esc_attr( $disc ); ?>" data-wl-next<?php echo $pages < 2 ? ' disabled' : ''; ?> aria-label="<?php esc_attr_e( 'Next page', 'threeddx' ); ?>"><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 			</nav>
+			<?php endif; ?>
 		</div>
 
 	</div>

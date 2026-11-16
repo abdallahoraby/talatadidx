@@ -30,3 +30,28 @@
 [data-vg-video].is-playing > :not(.vh-player) {
 	visibility: hidden;
 }
+
+// Workflow Guide join bar (Figma 9123:52258 "Shimmer (animated)"): a soft
+// light band, tilted 20deg, sweeping left to right every few seconds.
+.wg-shimmer {
+	transform: translateX(-200%) rotate(20deg);
+	animation: wg-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes wg-shimmer {
+	0% {
+		transform: translateX(-200%) rotate(20deg);
+	}
+
+	60%,
+	100% {
+		transform: translateX(1400%) rotate(20deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wg-shimmer {
+		animation: none;
+		opacity: 0;
+	}
+}

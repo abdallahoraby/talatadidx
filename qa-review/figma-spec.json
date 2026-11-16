@@ -28,7 +28,8 @@
 		"aox-kit": "/aox-kit/",
 		"3d-printing": "/3d-printing-solutions/",
 		"education-hub": "/education-hub/",
-		"webinars-articles": "/webinars-articles/"
+		"webinars-articles": "/webinars-articles/",
+		"workflow-hub": "/workflow-hub/"
 	},
 	"groups": {
 		"batch2-detail": [
