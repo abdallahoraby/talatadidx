@@ -21,5 +21,6 @@
   "equipment-hub": "9276:10399",
   "scanning": "9123:50130",
   "guided-surgery-kits": "9123:50280",
-  "aox-kit": "9123:50435"
+  "aox-kit": "9123:50435",
+  "3d-printing": "9746:14454"
 }

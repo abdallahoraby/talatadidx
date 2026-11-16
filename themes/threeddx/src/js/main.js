@@ -23,6 +23,7 @@ import initAgencyCardLink from './components/agency-card-link';
 import initHomeV2 from './components/home-v2';
 import initHomeFinal from './components/home-final';
 import initComponentExplorer from './components/component-explorer';
+import initBrandCatalog from './components/brand-catalog';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -42,6 +43,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initMobileNav();
 	initMotion();
 	initComponentExplorer();
+	initBrandCatalog();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();
