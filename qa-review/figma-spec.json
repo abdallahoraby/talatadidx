@@ -22,7 +22,8 @@
 		"mobile-lab": "/mobile-lab-support/",
 		"ai-planning": "/3ddx-ai-planning/",
 		"digital-design": "/digital-design-services/",
-		"equipment-hub": "/equipment-solutions/"
+		"equipment-hub": "/equipment-solutions/",
+		"scanning": "/scanning-solutions/"
 	},
 	"groups": {
 		"batch2-detail": [
