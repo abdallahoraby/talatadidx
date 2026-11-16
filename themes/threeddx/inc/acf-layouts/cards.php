@@ -4913,4 +4913,233 @@ return array(
             threeddx_band_fields( 'video_gallery' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_featured-videos',
+        'name'       => 'cards_featured-videos',
+        'label'      => 'Cards: Featured Videos (white to navy band)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_featured_videos_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_featured_videos_videos',
+                    'label'        => 'Videos',
+                    'name'         => 'videos',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Video',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_featured_videos_video_image',
+                            'label' => 'Thumbnail',
+                            'name'  => 'image',
+                            'type'  => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_featured_videos_video_cover_text',
+                            'label' => 'Text on the Thumbnail',
+                            'name'  => 'cover_text',
+                            'type'  => 'text',
+                            'instructions' => 'Optional navy words over the top left of the thumbnail.',
+                        ),
+                        array(
+                            'key'   => 'field_featured_videos_video_eyebrow',
+                            'label' => 'Line Above the Title',
+                            'name'  => 'eyebrow',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_featured_videos_video_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_featured_videos_video_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 3,
+                        ),
+                        array(
+                            'key'   => 'field_featured_videos_video_link',
+                            'label' => 'Video Link',
+                            'name'  => 'link',
+                            'type'  => 'link',
+                            'instructions' => 'YouTube, Vimeo or a video file plays in place.',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'featured_videos' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_webinar-library',
+        'name'       => 'cards_webinar-library',
+        'label'      => 'Cards: Webinar Library (topic tabs + pages)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_webinar_library_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_webinar_library_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'   => 'field_webinar_library_per_page',
+                    'label' => 'Webinars per Page',
+                    'name'  => 'per_page',
+                    'type'  => 'number',
+                    'default_value' => 6,
+                    'min'   => 1,
+                ),
+                array(
+                    'key'          => 'field_webinar_library_topics',
+                    'label'        => 'Topic Tabs',
+                    'name'         => 'topics',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Topic',
+                    'instructions' => 'An "All" tab comes first on its own.',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_webinar_library_topic_name',
+                            'label' => 'Topic',
+                            'name'  => 'name',
+                            'type'  => 'text',
+                        ),
+                    ),
+                ),
+                array(
+                    'key'          => 'field_webinar_library_webinars',
+                    'label'        => 'Webinars',
+                    'name'         => 'webinars',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Webinar',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_webinar_library_webinar_image',
+                            'label' => 'Cover',
+                            'name'  => 'image',
+                            'type'  => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_webinar_library_webinar_presenter',
+                            'label' => 'Presenter',
+                            'name'  => 'presenter',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_webinar_library_webinar_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_webinar_library_webinar_text',
+                            'label' => 'Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 3,
+                        ),
+                        array(
+                            'key'   => 'field_webinar_library_webinar_topics',
+                            'label' => 'Topics',
+                            'name'  => 'topics',
+                            'type'  => 'text',
+                            'instructions' => 'Comma-separated, exactly as the topic tabs are named.',
+                        ),
+                        array(
+                            'key'   => 'field_webinar_library_webinar_link',
+                            'label' => 'Video Link',
+                            'name'  => 'link',
+                            'type'  => 'link',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'webinar_library' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_article-grid',
+        'name'       => 'cards_article-grid',
+        'label'      => 'Cards: Article Grid (3 columns)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_article_grid_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_article_grid_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'          => 'field_article_grid_articles',
+                    'label'        => 'Articles',
+                    'name'         => 'articles',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Article',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_article_grid_article_image',
+                            'label' => 'Photo',
+                            'name'  => 'image',
+                            'type'  => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_article_grid_article_badge',
+                            'label' => 'Tag on the Photo',
+                            'name'  => 'badge',
+                            'type'  => 'text',
+                            'instructions' => 'e.g. Featured.',
+                        ),
+                        array(
+                            'key'   => 'field_article_grid_article_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_article_grid_article_link',
+                            'label' => 'Link',
+                            'name'  => 'link',
+                            'type'  => 'link',
+                            'instructions' => 'Its text is the link label (default: Explore more).',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'article_grid' )
+        ),
+    ),
 );

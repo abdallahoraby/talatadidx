@@ -27,7 +27,8 @@
 		"guided-surgery-kits": "/guided-surgery-kits/",
 		"aox-kit": "/aox-kit/",
 		"3d-printing": "/3d-printing-solutions/",
-		"education-hub": "/education-hub/"
+		"education-hub": "/education-hub/",
+		"webinars-articles": "/webinars-articles/"
 	},
 	"groups": {
 		"batch2-detail": [

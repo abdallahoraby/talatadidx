@@ -1,0 +1,68 @@
+<?php
+/**
+ * Cards: Article Grid layout (cards_article-grid).
+ *
+ * Webinars & Articles "Articles" band (Figma 9123:51927): a 40/1.1 heading
+ * beside a 20/1.4 light #3B3B3B intro (two equal columns, 40px apart, 88px
+ * tall at 1440), then, 64px down, a 3-column grid of 400px article cards,
+ * 40px across and 56px down: a 260px photo (20px corners, an optional glass
+ * "Featured" tag 20px in), a 24/1.2 bold navy title 20px under it that grows
+ * so every "Explore more" link (16/1.4 bold cyan, 24px arrow) lines up 20px
+ * under the tallest title.
+ *
+ * @package threeddx
+ */
+
+$heading  = get_sub_field( 'heading' );
+$intro    = get_sub_field( 'intro' );
+$articles = array_values( (array) get_sub_field( 'articles' ) );
+$band     = threeddx_band();
+
+$arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+?>
+
+<section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-16 md:px-10 xl:px-20">
+
+		<?php if ( $heading || $intro ) : ?>
+			<div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-10 xl:min-h-[88px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php if ( $heading ) : ?>
+					<h2 class="flex-1 text-[32px] font-bold !leading-[1.1] text-primary-950 md:text-[40px]"><?php echo esc_html( $heading ); ?></h2>
+				<?php endif; ?>
+				<?php if ( $intro ) : ?>
+					<p class="flex-1 text-lg font-light leading-[1.4] text-[#3B3B3B] md:text-xl"><?php echo esc_html( $intro ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $articles ) : ?>
+			<div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php foreach ( $articles as $a ) : ?>
+					<?php
+					$url   = $a['link']['url'] ?? '';
+					$label = ( $a['link']['title'] ?? '' ) ?: __( 'Explore more', 'threeddx' );
+					$title = $a['title'] ?? '';
+					?>
+					<article class="group relative flex flex-col gap-5 xl:min-h-[411px]">
+						<div class="relative aspect-[400/260] overflow-hidden rounded-[20px] bg-neutral-100">
+							<?php if ( ! empty( $a['image']['url'] ) ) : ?>
+								<img src="<?php echo esc_url( $a['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $a['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+							<?php endif; ?>
+							<?php if ( ! empty( $a['badge'] ) ) : ?>
+								<span class="absolute left-5 top-5 flex min-w-[99px] items-center justify-center rounded-[56px] bg-white/20 p-2.5 text-sm font-bold leading-[1.4] text-white backdrop-blur-[2px]"><?php echo esc_html( $a['badge'] ); ?></span>
+							<?php endif; ?>
+						</div>
+						<h3 class="flex-1 text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $title ); ?></h3>
+						<?php if ( $url ) : ?>
+							<a href="<?php echo esc_url( $url ); ?>" class="inline-flex items-center gap-2 self-start text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-500 transition-colors after:absolute after:inset-0 hover:text-primary-600"<?php echo ! empty( $a['link']['target'] ) ? ' target="' . esc_attr( $a['link']['target'] ) . '"' : ''; ?>>
+								<?php echo esc_html( $label ); ?><span class="sr-only">: <?php echo esc_html( $title ); ?></span>
+								<?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</a>
+						<?php endif; ?>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
+	</div>
+</section>
