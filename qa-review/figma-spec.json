@@ -24,7 +24,8 @@
 		"digital-design": "/digital-design-services/",
 		"equipment-hub": "/equipment-solutions/",
 		"scanning": "/scanning-solutions/",
-		"guided-surgery-kits": "/guided-surgery-kits/"
+		"guided-surgery-kits": "/guided-surgery-kits/",
+		"aox-kit": "/aox-kit/"
 	},
 	"groups": {
 		"batch2-detail": [

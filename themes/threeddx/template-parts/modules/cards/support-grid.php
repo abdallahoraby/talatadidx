@@ -21,6 +21,13 @@
  * over the title and text, 16px apart; a 440px photo (24px corners) fills the
  * height 32px to the right.
  *
+ * "Options" (AOX Kit "From Digital Capture to Restoration", Figma 9123:50628):
+ * the tint band and medium intro of "Stacked", then a 688x480 photo (24px
+ * corners) 32px left of a 560px column of cards, 24px apart, sharing its
+ * height: white, 1px #E5E7EB, 20px corners, 32px padding, a 0 4px 16px 3%
+ * shadow; the 46px chip sits 20px left of the 24/1.2 title and 8px-lower text,
+ * the whole row centred in the card.
+ *
  * @package threeddx
  */
 
@@ -28,12 +35,14 @@ $heading = get_sub_field( 'heading' );
 $intro   = get_sub_field( 'intro' );
 $cards   = get_sub_field( 'cards' );
 $image   = get_sub_field( 'image' );
-$stacked = 'stacked' === get_sub_field( 'card_style' );
+$options = 'options' === get_sub_field( 'card_style' );
+$stacked = $options || 'stacked' === get_sub_field( 'card_style' );
 $band    = threeddx_band();
 
 $paras     = array_values( array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) $intro ) ) ) ) );
 $cards     = is_array( $cards ) ? $cards : array();
 $has_image = $stacked && ! empty( $image['url'] );
+$img_html  = $has_image ? '<div class="min-h-[320px] overflow-hidden rounded-3xl bg-neutral-100"' . threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ) . '><img src="' . esc_url( $image['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $image, '' ) ) . '" class="h-full w-full object-cover" loading="lazy"></div>' : '';
 $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 
@@ -47,7 +56,7 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 				<?php endif; ?>
 				<?php if ( $paras ) : ?>
 					<?php // 1px over the column: Chrome sets Figma's 618px lines a fraction wider, so they would wrap one word early. ?>
-					<div class="flex flex-col gap-7 text-lg leading-[1.4] md:text-xl xl:-mr-px <?php echo $stacked ? 'font-medium text-[#4D4D4D]' : 'font-light text-[#525252] xl:min-h-[188px]'; ?>">
+					<div class="flex flex-col gap-7 text-lg leading-[1.4] md:text-xl xl:-mr-px <?php echo $stacked ? 'font-medium text-[#4D4D4D]' . ( $options ? ' xl:min-h-[186px]' : '' ) : 'font-light text-[#525252] xl:min-h-[188px]'; ?>">
 						<?php foreach ( $paras as $p ) : ?>
 							<p><?php echo esc_html( $p ); ?></p>
 						<?php endforeach; ?>
@@ -56,7 +65,32 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 			</div>
 		<?php endif; ?>
 
-		<?php if ( $cards ) : ?>
+		<?php if ( $cards && $options ) : ?>
+			<div class="grid gap-8 lg:grid-cols-[688fr_560fr]">
+				<?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<div class="flex flex-col gap-6"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php foreach ( $cards as $card ) : ?>
+						<article class="flex flex-1 items-center rounded-[20px] border border-[#E5E7EB] bg-white p-6 shadow-[0_4px_16px_rgba(0,0,0,0.03)] md:p-8">
+							<div class="flex gap-5">
+								<?php if ( ! empty( $card['icon']['url'] ) ) : ?>
+									<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14]">
+										<img src="<?php echo esc_url( $card['icon']['url'] ); ?>" alt="" class="h-[26px] w-[26px]" loading="lazy">
+									</span>
+								<?php endif; ?>
+								<div class="flex flex-col gap-2">
+									<?php if ( ! empty( $card['title'] ) ) : ?>
+										<h3 class="text-xl font-bold !leading-[1.2] text-primary-950 md:text-2xl"><?php echo esc_html( $card['title'] ); ?></h3>
+									<?php endif; ?>
+									<?php if ( ! empty( $card['text'] ) ) : ?>
+										<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $card['text'] ); ?></p>
+									<?php endif; ?>
+								</div>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		<?php elseif ( $cards ) : ?>
 			<div class="<?php echo $has_image ? 'grid gap-8 lg:grid-cols-[808fr_440fr]' : ''; ?>">
 				<div class="grid gap-6 md:grid-cols-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $cards as $card ) : ?>
@@ -106,11 +140,7 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 						</article>
 					<?php endforeach; ?>
 				</div>
-				<?php if ( $has_image ) : ?>
-					<div class="min-h-[320px] overflow-hidden rounded-3xl bg-neutral-100"<?php echo threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-						<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, '' ) ); ?>" class="h-full w-full object-cover" loading="lazy">
-					</div>
-				<?php endif; ?>
+				<?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		<?php endif; ?>
 

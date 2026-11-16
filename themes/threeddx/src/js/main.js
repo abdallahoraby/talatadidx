@@ -22,6 +22,7 @@ import initVideoShowcase from './components/video-showcase';
 import initAgencyCardLink from './components/agency-card-link';
 import initHomeV2 from './components/home-v2';
 import initHomeFinal from './components/home-final';
+import initComponentExplorer from './components/component-explorer';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -40,6 +41,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initTitleReveal();
 	initMobileNav();
 	initMotion();
+	initComponentExplorer();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

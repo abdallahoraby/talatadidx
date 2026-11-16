@@ -3767,8 +3767,16 @@ return array(
                     'choices'       => array(
                         'default' => 'White, photo centred (iSmile)',
                         'tint'    => 'Pale blue band, copy at the photo foot (Mobile Lab)',
+                        'aside'   => 'White, copy and photo from the top, outline button (AOX Kit)',
                     ),
                     'default_value' => 'default',
+                ),
+                array(
+                    'key'          => 'field_split_lead_button',
+                    'label'        => 'Button',
+                    'name'         => 'button',
+                    'type'         => 'link',
+                    'instructions' => 'Optional: a cyan outline button under the copy.',
                 ),
                 array(
                     'key'   => 'field_split_lead_badge',
@@ -4435,6 +4443,7 @@ return array(
                     'choices'       => array(
                         'row'     => 'Icon beside copy (Scanning)',
                         'stacked' => 'Icon above copy, tint band (Guided Surgery Kits)',
+                        'options' => 'Photo left, option cards right, tint band (AOX Kit)',
                     ),
                     'default_value' => 'row',
                 ),
@@ -4444,8 +4453,8 @@ return array(
                     'name'              => 'image',
                     'type'              => 'image',
                     'return_format'     => 'array',
-                    'instructions'      => 'Stacked style only: a 440px photo beside the cards, as tall as the grid.',
-                    'conditional_logic' => array( array( array( 'field' => 'field_support_grid_card_style', 'operator' => '==', 'value' => 'stacked' ) ) ),
+                    'instructions'      => 'Stacked: a 440px photo right of the cards. Options: a 688px photo left of them. As tall as the cards.',
+                    'conditional_logic' => array( array( array( 'field' => 'field_support_grid_card_style', 'operator' => '!=', 'value' => 'row' ) ) ),
                 ),
                 array(
                     'key'   => 'field_support_grid_heading',
@@ -4589,6 +4598,101 @@ return array(
                 ),
             ),
             threeddx_band_fields( 'kit_features' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_component-explorer',
+        'name'       => 'cards_component-explorer',
+        'label'      => 'Cards: Component Explorer (tabs + photo)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_component_explorer_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_component_explorer_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'textarea',
+                    'rows'  => 4,
+                ),
+                array(
+                    'key'          => 'field_component_explorer_tabs',
+                    'label'        => 'Tabs',
+                    'name'         => 'tabs',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Tab',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_component_explorer_tab_label',
+                            'label' => 'Tab Label',
+                            'name'  => 'label',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'          => 'field_component_explorer_tab_title',
+                            'label'        => 'Card Title',
+                            'name'         => 'title',
+                            'type'         => 'text',
+                            'instructions' => 'Empty: the tab label.',
+                        ),
+                        array(
+                            'key'   => 'field_component_explorer_tab_text',
+                            'label' => 'Card Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 3,
+                        ),
+                        array(
+                            'key'           => 'field_component_explorer_tab_image',
+                            'label'         => 'Photo',
+                            'name'          => 'image',
+                            'type'          => 'image',
+                            'return_format' => 'array',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'component_explorer' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_media-band',
+        'name'       => 'cards_media-band',
+        'label'      => 'Cards: Media Band (navy, photo + copy)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'           => 'field_media_band_image',
+                    'label'         => 'Photo',
+                    'name'          => 'image',
+                    'type'          => 'image',
+                    'return_format' => 'array',
+                ),
+                array(
+                    'key'   => 'field_media_band_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_media_band_text',
+                    'label'        => 'Text',
+                    'name'         => 'text',
+                    'type'         => 'textarea',
+                    'rows'         => 4,
+                    'instructions' => 'A blank line starts a new paragraph.',
+                ),
+            ),
+            threeddx_band_fields( 'media_band' )
         ),
     ),
 );

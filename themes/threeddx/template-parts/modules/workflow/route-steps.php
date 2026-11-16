@@ -35,6 +35,10 @@ $description = get_sub_field( 'description' );
 $light_lead  = 'light' === get_sub_field( 'description_style' );
 $steps       = get_sub_field( 'steps' );
 $button      = get_sub_field( 'button' );
+// Batch 4 (AOX Kit, Figma 9123:50471): heading on the left, lead and a cyan subtitle on the right, and two plain buttons under the route.
+$header_split = (bool) get_sub_field( 'header_split' );
+$subtitle     = get_sub_field( 'subtitle' );
+$button_2     = get_sub_field( 'secondary_button' );
 $loose_gap   = 'loose' === get_sub_field( 'route_gap' );
 $solid_bg    = 'solid' === get_sub_field( 'background' );
 $mist_bg     = 'mist' === get_sub_field( 'background' );
@@ -70,7 +74,22 @@ if ( $solid_bg ) {
 <section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] . ( $b3 ? ' [font-optical-sizing:none]' : '' ) ); ?> px-4 py-16 font-sans md:px-10 xl:px-20" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto max-w-[1280px]">
 
-		<?php if ( $badge || $heading || $description ) : ?>
+		<?php if ( $header_split && ( $heading || $description ) ) : ?>
+			<?php // 618px columns 44px apart, a 227px box in Figma, 32px above the route (195 + the 64px gap here); the lead is 20/30 #3B3B3B and the subtitle 24/1.2 bold cyan, 28px under it. ?>
+			<div class="grid gap-4 text-left lg:grid-cols-2 lg:gap-11 xl:min-h-[195px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php if ( $heading ) : ?>
+					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px] xl:tracking-[-1.44px]"><?php echo wp_kses_post( $heading ); ?></h2>
+				<?php endif; ?>
+				<div class="flex flex-col gap-7">
+					<?php if ( $description ) : ?>
+						<p class="text-lg leading-[1.4] text-[#3B3B3B] md:text-xl md:leading-[30px]"><?php echo esc_html( $description ); ?></p>
+					<?php endif; ?>
+					<?php if ( $subtitle ) : ?>
+						<p class="text-xl font-bold !leading-[1.2] text-primary-500 md:text-2xl"><?php echo esc_html( $subtitle ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php elseif ( $badge || $heading || $description ) : ?>
 			<?php // Figma: label, 16px, heading, 16px, 20px lead; the route starts 24px below. ?>
 			<?php // Batch 3: left-aligned, 640px, 22px between the heading and the lead. ?>
 			<div class="flex flex-col <?php echo $b3 ? 'items-start gap-[22px] text-left' : 'items-center gap-4 text-center'; ?>"<?php echo $header_w ? ' style="max-width:' . (int) $header_w . 'px"' : ''; ?><?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -107,6 +126,8 @@ if ( $solid_bg ) {
 					$grey_tiles = 'grey' === ( $step['option_tone'] ?? 'blue' );
 					$is_finale  = $b3 && $is_last && ! empty( $step['finale'] );
 					$tags       = array_values( array_filter( (array) ( $step['finale_tags'] ?? array() ), fn( $t ) => ! empty( $t['text'] ) ) );
+					// AOX Kit finale (Figma 9123:50471): a 'Workflow Summary:' line over the pills and a 32/1.1 title, 20px gaps.
+					$tags_label = $is_finale ? trim( (string) ( $step['finale_label'] ?? '' ) ) : '';
 					$card_min   = (int) ( $step['min_height'] ?? 0 );
 					$title_min  = (int) ( $step['title_min_height'] ?? 0 );
 					$muted      = ! $b3 && ! empty( $step['muted'] );
@@ -115,24 +136,28 @@ if ( $solid_bg ) {
 					?>
 					<?php if ( $is_finale ) : ?>
 						<?php // Finale (Figma "Step 06 finale"): a 960px cyan card, 40px under the row top, with the route running into its top edge. ?>
-						<li class="route-step route-step--finale relative min-[1024px]:pt-10 <?php echo $compact ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]'; ?>">
-							<svg class="absolute left-[calc(50%-40px)] top-0 hidden h-10 w-12 min-[1024px]:block" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+						<?php // AOX Kit (with a tags label): the card sits 110px under the last row and 57px above the route's end. ?>
+						<li class="route-step route-step--finale relative <?php echo $tags_label ? 'min-[1024px]:pb-[57px] min-[1024px]:pt-[110px]' : ( 'min-[1024px]:pt-10 ' . ( $compact ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]' ) ); ?>">
+							<svg class="absolute left-[calc(50%-40px)] top-0 hidden w-12 min-[1024px]:block <?php echo $tags_label ? 'h-[110px]' : 'h-10'; ?>" viewBox="0 0 48 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
 								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
 								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
 							</svg>
 							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8<?php echo $wide_finale ? ' md:px-14' : ''; ?>">
 								<span class="flex-none text-[96px] font-bold leading-none text-white/90 md:w-24 md:text-center md:text-[130px] md:leading-[130px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
-								<div class="flex min-w-0 flex-1 flex-col gap-3">
+								<div class="flex min-w-0 flex-1 flex-col <?php echo $tags_label ? 'gap-5' : 'gap-3'; ?>">
 									<p class="text-[13px] font-bold leading-[15px] tracking-[2.08px] text-[#BFF0FF]">
 										<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 									</p>
 									<?php if ( ! empty( $step['title'] ) ) : ?>
-										<h3 class="text-[28px] font-bold leading-[1.2] tracking-[-0.7px] text-white md:text-[34px] md:leading-[41px]"><?php echo esc_html( $step['title'] ); ?></h3>
+										<h3 class="text-[28px] font-bold leading-[1.2] text-white <?php echo $tags_label ? 'md:text-[32px] md:leading-[1.1]' : 'tracking-[-0.7px] md:text-[34px] md:leading-[41px]'; ?>"><?php echo esc_html( $step['title'] ); ?></h3>
 									<?php endif; ?>
 									<?php if ( ! empty( $step['description'] ) ) : ?>
 										<p class="text-base text-[#E6F8FF] <?php echo $compact ? 'font-medium leading-[1.4] tracking-[-0.16px]' : 'max-w-[523px] leading-[1.5] md:text-[18px] md:leading-7'; ?>"><?php echo esc_html( $step['description'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( $tags ) : ?>
+										<?php if ( $tags_label ) : ?>
+											<p class="text-sm font-medium leading-[1.4] text-[#BFF0FF]"><?php echo esc_html( $tags_label ); ?></p>
+										<?php endif; ?>
 										<?php // Glass pills, 8px apart, joined by arrows. ?>
 										<ul class="flex flex-wrap items-center gap-2">
 											<?php foreach ( $tags as $tag_index => $tag ) : ?>
@@ -252,7 +277,19 @@ if ( $solid_bg ) {
 			</ol>
 		<?php endif; ?>
 
-		<?php if ( ! empty( $button['url'] ) ) : ?>
+		<?php if ( ! empty( $button['url'] ) && ! empty( $button_2['url'] ) ) : ?>
+			<?php // 32px under the route: the orange button and a cyan outline one, 16px apart, no arrows. ?>
+			<div class="mt-8 flex flex-wrap justify-center gap-4">
+				<?php foreach ( array( $button, $button_2 ) as $bi => $b ) : ?>
+					<a
+						href="<?php echo esc_url( $b['url'] ); ?>"
+						target="<?php echo esc_attr( ! empty( $b['target'] ) ? $b['target'] : '_self' ); ?>"
+						<?php echo '_blank' === ( $b['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
+						class="inline-flex h-[46px] items-center justify-center rounded-full text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300 <?php echo 0 === $bi ? 'bg-secondary-500 px-5 text-white hover:bg-secondary-600 hover:shadow-lg' : 'border border-primary-500 px-4 text-primary-500 shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-primary-500 hover:text-white'; ?>"
+					><?php echo esc_html( $b['title'] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+		<?php elseif ( ! empty( $button['url'] ) ) : ?>
 			<div class="mt-10 flex justify-center min-[1024px]:mt-0">
 				<a
 					href="<?php echo esc_url( $button['url'] ); ?>"

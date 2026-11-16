@@ -1763,6 +1763,13 @@ array(
                     'instructions' => 'Optional: the least height of the title, which sets the gap to the text below it.',
                 ),
                 array(
+                    'key'          => 'field_route_steps_step_finale_label',
+                    'label'        => 'Finale Tags Label',
+                    'name'         => 'finale_label',
+                    'type'         => 'text',
+                    'instructions' => 'Optional line over the finale tags, e.g. "Workflow Summary:" (AOX Kit). With it, the finale title is 32px and its parts sit 20px apart.',
+                ),
+                array(
                     'key'          => 'field_route_steps_step_finale_tags',
                     'label'        => 'Finale Tags',
                     'name'         => 'finale_tags',
@@ -1819,6 +1826,28 @@ array(
             'label' => 'Button',
             'name'  => 'button',
             'type'  => 'link',
+        ),
+        array(
+            'key'          => 'field_route_steps_secondary_button',
+            'label'        => 'Second Button',
+            'name'         => 'secondary_button',
+            'type'         => 'link',
+            'instructions' => 'With both buttons set, they sit 32px under the route as an orange and a cyan outline pill (AOX Kit, Figma 9123:50471).',
+        ),
+        array(
+            'key'          => 'field_route_steps_header_split',
+            'label'        => 'Split Header',
+            'name'         => 'header_split',
+            'type'         => 'true_false',
+            'ui'           => 1,
+            'instructions' => 'Heading on the left, lead and subtitle on the right (AOX Kit).',
+        ),
+        array(
+            'key'   => 'field_route_steps_subtitle',
+            'label' => 'Subtitle',
+            'name'  => 'subtitle',
+            'type'  => 'text',
+            'instructions' => 'Split header only: a 24px bold cyan line under the lead (e.g. "Workflow 1: …").',
         ),
         array(
             'key'     => 'field_route_steps_design',
