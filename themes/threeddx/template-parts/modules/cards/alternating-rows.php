@@ -13,7 +13,7 @@
 
 $background = get_sub_field( 'background' );
 ?>
-<section class="section-panel <?php echo 'white' === $background ? 'bg-white' : 'bg-neutral-50'; ?> pt-10 font-sans xl:pb-[10px] xl:pt-[78px]">
+<section class="section-panel alt-rows <?php echo 'white' === $background ? 'bg-white' : 'bg-neutral-50'; ?> pt-10 font-sans xl:pb-[10px] xl:pt-[78px]">
 	<?php
 	get_template_part(
 		'template-parts/components/alternating-rows',

@@ -1,70 +1,452 @@
 {
-  "_about": "Figma target values for figma-check.js, measured at 1440px. Each check: selector, the pages it applies to ('*' = every page, or a list of page keys), and expected values. Numbers are px (tolerance 'tol', default 0.5). 'fontFamily' is the first declared family; the checker also verifies it is the font actually rendered. 'all': true checks every visible match instead of the first. 'figma' is the source node, so a value can be re-checked when the design changes. Add a check whenever a page is built or Figma changes.",
-  "base": "http://localhost:8080",
-  "width": 1440,
-  "pages": {
-    "home-final": "/home-final/",
-    "magnetix": "/magnetix-guided-surgery/",
-    "photogrammetry": "/photogrammetry/",
-    "temporary-restorations": "/temporary-restorations-immediate-transitional/",
-    "final-restorations": "/final-restorations/",
-    "chairside": "/chairside-assistance/",
-    "all-on-x": "/all-on-x/",
-    "restorative-solutions": "/restorative-solutions/",
-    "crowns-bridges": "/crowns-bridges/",
-    "implant-supported": "/implant-supported-restorations/",
-    "night-guards": "/night-guards-splints/",
-    "veneers": "/veneers/",
-    "removables": "/removable-restorations/",
-    "guided-surgery": "/guided-surgery-solutions/",
-    "cbct": "/cbct-scan-analysis/",
-    "ismile": "/ismile-clear-aligners/",
-    "mobile-lab": "/mobile-lab-support/",
-    "ai-planning": "/3ddx-ai-planning/",
-    "digital-design": "/digital-design-services/"
-  },
-  "groups": {
-    "batch2-detail": ["crowns-bridges", "implant-supported", "night-guards", "veneers", "removables"],
-    "summit-banner": ["temporary-restorations", "final-restorations", "chairside"],
-    "standard-banner": ["magnetix", "photogrammetry", "crowns-bridges", "implant-supported", "night-guards", "veneers", "removables"]
-  },
-  "checks": [
-    { "name": "Header: utility bar", "pages": "*", "selector": ".site-header-bar", "figma": "1075:4884", "expect": { "height": 32, "paddingLeft": 40 } },
-    { "name": "Header: utility links", "pages": "*", "selector": ".site-header-bar a.flex.gap-2", "all": true, "figma": "1075:4898", "expect": { "fontFamily": "Inter", "fontSize": 14, "fontWeight": 500, "color": "rgb(255, 255, 255)" } },
-    { "name": "Header: social link frames", "pages": "*", "selector": ".site-header-bar a[aria-label]", "all": true, "figma": "1075:4886", "expect": { "width": 30, "height": 30 } },
-    { "name": "Header: menu row", "pages": "*", "selector": "#masthead", "figma": "1075:4911", "expect": { "height": 75, "paddingLeft": 24 } },
-    { "name": "Header: logo", "pages": "*", "selector": "#masthead .site-branding img", "figma": "1576:7452", "expect": { "left": 24, "width": 215, "tol": 1 } },
-    { "name": "Header: sun badge", "pages": "*", "selector": ".site-header__actions > span[aria-hidden]", "figma": "1575:6792", "expect": { "width": 42.5, "height": 42.5 } },
-    { "name": "Header: My account", "pages": "*", "selector": ".site-header__account a", "figma": "1075:4940", "expect": { "height": 46, "fontFamily": "Inter", "fontSize": 16, "fontWeight": 500, "lineHeight": 22.4, "letterSpacing": -0.16 } },
-
-    { "name": "Footer: padding", "pages": "*", "selector": "#colophon", "figma": "2284:2626", "expect": { "paddingTop": 120, "paddingLeft": 60, "backgroundColor": "rgb(26, 26, 26)" } },
-    { "name": "Footer: link rows", "pages": "*", "selector": "#colophon ul li", "all": true, "figma": "2284:2641", "expect": { "height": 22 } },
-    { "name": "Footer: links", "pages": "*", "selector": "#colophon ul li a", "all": true, "figma": "2284:2642", "expect": { "fontFamily": "Inter", "fontSize": 16, "fontWeight": 300, "letterSpacing": -0.16 } },
-    { "name": "Footer: Subscribe", "pages": "*", "selector": "#colophon button", "figma": "2284:2635", "expect": { "fontFamily": "Poppins", "fontSize": 14, "fontWeight": 400 } },
-    { "name": "Footer: Follow us", "pages": "*", "selector": "#colophon p.font-poppins", "figma": "2284:2662", "expect": { "fontFamily": "Poppins", "fontSize": 12, "fontWeight": 500 } },
-    { "name": "Footer: heading", "pages": "*", "selector": "#colophon h2", "expect": { "fontSize": 52, "lineHeight": 56, "fontWeight": 700, "letterSpacing": -2 } },
-
-    { "name": "Event banner: size", "pages": "@standard-banner", "selector": ".ep__inner", "figma": "8630:9401", "expect": { "width": 1280, "height": 198, "tol": 1 } },
-    { "name": "Event banner: speaker name", "pages": "@standard-banner", "selector": ".ep__name", "figma": "7518:40662", "expect": { "color": "rgba(255, 255, 255, 0.8)", "fontSize": 37, "lineHeight": 40, "fontWeight": 700, "letterSpacing": -1.11 } },
-    { "name": "Event banner: date (standard)", "pages": "@standard-banner", "selector": ".ep__date", "figma": "7518:40660", "expect": { "fontFamily": "Inter", "fontSize": 38, "fontWeight": 700, "letterSpacing": -0.38 } },
-    { "name": "Event banner: speaker name (summit)", "pages": "@summit-banner", "selector": ".ep__name", "figma": "8630:9002", "expect": { "color": "rgba(255, 255, 255, 0.8)" } },
-    { "name": "Event banner: line 1 (summit)", "pages": "@summit-banner", "selector": ".ep__line--1", "figma": "8630:8772", "expect": { "fontSize": 48, "lineHeight": 57.6, "fontWeight": 700, "letterSpacing": -1.44 } },
-    { "name": "Event banner: line 2 (summit)", "pages": "@summit-banner", "selector": ".ep__line--2", "figma": "8630:8773", "expect": { "fontSize": 40, "lineHeight": 56, "fontWeight": 300, "letterSpacing": 0 } },
-    { "name": "Event banner: date (summit)", "pages": "@summit-banner", "selector": ".ep__date", "figma": "8630:8998", "expect": { "fontFamily": "Inter", "fontSize": 40, "lineHeight": 40, "fontWeight": 600 } },
-
-    { "name": "Route steps: card titles", "pages": "@batch2-detail", "selector": ".route-step:not(.route-step--finale) article h3", "all": true, "figma": "8039:15941", "expect": { "fontSize": 24, "lineHeight": 28.8, "fontWeight": 700, "letterSpacing": 0, "color": "rgb(3, 43, 60)" } },
-    { "name": "Route steps: descriptions", "pages": "@batch2-detail", "selector": ".route-step article > h3 + div.flex-col > p", "all": true, "figma": "8039:15943", "expect": { "fontSize": 16, "lineHeight": 22.4, "fontWeight": 300, "letterSpacing": -0.16 } },
-    { "name": "Route steps: review step colour", "pages": "@batch2-detail", "selector": ".route-step:nth-child(3) article > h3 + div.flex-col > p", "all": true, "figma": "8039:15999", "expect": { "color": "rgb(102, 102, 102)" } },
-    { "name": "Route steps: row height", "pages": "@batch2-detail", "selector": ".route-step", "all": true, "expect": { "height": 400 } },
-    { "name": "Pathways: list headings", "pages": ["implant-supported", "night-guards", "veneers", "removables"], "selector": "h4", "all": true, "figma": "7518:40727", "expect": { "fontSize": 16, "fontWeight": 500, "letterSpacing": -0.16 } },
-    { "name": "Pathways: list headings (Crowns)", "pages": ["crowns-bridges"], "selector": "h4", "all": true, "figma": "7518:40468", "expect": { "fontWeight": 700 } },
-    { "name": "Accordion number labels", "pages": ["implant-supported", "veneers", "removables"], "selector": ".sa-badge", "all": true, "figma": "3157:28341", "expect": { "fontFamily": "Space Grotesk", "fontSize": 20, "fontWeight": 700, "lineHeight": 28 } },
-    { "name": "Option number labels", "pages": ["night-guards"], "selector": "article span.font-grotesk", "all": true, "figma": "2275:19913", "expect": { "fontFamily": "Space Grotesk", "fontSize": 20, "fontWeight": 700 } },
-    { "name": "Option card titles", "pages": ["night-guards"], "selector": "article .md\\:text-2xl", "all": true, "figma": "7518:40986", "expect": { "fontSize": 24, "lineHeight": 28.8 } },
-    { "name": "Veneers materials heading", "pages": ["veneers"], "selector": "h2.font-medium", "figma": "I7518:41291;2301:30005", "expect": { "fontSize": 48, "fontWeight": 500, "lineHeight": 48, "letterSpacing": 0 } },
-
-    { "name": "Workflow numbers (Temporary)", "pages": ["temporary-restorations"], "selector": "span.font-grotesk", "all": true, "figma": "4301:64963", "expect": { "fontFamily": "Space Grotesk", "fontSize": 36, "fontWeight": 700, "color": "rgb(242, 112, 29)" } },
-    { "name": "Zirconia panel labels", "pages": ["final-restorations"], "selector": "p.text-base.font-bold.text-\\[\\#1A1A1A\\]", "all": true, "figma": "2277:30936", "expect": { "letterSpacing": -0.16 } },
-    { "name": "Benefit card text", "pages": "*", "selector": ".sg-card__text", "all": true, "figma": "2282:2003", "expect": { "fontSize": 16, "lineHeight": 22.4, "fontWeight": 500, "letterSpacing": -0.16 } }
-  ]
+	"_about": "Figma target values for figma-check.js, measured at 1440px. Each check: selector, the pages it applies to ('*' = every page, or a list of page keys), and expected values. Numbers are px (tolerance 'tol', default 0.5). 'fontFamily' is the first declared family; the checker also verifies it is the font actually rendered. 'all': true checks every visible match instead of the first. 'figma' is the source node, so a value can be re-checked when the design changes. Add a check whenever a page is built or Figma changes.",
+	"base": "http://localhost:8080",
+	"width": 1440,
+	"pages": {
+		"home-final": "/home-final/",
+		"magnetix": "/magnetix-guided-surgery/",
+		"photogrammetry": "/photogrammetry/",
+		"temporary-restorations": "/temporary-restorations-immediate-transitional/",
+		"final-restorations": "/final-restorations/",
+		"chairside": "/chairside-assistance/",
+		"all-on-x": "/all-on-x/",
+		"restorative-solutions": "/restorative-solutions/",
+		"crowns-bridges": "/crowns-bridges/",
+		"implant-supported": "/implant-supported-restorations/",
+		"night-guards": "/night-guards-splints/",
+		"veneers": "/veneers/",
+		"removables": "/removable-restorations/",
+		"guided-surgery": "/guided-surgery-solutions/",
+		"cbct": "/cbct-scan-analysis/",
+		"ismile": "/ismile-clear-aligners/",
+		"mobile-lab": "/mobile-lab-support/",
+		"ai-planning": "/3ddx-ai-planning/",
+		"digital-design": "/digital-design-services/",
+		"equipment-hub": "/equipment-solutions/"
+	},
+	"groups": {
+		"batch2-detail": [
+			"crowns-bridges",
+			"implant-supported",
+			"night-guards",
+			"veneers",
+			"removables"
+		],
+		"summit-banner": [
+			"temporary-restorations",
+			"final-restorations",
+			"chairside"
+		],
+		"standard-banner": [
+			"magnetix",
+			"photogrammetry",
+			"crowns-bridges",
+			"implant-supported",
+			"night-guards",
+			"veneers",
+			"removables"
+		]
+	},
+	"checks": [
+		{
+			"name": "Header: utility bar",
+			"pages": "*",
+			"selector": ".site-header-bar",
+			"figma": "1075:4884",
+			"expect": {
+				"height": 32,
+				"paddingLeft": 40
+			}
+		},
+		{
+			"name": "Header: utility links",
+			"pages": "*",
+			"selector": ".site-header-bar a.flex.gap-2",
+			"all": true,
+			"figma": "1075:4898",
+			"expect": {
+				"fontFamily": "Inter",
+				"fontSize": 14,
+				"fontWeight": 500,
+				"color": "rgb(255, 255, 255)"
+			}
+		},
+		{
+			"name": "Header: social link frames",
+			"pages": "*",
+			"selector": ".site-header-bar a[aria-label]",
+			"all": true,
+			"figma": "1075:4886",
+			"expect": {
+				"width": 30,
+				"height": 30
+			}
+		},
+		{
+			"name": "Header: menu row",
+			"pages": "*",
+			"selector": "#masthead",
+			"figma": "1075:4911",
+			"expect": {
+				"height": 75,
+				"paddingLeft": 24
+			}
+		},
+		{
+			"name": "Header: logo",
+			"pages": "*",
+			"selector": "#masthead .site-branding img",
+			"figma": "1576:7452",
+			"expect": {
+				"left": 24,
+				"width": 215,
+				"tol": 1
+			}
+		},
+		{
+			"name": "Header: sun badge",
+			"pages": "*",
+			"selector": ".site-header__actions > span[aria-hidden]",
+			"figma": "1575:6792",
+			"expect": {
+				"width": 42.5,
+				"height": 42.5
+			}
+		},
+		{
+			"name": "Header: My account",
+			"pages": "*",
+			"selector": ".site-header__account a",
+			"figma": "1075:4940",
+			"expect": {
+				"height": 46,
+				"fontFamily": "Inter",
+				"fontSize": 16,
+				"fontWeight": 500,
+				"lineHeight": 22.4,
+				"letterSpacing": -0.16
+			}
+		},
+		{
+			"name": "Footer: padding",
+			"pages": "*",
+			"selector": "#colophon",
+			"figma": "2284:2626",
+			"expect": {
+				"paddingTop": 120,
+				"paddingLeft": 60,
+				"backgroundColor": "rgb(26, 26, 26)"
+			}
+		},
+		{
+			"name": "Footer: link rows",
+			"pages": "*",
+			"selector": "#colophon ul li",
+			"all": true,
+			"figma": "2284:2641",
+			"expect": {
+				"height": 22
+			}
+		},
+		{
+			"name": "Footer: links",
+			"pages": "*",
+			"selector": "#colophon ul li a",
+			"all": true,
+			"figma": "2284:2642",
+			"expect": {
+				"fontFamily": "Inter",
+				"fontSize": 16,
+				"fontWeight": 300,
+				"letterSpacing": -0.16
+			}
+		},
+		{
+			"name": "Footer: Subscribe",
+			"pages": "*",
+			"selector": "#colophon button",
+			"figma": "2284:2635",
+			"expect": {
+				"fontFamily": "Poppins",
+				"fontSize": 14,
+				"fontWeight": 400
+			}
+		},
+		{
+			"name": "Footer: Follow us",
+			"pages": "*",
+			"selector": "#colophon p.font-poppins",
+			"figma": "2284:2662",
+			"expect": {
+				"fontFamily": "Poppins",
+				"fontSize": 12,
+				"fontWeight": 500
+			}
+		},
+		{
+			"name": "Footer: heading",
+			"pages": "*",
+			"selector": "#colophon h2",
+			"expect": {
+				"fontSize": 52,
+				"lineHeight": 56,
+				"fontWeight": 700,
+				"letterSpacing": -2
+			}
+		},
+		{
+			"name": "Event banner: size",
+			"pages": "@standard-banner",
+			"selector": ".ep__inner",
+			"figma": "8630:9401",
+			"expect": {
+				"width": 1280,
+				"height": 198,
+				"tol": 1
+			}
+		},
+		{
+			"name": "Event banner: speaker name",
+			"pages": "@standard-banner",
+			"selector": ".ep__name",
+			"figma": "7518:40662",
+			"expect": {
+				"color": "rgba(255, 255, 255, 0.8)",
+				"fontSize": 37,
+				"lineHeight": 40,
+				"fontWeight": 700,
+				"letterSpacing": -1.11
+			}
+		},
+		{
+			"name": "Event banner: date (standard)",
+			"pages": "@standard-banner",
+			"selector": ".ep__date",
+			"figma": "7518:40660",
+			"expect": {
+				"fontFamily": "Inter",
+				"fontSize": 38,
+				"fontWeight": 700,
+				"letterSpacing": -0.38
+			}
+		},
+		{
+			"name": "Event banner: speaker name (summit)",
+			"pages": "@summit-banner",
+			"selector": ".ep__name",
+			"figma": "8630:9002",
+			"expect": {
+				"color": "rgba(255, 255, 255, 0.8)"
+			}
+		},
+		{
+			"name": "Event banner: line 1 (summit)",
+			"pages": "@summit-banner",
+			"selector": ".ep__line--1",
+			"figma": "8630:8772",
+			"expect": {
+				"fontSize": 48,
+				"lineHeight": 57.6,
+				"fontWeight": 700,
+				"letterSpacing": -1.44
+			}
+		},
+		{
+			"name": "Event banner: line 2 (summit)",
+			"pages": "@summit-banner",
+			"selector": ".ep__line--2",
+			"figma": "8630:8773",
+			"expect": {
+				"fontSize": 40,
+				"lineHeight": 56,
+				"fontWeight": 300,
+				"letterSpacing": 0
+			}
+		},
+		{
+			"name": "Event banner: date (summit)",
+			"pages": "@summit-banner",
+			"selector": ".ep__date",
+			"figma": "8630:8998",
+			"expect": {
+				"fontFamily": "Inter",
+				"fontSize": 40,
+				"lineHeight": 40,
+				"fontWeight": 600
+			}
+		},
+		{
+			"name": "Route steps: card titles",
+			"pages": "@batch2-detail",
+			"selector": ".route-step:not(.route-step--finale) article h3",
+			"all": true,
+			"figma": "8039:15941",
+			"expect": {
+				"fontSize": 24,
+				"lineHeight": 28.8,
+				"fontWeight": 700,
+				"letterSpacing": 0,
+				"color": "rgb(3, 43, 60)"
+			}
+		},
+		{
+			"name": "Route steps: descriptions",
+			"pages": "@batch2-detail",
+			"selector": ".route-step article > h3 + div.flex-col > p",
+			"all": true,
+			"figma": "8039:15943",
+			"expect": {
+				"fontSize": 16,
+				"lineHeight": 22.4,
+				"fontWeight": 300,
+				"letterSpacing": -0.16
+			}
+		},
+		{
+			"name": "Route steps: review step colour",
+			"pages": "@batch2-detail",
+			"selector": ".route-step:nth-child(3) article > h3 + div.flex-col > p",
+			"all": true,
+			"figma": "8039:15999",
+			"expect": {
+				"color": "rgb(102, 102, 102)"
+			}
+		},
+		{
+			"name": "Route steps: row height",
+			"pages": "@batch2-detail",
+			"selector": ".route-step",
+			"all": true,
+			"expect": {
+				"height": 400
+			}
+		},
+		{
+			"name": "Pathways: list headings",
+			"pages": [
+				"implant-supported",
+				"night-guards",
+				"veneers",
+				"removables"
+			],
+			"selector": "h4",
+			"all": true,
+			"figma": "7518:40727",
+			"expect": {
+				"fontSize": 16,
+				"fontWeight": 500,
+				"letterSpacing": -0.16
+			}
+		},
+		{
+			"name": "Pathways: list headings (Crowns)",
+			"pages": [
+				"crowns-bridges"
+			],
+			"selector": "h4",
+			"all": true,
+			"figma": "7518:40468",
+			"expect": {
+				"fontWeight": 700
+			}
+		},
+		{
+			"name": "Accordion number labels",
+			"pages": [
+				"implant-supported",
+				"veneers",
+				"removables"
+			],
+			"selector": ".sa-badge",
+			"all": true,
+			"figma": "3157:28341",
+			"expect": {
+				"fontFamily": "Space Grotesk",
+				"fontSize": 20,
+				"fontWeight": 700,
+				"lineHeight": 28
+			}
+		},
+		{
+			"name": "Option number labels",
+			"pages": [
+				"night-guards"
+			],
+			"selector": "article span.font-grotesk",
+			"all": true,
+			"figma": "2275:19913",
+			"expect": {
+				"fontFamily": "Space Grotesk",
+				"fontSize": 20,
+				"fontWeight": 700
+			}
+		},
+		{
+			"name": "Option card titles",
+			"pages": [
+				"night-guards"
+			],
+			"selector": "article .md\\:text-2xl",
+			"all": true,
+			"figma": "7518:40986",
+			"expect": {
+				"fontSize": 24,
+				"lineHeight": 28.8
+			}
+		},
+		{
+			"name": "Veneers materials heading",
+			"pages": [
+				"veneers"
+			],
+			"selector": "h2.font-medium",
+			"figma": "I7518:41291;2301:30005",
+			"expect": {
+				"fontSize": 48,
+				"fontWeight": 500,
+				"lineHeight": 48,
+				"letterSpacing": 0
+			}
+		},
+		{
+			"name": "Workflow numbers (Temporary)",
+			"pages": [
+				"temporary-restorations"
+			],
+			"selector": "span.font-grotesk",
+			"all": true,
+			"figma": "4301:64963",
+			"expect": {
+				"fontFamily": "Space Grotesk",
+				"fontSize": 36,
+				"fontWeight": 700,
+				"color": "rgb(242, 112, 29)"
+			}
+		},
+		{
+			"name": "Zirconia panel labels",
+			"pages": [
+				"final-restorations"
+			],
+			"selector": "p.text-base.font-bold.text-\\[\\#1A1A1A\\]",
+			"all": true,
+			"figma": "2277:30936",
+			"expect": {
+				"letterSpacing": -0.16
+			}
+		},
+		{
+			"name": "Benefit card text",
+			"pages": "*",
+			"selector": ".sg-card__text",
+			"all": true,
+			"figma": "2282:2003",
+			"expect": {
+				"fontSize": 16,
+				"lineHeight": 22.4,
+				"fontWeight": 500,
+				"letterSpacing": -0.16
+			}
+		}
+	]
 }

@@ -319,3 +319,11 @@
 body:has(.site-main > section.agency-services--rows:last-of-type) .site-footer {
 	margin-top: 0;
 }
+
+// Alternating Rows as the last section (Equipment hub, Figma 9276:10399): the
+// panel keeps 90px under the last row before the footer.
+@media (min-width: 1280px) {
+	.site-main > section.alt-rows:last-of-type {
+		padding-bottom: 90px;
+	}
+}
