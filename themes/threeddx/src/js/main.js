@@ -24,6 +24,7 @@ import initHomeV2 from './components/home-v2';
 import initHomeFinal from './components/home-final';
 import initComponentExplorer from './components/component-explorer';
 import initBrandCatalog from './components/brand-catalog';
+import initVideoGallery from './components/video-gallery';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -44,6 +45,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initMotion();
 	initComponentExplorer();
 	initBrandCatalog();
+	initVideoGallery();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

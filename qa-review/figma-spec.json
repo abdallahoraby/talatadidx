@@ -26,7 +26,8 @@
 		"scanning": "/scanning-solutions/",
 		"guided-surgery-kits": "/guided-surgery-kits/",
 		"aox-kit": "/aox-kit/",
-		"3d-printing": "/3d-printing-solutions/"
+		"3d-printing": "/3d-printing-solutions/",
+		"education-hub": "/education-hub/"
 	},
 	"groups": {
 		"batch2-detail": [

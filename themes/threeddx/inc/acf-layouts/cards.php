@@ -4837,4 +4837,80 @@ return array(
             threeddx_band_fields( 'brand_catalog' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_video-gallery',
+        'name'       => 'cards_video-gallery',
+        'label'      => 'Cards: Video Gallery (bento / cinematic / reels)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'           => 'field_video_gallery_layout',
+                    'label'         => 'Layout',
+                    'name'          => 'layout',
+                    'type'          => 'button_group',
+                    'choices'       => array(
+                        'bento'     => 'Bento: 1 large + 2x2',
+                        'cinematic' => 'Cinematic: 2 large, titles under',
+                        'reels'     => 'Reels: 1 large + list',
+                    ),
+                    'default_value' => 'bento',
+                ),
+                array(
+                    'key'   => 'field_video_gallery_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_video_gallery_intro',
+                    'label'        => 'Intro',
+                    'name'         => 'intro',
+                    'type'         => 'textarea',
+                    'rows'         => 2,
+                    'instructions' => 'Optional. <strong> marks bold words.',
+                ),
+                array(
+                    'key'          => 'field_video_gallery_videos',
+                    'label'        => 'Videos',
+                    'name'         => 'videos',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Video',
+                    'instructions' => 'The first video is the large one (Bento and Reels).',
+                    'sub_fields'   => array(
+                        array(
+                            'key'           => 'field_video_gallery_video_image',
+                            'label'         => 'Thumbnail',
+                            'name'          => 'image',
+                            'type'          => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_video_gallery_video_title',
+                            'label' => 'Title',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'          => 'field_video_gallery_video_meta',
+                            'label'        => 'Line Under the Title',
+                            'name'         => 'meta',
+                            'type'         => 'text',
+                            'instructions' => 'Reels: e.g. "Khaled Al Saeed · CEO".',
+                        ),
+                        array(
+                            'key'          => 'field_video_gallery_video_link',
+                            'label'        => 'Video Link',
+                            'name'         => 'link',
+                            'type'         => 'link',
+                            'instructions' => 'YouTube, Vimeo or a video file plays in place; other links open in a new tab.',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'video_gallery' )
+        ),
+    ),
 );
