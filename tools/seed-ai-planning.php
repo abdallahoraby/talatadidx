@@ -30,7 +30,7 @@ $rows = array(
 			array( 'text' => 'Explore the first AI-powered implant planning solution with a dentist in the loop, designed to move your case from patient records to surgical guide production faster while maintaining clinician-controlled decisions.' ),
 			array( 'text' => 'Built directly into 3DDX Connect, 3DDX AI™ generates a proposed implant plan within minutes. Review the plan, adjust it on the fly, or access expert clinical validation from the 3DDX in-house dentists, then choose how you want your surgical guide and temporary restoration produced.' ),
 		),
-		'tags'             => $check_items( array( 'AI-generated plan', 'Dentist validation', 'Doctor approval', 'Surgical guide', 'Restoration' ) ),
+		'tags'             => array(), // Not in Figma 9123:47154 (the hero has no workflow chips).
 		'lead_large'       => 0,
 		'lead_box'         => 0,
 		'full_bleed'       => 1,
@@ -116,17 +116,21 @@ This combines AI efficiency with professional clinical oversight while keeping f
 		'button'        => '',
 	) + $band( 96, 96 ),
 	array(
-		'acf_fc_layout' => 'cards_bento-tiles',
+		// Figma "Review & Refine · Columns + Video" 9517:10533 (replaces the hidden 05 Bento).
+		'acf_fc_layout' => 'columns_numbered-video',
 		'badge'         => 'Your Plan. Your Decision.',
-		'heading'       => 'Expert Support When You Need It.',
+		'heading'       => 'Expert Support [When You Need It.]',
 		'description'   => 'AI provides the starting point. You remain in control of how the plan is reviewed and finalized. Depending on your clinical review you can:',
-		'tiles'         => array(
-			array( 'style' => 'photo', 'image' => seed_media( $f . 'tile-approve.jpg', 'Implant bridge above a surgical guide on a stone model' ), 'title' => 'Approve & Proceed', 'text' => 'If the proposed plan meets your clinical requirements, approve it and move directly into digital guide design or physical guide fabrication.' ),
-			array( 'style' => 'card', 'image' => seed_media( $f . 'tile-modify.jpg', 'Transparent jaw model showing roots and nerves' ), 'title' => 'Modify The Plan', 'text' => 'Make appropriate adjustments to the proposed plan directly within the 3DDX Connect portal before approval.' ),
-			array( 'style' => 'card', 'image' => seed_media( $f . 'tile-optimize.jpg', 'Implant bridge on a model with a surgical guide' ), 'title' => 'Request Plan Optimization', 'text' => 'Work with the 3DDX Treatment Planning team to request modifications and address planning considerations.' ),
-			array( 'style' => 'split', 'image' => seed_media( $f . 'tile-session.jpg', 'Two dental professionals reviewing a case' ), 'title' => 'Book a Live Fine-Tune Session', 'text' => 'Collaborate directly with a 3DDX dentist to review implant positioning, angulation, depth, restorative alignment, and relevant anatomical considerations.', 'button' => seed_link( 'Book a Fine-Tuning Session', '#' ) ),
+		'columns'       => array(
+			array( 'title' => 'Approve & Proceed', 'text' => 'If the proposed plan meets your clinical requirements, approve it and move directly into digital guide design or physical guide fabrication.' ),
+			array( 'title' => 'Modify The Plan', 'text' => 'Make appropriate adjustments to the proposed plan directly within the 3DDX Connect portal before approval.' ),
+			array( 'title' => 'Request Plan Optimization', 'text' => 'Work with the 3DDX Treatment Planning team to request modifications and address planning considerations.' ),
+			array( 'title' => 'Book a Live Fine-Tune Session', 'text' => 'Collaborate directly with a 3DDX dentist to review implant positioning, angulation, depth, restorative alignment, and relevant anatomical considerations.' ),
 		),
-	) + $band( 60, 60 ),
+		'video'         => 'https://www.youtube.com/watch?v=F2R20m9WN9Q',
+		'poster'        => seed_media( $f . 'review-video-poster.jpg', '3DDX AI Planning video' ),
+		'button'        => seed_link( 'Book a Fine-Tuning Session', '#' ),
+	) + $band( 96, 96 ),
 	array(
 		'acf_fc_layout'    => 'cards_delivery-pathways',
 		'background_image' => seed_media( $f . 'delivery-bg.jpg' ),
