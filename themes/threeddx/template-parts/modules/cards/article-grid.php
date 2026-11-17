@@ -17,14 +17,31 @@ $heading  = get_sub_field( 'heading' );
 $intro    = get_sub_field( 'intro' );
 $articles = array_values( (array) get_sub_field( 'articles' ) );
 $band     = threeddx_band();
+// Article page "Continue exploring" (Figma 9848:69433): #F0F9FF band, a 48/1.2
+// heading over a 20/1.4 medium #4D4D4D line, a "View all" link at the right
+// foot, 48px over the cards.
+$all_link = get_sub_field( 'all_link' );
+$tint     = (bool) get_sub_field( 'tint_band' );
 
 $arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-16 md:px-10 xl:px-20">
+<section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $tint ? 'bg-[#F0F9FF]' : 'bg-white'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:px-10 xl:px-20 <?php echo ! empty( $all_link['url'] ) ? 'md:gap-12' : 'md:gap-16'; ?>">
 
-		<?php if ( $heading || $intro ) : ?>
+		<?php if ( ! empty( $all_link['url'] ) ) : ?>
+			<div class="flex flex-col gap-4 md:flex-row md:items-end md:gap-10"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="flex flex-1 flex-col gap-4">
+					<?php if ( $heading ) : ?>
+						<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo esc_html( $heading ); ?></h2>
+					<?php endif; ?>
+					<?php if ( $intro ) : ?>
+						<p class="text-lg font-medium leading-[1.4] text-[#4D4D4D] md:text-xl"><?php echo esc_html( $intro ); ?></p>
+					<?php endif; ?>
+				</div>
+				<a href="<?php echo esc_url( $all_link['url'] ); ?>" class="group inline-flex flex-none items-center gap-2 self-start text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-500 transition-colors hover:text-primary-600 md:mb-px md:self-auto"<?php echo ! empty( $all_link['target'] ) ? ' target="' . esc_attr( $all_link['target'] ) . '"' : ''; ?>><?php echo esc_html( $all_link['title'] ); ?><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+			</div>
+		<?php elseif ( $heading || $intro ) : ?>
 			<div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-10 xl:min-h-[88px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $heading ) : ?>
 					<h2 class="flex-1 text-[32px] font-bold !leading-[1.1] text-primary-950 md:text-[40px]"><?php echo esc_html( $heading ); ?></h2>

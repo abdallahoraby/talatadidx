@@ -29,7 +29,9 @@
 		"3d-printing": "/3d-printing-solutions/",
 		"education-hub": "/education-hub/",
 		"webinars-articles": "/webinars-articles/",
-		"workflow-hub": "/workflow-hub/"
+		"workflow-hub": "/workflow-hub/",
+		"article-v2": "/all-on-x-guide/",
+		"article-v3": "/all-on-x-guide-long-form/"
 	},
 	"groups": {
 		"batch2-detail": [
