@@ -6,6 +6,9 @@
  * "MagnetiX™ Guided Surgery" page) — breadcrumb trail, two-line heading,
  * a stack of description paragraphs, and a primary + secondary CTA pair.
  *
+ * A heading line can carry <br class="hidden xl:block"> to break where Figma does at 1440 only
+ * (Company, Figma 9123:52720).
+ *
  * @package threeddx
  */
 

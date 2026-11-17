@@ -5573,4 +5573,245 @@ return array(
             threeddx_band_fields( 'article_body' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_about-split',
+        'name'       => 'cards_about-split',
+        'label'      => 'Cards: About Split (copy + photo)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_about_split_badge',
+                    'label' => 'Badge',
+                    'name'  => 'badge',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_about_split_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_about_split_text',
+                    'label' => 'Text',
+                    'name'  => 'text',
+                    'type'  => 'textarea',
+                    'rows'  => 6,
+                    'instructions' => 'A blank line starts a new paragraph.',
+                ),
+                array(
+                    'key'   => 'field_about_split_image',
+                    'label' => 'Photo',
+                    'name'  => 'image',
+                    'type'  => 'image',
+                    'return_format' => 'array',
+                ),
+            ),
+            threeddx_band_fields( 'about_split' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_reason-grid',
+        'name'       => 'cards_reason-grid',
+        'label'      => 'Cards: Reason Grid (icon cards)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_reason_grid_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_reason_grid_cards',
+                    'label'        => 'Cards',
+                    'name'         => 'cards',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Card',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_reason_grid_card_icon',
+                            'label' => 'Icon',
+                            'name'  => 'icon',
+                            'type'  => 'select',
+                            'choices' => array( 'award' => 'Award', 'users' => 'Team', 'file-check' => 'File check', 'graduation-hat' => 'Graduation hat', 'lightbulb' => 'Light bulb', 'headphones' => 'Headphones' ),
+                        ),
+                        array(
+                            'key'   => 'field_reason_grid_card_title',
+                            'label' => 'Text',
+                            'name'  => 'title',
+                            'type'  => 'text',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'reason_grid' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_partner-logos',
+        'name'       => 'cards_partner-logos',
+        'label'      => 'Cards: Partner Logos (scroll / marquee)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_partner_logos_design',
+                    'label' => 'Design',
+                    'name'  => 'design',
+                    'type'  => 'button_group',
+                    'choices' => array( 'scroll' => 'Intro beside a scrolling row', 'marquee' => 'Two gliding rows, light band' ),
+                    'default_value' => 'scroll',
+                ),
+                array(
+                    'key'   => 'field_partner_logos_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_partner_logos_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'          => 'field_partner_logos_partners',
+                    'label'        => 'Partners',
+                    'name'         => 'partners',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Partner',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_partner_logos_partner_logo',
+                            'label' => 'Logo',
+                            'name'  => 'logo',
+                            'type'  => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_partner_logos_partner_name',
+                            'label' => 'Name',
+                            'name'  => 'name',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_partner_logos_partner_url',
+                            'label' => 'Web Address',
+                            'name'  => 'url',
+                            'type'  => 'text',
+                            'instructions' => 'Shown as written and linked, e.g. www.pikosinstitute.com.',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'partner_logos' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_integration-bento',
+        'name'       => 'cards_integration-bento',
+        'label'      => 'Cards: Integration Bento (intro tiles + partner cards)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_integration_bento_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_integration_bento_intro',
+                    'label' => 'Intro',
+                    'name'  => 'intro',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'          => 'field_integration_bento_items',
+                    'label'        => 'Tiles',
+                    'name'         => 'items',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Tile',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_integration_bento_item_type',
+                            'label' => 'Type',
+                            'name'  => 'type',
+                            'type'  => 'select',
+                            'choices' => array( 'card' => 'Partner card', 'intro' => 'Intro tile (2 columns)' ),
+                            'default_value' => 'card',
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_name',
+                            'label' => 'Name / Title',
+                            'name'  => 'name',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_text',
+                            'label' => 'Line Under / Text',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_logo',
+                            'label' => 'Logo',
+                            'name'  => 'logo',
+                            'type'  => 'image',
+                            'return_format' => 'array',
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_fit',
+                            'label' => 'Logo Fit',
+                            'name'  => 'fit',
+                            'type'  => 'select',
+                            'choices' => array( 'cover' => '190x72, cropped', 'contain' => '190x72, whole', 'wide' => 'Full width' ),
+                            'default_value' => 'cover',
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_link',
+                            'label' => 'Link',
+                            'name'  => 'link',
+                            'type'  => 'link',
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_tone',
+                            'label' => 'Intro Colour',
+                            'name'  => 'tone',
+                            'type'  => 'select',
+                            'choices' => array( 'navy' => 'Navy', 'orange' => 'Orange' ),
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_icon',
+                            'label' => 'Intro Icon',
+                            'name'  => 'icon',
+                            'type'  => 'select',
+                            'choices' => array( 'cube' => 'Cube', 'link' => 'Link' ),
+                        ),
+                        array(
+                            'key'   => 'field_integration_bento_item_tall',
+                            'label' => 'Intro: Two Rows High',
+                            'name'  => 'tall',
+                            'type'  => 'true_false',
+                            'ui'    => 1,
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'integration_bento' )
+        ),
+    ),
 );

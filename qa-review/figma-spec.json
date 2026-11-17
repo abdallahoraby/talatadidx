@@ -31,7 +31,8 @@
 		"webinars-articles": "/webinars-articles/",
 		"workflow-hub": "/workflow-hub/",
 		"article-v2": "/all-on-x-guide/",
-		"article-v3": "/all-on-x-guide-long-form/"
+		"article-v3": "/all-on-x-guide-long-form/",
+		"company": "/company/"
 	},
 	"groups": {
 		"batch2-detail": [
