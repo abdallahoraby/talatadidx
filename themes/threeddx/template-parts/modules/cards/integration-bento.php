@@ -48,11 +48,11 @@ $arrow = '<svg class="h-4 w-4 -rotate-45 transition-transform duration-300 group
 		<?php endif; ?>
 
 		<?php if ( $items ) : ?>
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $items as $item ) : ?>
 					<?php if ( 'intro' === ( $item['type'] ?? '' ) ) : ?>
 						<?php $tone = $rings[ $item['tone'] ?? 'navy' ] ?? $rings['navy']; ?>
-						<div class="relative flex flex-col justify-end gap-4 overflow-hidden rounded-[32px] p-8 md:col-span-2 md:p-10 <?php echo esc_attr( $tone['bg'] ); ?> <?php echo ! empty( $item['tall'] ) ? 'min-h-[360px] lg:row-span-2' : 'min-h-[260px] xl:min-h-[288px]'; ?>">
+						<div class="relative flex flex-col justify-end gap-4 overflow-hidden rounded-[32px] p-8 md:col-span-2 md:p-10 <?php echo esc_attr( $tone['bg'] ); ?> <?php echo ! empty( $item['tall'] ) ? 'min-h-[360px] min-[1024px]:row-span-2' : 'min-h-[260px] xl:min-h-[288px]'; ?>">
 							<span class="pointer-events-none absolute right-5 top-5 h-px w-px" aria-hidden="true">
 								<?php foreach ( $tone['sizes'] as $r => $size ) : ?>
 									<span class="ib-ring absolute rounded-full border-[1.5px] opacity-25" style="width:<?php echo esc_attr( $size ); ?>px;height:<?php echo esc_attr( $size ); ?>px;left:<?php echo esc_attr( -$size / 2 ); ?>px;top:<?php echo esc_attr( -$size / 2 ); ?>px;border-color:<?php echo esc_attr( $tone['stroke'] ); ?>;animation-delay:<?php echo esc_attr( $r * 0.6 ); ?>s"></span>

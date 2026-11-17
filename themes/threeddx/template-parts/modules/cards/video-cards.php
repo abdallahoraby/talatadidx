@@ -45,7 +45,7 @@ $arrow = '<svg class="h-[18px] w-[18px] transition-transform duration-300 group-
 		<?php endif; ?>
 
 		<?php if ( $videos ) : ?>
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $videos as $video ) : ?>
 					<?php
 					$url   = $video['link']['url'] ?? '';

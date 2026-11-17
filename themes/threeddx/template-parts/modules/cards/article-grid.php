@@ -53,7 +53,7 @@ $arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:tran
 		<?php endif; ?>
 
 		<?php if ( $articles ) : ?>
-			<div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
 				<?php foreach ( $articles as $a ) : ?>
 					<?php
 					$url   = $a['link']['url'] ?? '';

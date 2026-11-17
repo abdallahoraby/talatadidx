@@ -31,7 +31,7 @@ $icon    = function ( $name ) {
 			<h2 class="text-[32px] font-bold !leading-[1.1] text-primary-950 md:text-[40px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $heading ); ?></h2>
 		<?php endif; ?>
 		<?php if ( $cards ) : ?>
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-3"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $card ) : ?>
 					<div class="flex flex-col gap-6 rounded-3xl border border-[#BCE7FE] bg-white p-6 shadow-[0_12px_32px_rgba(3,43,61,0.06)] md:p-8 xl:h-[223px]">
 						<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.14)]"><?php echo $icon( $card['icon'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>

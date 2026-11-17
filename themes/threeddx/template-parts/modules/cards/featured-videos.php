@@ -36,7 +36,7 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 28 28" fill="none" aria-hidden="
 			<div class="relative [container-type:inline-size]">
 				<?php // The navy half: from 70.37% of the thumbnail height down (247 of 351px), full bleed. ?>
 				<span class="pointer-events-none absolute -bottom-[200px] -left-[50vw] -right-[50vw] top-[calc(100cqw*0.39583)] bg-primary-950 lg:top-[calc((100cqw-32px)*0.19792)]" aria-hidden="true"></span>
-				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
 					<?php foreach ( $videos as $i => $video ) : ?>
 						<?php
 						$url   = $video['link']['url'] ?? '';
