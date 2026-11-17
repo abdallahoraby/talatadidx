@@ -329,7 +329,8 @@ $hf-dur: 800ms;
 	background: #fff;
 
 	@include md {
-		padding-bottom: calc(65 * var(--u));
+		// Figma: 182px from the stats row to the panel's bottom edge (the line-up overlaps it by 60).
+		padding-bottom: calc(182 * var(--u));
 		border-radius: calc(100 * var(--u)) calc(100 * var(--u)) 0 0;
 	}
 }
@@ -455,11 +456,12 @@ $hf-dur: 800ms;
 
 	@include md {
 		flex-direction: row;
-		align-items: flex-end;
-		// Figma: copy at x 80 (759 wide), stats 80px after it at x 919.
-		justify-content: flex-start;
+		// Figma 7974:42661 (updated): a 1222px row at x 60, copy 715 wide and
+		// vertically centred on the 381px stats column at x 920.
+		align-items: center;
+		justify-content: space-between;
 		gap: calc(80 * var(--u));
-		padding: 0 calc(140 * var(--u)) 0 calc(80 * var(--u));
+		padding: 0 calc(158 * var(--u)) 0 calc(60 * var(--u));
 	}
 }
 
@@ -470,7 +472,7 @@ $hf-dur: 800ms;
 	gap: 24px;
 
 	@include md {
-		flex: 0 1 759px;
+		flex: 0 1 calc(715 * var(--u));
 	}
 }
 
@@ -492,7 +494,6 @@ $hf-dur: 800ms;
 		font-weight: 700;
 	}
 
-	// The "Visuals chain" line is Inter Medium in Figma.
 	b {
 		font-weight: 500;
 	}
@@ -510,7 +511,7 @@ $hf-dur: 800ms;
 	}
 
 	@include md {
-		flex-shrink: 0;
+		flex: 0 0 calc(362 * var(--u));
 	}
 }
 
@@ -1068,6 +1069,17 @@ $hf-dur: 800ms;
 
 	.ep {
 		border-radius: 16px;
+	}
+}
+
+// The banner is 1320 wide here but keeps the shared 1280-wide type and layout
+// at 1:1 (198px tall at 1440), like every other page's Event Banner, instead
+// of scaling everything up by 1320/1280.
+@container (min-width: 900px) {
+	.hf-event .ep__inner {
+		--u: calc(100cqw / 1320);
+
+		aspect-ratio: 1320 / 198;
 	}
 }
 

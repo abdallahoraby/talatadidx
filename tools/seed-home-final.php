@@ -110,8 +110,9 @@ $rows = array(
 		'video'         => $about_video,
 		'scroll_frames' => 'magnetix',
 		'poster'        => $about_poster,
-		'text'          => '<p><strong>3DDX</strong> With more than 20+ years of experience and more than 500000 services fulfilled,3DDX has been a market leader in digital dentistry and restorative solutions.</p><p>Our in-house teams of dentists, prosthodontists, and technicians have been committed to high-quality, customer-focused support, helping dental professionals worldwide achieve efficiency, accuracy, and better patient outcomes.</p><p>We always strive to innovate and adapt to advanced technologies in order to provide our clients with the most accurate and reliable digital dental solutions.</p><p>&nbsp;</p><p><b>Visuals chain: Key Products Journey</b></p><p>3D Conversions → Surgical Guides → 3DDX Kit™ → Restorations → Stackable Guides and Restorations → iSmile™ → MagnetiX™ → 3DDX Tapered Kit™ → Final Restorations → Photogrammetry - GFMP/FMP → 3DDX All-On-X Kit™ (Grammetry) → 3DDX AI™</p>',
-		'button'        => hf_button( 'Learn More' ),
+		'text'          => '<p><strong>3DDX</strong> With more than 20+ years of experience and more than 500000 services fulfilled,3DDX has been a market leader in digital dentistry and restorative solutions.</p><p>Our in-house teams of dentists, prosthodontists, and technicians have been committed to high-quality, customer-focused support, helping dental professionals worldwide achieve efficiency, accuracy, and better patient outcomes.</p><p>We always strive to innovate and adapt to advanced technologies in order to provide our clients with the most accurate and reliable digital dental solutions.</p>',
+		// Figma 7974:42661 (2026-11-17): no Visuals chain block and no button under the About copy.
+		'button'        => array( 'link' => array( 'title' => '', 'url' => '', 'target' => '' ), 'style' => 'primary', 'icon' => 'none' ),
 		'stats'         => array(
 			array( 'number' => 20, 'suffix' => '+', 'label' => "years in\nDigital Dentistry" ),
 			array( 'number' => 500, 'suffix' => 'k+', 'label' => 'Services fulfilled' ),
@@ -138,6 +139,16 @@ $rows = array(
 		'partners_heading' => '',
 		'partner_logos'    => array(),
 		'corner_rounding'  => 'none',
+	),
+	array(
+		// Figma 9923:11044 "Band - Before & After (Our solutions, your success)".
+		'acf_fc_layout' => 'compare_before-after',
+		'heading'       => "Our solutions,\nyour success.",
+		'description'   => 'Discover how our solutions brought surgical and restorative success to our users',
+		'cases'         => array(
+			array( 'before' => hf_media( $f . 'images/solutions-full-arch-before.jpg', 'Full-arch case before treatment' ), 'after' => hf_media( $f . 'images/solutions-full-arch-after.jpg', 'Full-arch restoration after treatment' ), 'caption' => 'Full-Arch Restoration' ),
+			array( 'before' => hf_media( $f . 'images/solutions-guided-before.jpg', 'Surgical guide on a model before treatment' ), 'after' => hf_media( $f . 'images/solutions-guided-after.jpg', 'Implant-supported restoration after guided surgery' ), 'caption' => 'Guided Implant Surgery' ),
+		),
 	),
 	array(
 		'acf_fc_layout'   => 'workflow_numbered-steps',

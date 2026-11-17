@@ -313,6 +313,15 @@ return array(
 				'instructions'  => 'Heading in medium weight, 48/48 with no tracking, as on Veneers "Veneer Materials" (Figma I7518:41291;2301:30005).',
 			),
 			array(
+				'key'           => 'field_workflow_steps_cards_scroll',
+				'label'         => 'Scroll Cards Inside the Section',
+				'name'          => 'cards_scroll',
+				'type'          => 'true_false',
+				'ui'            => 1,
+				'default_value' => 0,
+				'instructions'  => 'Desktop only. The section is as tall as the heading + photo column, and the cards scroll inside their own box beside it (Figma "Workflow Accordion List", vertical scroll: MagnetiX 8630:9387, Photogrammetry 8630:9127, Crowns & Bridges 7518:40430, Veneers 7518:41153).',
+			),
+			array(
 				'key'     => 'field_workflow_steps_design',
 				'label'   => 'Design',
 				'name'    => 'design',

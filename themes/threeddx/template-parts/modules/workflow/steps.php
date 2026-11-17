@@ -18,14 +18,17 @@ $active_step    = (int) get_sub_field( 'active_step' );
 $batch2         = 'batch2' === get_sub_field( 'design' );
 $cards_bottom   = 'bottom' === get_sub_field( 'cards_align' );
 $medium_heading = (bool) get_sub_field( 'medium_heading' );
+// Figma "Workflow Accordion List" with vertical scroll (MagnetiX, Photogrammetry, Crowns, Veneers):
+// the section is as tall as the lead column and the cards scroll in their own box.
+$cards_scroll   = (bool) get_sub_field( 'cards_scroll' );
 ?>
 
 <?php // No overflow-hidden here: the section has no background image or bleeding content to clip, and it would break position:sticky below (any ancestor with non-visible overflow becomes the sticky containing block). ?>
-<section class="bg-white px-6 md:px-16 xl:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?>">
+<section class="bg-white px-6 md:px-16 xl:px-20 max-w-7xl mx-auto  <?php echo esc_attr( $corner_class ); ?><?php echo $cards_scroll ? ' wf-steps--scroll' : ''; ?>">
 	<div class="mx-auto grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,615fr)_minmax(0,633fr)] lg:items-start lg:gap-8">
 
 		<?php // Pinned in view while the cards column scrolls past it at normal page speed, instead of both columns scrolling together (or the cards trapping scroll in their own inner box). ?>
-		<div class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+		<div class="wf-steps__lead space-y-4 lg:sticky lg:top-24 lg:self-start">
 
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500">
@@ -92,7 +95,8 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 
 		<?php if ( ! empty( $steps ) ) : ?>
 			<?php // Grows to its own natural height and scrolls with the page, same as the video/copy column beside it. ?>
-			<div class="space-y-4 lg:space-y-6<?php echo $cards_bottom ? ' lg:self-end' : ''; ?>"<?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php if ( $cards_scroll ) : ?><div class="wf-steps__col"><?php endif; ?>
+			<div class="wf-steps__list space-y-4 lg:space-y-6<?php echo $cards_bottom ? ' lg:self-end' : ''; ?>"<?php echo $cards_scroll ? ' tabindex="0" role="region" aria-label="' . esc_attr( trim( wp_strip_all_tags( $heading_line_1 . ' ' . $heading_line_2 ) ) ) . '"' : ''; ?><?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';
@@ -122,7 +126,40 @@ $medium_heading = (bool) get_sub_field( 'medium_heading' );
 					</div>
 				<?php endforeach; ?>
 			</div>
+			<?php if ( $cards_scroll ) : ?></div><?php endif; ?>
 		<?php endif; ?>
 
 	</div>
 </section>
+<?php if ( $cards_scroll ) : ?>
+<style>
+	/* Figma: header column 615 wide, then the 665px "Workflow Accordion List" (12/16/24/16 padding,
+	   24px gap, vertical scroll) 16px after it; the section is as tall as the header column. */
+	@media (min-width: 1024px) {
+		.wf-steps--scroll .wf-steps__lead {
+			position: static;
+			padding-top: 12px;
+		}
+		.wf-steps--scroll .wf-steps__col {
+			position: relative;
+			align-self: stretch;
+		}
+		.wf-steps--scroll .wf-steps__list {
+			position: absolute;
+			inset: 0 -16px;
+			overflow-y: auto;
+			padding: 12px 16px 24px;
+			scrollbar-width: thin;
+			scrollbar-color: rgba(3, 43, 60, 0.2) transparent;
+		}
+		.wf-steps--scroll .wf-steps__list > * + * {
+			margin-top: 24px;
+		}
+		.wf-steps--scroll .wf-steps__list:focus-visible {
+			outline: 2px solid #00a1d5;
+			outline-offset: -2px;
+			border-radius: 24px;
+		}
+	}
+</style>
+<?php endif; ?>
