@@ -20,6 +20,19 @@ function fq_set_on_layout( $page_id, $layout, $name, $field_key, $value ) {
 	WP_CLI::log( sprintf( '%s #%d: %s.%s = %s on %d row(s)', get_post_field( 'post_name', $page_id ), $page_id, $layout, $name, wp_json_encode( $value ), $hits ) );
 }
 
+/** Replaces a text in every page_builder meta value of a page (exact substring). */
+function fq_replace_text( $page_id, $old, $new ) {
+	global $wpdb;
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key LIKE %s AND meta_value LIKE %s", $page_id, 'page_builder%', '%' . $wpdb->esc_like( $old ) . '%' ) );
+	foreach ( $rows as $r ) {
+		update_metadata_by_mid( 'post', $r->meta_id, str_replace( $old, $new, $r->meta_value ) );
+		WP_CLI::log( "#$page_id {$r->meta_key}: replaced \"" . mb_substr( $old, 0, 40 ) . '"' );
+	}
+	if ( ! $rows ) {
+		WP_CLI::log( "#$page_id: \"" . mb_substr( $old, 0, 40 ) . '" not found (already applied?)' );
+	}
+}
+
 function fq_page( $slug ) {
 	$p = get_page_by_path( $slug );
 	if ( ! $p ) {
@@ -47,6 +60,12 @@ if ( $veneers ) {
 $crowns = fq_page( 'crowns-bridges' );
 if ( $crowns ) {
 	fq_set_on_layout( $crowns, 'workflow_steps', 'description', 'field_workflow_steps_description', "3DDX offers multiple restorative materials to support different functional, esthetic, and clinical requirements.\n&nbsp;" );
+}
+
+// M-4 Mobile Lab hero (Figma 9123:47048): the service area line is one line, "Available Nationwide".
+$ml = fq_page( 'mobile-lab-support' );
+if ( $ml ) {
+	fq_replace_text( $ml,'Service Area: Available for practices located within approximately a 5-hour driving distance from our Boston, MA laboratory.', 'Service Area: Available Nationwide' );
 }
 
 WP_CLI::success( 'Figma QA 2026-11-17 content changes applied.' );

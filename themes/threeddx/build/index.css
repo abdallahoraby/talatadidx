@@ -3345,16 +3345,16 @@ video {
     min-height: 225px;
   }
 
+  .md\:min-h-\[49px\] {
+    min-height: 49px;
+  }
+
   .md\:min-h-\[52px\] {
     min-height: 52px;
   }
 
   .md\:min-h-\[560px\] {
     min-height: 560px;
-  }
-
-  .md\:min-h-\[59\.2px\] {
-    min-height: 59.2px;
   }
 
   .md\:min-h-\[720px\] {
@@ -3846,6 +3846,10 @@ video {
 
   .md\:leading-\[130px\] {
     line-height: 130px;
+  }
+
+  .md\:leading-\[26\.6px\] {
+    line-height: 26.6px;
   }
 
   .md\:leading-\[30px\] {

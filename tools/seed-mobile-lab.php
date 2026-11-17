@@ -29,7 +29,7 @@ $rows = array(
 		'paragraphs'       => array(
 			array( 'text' => 'On-site scanning, digital workflow support, and in-office production delivered directly to your practice by the 3DDX Mobile Lab team.' ),
 			array( 'text' => 'Designed for same-day full-arch implant rehabilitation cases, our mobile lab brings the equipment and technical expertise needed to capture, validate, and advance your digital workflow without delays caused by outsourced fabrication and shipping.' ),
-			array( 'text' => 'Service Area: Available for practices located within approximately a 5-hour driving distance from our Boston, MA laboratory.' ),
+			array( 'text' => 'Service Area: Available Nationwide' ),
 		),
 		'lead_large'       => 0,
 		'lead_box'         => 0,
