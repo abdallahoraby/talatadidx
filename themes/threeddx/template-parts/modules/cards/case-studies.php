@@ -97,7 +97,7 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 				<?php endif; ?>
 
 				<?php if ( ! empty( $case_studies ) && is_array( $case_studies ) ) : ?>
-					<div class="grid gap-6 md:grid-cols-3 lg:gap-[30px]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-3 lg:gap-[30px]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 						<?php foreach ( $case_studies as $case_study ) : ?>
 							<article class="flex flex-col gap-6 rounded-3xl border border-neutral-100 bg-white p-6 text-left"<?php echo threeddx_card_outline( '#F2701D', '#CE5B17' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>

@@ -73,7 +73,7 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 		<?php endif; ?>
 
 		<?php if ( $cards && $photo ) : ?>
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $card ) : ?>
 					<?php // Figma fixes the cards at 444px; the longer copy runs to the bottom edge. ?>
 					<article class="group flex flex-col overflow-hidden rounded-3xl border border-[#E9EAEA] bg-white xl:h-[444px]">
@@ -131,7 +131,7 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 				</div>
 			</div>
 		<?php elseif ( $cards ) : ?>
-			<div class="<?php echo $has_image ? 'grid gap-8 lg:grid-cols-[808fr_440fr]' : ''; ?>">
+			<div class="<?php echo $has_image ? 'grid gap-8 min-[1024px]:grid-cols-[808fr_440fr]' : ''; ?>">
 				<div class="grid gap-6 md:grid-cols-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php foreach ( $cards as $card ) : ?>
 						<?php if ( $stacked ) : ?>

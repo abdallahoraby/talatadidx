@@ -71,7 +71,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 					<article class="pw-card flex flex-col gap-6 p-6 md:p-10">
 						<div class="flex flex-col gap-3">
 							<?php if ( ! empty( $card['title'] ) ) : ?>
-								<h3 class="text-[26px] font-bold leading-[1.4] md:text-[32px] <?php echo esc_attr( $theme['title'] ); ?>"><?php echo esc_html( $card['title'] ); ?></h3>
+								<h3 class="text-[26px] font-bold leading-[1.4] min-[1024px]:text-[32px] <?php echo esc_attr( $theme['title'] ); ?>"><?php echo esc_html( $card['title'] ); ?></h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $card['subtitle'] ) ) : ?>
 								<p class="text-xl font-bold !leading-[1.4] text-white md:text-2xl"><?php echo esc_html( $card['subtitle'] ); ?></p>

@@ -74,11 +74,12 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 				<?php if ( $caps_label ) : ?>
 					<p class="text-xl font-bold leading-[1.4]"><?php echo esc_html( $caps_label ); ?></p>
 				<?php endif; ?>
-				<div class="grid gap-8 md:gap-0 <?php echo $choice ? 'md:grid-cols-[616fr_664fr]' : 'md:grid-cols-[411fr_459fr_411fr]'; ?>"<?php echo threeddx_reveal_group( 'item' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="grid gap-8 min-[1024px]:gap-0 <?php echo $choice ? 'md:grid-cols-[616fr_664fr] md:gap-0' : 'min-[1024px]:grid-cols-[411fr_459fr_411fr]'; ?>"<?php echo threeddx_reveal_group( 'item', '', $choice ? false : null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the two-choice kits have no hover ring (Aia, 2026-11-17). ?>>
 					<?php foreach ( $capabilities as $i => $cap ) : ?>
 						<?php
 						// Figma columns: 411 / 459 / 411 — rules between them, 48px inside each rule.
-						$pad = 0 === $i ? 'md:pr-12' : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'md:border-l md:border-white md:pl-12' : 'md:border-l md:border-white md:px-12' ) );
+						// Below 1024 the three-column version stacks (no rules); the two-column choice keeps its columns from 768.
+						$pad = 0 === $i ? ( $choice ? 'md:pr-12' : 'min-[1024px]:pr-12' ) : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'min-[1024px]:border-l min-[1024px]:border-white min-[1024px]:pl-12' : 'min-[1024px]:border-l min-[1024px]:border-white min-[1024px]:px-12' ) );
 							// Figma colours the first title #F0F9FF, the others white, and marked ("accent") ones cyan.
 							$title_color = ! empty( $cap['accent'] ) ? 'text-primary-500' : ( 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
 						?>

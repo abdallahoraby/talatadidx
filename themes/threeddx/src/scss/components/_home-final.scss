@@ -1009,9 +1009,12 @@ $hf-dur: 800ms;
 	width: 100%;
 
 	@include md {
+		// Figma 7974:42753: two 504px columns 64px apart, centred (x 184 and 752).
+		--opt-gap: #{fl(32, 64)};
+
 		flex-direction: row;
-		gap: 32px;
-		max-width: 1073px;
+		gap: var(--opt-gap);
+		max-width: 1072px;
 	}
 }
 
@@ -1032,7 +1035,7 @@ $hf-dur: 800ms;
 			content: '';
 			position: absolute;
 			top: calc(50% - 90.5px);
-			left: -16px;
+			left: calc(var(--opt-gap) / -2);
 			width: 181px;
 			height: 1px;
 			background: var(--hf-option-divider) center / 100% 100% no-repeat;
@@ -1466,10 +1469,11 @@ a.hf-logos__item:hover {
 // Human Element (7974:43006): 479 tall, 2px gaps, square, open card 495
 // (flex-grow 1.813).
 .hf-panels {
-	--grow: 3.409;
+	--grow: 3.284; // 683 open : 208 closed
 	--open-w: 683;
 	--row-h: 566;
-	--gap: 12px;
+	// Figma 7974:42919: the closed cards sit 4px apart (683 + 3 x 208 + 3 x 4 = 1320).
+	--gap: 4px;
 	--radius: 8px;
 	--closed-bg: #0a2532;
 	--shade-w: 200;
@@ -2140,4 +2144,56 @@ body:has(.hf-faq) .site-footer {
 // forces 110% with !important, so this has to be important too.
 .hf-section h2 {
 	line-height: 1.2 !important;
+}
+
+// ---------------------------------------------------------------- tablet ---
+// 768-1023: the desktop arrangement is too narrow for some rows (QA 2026-11-17),
+// so they relax until 1024: split headings stack, the four Ways-to-Work steps
+// sit 2 x 2 without the zigzag, and the closed panels' titles get smaller.
+@media (min-width: 768px) and (max-width: 1023px) {
+	.hf-panels__head.hf-split-head {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.hf-panels__heading,
+	.hf-panels__intro,
+	.hf-panels--orange .hf-panels__heading,
+	.hf-panels--orange .hf-panels__intro {
+		flex: none;
+		max-width: 640px;
+	}
+
+	.hf-panels__card-title {
+		left: 12px;
+		right: 12px;
+		max-width: none;
+		font-size: 16px;
+		overflow-wrap: anywhere;
+	}
+
+	.hf-panels .hf-panels__strip,
+	.hf-panels--blue .hf-panels__strip {
+		width: 100%;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.hf-steps__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 24px;
+		margin: 0 !important;
+	}
+
+	.hf-steps__step {
+		&:nth-child(even) {
+			margin-top: 0;
+		}
+
+		& + &::before {
+			content: none;
+		}
+	}
 }

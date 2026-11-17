@@ -52,8 +52,8 @@ $count = count( $tabs );
 		<?php endif; ?>
 
 		<?php if ( $tabs ) : ?>
-			<div class="flex flex-col gap-4 rounded-[32px] border border-[#BCE7FE]/60 bg-[#F0F9FF] p-4 lg:flex-row" data-explorer<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<div class="flex flex-col gap-1.5 lg:w-[420px] lg:flex-none" role="tablist" aria-orientation="vertical">
+			<div class="flex flex-col gap-4 rounded-[32px] border border-[#BCE7FE]/60 bg-[#F0F9FF] p-4 min-[1024px]:flex-row" data-explorer<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="flex flex-col gap-1.5 min-[1024px]:w-[420px] min-[1024px]:flex-none" role="tablist" aria-orientation="vertical">
 					<?php foreach ( $tabs as $i => $tab ) : ?>
 						<button
 							type="button"

@@ -117,8 +117,8 @@ $bg = $dark
 					<?php endif; ?>
 				</div>
 			<?php else : ?>
-				<div class="flex flex-col gap-6 rounded-3xl border border-[#0173FF]/[0.18] bg-white p-6 shadow-[0_16px_40px_rgba(1,115,255,0.08)] lg:flex-row lg:p-8"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-					<div class="flex flex-col items-start gap-5 lg:w-[488px] lg:flex-none">
+				<div class="flex flex-col gap-6 rounded-3xl border border-[#0173FF]/[0.18] bg-white p-6 shadow-[0_16px_40px_rgba(1,115,255,0.08)] min-[1024px]:flex-row lg:p-8"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<div class="flex flex-col items-start gap-5 min-[1024px]:w-[488px] min-[1024px]:flex-none">
 						<h3 class="text-2xl font-bold leading-[1.1] text-[#121620] md:text-[32px]"><?php echo esc_html( $group['title'] ?? '' ); ?></h3>
 						<?php if ( ! empty( $group['text'] ) ) : ?>
 							<div class="flex max-w-[441px] flex-col gap-[22px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#737373]">
