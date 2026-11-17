@@ -25,3 +25,22 @@ a[class*='rounded-lg'][class*='px-']:active {
 		transform: none;
 	}
 }
+
+// Phones: footer and breadcrumb text links are 20-24px tall. An invisible
+// ::after widens what a finger can hit to about 44px without moving anything
+// (QA 2026-11-17, tap targets).
+@media (max-width: 767px) {
+	#colophon ul a,
+	#colophon a[href^='mailto:'],
+	nav[aria-label='Breadcrumb'] a {
+		position: relative;
+	}
+
+	#colophon ul a::after,
+	#colophon a[href^='mailto:']::after,
+	nav[aria-label='Breadcrumb'] a::after {
+		content: '';
+		position: absolute;
+		inset: -10px -6px;
+	}
+}

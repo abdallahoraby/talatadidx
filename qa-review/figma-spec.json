@@ -457,6 +457,231 @@
 				"fontWeight": 500,
 				"letterSpacing": -0.16
 			}
+		},
+		{
+			"name": "Home: Our solutions band",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".bac",
+			"figma": "9923:11044",
+			"expect": {
+				"height": 810,
+				"paddingTop": 96,
+				"paddingLeft": 80,
+				"backgroundColor": "rgb(255, 255, 255)"
+			}
+		},
+		{
+			"name": "Home: Our solutions heading",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".bac__title",
+			"figma": "9923:11044",
+			"expect": {
+				"fontSize": 48,
+				"fontWeight": 700,
+				"lineHeight": 57.6,
+				"letterSpacing": -1.44,
+				"color": "rgb(3, 43, 60)",
+				"width": 580
+			}
+		},
+		{
+			"name": "Home: Our solutions lead",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".bac__desc",
+			"figma": "9923:11044",
+			"expect": {
+				"fontSize": 20,
+				"fontWeight": 500,
+				"lineHeight": 28,
+				"color": "rgb(40, 40, 40)",
+				"width": 580
+			}
+		},
+		{
+			"name": "Home: before/after sliders",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".bac__slider",
+			"all": true,
+			"figma": "9923:11044",
+			"expect": {
+				"width": 628,
+				"height": 420,
+				"borderTopLeftRadius": 24
+			}
+		},
+		{
+			"name": "Home: before/after captions",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".bac__caption",
+			"all": true,
+			"figma": "9923:11044",
+			"expect": {
+				"fontSize": 16,
+				"fontWeight": 700,
+				"lineHeight": 22.4,
+				"letterSpacing": -0.16,
+				"color": "rgb(3, 43, 60)"
+			}
+		},
+		{
+			"name": "Home: About copy column",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".hf-about__copy",
+			"figma": "7974:42681",
+			"expect": {
+				"width": 715,
+				"left": 60
+			}
+		},
+		{
+			"name": "Home: About stats column",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".hf-about__stats",
+			"figma": "7974:42681",
+			"expect": {
+				"width": 362,
+				"left": 920,
+				"height": 381
+			},
+			"tol": 1
+		},
+		{
+			"name": "Home: event banner at 1:1",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".hf-event .ep__line--1",
+			"figma": "7974:42792",
+			"expect": {
+				"fontSize": 48
+			}
+		},
+		{
+			"name": "Home: resources closed panels",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".hf-panels--blue .hf-panels__card:not(.is-active)",
+			"all": true,
+			"figma": "7974:42919",
+			"expect": {
+				"width": 208
+			},
+			"tol": 1.5
+		},
+		{
+			"name": "Home: delivery options",
+			"pages": [
+				"home-final"
+			],
+			"selector": ".hf-steps__option",
+			"all": true,
+			"figma": "7974:42753",
+			"expect": {
+				"width": 504
+			}
+		},
+		{
+			"name": "Workflow steps scroll box",
+			"pages": [
+				"magnetix",
+				"photogrammetry",
+				"crowns-bridges"
+			],
+			"selector": ".wf-steps__list",
+			"figma": "8630:9387",
+			"expect": {
+				"width": 665,
+				"paddingTop": 12,
+				"paddingBottom": 24,
+				"paddingLeft": 16,
+				"overflowY": "auto"
+			}
+		},
+		{
+			"name": "AI Planning: Expert Support band",
+			"pages": [
+				"ai-planning"
+			],
+			"selector": ".nv",
+			"figma": "9517:10533",
+			"expect": {
+				"height": 1584,
+				"paddingTop": 96,
+				"backgroundColor": "rgb(249, 250, 251)"
+			}
+		},
+		{
+			"name": "AI Planning: numbered columns",
+			"pages": [
+				"ai-planning"
+			],
+			"selector": ".nv__col",
+			"all": true,
+			"figma": "9517:10533",
+			"expect": {
+				"width": 302,
+				"paddingTop": 32,
+				"borderTopLeftRadius": 24,
+				"borderTopColor": "rgb(188, 231, 254)"
+			}
+		},
+		{
+			"name": "AI Planning: column titles",
+			"pages": [
+				"ai-planning"
+			],
+			"selector": ".nv__col-title",
+			"all": true,
+			"figma": "9517:10533",
+			"expect": {
+				"fontSize": 20,
+				"fontWeight": 700,
+				"lineHeight": 28,
+				"color": "rgb(3, 43, 60)"
+			}
+		},
+		{
+			"name": "AI Planning: column text",
+			"pages": [
+				"ai-planning"
+			],
+			"selector": ".nv__col-text",
+			"all": true,
+			"figma": "9517:10533",
+			"expect": {
+				"fontSize": 16,
+				"fontWeight": 300,
+				"lineHeight": 22.4,
+				"color": "rgb(59, 59, 59)"
+			}
+		},
+		{
+			"name": "AI Planning: video",
+			"pages": [
+				"ai-planning"
+			],
+			"selector": ".nv__video",
+			"figma": "9517:10593",
+			"expect": {
+				"width": 1280,
+				"height": 720,
+				"borderTopLeftRadius": 28
+			}
 		}
 	]
 }
