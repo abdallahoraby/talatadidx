@@ -5816,4 +5816,115 @@ return array(
             threeddx_band_fields( 'integration_bento' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_centered-hero',
+        'name'       => 'cards_centered-hero',
+        'label'      => 'Cards: Centered Hero (label, heading, text)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array(
+                array(
+                    'key'   => 'field_centered_hero_label',
+                    'label' => 'Label',
+                    'name'  => 'label',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_centered_hero_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_centered_hero_text',
+                    'label' => 'Text',
+                    'name'  => 'text',
+                    'type'  => 'textarea',
+                    'rows'  => 2,
+                ),
+                array(
+                    'key'   => 'field_centered_hero_background_image',
+                    'label' => 'Backdrop',
+                    'name'  => 'background_image',
+                    'type'  => 'image',
+                    'return_format' => 'array',
+                    'instructions' => 'The photo with its colour overlay already applied, 1440x480.',
+                ),
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_contact-form',
+        'name'       => 'cards_contact-form',
+        'label'      => 'Cards: Contact Form (form + contact details)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_contact_form_title',
+                    'label' => 'Form Title',
+                    'name'  => 'title',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_contact_form_intro',
+                    'label' => 'Form Intro',
+                    'name'  => 'intro',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_contact_form_button_label',
+                    'label' => 'Button Label',
+                    'name'  => 'button_label',
+                    'type'  => 'text',
+                    'default_value' => 'Send Message',
+                    'instructions' => 'Messages go to Settings > General > Contact Form Recipient.',
+                ),
+                array(
+                    'key'   => 'field_contact_form_image',
+                    'label' => 'Photo',
+                    'name'  => 'image',
+                    'type'  => 'image',
+                    'return_format' => 'array',
+                ),
+                array(
+                    'key'          => 'field_contact_form_items',
+                    'label'        => 'Contact Details',
+                    'name'         => 'items',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Detail',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_contact_form_item_icon',
+                            'label' => 'Icon',
+                            'name'  => 'icon',
+                            'type'  => 'select',
+                            'choices' => array( 'phone' => 'Phone', 'mail' => 'Email', 'pin' => 'Address', 'printer' => 'Fax' ),
+                        ),
+                        array(
+                            'key'   => 'field_contact_form_item_label',
+                            'label' => 'Label',
+                            'name'  => 'label',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_contact_form_item_value',
+                            'label' => 'Value',
+                            'name'  => 'value',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_contact_form_item_link',
+                            'label' => 'Link',
+                            'name'  => 'link',
+                            'type'  => 'text',
+                            'instructions' => 'Optional, e.g. tel:6178205279 or mailto:info@3ddx.com.',
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'contact_form' )
+        ),
+    ),
 );

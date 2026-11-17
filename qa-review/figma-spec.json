@@ -32,7 +32,8 @@
 		"workflow-hub": "/workflow-hub/",
 		"article-v2": "/all-on-x-guide/",
 		"article-v3": "/all-on-x-guide-long-form/",
-		"company": "/company/"
+		"company": "/company/",
+		"contact": "/contact-us/"
 	},
 	"groups": {
 		"batch2-detail": [
