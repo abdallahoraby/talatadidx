@@ -1,5 +1,5 @@
 // node tools/export-static.js OUT_DIR
-// Exports the Home page and the Batch 1, 2 and 3 pages from the local site (http://localhost:8080) as
+// Exports the Home page and the Batch 1, 2, 3 and 4 pages from the local site (http://localhost:8080) as
 // static HTML that runs on its own: the theme CSS/JS, fonts and every image
 // are copied next to the pages and referenced relatively, links between the
 // exported pages point at each other, and every other site link becomes '#'.
@@ -31,6 +31,18 @@ const PAGES = [
 	['mobile-lab-support', 'Mobile Lab Support', 'Batch 3'],
 	['3ddx-ai-planning', '3DDX AI Planning', 'Batch 3'],
 	['digital-design-services', 'Digital Design Services', 'Batch 3'],
+	['equipment-solutions', 'Equipment Hub', 'Batch 4'],
+	['scanning-solutions', 'Scanning Solutions', 'Batch 4'],
+	['guided-surgery-kits', 'Guided Surgery Kits', 'Batch 4'],
+	['aox-kit', 'AOX Kit', 'Batch 4'],
+	['3d-printing-solutions', '3D Printing Solutions', 'Batch 4'],
+	['education-hub', 'Education Hub', 'Batch 4'],
+	['webinars-articles', 'Webinars & Articles', 'Batch 4'],
+	['workflow-hub', 'Workflow Hub', 'Batch 4'],
+	['all-on-x-guide', 'Article: All-on-X Guide (with steps)', 'Batch 4'],
+	['all-on-x-guide-long-form', 'Article: All-on-X Guide (long-form)', 'Batch 4'],
+	['company', 'Company', 'Batch 4'],
+	['contact-us', 'Contact Us', 'Batch 4'],
 ];
 module.exports = { PAGES };
 const slugs = new Set(PAGES.map(([s]) => s));
@@ -87,6 +99,9 @@ function exportHtml(html) {
 		for (let i = 0; i < +count; i++) assets.set(`${dir}f${String(i).padStart(3, '0')}.webp`, `${rel}f${String(i).padStart(3, '0')}.webp`);
 		return `data-hf-frames="${rel}" data-count="${count}"`;
 	});
+	// Contact form: a static page has no server behind it, so the form shows a note instead of posting.
+	html = html.replace(/<input type="hidden" name="return" value="[^"]*">/g, '');
+	html = html.replace(/action="http:\/\/localhost:8080\/wp-admin\/admin-post\.php"/g, `action="#" onsubmit="event.preventDefault();alert('This is a static preview: the form sends messages from the live site.')"`);
 	// Links and asset references.
 	html = html.replace(/\b(href|src|poster|action)=(["'])(http:\/\/localhost:8080[^"']*)\2/g, (m, a, q, u) => `${a}=${q}${rewriteLink(u)}${q}`);
 	// A url() held in a CSS custom property resolves against the stylesheet that uses it (assets/index.css), so it is written relative to assets/.
