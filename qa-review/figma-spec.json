@@ -555,9 +555,9 @@
 			"expect": {
 				"width": 362,
 				"left": 920,
-				"height": 381
-			},
-			"tol": 1
+				"height": 381,
+				"tol": 1
+			}
 		},
 		{
 			"name": "Home: event banner at 1:1",
@@ -579,9 +579,9 @@
 			"all": true,
 			"figma": "7974:42919",
 			"expect": {
-				"width": 208
-			},
-			"tol": 1.5
+				"width": 208,
+				"tol": 1.5
+			}
 		},
 		{
 			"name": "Home: delivery options",
