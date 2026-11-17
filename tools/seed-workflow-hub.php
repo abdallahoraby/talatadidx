@@ -21,7 +21,7 @@ $tutorial = fn( $file, $label, $title ) => array(
 	'presenter' => $label,
 	'title'     => $title,
 	'text'      => '',
-	'topics'    => '',
+	'topics'    => array(),
 	'link'      => '',
 );
 $connect = fn( $n, $title ) => array(

@@ -19,7 +19,7 @@ $webinar = fn( $n, $presenter, $title, $text, $topics ) => array(
 	'presenter' => $presenter,
 	'title'     => $title,
 	'text'      => $text,
-	'topics'    => $topics,
+	'topics'    => array_values( array_filter( array_map( 'trim', explode( ',', $topics ) ) ) ),
 	'link'      => '',
 );
 $article = fn( $n, $title, $badge = '' ) => array(

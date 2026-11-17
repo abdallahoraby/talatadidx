@@ -87,12 +87,12 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 				</div>
 			<?php endif; ?>
 
-			<div class="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3" data-wl-grid<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3" data-wl-grid<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring on the webinar cards (Aia, 2026-11-17). ?>>
 				<?php foreach ( $webinars as $i => $w ) : ?>
 					<?php
 					$url    = $w['link']['url'] ?? '';
 					$title  = $w['title'] ?? '';
-					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) );
+					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', ( is_array( $w['topics'] ?? null ) ? $w['topics'] : explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) ) );
 					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
 					<article class="flex flex-col gap-4<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>

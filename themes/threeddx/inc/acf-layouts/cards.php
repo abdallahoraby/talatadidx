@@ -5115,10 +5115,12 @@ return array(
                         ),
                         array(
                             'key'   => 'field_webinar_library_webinar_topics',
-                            'label' => 'Topics',
+                            'label' => 'Categories',
                             'name'  => 'topics',
-                            'type'  => 'text',
-                            'instructions' => 'Comma-separated, exactly as the topic tabs are named.',
+                            'type'  => 'checkbox',
+                            'layout' => 'vertical',
+                            'return_format' => 'value',
+                            'instructions' => 'Tick the topic tabs this video is listed under. It always shows under All.',
                         ),
                         array(
                             'key'   => 'field_webinar_library_webinar_link',
