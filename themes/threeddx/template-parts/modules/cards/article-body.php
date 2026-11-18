@@ -92,10 +92,11 @@ $quote = '<span class="font-display text-[80px] leading-[48px] text-secondary-50
 			<?php if ( $toc ) : ?>
 				<nav class="hidden flex-col gap-4 lg:flex" aria-label="<?php echo esc_attr( $toc_lbl ); ?>">
 					<p class="text-sm font-bold uppercase leading-[1.4] tracking-[0.84px] text-[#737373]"><?php echo esc_html( $toc_lbl ); ?></p>
-					<ul class="flex flex-col">
+					<ul class="relative flex flex-col" data-ab-toc-list>
+						<li class="ab-toc-marker pointer-events-none absolute left-0 top-0 w-[3px] bg-primary-500" aria-hidden="true" data-ab-marker></li>
 						<?php foreach ( $toc as $i => $item ) : ?>
 							<li>
-								<a href="#<?php echo esc_attr( $item[0] ); ?>" class="block border-l border-[#DBE5EB] py-[9.8px] pl-4 pr-2 text-base font-light leading-[1.4] tracking-[-0.16px] text-[#737373] transition-colors hover:text-primary-950 aria-[current=true]:border-l-[3px] aria-[current=true]:border-primary-500 aria-[current=true]:font-medium aria-[current=true]:text-primary-500" data-ab-toc<?php echo 0 === $i ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $item[1] ); ?></a>
+								<a href="#<?php echo esc_attr( $item[0] ); ?>" class="ab-toc-link block border-l border-[#DBE5EB] py-[9.8px] pl-4 pr-2 text-base font-light leading-[1.4] tracking-[-0.16px] text-[#737373] hover:text-primary-950 aria-[current=true]:pl-[18px] aria-[current=true]:font-medium aria-[current=true]:text-primary-500" data-ab-toc<?php echo 0 === $i ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $item[1] ); ?></a>
 							</li>
 						<?php endforeach; ?>
 					</ul>

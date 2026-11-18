@@ -63,3 +63,25 @@
 		animation: none;
 	}
 }
+
+// Article Body contents list (template-parts/modules/cards/article-body.php,
+// src/js/components/article-body.js): the cyan marker glides between items
+// and the item text eases its colour and inset.
+.ab-toc-marker {
+	will-change: transform, height;
+
+	&.is-ready {
+		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}
+
+.ab-toc-link {
+	transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ab-toc-marker.is-ready,
+	.ab-toc-link {
+		transition: none;
+	}
+}
