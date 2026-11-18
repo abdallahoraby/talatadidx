@@ -58,6 +58,29 @@
 	}
 }
 
+// "Highlight First Card": the first card hands its highlight over while any
+// other card is hovered, so only one card is ever lit, and takes it back
+// when the pointer leaves.
+.sg-grid:has(.sg-card:hover) .sg-card--active:not(:hover) {
+	border-color: #e6e6e6;
+
+	.sg-card__bg {
+		opacity: 0;
+	}
+
+	.sg-card__title {
+		color: theme('colors.neutral.900');
+	}
+
+	.sg-card__text {
+		color: theme('colors.neutral.400');
+	}
+
+	.sg-card__chip {
+		background-color: rgba(0, 161, 213, 0.14);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.sg-card,
 	.sg-card__bg,
