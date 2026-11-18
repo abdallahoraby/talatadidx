@@ -33,7 +33,7 @@ $rings = array(
 $arrow = '<svg class="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.667 8h10.666m-4 4 4-4-4-4" stroke="#00A1D5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section<?php echo $heading ? ' id="' . esc_attr( sanitize_title( $heading ) ) . '"' : ''; ?> class="<?php echo esc_attr( $band['class'] ); ?> scroll-mt-24 bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-12 md:px-10 xl:px-20">
 
 		<?php if ( $heading || $intro ) : ?>

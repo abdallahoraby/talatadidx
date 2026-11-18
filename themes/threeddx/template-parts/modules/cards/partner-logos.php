@@ -51,7 +51,7 @@ $card = function ( $p, $hidden = false ) use ( $marquee ) {
 		$rows[ $i % 2 ][] = $p;
 	}
 	?>
-	<section class="<?php echo esc_attr( $band['class'] ); ?> overflow-hidden bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<section<?php echo $heading ? ' id="' . esc_attr( sanitize_title( $heading ) ) . '"' : ''; ?> class="<?php echo esc_attr( $band['class'] ); ?> scroll-mt-24 overflow-hidden bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 md:flex-row md:gap-10 md:px-10 xl:min-h-[116px] xl:gap-11 xl:px-20"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $heading ) : ?>
 				<h2 class="flex-1 text-[32px] font-bold !leading-[1.1] text-primary-950 md:text-[40px]"><?php echo esc_html( $heading ); ?></h2>
@@ -78,7 +78,7 @@ $card = function ( $p, $hidden = false ) use ( $marquee ) {
 	</section>
 
 <?php else : ?>
-	<section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<section<?php echo $heading ? ' id="' . esc_attr( sanitize_title( $heading ) ) . '"' : ''; ?> class="<?php echo esc_attr( $band['class'] ); ?> scroll-mt-24 bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-start min-[1024px]:gap-16 xl:px-20">
 			<div class="flex flex-col gap-6 min-[1024px]:w-[380px] min-[1024px]:flex-none"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $heading ) : ?>

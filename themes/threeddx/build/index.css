@@ -1375,6 +1375,8 @@ video {
   --tw-scroll-snap-strictness: mandatory;
 }.snap-start {
   scroll-snap-align: start;
+}.scroll-mt-24 {
+  scroll-margin-top: 6rem;
 }.scroll-mt-28 {
   scroll-margin-top: 7rem;
 }.scroll-mt-32 {
