@@ -66,10 +66,13 @@ function assetPath(url) {
 }
 
 function rewriteLink(href) {
+	// Root-relative links (menu items that point at a page section, e.g. /company/#industry-partners).
+	if (href.startsWith('/') && !href.startsWith('//')) href = SITE + href;
 	if (!href.startsWith(SITE)) return href;
-	const p = new URL(href).pathname.replace(/^\/|\/$/g, '');
-	if ('' === p) return 'home-final.html';
-	if (slugs.has(p)) return `${p}.html`;
+	const u = new URL(href);
+	const p = u.pathname.replace(/^\/|\/$/g, '');
+	if ('' === p) return 'home-final.html' + u.hash;
+	if (slugs.has(p)) return `${p}.html${u.hash}`;
 	if (p.startsWith('wp-content/')) return assetPath(href);
 	return '#';
 }
@@ -104,6 +107,7 @@ function exportHtml(html) {
 	html = html.replace(/action="http:\/\/localhost:8080\/wp-admin\/admin-post\.php"/g, `action="#" onsubmit="event.preventDefault();alert('This is a static preview: the form sends messages from the live site.')"`);
 	// Links and asset references.
 	html = html.replace(/\b(href|src|poster|action)=(["'])(http:\/\/localhost:8080[^"']*)\2/g, (m, a, q, u) => `${a}=${q}${rewriteLink(u)}${q}`);
+	html = html.replace(/\bhref=(["'])(\/(?!\/)[^"']*)\1/g, (m, q, u) => `href=${q}${rewriteLink(u)}${q}`);
 	// A url() held in a CSS custom property resolves against the stylesheet that uses it (assets/index.css), so it is written relative to assets/.
 	html = html.replace(/(--[\w-]+:\s*)url\((['"]?)(http:\/\/localhost:8080[^'")]+)\2\)/g, (m, prop, q, u) => `${prop}url(${q}${assetPath(u).replace(/^assets\//, '')}${q})`);
 	html = html.replace(/url\((['"]?)(http:\/\/localhost:8080[^'")]+)\1\)/g, (m, q, u) => `url(${q}${assetPath(u)}${q})`);
