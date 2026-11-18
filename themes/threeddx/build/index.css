@@ -663,8 +663,8 @@ video {
   top: -604px;
 }.top-\[0\.07\%\] {
   top: 0.07%;
-}.top-\[174px\] {
-  top: 174px;
+}.top-\[152px\] {
+  top: 152px;
 }.top-\[21px\] {
   top: 21px;
 }.top-\[22\.2\%\] {
@@ -5374,6 +5374,9 @@ video {
   width: 2.5rem;
 }.\[\&_svg\]\:w-6 svg {
   width: 1.5rem;
+}.\[\&_svg\]\:rotate-180 svg {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }@media (min-width: 768px) {
 
   .md\:\[\&_svg\]\:h-9 svg {
