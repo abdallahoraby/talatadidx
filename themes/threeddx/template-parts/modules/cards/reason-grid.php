@@ -13,6 +13,10 @@
  * tall at 1440): a 48px chip with a 24px icon, then 16px apart a 20/1.4
  * medium navy title and a light 16/1.4 #525252 line.
  *
+ * "Outline" design, License "At a glance" (Figma 10353:14895): white cards
+ * with a 1px #E9EAEA line, 24px corners, 28px padding, 12px between parts,
+ * three across 24px apart; no heading.
+ *
  * Icons: assets/batch4/icons/why-<name>.svg (Figma 26px set) or
  * assets/batch5/icons/<name>.svg (Figma 24px set, "b2b-..." names).
  *
@@ -20,10 +24,12 @@
  */
 
 $heading = get_sub_field( 'heading' );
-$dark    = 'dark' === get_sub_field( 'design' );
+$design  = get_sub_field( 'design' ) ?: 'default';
+$dark    = 'dark' === $design;
+$outline = 'outline' === $design;
 $cards   = array_values( array_filter( (array) get_sub_field( 'cards' ), fn( $c ) => ! empty( $c['title'] ) ) );
 $band    = threeddx_band();
-$icon    = function ( $name ) use ( $dark ) {
+$icon    = function ( $name ) use ( $dark, $outline ) {
 	$dir  = get_template_directory() . '/assets/';
 	$file = $dir . 'batch4/icons/why-' . sanitize_file_name( $name ) . '.svg';
 	if ( ! file_exists( $file ) ) {
@@ -32,7 +38,7 @@ $icon    = function ( $name ) use ( $dark ) {
 	if ( ! $name || ! file_exists( $file ) ) {
 		return '';
 	}
-	$size = $dark ? 'h-6 w-6' : 'h-[26px] w-[26px]';
+	$size = $dark || $outline ? 'h-6 w-6' : 'h-[26px] w-[26px]';
 	$svg  = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	return preg_replace( array( '/ preserveAspectRatio="none"/', '/ overflow="visible"/', '/ style="[^"]*"/', '/<svg /' ), array( '', '', '', '<svg aria-hidden="true" class="' . $size . '" ' ), $svg );
 };
@@ -51,6 +57,18 @@ $icon    = function ( $name ) use ( $dark ) {
 			<div class="flex flex-wrap justify-center gap-6"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $card ) : ?>
 					<div class="flex w-full flex-col gap-4 rounded-3xl bg-white p-6 md:w-[calc(50%-12px)] md:p-8 min-[1024px]:w-[calc((100%-48px)/3)] xl:h-[240px] xl:w-[410px]">
+						<span class="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.14)]"><?php echo $icon( $card['icon'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<h3 class="text-xl font-medium leading-[1.4] text-primary-950"><?php echo esc_html( $card['title'] ); ?></h3>
+						<?php if ( ! empty( $card['text'] ) ) : ?>
+							<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $card['text'] ); ?></p>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		<?php elseif ( $cards && $outline ) : ?>
+			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-3"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php foreach ( $cards as $card ) : ?>
+					<div class="flex flex-col gap-3 rounded-3xl border border-[#E9EAEA] bg-white p-6 md:p-7">
 						<span class="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.14)]"><?php echo $icon( $card['icon'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						<h3 class="text-xl font-medium leading-[1.4] text-primary-950"><?php echo esc_html( $card['title'] ); ?></h3>
 						<?php if ( ! empty( $card['text'] ) ) : ?>
