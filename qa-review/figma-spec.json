@@ -35,7 +35,8 @@
 		"company": "/company/",
 		"contact": "/contact-us/",
 		"faq": "/faq/",
-		"b2b": "/b2b-solutions/"
+		"b2b": "/b2b-solutions/",
+		"promotions": "/promotions/"
 	},
 	"groups": {
 		"batch2-detail": [

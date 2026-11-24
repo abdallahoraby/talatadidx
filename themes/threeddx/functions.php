@@ -21,4 +21,5 @@ require get_template_directory() . '/inc/class-webinar-topics.php';
 require get_template_directory() . '/inc/class-contact-form.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/template-functions.php';
+require get_template_directory() . '/inc/promo.php';
 require get_template_directory() . '/inc/class-magnetix-v2.php';

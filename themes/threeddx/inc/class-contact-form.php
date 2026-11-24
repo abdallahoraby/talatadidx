@@ -34,8 +34,9 @@ function threeddx_handle_contact_form() {
 	$phone    = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
 	$practice = sanitize_text_field( wp_unslash( $_POST['practice'] ?? '' ) );
 	$message  = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
+	$offer    = sanitize_text_field( wp_unslash( $_POST['offer'] ?? '' ) ); // Promo: Claim an Offer; its message is optional.
 
-	if ( '' === $name || ! is_email( $email ) || '' === $message ) {
+	if ( '' === $name || ! is_email( $email ) || ( '' === $message && '' === $offer ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) );
 		exit;
 	}
@@ -49,6 +50,7 @@ function threeddx_handle_contact_form() {
 			__( 'Email:', 'threeddx' ) . ' ' . $email,
 			__( 'Phone:', 'threeddx' ) . ' ' . $phone,
 			__( 'Practice:', 'threeddx' ) . ' ' . $practice,
+			__( 'Offer:', 'threeddx' ) . ' ' . $offer,
 			'',
 			$message,
 			'',

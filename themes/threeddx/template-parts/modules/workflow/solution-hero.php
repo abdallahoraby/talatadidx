@@ -29,7 +29,8 @@ $batch3           = 'batch3' === get_sub_field( 'design' );
 $batch2           = $batch3 || 'batch2' === get_sub_field( 'design' );
 $copy_width       = (int) get_sub_field( 'copy_width' );
 $padding_top      = (int) get_sub_field( 'padding_top' );
-$copy_style       = $copy_width ? ' style="max-width: ' . $copy_width . 'px"' : '';
+$copy_min_h       = (int) get_sub_field( 'copy_min_height' );
+$copy_style       = ( $copy_width || $copy_min_h ) ? ' style="' . ( $copy_width ? 'max-width: ' . $copy_width . 'px;' : '' ) . ( $copy_min_h ? '--copy-min-h: ' . $copy_min_h . 'px;' : '' ) . '"' : '';
 $min_height       = (int) get_sub_field( 'min_height' );
 $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
 $section_style    = ( $padding_top ? '--hero-pt: ' . $padding_top . 'px;' : '' ) . ( $min_height ? '--hero-min-h: ' . $min_height . 'px;' : '' );
@@ -123,7 +124,7 @@ $button_class = function ( $style ) {
 					<?php endif; ?>
 
 					<?php if ( ! $is_last ) : ?>
-						<span aria-hidden="true">/</span>
+						<span aria-hidden="true"><?php echo 'chevron' === get_sub_field( 'breadcrumb_sep' ) ? '›' : '/'; ?></span>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</nav>
@@ -142,7 +143,7 @@ $button_class = function ( $style ) {
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
 			<?php // 760, not Figma's 759: Chrome sets a few Figma lines (Scanning 9123:50130) 0.8px wider, and they would wrap one word early. ?>
-			<div class="mt-5 <?php echo $batch2 ? 'max-w-[760px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mt-5 <?php echo $batch2 ? 'max-w-[760px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?><?php echo $copy_min_h ? ' xl:min-h-[var(--copy-min-h)]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
 						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base tracking-[-0.16px]'; ?> font-medium leading-[1.4] text-white">

@@ -988,6 +988,14 @@ array(
             ),
         ),
         array(
+            'key'           => 'field_sh_breadcrumb_sep',
+            'label'         => 'Breadcrumb Separator',
+            'name'          => 'breadcrumb_sep',
+            'type'          => 'button_group',
+            'choices'       => array( 'slash' => '/', 'chevron' => '›' ),
+            'default_value' => 'slash',
+        ),
+        array(
             'key'           => 'field_sh_heading_1',
             'label'         => 'Heading Line 1',
             'name'          => 'heading_line_1',
@@ -1147,6 +1155,13 @@ array(
             'min'          => 400,
             'max'          => 900,
             'instructions' => 'Optional, at 1440, Batch 2/3 designs: the least height of the hero (608 on iSmile). Empty: 600.',
+        ),
+        array(
+            'key'          => 'field_sh_copy_min_height',
+            'label'        => 'Copy Block Height (px)',
+            'name'         => 'copy_min_height',
+            'type'         => 'number',
+            'instructions' => 'Optional, at 1440: the least height of the paragraph block, so the buttons keep their Figma place under a short copy (130 on the Batch 5 heroes).',
         ),
         array(
             'key'          => 'field_sh_copy_width',
