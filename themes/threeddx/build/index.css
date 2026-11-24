@@ -5458,6 +5458,10 @@ video {
     max-width: 1040px;
   }
 
+  .xl\:max-w-\[322px\] {
+    max-width: 322px;
+  }
+
   .xl\:max-w-\[600px\] {
     max-width: 600px;
   }

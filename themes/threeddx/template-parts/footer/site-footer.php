@@ -107,7 +107,7 @@ if ( empty( $columns ) ) {
 
 			<div class="flex w-full max-w-[367px] flex-col gap-4 min-[1024px]:w-[367px] min-[1024px]:flex-none">
 				<?php if ( $description ) : ?>
-					<p class="max-w-[334px] text-sm font-light leading-[1.4] text-[#E6E6E6]"><?php echo esc_html( $description ); ?></p>
+					<p class="max-w-[334px] text-sm font-light leading-[1.4] text-[#E6E6E6] xl:max-w-[322px]"><?php echo esc_html( $description ); ?></p>
 				<?php endif; ?>
 
 				<?php if ( $gf_form_id && function_exists( 'gravity_form' ) ) : ?>
