@@ -39,7 +39,8 @@
 		"promotions": "/promotions/",
 		"privacy": "/privacy-policy/",
 		"terms": "/terms-and-conditions/",
-		"license": "/license/"
+		"license": "/license/",
+		"digital-hub": "/digital-solutions/"
 	},
 	"groups": {
 		"batch2-detail": [

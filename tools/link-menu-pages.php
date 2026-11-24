@@ -4,8 +4,8 @@
  * "Webinars & Articles" under Learning Center. Run with:
  *   docker cp tools/link-menu-pages.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/link-menu-pages.php
- * Idempotent. Items with no page yet (Simple/Complex Cases, Photogrammetry Kits, Digital storage services, Shop,
- * Other solutions) stay "#". Promotions, its offers and the top-level Promotions tab open /promotions/.
+ * Idempotent. Items with no page yet (Simple/Complex Cases, Photogrammetry Kits, Digital storage services, Shop)
+ * stay "#". Other solutions opens the Digital Solutions hub. Promotions, its offers and the top-level Promotions tab open /promotions/.
  *
  * Partner items link the Company page sections by their heading anchors (#educational-partners,
  * #industry-partners, #integration-partners).
@@ -52,6 +52,9 @@ foreach ( $items as $item ) {
 			break;
 		case 'Educational Partners':
 			$page_link( $item, 'company', 'educational-partners' );
+			break;
+		case 'Other solutions':
+			$page_link( $item, 'digital-solutions' );
 			break;
 		case 'Promotions':
 		case 'Lease to own':
