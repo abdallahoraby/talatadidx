@@ -25,6 +25,44 @@ $video        = get_sub_field( 'video' );
 $items        = get_sub_field( 'items' );
 $centered     = (bool) get_sub_field( 'centered' );
 
+// "Cards in a row" (B2B "Built Around Your Business", Figma 10082:13949): a
+// centred 48/1.2 bold navy heading 48px over the same cards side by side,
+// 24px apart, 138px tall at 1440, each icon a 26px glyph on the 46px chip.
+if ( get_sub_field( 'row' ) ) :
+	$band = threeddx_band();
+	?>
+	<section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-12 md:px-10 xl:px-20">
+			<?php if ( $heading ) : ?>
+				<h2 class="text-center text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading ); ?></h2>
+			<?php endif; ?>
+			<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
+				<div class="grid gap-6 min-[1024px]:grid-cols-3"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php foreach ( $items as $item ) : ?>
+						<div class="flex items-start gap-4 rounded-2xl border border-primary-500/30 bg-white p-5 xl:h-[138px]">
+							<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
+								<span class="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-xl bg-primary-500/[0.14]">
+									<img src="<?php echo esc_url( $item['icon']['url'] ); ?>" alt="" class="h-[26px] w-[26px]" loading="lazy">
+								</span>
+							<?php endif; ?>
+							<div class="flex min-w-0 flex-1 flex-col gap-1">
+								<?php if ( ! empty( $item['title'] ) ) : ?>
+									<h3 class="text-xl font-bold !leading-[1.4] text-[#1A1A1A]"><?php echo wp_kses_post( $item['title'] ); ?></h3>
+								<?php endif; ?>
+								<?php if ( ! empty( $item['description'] ) ) : ?>
+									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#666666]"><?php echo wp_kses_post( $item['description'] ); ?></p>
+								<?php endif; ?>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
+
 // "Centred" variant (Chairside Assistance, Figma 2846:24362): the text column is centred against a 557px-tall image; 24px between cards and each icon centred on its card.
 $media_class = $centered
 	? 'aspect-[565/557] overflow-hidden rounded-[32px] bg-neutral-100 xl:aspect-auto xl:h-[557px]'

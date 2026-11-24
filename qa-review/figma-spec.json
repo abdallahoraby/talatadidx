@@ -34,7 +34,8 @@
 		"article-v3": "/all-on-x-guide-long-form/",
 		"company": "/company/",
 		"contact": "/contact-us/",
-		"faq": "/faq/"
+		"faq": "/faq/",
+		"b2b": "/b2b-solutions/"
 	},
 	"groups": {
 		"batch2-detail": [

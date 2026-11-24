@@ -3557,6 +3557,10 @@ video {
     width: calc((100% - 48px) / 3);
   }
 
+  .md\:w-\[calc\(50\%-12px\)\] {
+    width: calc(50% - 12px);
+  }
+
   .md\:min-w-\[86px\] {
     min-width: 86px;
   }
@@ -4392,6 +4396,14 @@ video {
     top: 21px;
   }
 
+  .min-\[1024px\]\:order-1 {
+    order: 1;
+  }
+
+  .min-\[1024px\]\:order-2 {
+    order: 2;
+  }
+
   .min-\[1024px\]\:col-span-1 {
     grid-column: span 1 / span 1;
   }
@@ -4449,6 +4461,10 @@ video {
     display: grid;
   }
 
+  .min-\[1024px\]\:aspect-auto {
+    aspect-ratio: auto;
+  }
+
   .min-\[1024px\]\:h-\[150px\] {
     height: 150px;
   }
@@ -4477,12 +4493,20 @@ video {
     width: 420px;
   }
 
+  .min-\[1024px\]\:w-\[45\%\] {
+    width: 45%;
+  }
+
   .min-\[1024px\]\:w-\[488px\] {
     width: 488px;
   }
 
   .min-\[1024px\]\:w-\[57\.8125\%\] {
     width: 57.8125%;
+  }
+
+  .min-\[1024px\]\:w-\[calc\(\(100\%-48px\)\/3\)\] {
+    width: calc((100% - 48px) / 3);
   }
 
   .min-\[1024px\]\:w-full {
@@ -4836,12 +4860,20 @@ video {
     height: 116px;
   }
 
+  .xl\:h-\[138px\] {
+    height: 138px;
+  }
+
   .xl\:h-\[223px\] {
     height: 223px;
   }
 
   .xl\:h-\[228px\] {
     height: 228px;
+  }
+
+  .xl\:h-\[240px\] {
+    height: 240px;
   }
 
   .xl\:h-\[308px\] {
@@ -5008,6 +5040,10 @@ video {
     width: 116px;
   }
 
+  .xl\:w-\[158px\] {
+    width: 158px;
+  }
+
   .xl\:w-\[170px\] {
     width: 170px;
   }
@@ -5034,6 +5070,10 @@ video {
 
   .xl\:w-\[400px\] {
     width: 400px;
+  }
+
+  .xl\:w-\[410px\] {
+    width: 410px;
   }
 
   .xl\:w-\[42\.5px\] {
@@ -5219,6 +5259,10 @@ video {
     padding: 2.5rem;
   }
 
+  .xl\:p-12 {
+    padding: 3rem;
+  }
+
   .xl\:p-16 {
     padding: 4rem;
   }
@@ -5233,6 +5277,11 @@ video {
 
   .xl\:p-\[63px\] {
     padding: 63px;
+  }
+
+  .xl\:px-0 {
+    padding-left: 0px;
+    padding-right: 0px;
   }
 
   .xl\:px-16 {
@@ -5388,6 +5437,10 @@ video {
 
   .xl\:leading-\[1\.4\] {
     line-height: 1.4;
+  }
+
+  .xl\:leading-\[22px\] {
+    line-height: 22px;
   }
 
   .xl\:leading-\[56px\] {

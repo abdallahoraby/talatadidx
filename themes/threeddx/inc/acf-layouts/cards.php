@@ -1340,6 +1340,16 @@ return array(
                 'instructions'  => 'Chairside Assistance layout: the text column takes the free width and is centred against a 565x557 image, with 24px between cards and each icon centred on its card.',
             ),
             array(
+                'key'           => 'field_feature_highlights_row',
+                'label'         => 'Cards In A Row (no media)',
+                'name'          => 'row',
+                'type'          => 'true_false',
+                'ui'            => 1,
+                'default_value' => 0,
+                'instructions'  => 'B2B "Built Around Your Business" layout: a centred heading over the cards side by side (3 across), no image or video. Uses the band padding below.',
+            ),
+            ...threeddx_band_fields( 'feature_highlights' ),
+            array(
                 'key'     => 'field_feature_highlights_corner_rounding',
                 'label'   => 'Image Corner Rounding',
                 'name'    => 'corner_rounding',
@@ -5623,6 +5633,14 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'   => 'field_reason_grid_design',
+                    'label' => 'Design',
+                    'name'  => 'design',
+                    'type'  => 'button_group',
+                    'choices' => array( 'default' => 'White band, 3-column grid (Company)', 'dark' => 'Navy band, centred 410px cards with text (B2B)' ),
+                    'default_value' => 'default',
+                ),
+                array(
                     'key'   => 'field_reason_grid_heading',
                     'label' => 'Heading',
                     'name'  => 'heading',
@@ -5641,18 +5659,67 @@ return array(
                             'label' => 'Icon',
                             'name'  => 'icon',
                             'type'  => 'select',
-                            'choices' => array( 'award' => 'Award', 'users' => 'Team', 'file-check' => 'File check', 'graduation-hat' => 'Graduation hat', 'lightbulb' => 'Light bulb', 'headphones' => 'Headphones' ),
+                            'choices' => array( 'award' => 'Award', 'users' => 'Team', 'file-check' => 'File check', 'graduation-hat' => 'Graduation hat', 'lightbulb' => 'Light bulb', 'headphones' => 'Headphones', 'b2b-puzzle-piece' => 'Puzzle (24px)', 'b2b-trend-up' => 'Trend up (24px)', 'b2b-award' => 'Award (24px)', 'b2b-zap' => 'Lightning (24px)', 'b2b-check-verified' => 'Check badge (24px)' ),
                         ),
                         array(
                             'key'   => 'field_reason_grid_card_title',
-                            'label' => 'Text',
+                            'label' => 'Title',
                             'name'  => 'title',
                             'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_reason_grid_card_text',
+                            'label' => 'Text (dark design)',
+                            'name'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
                         ),
                     ),
                 ),
             ),
             threeddx_band_fields( 'reason_grid' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_partnership-models',
+        'name'       => 'cards_partnership-models',
+        'label'      => 'Cards: Partnership Models (B2B)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_partnership_models_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_partnership_models_models',
+                    'label'        => 'Models',
+                    'name'         => 'models',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Model',
+                    'sub_fields'   => array(
+                        array( 'key' => 'field_pm_title', 'label' => 'Title', 'name' => 'title', 'type' => 'text' ),
+                        array( 'key' => 'field_pm_subtitle', 'label' => 'Cyan Line', 'name' => 'subtitle', 'type' => 'text' ),
+                        array( 'key' => 'field_pm_text', 'label' => 'Paragraphs (one per line)', 'name' => 'text', 'type' => 'textarea', 'rows' => 4 ),
+                        array( 'key' => 'field_pm_button', 'label' => 'Button', 'name' => 'button', 'type' => 'link' ),
+                        array( 'key' => 'field_pm_image', 'label' => 'Photo', 'name' => 'image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'medium' ),
+                        array( 'key' => 'field_pm_image_side', 'label' => 'Photo Side', 'name' => 'image_side', 'type' => 'button_group', 'choices' => array( 'right' => 'Right', 'left' => 'Left' ), 'default_value' => 'right' ),
+                        array( 'key' => 'field_pm_key_label', 'label' => 'Key Value Label', 'name' => 'key_label', 'type' => 'text', 'default_value' => 'Key Value' ),
+                        array( 'key' => 'field_pm_key_values', 'label' => 'Key Values (one per line)', 'name' => 'key_values', 'type' => 'textarea', 'rows' => 5 ),
+                        array( 'key' => 'field_pm_key_height', 'label' => 'Key Value Card Height at 1440 (px, 0 = auto)', 'name' => 'key_height', 'type' => 'number' ),
+                        array( 'key' => 'field_pm_scope_label', 'label' => 'Scope Label', 'name' => 'scope_label', 'type' => 'text' ),
+                        array( 'key' => 'field_pm_scope', 'label' => 'Scope Items (one per line)', 'name' => 'scope', 'type' => 'textarea', 'rows' => 4 ),
+                        array( 'key' => 'field_pm_ideal_label', 'label' => 'Ideal For Label', 'name' => 'ideal_label', 'type' => 'text', 'default_value' => 'Ideal For' ),
+                        array( 'key' => 'field_pm_ideal_for', 'label' => 'Ideal For (one per line)', 'name' => 'ideal_for', 'type' => 'textarea', 'rows' => 4 ),
+                        array( 'key' => 'field_pm_ideal_height', 'label' => 'Ideal For Card Height at 1440 (px, 0 = auto)', 'name' => 'ideal_height', 'type' => 'number' ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'partnership_models' )
         ),
     ),
     array(
