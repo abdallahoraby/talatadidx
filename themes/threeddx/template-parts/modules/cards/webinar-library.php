@@ -95,7 +95,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', ( is_array( $w['topics'] ?? null ) ? $w['topics'] : explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) ) );
 					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
-					<article class="flex flex-col gap-4<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
+					<article class="flex flex-col gap-4 [&[hidden]]:hidden<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
 						<<?php echo $cover; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[411/231] flex-none overflow-hidden rounded-[20px] bg-[#032B3D]">
 							<?php if ( ! empty( $w['image']['url'] ) ) : ?>
 								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
