@@ -25,6 +25,7 @@ const PAGES = [
 	['night-guards-splints', 'Night Guards & Splints', 'Batch 2'],
 	['veneers', 'Veneers', 'Batch 2'],
 	['removable-restorations', 'Removable Restorations', 'Batch 2'],
+	['digital-solutions', 'Digital Solutions Hub', 'Batch 3'],
 	['guided-surgery-solutions', 'Guided Surgery Solutions', 'Batch 3'],
 	['cbct-scan-analysis', 'CBCT Scan Analysis', 'Batch 3'],
 	['ismile-clear-aligners', 'iSmile Clear Aligners', 'Batch 3'],
@@ -42,7 +43,13 @@ const PAGES = [
 	['all-on-x-guide', 'Article: All-on-X Guide (with steps)', 'Batch 4'],
 	['all-on-x-guide-long-form', 'Article: All-on-X Guide (long-form)', 'Batch 4'],
 	['company', 'Company', 'Batch 4'],
-	['contact-us', 'Contact Us', 'Batch 4'],
+	['contact-us', 'Contact Us', 'Contact Us & FAQ'],
+	['faq', 'FAQ', 'Contact Us & FAQ'],
+	['promotions', 'Promotions & Specials', 'Batch 5'],
+	['b2b-solutions', 'B2B Solutions', 'Batch 5'],
+	['privacy-policy', 'Privacy Policy', 'Legal'],
+	['terms-and-conditions', 'Terms and Conditions', 'Legal'],
+	['license', 'License', 'Legal'],
 ];
 module.exports = { PAGES };
 const slugs = new Set(PAGES.map(([s]) => s));
