@@ -5912,7 +5912,9 @@ return array(
                             'key'   => 'field_contact_form_item_value',
                             'label' => 'Value',
                             'name'  => 'value',
-                            'type'  => 'text',
+                            'type'  => 'textarea',
+                            'rows'  => 2,
+                            'instructions' => 'One line per row, e.g. the number, then Toll-Free: ….',
                         ),
                         array(
                             'key'   => 'field_contact_form_item_link',

@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the "Contact Us" page (Figma 9931:11066, the "V2 Visual + Motion" frame 9933:11218) at /contact-us/ and points
+ * Seeds the "Contact Us" page (Figma 9931:11066, the final frame 9931:11067) at /contact-us/ and points
  * the "Contact Us" menu item at it. Run with:
  *   docker cp tools/seed-lib.php threeddx_app:/tmp/ && docker cp tools/seed-contact.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/seed-contact.php
@@ -25,9 +25,9 @@ $rows = array(
 		'title'         => 'Send Us a Message',
 		'intro'         => 'Fill out the form and our team will get back to you within one business day.',
 		'button_label'  => 'Send Message',
-		'image'         => seed_media( $f . 'team.jpg', 'Dentist reviewing radiographs on a light board' ),
+		'image'         => '',
 		'items'         => array(
-			array( 'icon' => 'phone', 'label' => 'Call Us', 'value' => '617-820-5279', 'link' => 'tel:6178205279' ),
+			array( 'icon' => 'phone', 'label' => 'Call Us', 'value' => "617-820-5279\nToll-Free: 1-866-834-7925", 'link' => 'tel:6178205279' ),
 			array( 'icon' => 'mail', 'label' => 'Email Us', 'value' => 'info@3ddx.com', 'link' => 'mailto:info@3ddx.com' ),
 			array( 'icon' => 'pin', 'label' => 'Visit Us', 'value' => '24 Denby Rd, Boston, MA 02134', 'link' => 'https://maps.google.com/?q=24+Denby+Rd,+Boston,+MA+02134' ),
 			array( 'icon' => 'printer', 'label' => 'Fax', 'value' => '617-904-1853', 'link' => '' ),

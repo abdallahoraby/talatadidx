@@ -967,6 +967,8 @@ video {
   height: 112.06%;
 }.h-\[126\.83\%\] {
   height: 126.83%;
+}.h-\[140px\] {
+  height: 140px;
 }.h-\[141px\] {
   height: 141px;
 }.h-\[160px\] {
@@ -975,8 +977,6 @@ video {
   height: 18px;
 }.h-\[192px\] {
   height: 192px;
-}.h-\[208px\] {
-  height: 208px;
 }.h-\[220px\] {
   height: 220px;
 }.h-\[22px\] {
@@ -4472,6 +4472,10 @@ video {
     gap: 4rem;
   }
 
+  .min-\[1024px\]\:gap-6 {
+    gap: 1.5rem;
+  }
+
   .min-\[1024px\]\:gap-y-0 {
     row-gap: 0px;
   }
@@ -5154,11 +5158,6 @@ video {
   .xl\:py-\[120px\] {
     padding-top: 120px;
     padding-bottom: 120px;
-  }
-
-  .xl\:py-\[68px\] {
-    padding-top: 68px;
-    padding-bottom: 68px;
   }
 
   .xl\:pb-20 {
