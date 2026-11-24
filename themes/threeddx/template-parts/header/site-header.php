@@ -152,7 +152,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 
 	<?php // The desktop menu needs ~1000px; below 1100px the hamburger + mobile-menu.php panel take over. ?>
 	<?php // At 1440 the tabs start where Figma has them (x 396.75: logo 24 + 215, the 24px gap, then 133.75), leaving the extra search button on the right. ?>
-	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[133.75px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
+	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[166.75px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 

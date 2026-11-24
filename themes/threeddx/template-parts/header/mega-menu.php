@@ -41,7 +41,8 @@ $has_url = static function ( $url ) {
 };
 
 // Figma (Batch 1, 8630:8418) shows the tab whose menu holds the current page
-// in its open look (cyan-500, Inter 700), e.g. "Solutions" on every solution page.
+// in its open look (cyan-500, Inter 700), e.g. "Solutions" on every solution page;
+// a plain link tab ("Contact Us", Figma 9931:11067) does the same on its own page.
 $current_id    = (int) get_queried_object_id();
 $holds_current = static function ( $items ) use ( &$holds_current, $current_id ) {
 	foreach ( $items as $child ) {
@@ -174,9 +175,11 @@ $holds_current = static function ( $items ) use ( &$holds_current, $current_id )
 
 			<?php else : ?>
 
+				<?php $is_page = $current_id && $current_id === (int) $item['object_id']; ?>
 				<a
 					href="<?php echo esc_url( $item['url'] ); ?>"
-					class="mega-tab"
+					class="mega-tab<?php echo $is_page ? ' is-current' : ''; ?>"
+					<?php echo $is_page ? 'aria-current="page"' : ''; ?>
 					<?php echo $item['target'] ? 'target="' . esc_attr( $item['target'] ) . '"' : ''; ?>
 				>
 					<?php echo esc_html( $item['title'] ); ?>

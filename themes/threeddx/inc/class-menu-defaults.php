@@ -113,7 +113,7 @@ class Threeddx_Menu_Defaults {
 		$this->add_item( $menu_id, 'Industry Partners', $educational );
 		$this->add_item( $menu_id, 'Direct Integrations', $educational );
 
-		$this->add_item( $menu_id, 'Business to Business' );
+		$this->add_item( $menu_id, 'Promotions' );
 		$this->add_item( $menu_id, 'Contact Us' );
 	}
 }
