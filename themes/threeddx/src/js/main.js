@@ -27,6 +27,7 @@ import initBrandCatalog from './components/brand-catalog';
 import initVideoGallery from './components/video-gallery';
 import initWebinarLibrary from './components/webinar-library';
 import initArticleBody from './components/article-body';
+import initFaqHub from './components/faq-hub';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -50,6 +51,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initVideoGallery();
 	initWebinarLibrary();
 	initArticleBody();
+	initFaqHub();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

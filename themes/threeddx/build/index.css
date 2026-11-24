@@ -717,9 +717,6 @@ video {
 }.-mx-\[27px\] {
   margin-left: -27px;
   margin-right: -27px;
-}.-my-\[13px\] {
-  margin-top: -13px;
-  margin-bottom: -13px;
 }.mx-\[-8\.75px\] {
   margin-left: -8.75px;
   margin-right: -8.75px;
@@ -2264,6 +2261,10 @@ video {
   padding-bottom: 1.75rem;
 }.pb-8 {
   padding-bottom: 2rem;
+}.pb-\[23px\] {
+  padding-bottom: 23px;
+}.pb-\[33px\] {
+  padding-bottom: 33px;
 }.pl-16 {
   padding-left: 4rem;
 }.pl-4 {
@@ -2304,12 +2305,12 @@ video {
   padding-top: 148px;
 }.pt-\[14px\] {
   padding-top: 14px;
+}.pt-\[2px\] {
+  padding-top: 2px;
 }.pt-\[3px\] {
   padding-top: 3px;
 }.pt-\[var\(--header-row\)\] {
   padding-top: var(--header-row);
-}.pt-px {
-  padding-top: 1px;
 }.text-left {
   text-align: left;
 }.text-center {
@@ -2324,6 +2325,9 @@ video {
   font-family: "Poppins", "Inter", sans-serif;
 }.font-sans {
   font-family: "Inter", sans-serif;
+}.\!text-base {
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
 }.text-2xl {
   font-size: 1.5rem;
   line-height: 2rem;
@@ -3197,15 +3201,14 @@ video {
   opacity: 1;
 }.aria-\[pressed\=false\]\:border[aria-pressed="false"] {
   border-width: 1px;
+}.aria-\[selected\=false\]\:border[aria-selected="false"] {
+  border-width: 1px;
 }.aria-\[pressed\=false\]\:border-\[\#BCE7FE\][aria-pressed="false"] {
   --tw-border-opacity: 1;
   border-color: rgb(188 231 254 / var(--tw-border-opacity, 1));
 }.aria-\[selected\=false\]\:border-\[\#BCE7FE\][aria-selected="false"] {
   --tw-border-opacity: 1;
   border-color: rgb(188 231 254 / var(--tw-border-opacity, 1));
-}.aria-\[selected\=true\]\:border-primary-950[aria-selected="true"] {
-  --tw-border-opacity: 1;
-  border-color: rgb(3 43 60 / var(--tw-border-opacity, 1));
 }.aria-\[current\=page\]\:bg-primary-950[aria-current="page"] {
   --tw-bg-opacity: 1;
   background-color: rgb(3 43 60 / var(--tw-bg-opacity, 1));
@@ -3847,6 +3850,10 @@ video {
 
   .md\:text-center {
     text-align: center;
+  }
+
+  .md\:\!text-\[18px\] {
+    font-size: 18px !important;
   }
 
   .md\:text-2xl {

@@ -5929,4 +5929,127 @@ return array(
             threeddx_band_fields( 'contact_form' )
         ),
     ),
+    array(
+        'key'        => 'layout_cards_faq-hub',
+        'name'       => 'cards_faq-hub',
+        'label'      => 'Cards: FAQ Hub (topic tabs + questions)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_faq_hub_eyebrow',
+                    'label' => 'Eyebrow',
+                    'name'  => 'eyebrow',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_faq_hub_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_faq_hub_topics',
+                    'label'        => 'Topics',
+                    'name'         => 'topics',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Topic',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_faq_hub_topic_name',
+                            'label' => 'Topic',
+                            'name'  => 'name',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'          => 'field_faq_hub_topic_questions',
+                            'label'        => 'Questions',
+                            'name'         => 'questions',
+                            'type'         => 'repeater',
+                            'layout'       => 'block',
+                            'button_label' => 'Add Question',
+                            'sub_fields'   => array(
+                                array(
+                                    'key'   => 'field_faq_hub_question',
+                                    'label' => 'Question',
+                                    'name'  => 'question',
+                                    'type'  => 'text',
+                                ),
+                                array(
+                                    'key'   => 'field_faq_hub_answer',
+                                    'label' => 'Answer',
+                                    'name'  => 'answer',
+                                    'type'  => 'textarea',
+                                    'rows'  => 4,
+                                    'instructions' => 'Each line is its own line on the page.',
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'faq_hub' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_contact-band',
+        'name'       => 'cards_contact-band',
+        'label'      => 'Cards: Contact Band (gradient, channel pills, button)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'   => 'field_contact_band_eyebrow',
+                    'label' => 'Eyebrow',
+                    'name'  => 'eyebrow',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_contact_band_heading',
+                    'label' => 'Heading',
+                    'name'  => 'heading',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'   => 'field_contact_band_text',
+                    'label' => 'Text',
+                    'name'  => 'text',
+                    'type'  => 'text',
+                ),
+                array(
+                    'key'          => 'field_contact_band_channels',
+                    'label'        => 'Channels',
+                    'name'         => 'channels',
+                    'type'         => 'repeater',
+                    'layout'       => 'table',
+                    'button_label' => 'Add Channel',
+                    'sub_fields'   => array(
+                        array(
+                            'key'   => 'field_contact_band_channel_label',
+                            'label' => 'Label',
+                            'name'  => 'label',
+                            'type'  => 'text',
+                        ),
+                        array(
+                            'key'   => 'field_contact_band_channel_link',
+                            'label' => 'Link',
+                            'name'  => 'link',
+                            'type'  => 'text',
+                            'instructions' => 'Optional, e.g. tel:18668347925.',
+                        ),
+                    ),
+                ),
+                array(
+                    'key'   => 'field_contact_band_button',
+                    'label' => 'Button',
+                    'name'  => 'button',
+                    'type'  => 'link',
+                ),
+            ),
+            threeddx_band_fields( 'contact_band' )
+        ),
+    ),
 );

@@ -33,7 +33,8 @@
 		"article-v2": "/all-on-x-guide/",
 		"article-v3": "/all-on-x-guide-long-form/",
 		"company": "/company/",
-		"contact": "/contact-us/"
+		"contact": "/contact-us/",
+		"faq": "/faq/"
 	},
 	"groups": {
 		"batch2-detail": [
