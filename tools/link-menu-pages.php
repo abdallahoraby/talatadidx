@@ -103,10 +103,10 @@ if ( $learning && ! $has_webinars && ( $page = get_page_by_path( 'webinars-artic
 	}
 }
 
-// Footer links with a page (Figma footer 2284:2679). Services, Terms and Conditions and License have none yet.
+// Footer links with a page (Figma footer 2284:2679). Services has none yet.
 $cols = get_field( 'footer_columns', 'option' );
 if ( $cols ) {
-	$map = array( 'About Us' => 'company', 'Contact Us' => 'contact-us', 'Blog' => 'webinars-articles', 'Faq' => 'faq', 'Privacy Policy' => 'privacy-policy' );
+	$map = array( 'About Us' => 'company', 'Contact Us' => 'contact-us', 'Blog' => 'webinars-articles', 'Faq' => 'faq', 'Privacy Policy' => 'privacy-policy', 'Terms and Conditions' => 'terms-and-conditions', 'License' => 'license' );
 	foreach ( $cols as &$col ) {
 		foreach ( $col['links'] as &$link ) {
 			if ( isset( $map[ $link['label'] ] ) && ( $page = get_page_by_path( $map[ $link['label'] ] ) ) ) {

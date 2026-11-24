@@ -5637,7 +5637,7 @@ return array(
                     'label' => 'Design',
                     'name'  => 'design',
                     'type'  => 'button_group',
-                    'choices' => array( 'default' => 'White band, 3-column grid (Company)', 'dark' => 'Navy band, centred 410px cards with text (B2B)' ),
+                    'choices' => array( 'default' => 'White band, 3-column grid (Company)', 'dark' => 'Navy band, centred 410px cards with text (B2B)', 'outline' => 'Outlined cards with text (License)' ),
                     'default_value' => 'default',
                 ),
                 array(
@@ -5659,7 +5659,7 @@ return array(
                             'label' => 'Icon',
                             'name'  => 'icon',
                             'type'  => 'select',
-                            'choices' => array( 'award' => 'Award', 'users' => 'Team', 'file-check' => 'File check', 'graduation-hat' => 'Graduation hat', 'lightbulb' => 'Light bulb', 'headphones' => 'Headphones', 'b2b-puzzle-piece' => 'Puzzle (24px)', 'b2b-trend-up' => 'Trend up (24px)', 'b2b-award' => 'Award (24px)', 'b2b-zap' => 'Lightning (24px)', 'b2b-check-verified' => 'Check badge (24px)' ),
+                            'choices' => array( 'award' => 'Award', 'users' => 'Team', 'file-check' => 'File check', 'graduation-hat' => 'Graduation hat', 'lightbulb' => 'Light bulb', 'headphones' => 'Headphones', 'b2b-puzzle-piece' => 'Puzzle (24px)', 'b2b-trend-up' => 'Trend up (24px)', 'b2b-award' => 'Award (24px)', 'b2b-zap' => 'Lightning (24px)', 'b2b-check-verified' => 'Check badge (24px)', 'legal-alert' => 'Warning (24px)', 'legal-settings' => 'Settings (24px)' ),
                         ),
                         array(
                             'key'   => 'field_reason_grid_card_title',
@@ -5720,6 +5720,46 @@ return array(
                 ),
             ),
             threeddx_band_fields( 'partnership_models' )
+        ),
+    ),
+    array(
+        'key'        => 'layout_cards_legal-body',
+        'name'       => 'cards_legal-body',
+        'label'      => 'Cards: Legal Body (contents + sections)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array(
+                    'key'           => 'field_legal_body_design',
+                    'label'         => 'Design',
+                    'name'          => 'design',
+                    'type'          => 'button_group',
+                    'choices'       => array( 'sidebar' => 'Contents card beside the text (Privacy)', 'divided' => 'Tinted contents card, ruled sections (License)', 'numbered' => 'Pill row over numbered cards (Terms)' ),
+                    'default_value' => 'sidebar',
+                ),
+                array(
+                    'key'           => 'field_legal_body_toc_title',
+                    'label'         => 'Contents Title',
+                    'name'          => 'toc_title',
+                    'type'          => 'text',
+                    'default_value' => 'On this page',
+                ),
+                array(
+                    'key'          => 'field_legal_body_sections',
+                    'label'        => 'Sections',
+                    'name'         => 'sections',
+                    'type'         => 'repeater',
+                    'layout'       => 'block',
+                    'button_label' => 'Add Section',
+                    'sub_fields'   => array(
+                        array( 'key' => 'field_legal_body_heading', 'label' => 'Heading', 'name' => 'heading', 'type' => 'text' ),
+                        array( 'key' => 'field_legal_body_toc_label', 'label' => 'Contents Label (empty: the heading)', 'name' => 'toc_label', 'type' => 'text' ),
+                        array( 'key' => 'field_legal_body_text', 'label' => 'Text', 'name' => 'text', 'type' => 'textarea', 'rows' => 8, 'instructions' => 'One paragraph per line; lines starting with "- " make a bullet list.' ),
+                    ),
+                ),
+            ),
+            threeddx_band_fields( 'legal_body' )
         ),
     ),
     array(
@@ -5916,6 +5956,13 @@ return array(
                     'type'  => 'image',
                     'return_format' => 'array',
                     'instructions' => 'The photo with its colour overlay already applied, 1440x480.',
+                ),
+                array(
+                    'key'          => 'field_centered_hero_height',
+                    'label'        => 'Height at 1440 (px)',
+                    'name'         => 'height',
+                    'type'         => 'number',
+                    'instructions' => 'Empty: 480 (Contact Us). The Legal pages use 360.',
                 ),
         ),
     ),

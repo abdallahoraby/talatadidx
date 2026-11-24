@@ -36,7 +36,10 @@
 		"contact": "/contact-us/",
 		"faq": "/faq/",
 		"b2b": "/b2b-solutions/",
-		"promotions": "/promotions/"
+		"promotions": "/promotions/",
+		"privacy": "/privacy-policy/",
+		"terms": "/terms-and-conditions/",
+		"license": "/license/"
 	},
 	"groups": {
 		"batch2-detail": [
