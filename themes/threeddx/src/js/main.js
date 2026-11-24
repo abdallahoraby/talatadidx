@@ -29,6 +29,7 @@ import initWebinarLibrary from './components/webinar-library';
 import initArticleBody from './components/article-body';
 import initFaqHub from './components/faq-hub';
 import initPromoFilters from './components/promo-filters';
+import initDemoBooking from './components/demo-booking';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -54,6 +55,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initArticleBody();
 	initFaqHub();
 	initPromoFilters();
+	initDemoBooking();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

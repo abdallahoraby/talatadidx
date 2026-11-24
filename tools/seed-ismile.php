@@ -167,23 +167,45 @@ $rows = array(
 			array( 'icon' => $icon( 'users' ), 'title' => 'Support From the iSmile & 3DDX Teams', 'link' => '', 'description' => 'Access support throughout the case, from treatment planning and review through aligner production and delivery.' ),
 		),
 	) + $band( 96, 96 ),
+	// V2 (Figma 10315:14441, client update 19 Nov): the FAQ is the shared Option B design (photo at the bottom left) and
+	// a Schedule a Demo band with a Calendly-style picker follows it.
 	array(
-		'acf_fc_layout' => 'faq_accordion',
-		'layout_style'  => 'split',
+		'acf_fc_layout' => 'promo_faq',
+		'head_width'    => 471,
+		'image'         => seed_media( 'batch5/ismile/faq-visual.jpg' ),
 		'eyebrow'       => 'Frequently asked',
 		'heading'       => 'Common Questions From Practices Considering iSmile',
-		'description'   => '',
-		'button'        => array( 'link' => '', 'style' => 'primary', 'icon' => 'none' ),
-		'visual'        => seed_media( $f . 'faq.jpg' ),
-		'faqs'          => array(
-			array( 'question' => "What happens if I don't understand the treatment plan?", 'answer' => 'No problem! You can request a free online treatment plan review session with one of our orthodontists. During the session, our orthodontist will walk you through the case from start to finish, explain the treatment plan, and answer any questions you may have.', 'open_by_default' => 1 ),
-			array( 'question' => 'Do I need a specific scanner to submit a case?', 'answer' => 'No. iSmile works with scans from virtually any intraoral scanner that can export STL files. You can also send physical impressions or diagnostic models.', 'open_by_default' => 0 ),
-			array( 'question' => 'Who actually plans my case — is it automated?', 'answer' => 'Your case is evaluated and planned by an iSmile orthodontist, and you review and approve the treatment plan before production.', 'open_by_default' => 0 ),
-			array( 'question' => "What's the difference between Digital Design and Complete Production?", 'answer' => 'With Digital Design, you receive production-ready aligner files for in-house manufacturing. With Complete Production, 3DDX fabricates, quality-controls, and delivers the finished aligners based on the approved treatment sequence.', 'open_by_default' => 0 ),
-			array( 'question' => 'Who owns iSmile?', 'answer' => 'Answer to be confirmed.', 'open_by_default' => 0 ),
-			array( 'question' => 'If a refinement is needed, do I need to remove attachments before taking new scans or impressions?', 'answer' => 'Answer to be confirmed.', 'open_by_default' => 0 ),
+		'questions'     => array(
+			array( 'question' => "What happens if I don't understand the treatment plan?", 'answer' => 'No problem! You can request a free online treatment plan review session with one of our orthodontists. During the session, our orthodontist will walk you through the case from start to finish, explain the treatment plan, and answer any questions you may have.' ),
+			array( 'question' => 'Do I need a specific scanner to submit a case?', 'answer' => 'No. iSmile works with scans from virtually any intraoral scanner that can export STL files. You can also send physical impressions or diagnostic models.' ),
+			array( 'question' => 'Who actually plans my case — is it automated?', 'answer' => 'Your case is evaluated and planned by an iSmile orthodontist, and you review and approve the treatment plan before production.' ),
+			array( 'question' => "What's the difference between Digital Design and Complete Production?", 'answer' => 'With Digital Design, you receive production-ready aligner files for in-house manufacturing. With Complete Production, 3DDX fabricates, quality-controls, and delivers the finished aligners based on the approved treatment sequence.' ),
+			array( 'question' => 'Who owns iSmile?', 'answer' => 'Answer to be confirmed.' ),
+			array( 'question' => 'If a refinement is needed, do I need to remove attachments before taking new scans or impressions?', 'answer' => 'Answer to be confirmed.' ),
 		),
-	),
+		'offer_groups'  => array(),
+	) + $band( 60, 60 ),
+	array(
+		'acf_fc_layout'  => 'cards_demo-booking',
+		'heading'        => 'Schedule a Demo.',
+		'subheading'     => 'Receive a Complimentary First Treatment Plan',
+		'text'           => "See how iSmile Aligners' clinical workflow, in-house orthodontic support, and doctor portal can help grow your aligner cases — with faster turnaround times and fewer refinements.",
+		'session_title'  => "In this 30-minute session, we'll cover:",
+		'session_items'  => "How iSmile's in-house ortho team supports your treatment planning
+Our clinical-grade workflow and fine-tuning process
+A walkthrough of the doctor portal
+Your complimentary first treatment plan, prepared for a real case from your practice",
+		'note'           => "If you have a case you'd like reviewed, bring it along and we'll show you exactly how it works. If not, that's perfectly fine—we'll still walk you through a live demo.",
+		'calendar_title' => 'Select a Date & Time',
+		'duration'       => '30 min',
+		'time_zone'      => 'Eastern Time (US & Canada)',
+		'time_slots'     => "9:00am
+10:30am
+12:00pm
+2:30pm
+4:00pm",
+		'calendly_url'   => '',
+	) + $band( 112, 112 ),
 	array(
 		'acf_fc_layout'    => 'cards_cta-container',
 		'layout_style'     => 'default',

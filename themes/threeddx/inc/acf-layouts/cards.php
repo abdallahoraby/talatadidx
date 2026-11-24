@@ -5763,6 +5763,29 @@ return array(
         ),
     ),
     array(
+        'key'        => 'layout_cards_demo-booking',
+        'name'       => 'cards_demo-booking',
+        'label'      => 'Cards: Demo Booking (copy + Calendly-style picker)',
+        'category'   => 'Cards',
+        'display'    => 'block',
+        'sub_fields' => array_merge(
+            array(
+                array( 'key' => 'field_demo_booking_heading', 'label' => 'Heading', 'name' => 'heading', 'type' => 'text' ),
+                array( 'key' => 'field_demo_booking_subheading', 'label' => 'Cyan Line', 'name' => 'subheading', 'type' => 'text' ),
+                array( 'key' => 'field_demo_booking_text', 'label' => 'Text', 'name' => 'text', 'type' => 'textarea', 'rows' => 3 ),
+                array( 'key' => 'field_demo_booking_session_title', 'label' => 'Box Title', 'name' => 'session_title', 'type' => 'text' ),
+                array( 'key' => 'field_demo_booking_session_items', 'label' => 'Box Items (one per line)', 'name' => 'session_items', 'type' => 'textarea', 'rows' => 4 ),
+                array( 'key' => 'field_demo_booking_note', 'label' => 'Note', 'name' => 'note', 'type' => 'textarea', 'rows' => 2 ),
+                array( 'key' => 'field_demo_booking_calendar_title', 'label' => 'Calendar Title', 'name' => 'calendar_title', 'type' => 'text', 'default_value' => 'Select a Date & Time' ),
+                array( 'key' => 'field_demo_booking_duration', 'label' => 'Meeting Length', 'name' => 'duration', 'type' => 'text', 'default_value' => '30 min' ),
+                array( 'key' => 'field_demo_booking_time_zone', 'label' => 'Time Zone Label', 'name' => 'time_zone', 'type' => 'text', 'default_value' => 'Eastern Time (US & Canada)' ),
+                array( 'key' => 'field_demo_booking_time_slots', 'label' => 'Time Slots (one per line)', 'name' => 'time_slots', 'type' => 'textarea', 'rows' => 5 ),
+                array( 'key' => 'field_demo_booking_calendly_url', 'label' => 'Calendly Link', 'name' => 'calendly_url', 'type' => 'url', 'instructions' => 'The Calendly event link. A slot opens it for the chosen date. Empty: the slots do nothing yet.' ),
+            ),
+            threeddx_band_fields( 'demo_booking' )
+        ),
+    ),
+    array(
         'key'        => 'layout_cards_partner-logos',
         'name'       => 'cards_partner-logos',
         'label'      => 'Cards: Partner Logos (scroll / marquee)',

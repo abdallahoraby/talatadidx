@@ -286,6 +286,7 @@ return array(
 		'FAQ (photo + questions)',
 		array(
 			$f( 'faq', 'image', 'Background Photo (660x1287, faded)', 'image' ),
+			$f( 'faq', 'head_width', 'Header Column Width at 1440 (px)', 'number', array( 'instructions' => 'Empty: 440 with a 369px heading (Promotions). iSmile uses 471.' ) ),
 			$f( 'faq', 'eyebrow', 'Eyebrow' ),
 			$f( 'faq', 'heading', 'Heading' ),
 			array(
