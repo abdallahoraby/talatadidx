@@ -5,7 +5,7 @@
  *   docker cp tools/link-menu-pages.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/link-menu-pages.php
  * Idempotent. Items with no page yet (Simple/Complex Cases, Photogrammetry Kits, Digital storage services, Shop,
- * Promotions and its offers, Business to Business) stay "#".
+ * Other solutions) stay "#". Promotions, its offers and the top-level Promotions tab open /promotions/.
  *
  * Partner items link the Company page sections by their heading anchors (#educational-partners,
  * #industry-partners, #integration-partners).
@@ -53,6 +53,12 @@ foreach ( $items as $item ) {
 		case 'Educational Partners':
 			$page_link( $item, 'company', 'educational-partners' );
 			break;
+		case 'Promotions':
+		case 'Lease to own':
+		case 'Bundle Packages':
+		case 'Monthly offers':
+			$page_link( $item, 'promotions' );
+			break;
 		case 'Industry Partners':
 			$page_link( $item, 'company', 'industry-partners' );
 			break;
@@ -95,4 +101,20 @@ if ( $learning && ! $has_webinars && ( $page = get_page_by_path( 'webinars-artic
 			wp_update_post( array( 'ID' => $item->ID, 'menu_order' => $item->menu_order + 1 ) );
 		}
 	}
+}
+
+// Footer links with a page (Figma footer 2284:2679). Services, Terms and Conditions and License have none yet.
+$cols = get_field( 'footer_columns', 'option' );
+if ( $cols ) {
+	$map = array( 'About Us' => 'company', 'Contact Us' => 'contact-us', 'Blog' => 'webinars-articles', 'Faq' => 'faq', 'Privacy Policy' => 'privacy-policy' );
+	foreach ( $cols as &$col ) {
+		foreach ( $col['links'] as &$link ) {
+			if ( isset( $map[ $link['label'] ] ) && ( $page = get_page_by_path( $map[ $link['label'] ] ) ) ) {
+				$link['url'] = get_permalink( $page );
+			}
+		}
+	}
+	unset( $col, $link );
+	update_field( 'footer_columns', $cols, 'option' );
+	WP_CLI::log( 'Footer links updated' );
 }
