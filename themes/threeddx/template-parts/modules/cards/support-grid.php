@@ -45,6 +45,7 @@ $options = 'options' === get_sub_field( 'card_style' );
 $photo   = 'photo' === get_sub_field( 'card_style' );
 $stacked = $options || 'stacked' === get_sub_field( 'card_style' );
 $band    = threeddx_band();
+$card_h  = (int) get_sub_field( 'card_height' );
 
 $paras     = array_values( array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) $intro ) ) ) ) );
 $cards     = is_array( $cards ) ? $cards : array();
@@ -76,7 +77,7 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 			<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-4"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $cards as $card ) : ?>
 					<?php // Figma fixes the cards at 444px; the longer copy runs to the bottom edge. ?>
-					<article class="group flex flex-col overflow-hidden rounded-3xl border border-[#E9EAEA] bg-white xl:h-[444px]">
+					<article class="group flex flex-col overflow-hidden rounded-3xl border border-[#E9EAEA] bg-white xl:h-[var(--card-h,444px)]"<?php echo $card_h ? ' style="--card-h:' . (int) $card_h . 'px"' : ''; ?>>
 						<?php if ( ! empty( $card['photo']['url'] ) ) : ?>
 							<div class="aspect-[300/220] flex-none overflow-hidden bg-neutral-100">
 								<img src="<?php echo esc_url( $card['photo']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $card['photo'], $card['title'] ?? '' ) ); ?>" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy">
@@ -95,9 +96,9 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 									href="<?php echo esc_url( $card['link']['url'] ); ?>"
 									target="<?php echo esc_attr( ! empty( $card['link']['target'] ) ? $card['link']['target'] : '_self' ); ?>"
 									<?php echo '_blank' === ( $card['link']['target'] ?? '' ) ? 'rel="noopener noreferrer"' : ''; ?>
-									class="inline-flex items-center gap-2 self-start text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-500 transition-colors hover:text-primary-600"
+									class="inline-flex items-center gap-2 text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-500 transition-colors hover:text-primary-600 <?php echo $card_h ? 'w-full justify-between [&>span]:max-w-[204px]' : 'self-start'; ?>"
 								>
-									<?php echo esc_html( $card['link']['title'] ); ?>
+									<?php echo $card_h ? '<span>' . esc_html( $card['link']['title'] ) . '</span>' : esc_html( $card['link']['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									<?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>
 							<?php endif; ?>

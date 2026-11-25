@@ -42,6 +42,13 @@ $link   = function ( $l, $class ) {
 	}
 	return '<a href="' . esc_url( $l['url'] ) . '" target="' . esc_attr( ! empty( $l['target'] ) ? $l['target'] : '_self' ) . '"' . ( '_blank' === ( $l['target'] ?? '' ) ? ' rel="noopener noreferrer"' : '' ) . ' class="' . esc_attr( $class ) . '">' . esc_html( $l['title'] ) . '</a>';
 };
+
+// The 2026 designs (logo, video, light cards) live in brand-catalog-v2.php.
+$design = get_sub_field( 'design' );
+if ( in_array( $design, array( 'sprint', 'shine' ), true ) ) {
+	include __DIR__ . '/brand-catalog-v2.php';
+	return;
+}
 $pill    = 'inline-flex h-[46px] flex-none items-center justify-center rounded-full text-base font-medium leading-[1.4] tracking-[-0.16px] transition-colors duration-300';
 $outline = $pill . ' border px-4 shadow-[0_8px_32px_rgba(4,135,179,0.2)] ' . ( $dark ? 'border-white text-white hover:bg-white/10' : 'border-[#0173FF] text-[#0173FF] hover:bg-[#0173FF] hover:text-white' );
 $chevron = '<svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

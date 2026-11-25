@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the "3D Printing Solutions" page (Batch 4, Figma 9746:14454, the newer of the two frames). Run with:
+ * Seeds the "3D Printing Solutions" page (Batch 4; redesigned 2026-11-25 to Figma 9123:50674: SprintRay and Shining 3D bands with logo, autoplay video and light cards). Run with:
  *   docker cp tools/seed-lib.php threeddx_app:/tmp/ && docker cp tools/seed-3d-printing.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/seed-3d-printing.php
  * Idempotent: media are reused by source path, the page by slug.
@@ -40,8 +40,11 @@ $rows = array(
 	),
 	array(
 		'acf_fc_layout' => 'cards_brand-catalog',
-		'design'        => 'dark',
-		'badge'         => 'SprintRay',
+		'design'        => 'sprint',
+		'badge'         => '',
+		'logo'          => seed_media( $f . 'sprintray-logo.png', 'SprintRay' ),
+		'video_url'     => 'https://sprintray.com/wp-content/uploads/2026/08/Restore-10-sec-cutdown-no-audio.mp4',
+		'video_poster'  => seed_media( $f . 'sprintray-video-poster.png', 'SprintRay Midas Restore' ),
 		'heading'       => 'A Complete Ecosystem for In-Office Dental 3D Printing.',
 		'intro'         => "SprintRay brings together dental 3D printers, post-processing equipment, and application-specific resins to support digital manufacturing in your practice.\n\nExplore solutions for applications ranging from surgical guides and dental models to splints, dentures, and restorative production using compatible printers and material combinations.",
 		'groups'        => array(
@@ -76,7 +79,7 @@ $rows = array(
 				'text'          => "Browse SprintRay's range of dental resins, including materials for surgical guides, dental models, splints, dentures, and all restorative applications. Available indications, shades, and material properties vary by resin.",
 				'header_button' => '',
 				'button'        => seed_link( 'Shop SprintRay Resins', '#' ),
-				'arrow'         => 'next',
+				'arrow'         => 'both',
 				'round_images'  => 1,
 				'products'      => array(
 					$prod( 'sr-resin-1.jpg', 'Product Name', 'SprintRay resin bottle' ),
@@ -89,8 +92,11 @@ $rows = array(
 	) + $band( 64, 64 ),
 	array(
 		'acf_fc_layout' => 'cards_brand-catalog',
-		'design'        => 'light',
-		'badge'         => 'Shining 3D',
+		'design'        => 'shine',
+		'badge'         => '',
+		'logo'          => seed_media( $f . 'shining-logo.png', 'Shining 3D Dental' ),
+		'video_url'     => 'https://www.shining3ddental.com/hubfs/website-S3D-dental/videos/3.%203D%20Print/L4D%20K/new%20L4k%20banner.mp4',
+		'video_poster'  => seed_media( $f . 'shining-video-poster.png', 'Shining 3D AccuFab-L4D' ),
 		'heading'       => 'Practical Printing Solutions for Digital Dentistry.',
 		'intro'         => "Explore Shining 3D's dental 3D printing ecosystem, bringing together printing equipment, post-processing units, and compatible materials to support a range of digital dentistry applications.\n\nWhether you're introducing 3D printing into your practice or expanding your production capabilities, explore the available solutions through 3DDX.",
 		'groups'        => array(
@@ -126,10 +132,11 @@ $rows = array(
 			),
 		),
 		'button'        => seed_link( 'Shop All Shining 3D Products', '#' ),
-	) + $band( 64, 64 ),
+	) + $band( 0, 64 ),
 	array(
 		'acf_fc_layout' => 'cards_support-grid',
 		'card_style'    => 'photo',
+		'card_height'   => 516,
 		'heading'       => 'More Than Printing Equipment. A Partner in Your Workflow.',
 		'intro'         => 'Choosing the right technology is just the beginning. At 3DDX, we help you get started with equipment setup, practical training, and ongoing technical support after your purchase, so you can integrate 3D printing into your practice with greater confidence.',
 		'cards'         => array(

@@ -24,6 +24,7 @@ import initHomeV2 from './components/home-v2';
 import initHomeFinal from './components/home-final';
 import initComponentExplorer from './components/component-explorer';
 import initBrandCatalog from './components/brand-catalog';
+import initBrandVideo from './components/brand-video';
 import initVideoGallery from './components/video-gallery';
 import initWebinarLibrary from './components/webinar-library';
 import initArticleBody from './components/article-body';
@@ -50,6 +51,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initMotion();
 	initComponentExplorer();
 	initBrandCatalog();
+	initBrandVideo();
 	initVideoGallery();
 	initWebinarLibrary();
 	initArticleBody();

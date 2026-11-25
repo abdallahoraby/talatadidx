@@ -13,8 +13,8 @@ export default function initBrandCatalog() {
 
 	document.querySelectorAll( '[data-catalog]' ).forEach( ( root ) => {
 		const track = root.querySelector( '[data-catalog-track]' );
-		const arrow = root.querySelector( '[data-catalog-arrow]' );
-		if ( ! track || ! arrow ) {
+		const arrows = root.querySelectorAll( '[data-catalog-arrow]' );
+		if ( ! track || ! arrows.length ) {
 			return;
 		}
 		let busy = false;
@@ -50,7 +50,7 @@ export default function initBrandCatalog() {
 				c.style.transform = '';
 			} );
 
-		arrow.addEventListener( 'click', async () => {
+		arrows.forEach( ( arrow ) => arrow.addEventListener( 'click', async () => {
 			if ( busy ) {
 				return;
 			}
@@ -88,6 +88,6 @@ export default function initBrandCatalog() {
 			}
 			reset();
 			busy = false;
-		} );
+		} ) );
 	} );
 }
