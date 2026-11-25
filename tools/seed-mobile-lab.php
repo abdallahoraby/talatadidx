@@ -94,7 +94,7 @@ $rows = array(
 		'variant'       => 'tint',
 		'badge'         => 'Built Around Your Practice. Within Our Service Area.',
 		'heading'       => 'Mobile Support Where You Need It.',
-		'lead'          => "The 3DDX Mobile Lab is available for practices located within approximately a 5-hour driving distance from our Boston, MA laboratory.
+		'lead'          => "The 3DDX Mobile Lab is available for practices nationwide.
 
 Before scheduling, our team will coordinate the case requirements, clinical workflow, equipment, and on-site support needed for your visit.",
 		'body'          => '',

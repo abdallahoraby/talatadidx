@@ -29,6 +29,7 @@ $rows = array(
 			array( 'label' => 'Home', 'url' => home_url( '/' ) ),
 			array( 'label' => 'FAQ', 'url' => '' ),
 		),
+		'breadcrumb_sep'   => 'chevron',
 		'heading_line_1'   => 'Frequently asked questions',
 		'heading_line_2'   => '',
 		'paragraphs'       => array(

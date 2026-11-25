@@ -55,12 +55,12 @@ $body = function ( $text ) {
 	}
 	foreach ( $blocks as $b ) {
 		if ( 'p' === $b[0] ) {
-			echo '<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]">' . esc_html( $b[1] ) . '</p>';
+			echo '<p class="text-base font-light leading-[22px] tracking-[-0.16px] text-[#525252]">' . esc_html( $b[1] ) . '</p>';
 			continue;
 		}
 		echo '<ul class="flex flex-col gap-2">';
 		foreach ( $b[1] as $item ) {
-			echo '<li class="flex items-start gap-3 text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-primary-500" aria-hidden="true"></span><span class="min-w-0 flex-1">' . esc_html( $item ) . '</span></li>';
+			echo '<li class="flex items-start gap-3 text-base font-light leading-[22px] tracking-[-0.16px] text-[#525252]"><span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-primary-500" aria-hidden="true"></span><span class="min-w-0 flex-1">' . esc_html( $item ) . '</span></li>';
 		}
 		echo '</ul>';
 	}

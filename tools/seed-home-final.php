@@ -99,8 +99,8 @@ $rows = array(
 		'heading_line_1'          => 'Revolutionising digital dentistry since 2005',
 		'heading_line_2'          => '',
 		'description'             => "What started as a CBCT 3D conversion solution company at the beginning of 2005 has evolved into a full digital dental partner, adapting to all available resources offered throughout the years.\n\nOur main focus is providing superior clinical outcomes via state of the art technology.",
-		'button'                  => hf_button( 'Get Started', '#what-we-do' ),
-		'secondary_button'        => hf_button( 'Learn More', '#ways-to-work' ),
+		'button'                  => hf_button( 'Get Started', '/contact-us/' ),
+		'secondary_button'        => hf_button( 'Learn More', '/company/' ),
 		'corner_rounding'         => 'none',
 	),
 	array(
@@ -144,7 +144,7 @@ $rows = array(
 		// Figma 9923:11044 "Band - Before & After (Our solutions, your success)".
 		'acf_fc_layout' => 'compare_before-after',
 		'heading'       => "Our solutions,\nyour success.",
-		'description'   => 'Discover how our solutions brought surgical and restorative success to our users',
+		'description'   => 'Discover how our solutions brought surgical and restorative success to our users.',
 		'cases'         => array(
 			array( 'before' => hf_media( $f . 'images/solutions-full-arch-before.jpg', 'Full-arch case before treatment' ), 'after' => hf_media( $f . 'images/solutions-full-arch-after.jpg', 'Full-arch restoration after treatment' ), 'caption' => 'Full-Arch Restoration' ),
 			array( 'before' => hf_media( $f . 'images/solutions-guided-before.jpg', 'Surgical guide on a model before treatment' ), 'after' => hf_media( $f . 'images/solutions-guided-after.jpg', 'Implant-supported restoration after guided surgery' ), 'caption' => 'Guided Implant Surgery' ),

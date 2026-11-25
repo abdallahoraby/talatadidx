@@ -173,7 +173,7 @@ $rows = array(
 		'description'     => '3DDX supports a range of tooth-supported restorative applications, from individual crowns to multi-unit bridges.',
 		'items'           => array(
 			array( 'image' => seed_media( $f . 'case-single-crowns.jpg', 'Single zirconia crown on a printed model' ), 'title' => 'Single Crowns', 'description' => "Digitally designed for individual tooth restoration with attention to margins, contacts, occlusion, anatomy, and esthetics.\n\n<strong>Available materials:</strong>\nPMMA, E.max, and Zirconia.", 'image_scale' => '1' ),
-			array( 'image' => seed_media( $f . 'case-anterior-bridges.jpg', 'Anterior bridge on a stone model' ), 'title' => 'Anterior Bridges', 'description' => "Designed with emphasis on natural anatomy, esthetic proportions, emergence, and functional contacts, based on Digital Smile Design (DSD).\n\n<strong>Available materials:</strong>\nPMMA, E.max, and Zirconia.", 'image_scale' => '1' ),
+			array( 'image' => seed_media( $f . 'case-anterior-bridges.jpg', 'Anterior bridge on a stone model' ), 'title' => 'Anterior Bridges', 'description' => "Designed with emphasis on natural anatomy, esthetic proportions, emergence, and functional contacts, based on Digital Smile Design (DSD).\n\n<strong>Available materials:</strong>\nPMMA, E.max, and Zirconia", 'image_scale' => '1' ),
 			array( 'image' => seed_media( $f . 'case-posterior-bridges.jpg', 'Posterior bridge on a printed model' ), 'title' => 'Posterior Bridges', 'description' => "Designed to accommodate posterior functional demands while maintaining appropriate anatomy and occlusion.\n\n<strong>Available materials:</strong>\nPMMA and Zirconia.", 'image_scale' => '1' ),
 		),
 		'corner_rounding' => 'none',

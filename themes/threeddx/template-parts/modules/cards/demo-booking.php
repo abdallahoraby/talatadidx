@@ -28,7 +28,7 @@ $calendly = get_sub_field( 'calendly_url' );
 $band     = threeddx_band();
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> relative overflow-hidden bg-[linear-gradient(-71.33deg,#032B3C_12.316%,#3D7E96_155.51%)] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section id="schedule-demo" class="<?php echo esc_attr( $band['class'] ); ?> relative overflow-hidden bg-[linear-gradient(-71.33deg,#032B3C_12.316%,#3D7E96_155.51%)] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<img src="<?php echo esc_url( $icons . 'demo-glow.svg' ); ?>" alt="" class="pointer-events-none absolute left-[630px] top-[-10.5px] hidden h-[820px] w-[820px] max-w-none xl:block" aria-hidden="true">
 	<div class="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center xl:gap-16 xl:px-20">
 		<div class="flex flex-col gap-6 text-white min-[1024px]:w-[45%] min-[1024px]:flex-none xl:w-[576px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
