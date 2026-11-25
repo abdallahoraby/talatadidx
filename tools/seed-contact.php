@@ -22,6 +22,7 @@ $rows = array(
 	),
 	array(
 		'acf_fc_layout' => 'cards_contact-form',
+		'layout'        => 'stacked', // Figma 9931:11393 (updated 25 Nov): full-width form, cards in a row below.
 		'title'         => 'Send Us a Message',
 		'intro'         => 'Fill out the form and our team will get back to you within one business day.',
 		'button_label'  => 'Send Message',

@@ -5998,6 +5998,14 @@ return array(
         'sub_fields' => array_merge(
             array(
                 array(
+                    'key'           => 'field_contact_form_layout',
+                    'label'         => 'Layout',
+                    'name'          => 'layout',
+                    'type'          => 'button_group',
+                    'choices'       => array( 'side' => 'Form beside the contact cards', 'stacked' => 'Full-width form, contact cards in a row below (tinted band)' ),
+                    'default_value' => 'side',
+                ),
+                array(
                     'key'   => 'field_contact_form_title',
                     'label' => 'Form Title',
                     'name'  => 'title',
