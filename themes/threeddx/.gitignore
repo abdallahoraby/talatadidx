@@ -1,1 +1,7 @@
 node_modules/
+
+exports/
+*.zip
+*.7z
+*.sql
+qa-review/*.jpg

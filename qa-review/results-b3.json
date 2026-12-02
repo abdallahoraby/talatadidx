@@ -1,0 +1,4249 @@
+{
+ "guided-surgery@1440": {
+  "h": 10320,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "complexity.jpg 820"
+  ],
+  "alts": [
+   "Implant bridge above a surgical guide on a stone model",
+   "Stone model with a surgical guide for implants #7, #9 and #11",
+   "Transparent jaw model showing teeth roots and nerves"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero-6.jpg",
+   "intro-2.jpg",
+   "complexity.jpg",
+   "settings-3.svg",
+   "validate.jpg",
+   "mail.svg",
+   "video-recorder.svg",
+   "magic-wand.svg",
+   "route.svg",
+   "check-verified.svg",
+   "puzzle-1.svg",
+   "printer.svg"
+  ],
+  "lazyAboveFold": [
+   "intro-2.jpg"
+  ],
+  "h1": [
+   "Precision Implant Placement, On Your Terms."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Precision Implant Placement, On Your Terms.",
+   "H2 Guided Surgery Built Around Your Workflow",
+   "H2 Designed to Match Case Complexity",
+   "H3 Simple Cases",
+   "H3 Moderate Cases",
+   "H3 Complex Cases",
+   "H2 Need a Full-Arch Workflow?",
+   "H2 How the 3DDX Guided Surgery Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Choose Your Planning Path",
+   "H3 Review & Validate",
+   "H3 Finalize the Guide Design",
+   "H3 Choose Your Delivery",
+   "H3 Guided Clinical Execution",
+   "H2 Choose the Level of Support You Need",
+   "H3 Independent Planning + Expert Review",
+   "H3 Preliminary Planning + 3DDX Optimization",
+   "H3 Full Turnkey Planning",
+   "H3 3DDX AI Planning",
+   "H2 Validate the Plan Before You Commit",
+   "H3 Email-Based Review",
+   "H3 Live Fine-Tuning Session",
+   "H2 Choose How You Want Your Guide Produced",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 Why Work With 3DDX Surgical Guides?",
+   "H3 AI With Expert Oversight",
+   "H3 Flexible Planning Pathways",
+   "H3 Dentist-Led Clinical Validation",
+   "H3 Software & Workflow Flexibility",
+   "H3 Digital or Physical Guide Production",
+   "H3 Support That Scales With Your Practice",
+   "H2 Ready to Start Your Guided Surgery Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\"",
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/guided-surgery-solutions/#primary",
+   "http://localhost:8080/guided-surgery-solutions/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Guided Surgery Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Generate AI Plan => /3ddx-ai-planning/",
+   "Explore All-on-X Solutions => /all-on-x/",
+   "Book a Fine-Tuning Session => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [
+   "11px \"Ideal For\"",
+   "11px \"Supported platforms include\"",
+   "11px \"Once generated, you can\""
+  ],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Guided Surgery Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"Precision Implant Placement,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"A flexible guided surgery workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Plan independently, collaborate wi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Guided Surgery Case\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Generate AI Plan\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Explore All-on-X Solutions\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "desc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/guided-surgery-solutions/",
+   "ogTitle": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "ogDesc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 736,
+   "lcpEl": "IMG hero-6.jpg",
+   "dom": 1108,
+   "fcp": 736,
+   "ttfb": 482
+  },
+  "placeholderText": [],
+  "loadMs": 1358,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1893,
+   "imgKB": 1473,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 26
+  },
+  "biggest": [
+   "606KB image validate.jpg",
+   "581KB image intro-2.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "90KB image delivery-bg.jpg",
+   "70KB image complexity.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "guided-surgery@1024": {
+  "h": 10530,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "complexity.jpg 583"
+  ],
+  "alts": [
+   "Implant bridge above a surgical guide on a stone model",
+   "Stone model with a surgical guide for implants #7, #9 and #11",
+   "Transparent jaw model showing teeth roots and nerves"
+  ],
+  "oversize": [
+   "intro-2.jpg 1264->459",
+   "validate.jpg 1256->460"
+  ],
+  "imgNoDims": [
+   "hero-6.jpg",
+   "intro-2.jpg",
+   "complexity.jpg",
+   "settings-3.svg",
+   "validate.jpg",
+   "mail.svg",
+   "video-recorder.svg",
+   "magic-wand.svg",
+   "route.svg",
+   "check-verified.svg",
+   "puzzle-1.svg",
+   "printer.svg"
+  ],
+  "lazyAboveFold": [
+   "intro-2.jpg"
+  ],
+  "h1": [
+   "Precision Implant Placement, On Your Terms."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Precision Implant Placement, On Your Terms.",
+   "H2 Guided Surgery Built Around Your Workflow",
+   "H2 Designed to Match Case Complexity",
+   "H3 Simple Cases",
+   "H3 Moderate Cases",
+   "H3 Complex Cases",
+   "H2 Need a Full-Arch Workflow?",
+   "H2 How the 3DDX Guided Surgery Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Choose Your Planning Path",
+   "H3 Review & Validate",
+   "H3 Finalize the Guide Design",
+   "H3 Choose Your Delivery",
+   "H3 Guided Clinical Execution",
+   "H2 Choose the Level of Support You Need",
+   "H3 Independent Planning + Expert Review",
+   "H3 Preliminary Planning + 3DDX Optimization",
+   "H3 Full Turnkey Planning",
+   "H3 3DDX AI Planning",
+   "H2 Validate the Plan Before You Commit",
+   "H3 Email-Based Review",
+   "H3 Live Fine-Tuning Session",
+   "H2 Choose How You Want Your Guide Produced",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 Why Work With 3DDX Surgical Guides?",
+   "H3 AI With Expert Oversight",
+   "H3 Flexible Planning Pathways",
+   "H3 Dentist-Led Clinical Validation",
+   "H3 Software & Workflow Flexibility",
+   "H3 Digital or Physical Guide Production",
+   "H3 Support That Scales With Your Practice",
+   "H2 Ready to Start Your Guided Surgery Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\"",
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/guided-surgery-solutions/#primary",
+   "http://localhost:8080/guided-surgery-solutions/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Guided Surgery Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Generate AI Plan => /3ddx-ai-planning/",
+   "Explore All-on-X Solutions => /all-on-x/",
+   "Book a Fine-Tuning Session => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [
+   "11px \"Ideal For\"",
+   "11px \"Supported platforms include\"",
+   "11px \"Once generated, you can\""
+  ],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Guided Surgery Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Precision Implant Placement,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"A flexible guided surgery workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Plan independently, collaborate wi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Guided Surgery Case\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Generate AI Plan\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Explore All-on-X Solutions\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "desc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/guided-surgery-solutions/",
+   "ogTitle": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "ogDesc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 492,
+   "lcpEl": "IMG hero-6.jpg",
+   "dom": 1108,
+   "fcp": 492,
+   "ttfb": 357
+  },
+  "placeholderText": [],
+  "loadMs": 1106,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1889,
+   "imgKB": 1473,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "606KB image validate.jpg",
+   "581KB image intro-2.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "90KB image delivery-bg.jpg",
+   "70KB image complexity.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "guided-surgery@768": {
+  "h": 11468,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "complexity.jpg 437"
+  ],
+  "alts": [
+   "Implant bridge above a surgical guide on a stone model",
+   "Stone model with a surgical guide for implants #7, #9 and #11",
+   "Transparent jaw model showing teeth roots and nerves"
+  ],
+  "oversize": [
+   "hero-6.jpg 2160->768",
+   "intro-2.jpg 1264->328",
+   "complexity.jpg 1230->437",
+   "validate.jpg 1256->332"
+  ],
+  "imgNoDims": [
+   "hero-6.jpg",
+   "intro-2.jpg",
+   "complexity.jpg",
+   "settings-3.svg",
+   "validate.jpg",
+   "mail.svg",
+   "video-recorder.svg",
+   "magic-wand.svg",
+   "route.svg",
+   "check-verified.svg",
+   "puzzle-1.svg",
+   "printer.svg"
+  ],
+  "lazyAboveFold": [
+   "intro-2.jpg"
+  ],
+  "h1": [
+   "Precision Implant Placement, On Your Terms."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Precision Implant Placement, On Your Terms.",
+   "H2 Guided Surgery Built Around Your Workflow",
+   "H2 Designed to Match Case Complexity",
+   "H3 Simple Cases",
+   "H3 Moderate Cases",
+   "H3 Complex Cases",
+   "H2 Need a Full-Arch Workflow?",
+   "H2 How the 3DDX Guided Surgery Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Choose Your Planning Path",
+   "H3 Review & Validate",
+   "H3 Finalize the Guide Design",
+   "H3 Choose Your Delivery",
+   "H3 Guided Clinical Execution",
+   "H2 Choose the Level of Support You Need",
+   "H3 Independent Planning + Expert Review",
+   "H3 Preliminary Planning + 3DDX Optimization",
+   "H3 Full Turnkey Planning",
+   "H3 3DDX AI Planning",
+   "H2 Validate the Plan Before You Commit",
+   "H3 Email-Based Review",
+   "H3 Live Fine-Tuning Session",
+   "H2 Choose How You Want Your Guide Produced",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 Why Work With 3DDX Surgical Guides?",
+   "H3 AI With Expert Oversight",
+   "H3 Flexible Planning Pathways",
+   "H3 Dentist-Led Clinical Validation",
+   "H3 Software & Workflow Flexibility",
+   "H3 Digital or Physical Guide Production",
+   "H3 Support That Scales With Your Practice",
+   "H2 Ready to Start Your Guided Surgery Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\"",
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/guided-surgery-solutions/#primary",
+   "http://localhost:8080/guided-surgery-solutions/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Guided Surgery Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Generate AI Plan => /3ddx-ai-planning/",
+   "Explore All-on-X Solutions => /all-on-x/",
+   "Book a Fine-Tuning Session => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [
+   "11px \"Ideal For\"",
+   "11px \"Supported platforms include\"",
+   "11px \"Once generated, you can\""
+  ],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Guided Surgery Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Precision Implant Placement,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"A flexible guided surgery workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Plan independently, collaborate wi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Guided Surgery Case\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Generate AI Plan\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Explore All-on-X Solutions\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "desc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/guided-surgery-solutions/",
+   "ogTitle": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "ogDesc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 640,
+   "lcpEl": "IMG hero-6.jpg",
+   "dom": 1108,
+   "fcp": 640,
+   "ttfb": 446
+  },
+  "placeholderText": [],
+  "loadMs": 1260,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1889,
+   "imgKB": 1473,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "606KB image validate.jpg",
+   "581KB image intro-2.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "90KB image delivery-bg.jpg",
+   "70KB image complexity.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "guided-surgery@390": {
+  "h": 15655,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Implant bridge above a surgical guide on a stone model",
+   "Stone model with a surgical guide for implants #7, #9 and #11",
+   "Transparent jaw model showing teeth roots and nerves"
+  ],
+  "oversize": [
+   "hero-6.jpg 2160->390",
+   "intro-2.jpg 1264->358",
+   "validate.jpg 1256->358"
+  ],
+  "imgNoDims": [
+   "hero-6.jpg",
+   "intro-2.jpg",
+   "complexity.jpg",
+   "settings-3.svg",
+   "validate.jpg",
+   "mail.svg",
+   "video-recorder.svg",
+   "magic-wand.svg",
+   "route.svg",
+   "check-verified.svg",
+   "puzzle-1.svg",
+   "printer.svg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "Precision Implant Placement, On Your Terms."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Precision Implant Placement, On Your Terms.",
+   "H2 Guided Surgery Built Around Your Workflow",
+   "H2 Designed to Match Case Complexity",
+   "H3 Simple Cases",
+   "H3 Moderate Cases",
+   "H3 Complex Cases",
+   "H2 Need a Full-Arch Workflow?",
+   "H2 How the 3DDX Guided Surgery Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Choose Your Planning Path",
+   "H3 Review & Validate",
+   "H3 Finalize the Guide Design",
+   "H3 Choose Your Delivery",
+   "H3 Guided Clinical Execution",
+   "H2 Choose the Level of Support You Need",
+   "H3 Independent Planning + Expert Review",
+   "H3 Preliminary Planning + 3DDX Optimization",
+   "H3 Full Turnkey Planning",
+   "H3 3DDX AI Planning",
+   "H2 Validate the Plan Before You Commit",
+   "H3 Email-Based Review",
+   "H3 Live Fine-Tuning Session",
+   "H2 Choose How You Want Your Guide Produced",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 Why Work With 3DDX Surgical Guides?",
+   "H3 AI With Expert Oversight",
+   "H3 Flexible Planning Pathways",
+   "H3 Dentist-Led Clinical Validation",
+   "H3 Software & Workflow Flexibility",
+   "H3 Digital or Physical Guide Production",
+   "H3 Support That Scales With Your Practice",
+   "H2 Ready to Start Your Guided Surgery Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\"",
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/guided-surgery-solutions/#primary",
+   "http://localhost:8080/guided-surgery-solutions/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Guided Surgery Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Generate AI Plan => /3ddx-ai-planning/",
+   "Explore All-on-X Solutions => /all-on-x/",
+   "Book a Fine-Tuning Session => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [
+   "11px \"Ideal For\"",
+   "11px \"Supported platforms include\"",
+   "11px \"Once generated, you can\""
+  ],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Guided Surgery Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"Precision Implant Placement,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"A flexible guided surgery workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Plan independently, collaborate wi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Guided Surgery Case\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Generate AI Plan\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Explore All-on-X Solutions\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "desc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/guided-surgery-solutions/",
+   "ogTitle": "Guided Surgery Solutions: AI Planning, Expert Review & Surgical Guides | 3DDX",
+   "ogDesc": "Flexible guided implant surgery: plan yourself or with 3DDX dentists, use AI-assisted planning, validate the plan live, and get a digital STL or a finished surgical guide.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 616,
+   "lcpEl": "IMG hero-6.jpg",
+   "dom": 1108,
+   "fcp": 616,
+   "ttfb": 481
+  },
+  "placeholderText": [],
+  "loadMs": 1188,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1819,
+   "imgKB": 1403,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 24
+  },
+  "biggest": [
+   "606KB image validate.jpg",
+   "581KB image intro-2.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "90KB image delivery-bg.jpg",
+   "63KB image cta-bg-6.jpg",
+   "47KB image hero-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "cbct@1440": {
+  "h": 4979,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Transparent jaw model showing roots and nerves",
+   "Transparent jaw model with nerves and roots highlighted"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero-7.jpg",
+   "report.jpg",
+   "target-3.svg",
+   "search-1.svg",
+   "wind-03.svg",
+   "git-commit.svg",
+   "shield-tick-1.svg",
+   "wind-01.svg",
+   "file-check.svg",
+   "award.svg",
+   "tag.svg",
+   "check-done.svg"
+  ],
+  "lazyAboveFold": [
+   "target-3.svg",
+   "search-1.svg"
+  ],
+  "h1": [
+   "Expert Radiology Insights, One Clear Report."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Expert Radiology Insights, One Clear Report.",
+   "H2 Comprehensive Evaluation. One Flat Fee.",
+   "H3 Implant Planned",
+   "H3 Evaluate Existing Implant",
+   "H3 Sinus Evaluation",
+   "H3 TMJ Evaluation",
+   "H3 Rule Out Pathology",
+   "H3 Airway Evaluation",
+   "H3 Basic Report",
+   "H2 How the 3DDX CBCT AnalysisWorkflow Works",
+   "H3 Submit Your CBCT",
+   "H3 Select Your Evaluations",
+   "H3 Expert Radiologic Interpretation",
+   "H3 Receive Your Report",
+   "H2 Why Work With 3DDX CBCT Analysis?",
+   "H3 Board-Certified U.S. Oral Radiologists",
+   "H3 One Flat Fee",
+   "H3 Comprehensive Evaluation Options",
+   "H3 Structured Clinical Reporting",
+   "H3 Supports Treatment Planning",
+   "H3 Connected to the 3DDX Workflow",
+   "H2 Request Your CBCT Radiology Report"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [],
+  "hrefs": [
+   "http://localhost:8080/cbct-scan-analysis/#primary",
+   "http://localhost:8080/cbct-scan-analysis/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request a Radiology Report => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Request CBCT Analysis => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Upload CBCT Data => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"CBCT Scan Analysis\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"Expert Radiology Insights,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Comprehensive CBCT radiology repor\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Submit your CBCT, select the areas\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request a Radiology Report\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"What Your Radiology Report Can Cov\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 3\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "desc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/cbct-scan-analysis/",
+   "ogTitle": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "ogDesc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.001,
+   "lcpMs": 396,
+   "lcpEl": "IMG hero-7.jpg",
+   "dom": 715,
+   "fcp": 396,
+   "ttfb": 276
+  },
+  "placeholderText": [],
+  "loadMs": 977,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1037,
+   "imgKB": 626,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "495KB image report.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "63KB image cta-bg-6.jpg",
+   "56KB image hero-7.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9",
+   "18KB document "
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "cbct@1024": {
+  "h": 4782,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Transparent jaw model showing roots and nerves",
+   "Transparent jaw model with nerves and roots highlighted"
+  ],
+  "oversize": [
+   "report.jpg 1120->416"
+  ],
+  "imgNoDims": [
+   "hero-7.jpg",
+   "report.jpg",
+   "target-3.svg",
+   "search-1.svg",
+   "wind-03.svg",
+   "git-commit.svg",
+   "shield-tick-1.svg",
+   "wind-01.svg",
+   "file-check.svg",
+   "award.svg",
+   "tag.svg",
+   "check-done.svg"
+  ],
+  "lazyAboveFold": [
+   "target-3.svg",
+   "search-1.svg"
+  ],
+  "h1": [
+   "Expert Radiology Insights, One Clear Report."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Expert Radiology Insights, One Clear Report.",
+   "H2 Comprehensive Evaluation. One Flat Fee.",
+   "H3 Implant Planned",
+   "H3 Evaluate Existing Implant",
+   "H3 Sinus Evaluation",
+   "H3 TMJ Evaluation",
+   "H3 Rule Out Pathology",
+   "H3 Airway Evaluation",
+   "H3 Basic Report",
+   "H2 How the 3DDX CBCT AnalysisWorkflow Works",
+   "H3 Submit Your CBCT",
+   "H3 Select Your Evaluations",
+   "H3 Expert Radiologic Interpretation",
+   "H3 Receive Your Report",
+   "H2 Why Work With 3DDX CBCT Analysis?",
+   "H3 Board-Certified U.S. Oral Radiologists",
+   "H3 One Flat Fee",
+   "H3 Comprehensive Evaluation Options",
+   "H3 Structured Clinical Reporting",
+   "H3 Supports Treatment Planning",
+   "H3 Connected to the 3DDX Workflow",
+   "H2 Request Your CBCT Radiology Report"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [],
+  "hrefs": [
+   "http://localhost:8080/cbct-scan-analysis/#primary",
+   "http://localhost:8080/cbct-scan-analysis/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request a Radiology Report => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Request CBCT Analysis => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Upload CBCT Data => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"CBCT Scan Analysis\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Expert Radiology Insights,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Comprehensive CBCT radiology repor\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Submit your CBCT, select the areas\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request a Radiology Report\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"What Your Radiology Report Can Cov\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 3\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "desc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/cbct-scan-analysis/",
+   "ogTitle": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "ogDesc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.012,
+   "lcpMs": 324,
+   "lcpEl": "IMG hero-7.jpg",
+   "dom": 715,
+   "fcp": 324,
+   "ttfb": 212
+  },
+  "placeholderText": [],
+  "loadMs": 895,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1037,
+   "imgKB": 626,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "495KB image report.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "63KB image cta-bg-6.jpg",
+   "56KB image hero-7.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9",
+   "18KB document "
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "cbct@768": {
+  "h": 5292,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Transparent jaw model showing roots and nerves",
+   "Transparent jaw model with nerves and roots highlighted"
+  ],
+  "oversize": [
+   "hero-7.jpg 2160->768",
+   "report.jpg 1120->298"
+  ],
+  "imgNoDims": [
+   "hero-7.jpg",
+   "report.jpg",
+   "target-3.svg",
+   "search-1.svg",
+   "wind-03.svg",
+   "git-commit.svg",
+   "shield-tick-1.svg",
+   "wind-01.svg",
+   "file-check.svg",
+   "award.svg",
+   "tag.svg",
+   "check-done.svg"
+  ],
+  "lazyAboveFold": [
+   "target-3.svg",
+   "search-1.svg"
+  ],
+  "h1": [
+   "Expert Radiology Insights, One Clear Report."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Expert Radiology Insights, One Clear Report.",
+   "H2 Comprehensive Evaluation. One Flat Fee.",
+   "H3 Implant Planned",
+   "H3 Evaluate Existing Implant",
+   "H3 Sinus Evaluation",
+   "H3 TMJ Evaluation",
+   "H3 Rule Out Pathology",
+   "H3 Airway Evaluation",
+   "H3 Basic Report",
+   "H2 How the 3DDX CBCT AnalysisWorkflow Works",
+   "H3 Submit Your CBCT",
+   "H3 Select Your Evaluations",
+   "H3 Expert Radiologic Interpretation",
+   "H3 Receive Your Report",
+   "H2 Why Work With 3DDX CBCT Analysis?",
+   "H3 Board-Certified U.S. Oral Radiologists",
+   "H3 One Flat Fee",
+   "H3 Comprehensive Evaluation Options",
+   "H3 Structured Clinical Reporting",
+   "H3 Supports Treatment Planning",
+   "H3 Connected to the 3DDX Workflow",
+   "H2 Request Your CBCT Radiology Report"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [],
+  "hrefs": [
+   "http://localhost:8080/cbct-scan-analysis/#primary",
+   "http://localhost:8080/cbct-scan-analysis/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request a Radiology Report => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Request CBCT Analysis => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Upload CBCT Data => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"CBCT Scan Analysis\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Expert Radiology Insights,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Comprehensive CBCT radiology repor\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Submit your CBCT, select the areas\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request a Radiology Report\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"What Your Radiology Report Can Cov\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 3\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "desc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/cbct-scan-analysis/",
+   "ogTitle": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "ogDesc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 348,
+   "lcpEl": "IMG hero-7.jpg",
+   "dom": 715,
+   "fcp": 348,
+   "ttfb": 218
+  },
+  "placeholderText": [],
+  "loadMs": 920,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1037,
+   "imgKB": 626,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "495KB image report.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "63KB image cta-bg-6.jpg",
+   "56KB image hero-7.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9",
+   "18KB document "
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "cbct@390": {
+  "h": 7210,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Transparent jaw model showing roots and nerves",
+   "Transparent jaw model with nerves and roots highlighted"
+  ],
+  "oversize": [
+   "hero-7.jpg 2160->390",
+   "report.jpg 1120->358"
+  ],
+  "imgNoDims": [
+   "hero-7.jpg",
+   "report.jpg",
+   "target-3.svg",
+   "search-1.svg",
+   "wind-03.svg",
+   "git-commit.svg",
+   "shield-tick-1.svg",
+   "wind-01.svg",
+   "file-check.svg",
+   "award.svg",
+   "tag.svg",
+   "check-done.svg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "Expert Radiology Insights, One Clear Report."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Expert Radiology Insights, One Clear Report.",
+   "H2 Comprehensive Evaluation. One Flat Fee.",
+   "H3 Implant Planned",
+   "H3 Evaluate Existing Implant",
+   "H3 Sinus Evaluation",
+   "H3 TMJ Evaluation",
+   "H3 Rule Out Pathology",
+   "H3 Airway Evaluation",
+   "H3 Basic Report",
+   "H2 How the 3DDX CBCT AnalysisWorkflow Works",
+   "H3 Submit Your CBCT",
+   "H3 Select Your Evaluations",
+   "H3 Expert Radiologic Interpretation",
+   "H3 Receive Your Report",
+   "H2 Why Work With 3DDX CBCT Analysis?",
+   "H3 Board-Certified U.S. Oral Radiologists",
+   "H3 One Flat Fee",
+   "H3 Comprehensive Evaluation Options",
+   "H3 Structured Clinical Reporting",
+   "H3 Supports Treatment Planning",
+   "H3 Connected to the 3DDX Workflow",
+   "H2 Request Your CBCT Radiology Report"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [],
+  "hrefs": [
+   "http://localhost:8080/cbct-scan-analysis/#primary",
+   "http://localhost:8080/cbct-scan-analysis/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request a Radiology Report => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Request CBCT Analysis => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Upload CBCT Data => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"CBCT Scan Analysis\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"Expert Radiology Insights,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Comprehensive CBCT radiology repor\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Submit your CBCT, select the areas\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request a Radiology Report\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"What Your Radiology Report Can Cov\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 3\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "desc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/cbct-scan-analysis/",
+   "ogTitle": "CBCT Scan Analysis: Radiology Reports by U.S. Oral Radiologists | 3DDX",
+   "ogDesc": "CBCT radiology reports from board-certified oral and maxillofacial radiologists: implant sites, sinuses, TMJ, airway and pathology, all for one flat fee.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 316,
+   "lcpEl": "IMG hero-7.jpg",
+   "dom": 715,
+   "fcp": 316,
+   "ttfb": 197
+  },
+  "placeholderText": [],
+  "loadMs": 869,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1037,
+   "imgKB": 626,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "495KB image report.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "63KB image cta-bg-6.jpg",
+   "56KB image hero-7.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9",
+   "18KB document "
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ismile@1440": {
+  "h": 8625,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "plans.jpg 840",
+   "faq.jpg 780"
+  ],
+  "alts": [
+   "Stone dental model with a clear aligner",
+   "Clear aligner beside a stone dental model",
+   "Smiling patient holding a clear aligner"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero.jpg",
+   "intro.jpg",
+   "plans.jpg",
+   "smile.jpg",
+   "layers.svg",
+   "spacing.svg",
+   "face-smile.svg",
+   "align-centre.svg",
+   "user-check.svg",
+   "eye.svg",
+   "scan.svg",
+   "sliders.svg"
+  ],
+  "lazyAboveFold": [
+   "intro.jpg"
+  ],
+  "h1": [
+   "Clear Path to a Better Smile"
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Clear Path to a Better Smile",
+   "H2 A Simple Digital Workflowfor Clear AlignerTreatment",
+   "H2 How the 3DDX iSmileWorkflow Works",
+   "H3 Submit Your Case",
+   "H3 Orthodontist Treatment Planning",
+   "H3 Review & Approve",
+   "H3 Choose Your Delivery",
+   "H3 Delivery & Treatment",
+   "H2 Choose the Treatment Option That Fits Your Case",
+   "H3 Design",
+   "H3 Esthetic - Up to 10 aligners",
+   "H3 SMART - Up to 30 aligners",
+   "H3 UNLIMITED - No Cap",
+   "H2 More Than Straightening Teeth",
+   "H3 Pre-Restorative Alignment",
+   "H3 Implant Space Optimization",
+   "H3 Esthetic Alignment",
+   "H3 Standalone Orthodontic Treatment",
+   "H2 Why Work With 3DDX iSmile?",
+   "H3 Orthodontist-Planned Cases",
+   "H3 Review Before Production",
+   "H3 Scanner-Friendly Workflow",
+   "H3 Flexible Treatment Options",
+   "H3 Premium Aligner Material",
+   "H3 Support From the iSmile & 3DDX Teams",
+   "H2 Common Questions From Practices Considering iSmile",
+   "H3 What happens if I don't understand the treatment plan?",
+   "H3 Do I need a specific scanner to submit a case?",
+   "H3 Who actually plans my case — is it automated?",
+   "H3 What's the difference between Digital Design and Complete Pr",
+   "H3 Who owns iSmile?",
+   "H3 If a refinement is needed, do I need to remove attachments b",
+   "H2 Ready to Start an iSmile Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Schedule a DEMO\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/ismile-clear-aligners/#primary",
+   "http://localhost:8080/ismile-clear-aligners/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Try iSmile Aligners now => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Schedule a DEMO => #",
+   "Start an iSmile Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"iSmile Clear Aligners\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"Clear Path to a Better Smile\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Orthodontist-planned clear aligner\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"iSmile combines digital treatment \"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Try iSmile Aligners now\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Schedule a DEMO\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Clear Aligners, Designed by Orthod\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "desc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/ismile-clear-aligners/",
+   "ogTitle": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "ogDesc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 440,
+   "lcpEl": "IMG hero.jpg",
+   "dom": 917,
+   "fcp": 440,
+   "ttfb": 271
+  },
+  "placeholderText": [
+   "Answer to be confirmed.",
+   "Answer to be confirmed."
+  ],
+  "loadMs": 1059,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1604,
+   "imgKB": 1190,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 28
+  },
+  "biggest": [
+   "583KB image smile.jpg",
+   "379KB image intro.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "65KB image plans.jpg",
+   "63KB image cta-bg-6.jpg",
+   "48KB image faq.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ismile@1024": {
+  "h": 8656,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "plans.jpg 597",
+   "faq.jpg 555"
+  ],
+  "alts": [
+   "Stone dental model with a clear aligner",
+   "Clear aligner beside a stone dental model",
+   "Smiling patient holding a clear aligner"
+  ],
+  "oversize": [
+   "intro.jpg 1200->452",
+   "smile.jpg 1080->401"
+  ],
+  "imgNoDims": [
+   "hero.jpg",
+   "intro.jpg",
+   "plans.jpg",
+   "smile.jpg",
+   "layers.svg",
+   "spacing.svg",
+   "face-smile.svg",
+   "align-centre.svg",
+   "user-check.svg",
+   "eye.svg",
+   "scan.svg",
+   "sliders.svg"
+  ],
+  "lazyAboveFold": [
+   "intro.jpg"
+  ],
+  "h1": [
+   "Clear Path to a Better Smile"
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Clear Path to a Better Smile",
+   "H2 A Simple Digital Workflowfor Clear AlignerTreatment",
+   "H2 How the 3DDX iSmileWorkflow Works",
+   "H3 Submit Your Case",
+   "H3 Orthodontist Treatment Planning",
+   "H3 Review & Approve",
+   "H3 Choose Your Delivery",
+   "H3 Delivery & Treatment",
+   "H2 Choose the Treatment Option That Fits Your Case",
+   "H3 Design",
+   "H3 Esthetic - Up to 10 aligners",
+   "H3 SMART - Up to 30 aligners",
+   "H3 UNLIMITED - No Cap",
+   "H2 More Than Straightening Teeth",
+   "H3 Pre-Restorative Alignment",
+   "H3 Implant Space Optimization",
+   "H3 Esthetic Alignment",
+   "H3 Standalone Orthodontic Treatment",
+   "H2 Why Work With 3DDX iSmile?",
+   "H3 Orthodontist-Planned Cases",
+   "H3 Review Before Production",
+   "H3 Scanner-Friendly Workflow",
+   "H3 Flexible Treatment Options",
+   "H3 Premium Aligner Material",
+   "H3 Support From the iSmile & 3DDX Teams",
+   "H2 Common Questions From Practices Considering iSmile",
+   "H3 What happens if I don't understand the treatment plan?",
+   "H3 Do I need a specific scanner to submit a case?",
+   "H3 Who actually plans my case — is it automated?",
+   "H3 What's the difference between Digital Design and Complete Pr",
+   "H3 Who owns iSmile?",
+   "H3 If a refinement is needed, do I need to remove attachments b",
+   "H2 Ready to Start an iSmile Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Schedule a DEMO\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/ismile-clear-aligners/#primary",
+   "http://localhost:8080/ismile-clear-aligners/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Try iSmile Aligners now => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Schedule a DEMO => #",
+   "Start an iSmile Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"iSmile Clear Aligners\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Clear Path to a Better Smile\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Orthodontist-planned clear aligner\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"iSmile combines digital treatment \"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Try iSmile Aligners now\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Schedule a DEMO\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Clear Aligners, Designed by Orthod\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "desc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/ismile-clear-aligners/",
+   "ogTitle": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "ogDesc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 544,
+   "lcpEl": "IMG hero.jpg",
+   "dom": 917,
+   "fcp": 544,
+   "ttfb": 412
+  },
+  "placeholderText": [
+   "Answer to be confirmed.",
+   "Answer to be confirmed."
+  ],
+  "loadMs": 1112,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1604,
+   "imgKB": 1190,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 28
+  },
+  "biggest": [
+   "583KB image smile.jpg",
+   "379KB image intro.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "65KB image plans.jpg",
+   "63KB image cta-bg-6.jpg",
+   "48KB image faq.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ismile@768": {
+  "h": 9278,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [
+   "plans.jpg 448",
+   "faq.jpg 416"
+  ],
+  "alts": [
+   "Stone dental model with a clear aligner",
+   "Clear aligner beside a stone dental model",
+   "Smiling patient holding a clear aligner"
+  ],
+  "oversize": [
+   "hero.jpg 2160->768",
+   "intro.jpg 1200->324",
+   "plans.jpg 1260->448",
+   "smile.jpg 1080->288",
+   "faq.jpg 1170->416"
+  ],
+  "imgNoDims": [
+   "hero.jpg",
+   "intro.jpg",
+   "plans.jpg",
+   "smile.jpg",
+   "layers.svg",
+   "spacing.svg",
+   "face-smile.svg",
+   "align-centre.svg",
+   "user-check.svg",
+   "eye.svg",
+   "scan.svg",
+   "sliders.svg"
+  ],
+  "lazyAboveFold": [
+   "intro.jpg"
+  ],
+  "h1": [
+   "Clear Path to a Better Smile"
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Clear Path to a Better Smile",
+   "H2 A Simple Digital Workflowfor Clear AlignerTreatment",
+   "H2 How the 3DDX iSmileWorkflow Works",
+   "H3 Submit Your Case",
+   "H3 Orthodontist Treatment Planning",
+   "H3 Review & Approve",
+   "H3 Choose Your Delivery",
+   "H3 Delivery & Treatment",
+   "H2 Choose the Treatment Option That Fits Your Case",
+   "H3 Design",
+   "H3 Esthetic - Up to 10 aligners",
+   "H3 SMART - Up to 30 aligners",
+   "H3 UNLIMITED - No Cap",
+   "H2 More Than Straightening Teeth",
+   "H3 Pre-Restorative Alignment",
+   "H3 Implant Space Optimization",
+   "H3 Esthetic Alignment",
+   "H3 Standalone Orthodontic Treatment",
+   "H2 Why Work With 3DDX iSmile?",
+   "H3 Orthodontist-Planned Cases",
+   "H3 Review Before Production",
+   "H3 Scanner-Friendly Workflow",
+   "H3 Flexible Treatment Options",
+   "H3 Premium Aligner Material",
+   "H3 Support From the iSmile & 3DDX Teams",
+   "H2 Common Questions From Practices Considering iSmile",
+   "H3 What happens if I don't understand the treatment plan?",
+   "H3 Do I need a specific scanner to submit a case?",
+   "H3 Who actually plans my case — is it automated?",
+   "H3 What's the difference between Digital Design and Complete Pr",
+   "H3 Who owns iSmile?",
+   "H3 If a refinement is needed, do I need to remove attachments b",
+   "H2 Ready to Start an iSmile Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Schedule a DEMO\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/ismile-clear-aligners/#primary",
+   "http://localhost:8080/ismile-clear-aligners/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Try iSmile Aligners now => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Schedule a DEMO => #",
+   "Start an iSmile Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"iSmile Clear Aligners\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Clear Path to a Better Smile\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Orthodontist-planned clear aligner\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"iSmile combines digital treatment \"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Try iSmile Aligners now\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Schedule a DEMO\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Clear Aligners, Designed by Orthod\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "desc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/ismile-clear-aligners/",
+   "ogTitle": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "ogDesc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.015,
+   "lcpMs": 464,
+   "lcpEl": "IMG hero.jpg",
+   "dom": 917,
+   "fcp": 464,
+   "ttfb": 328
+  },
+  "placeholderText": [
+   "Answer to be confirmed.",
+   "Answer to be confirmed."
+  ],
+  "loadMs": 1034,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1604,
+   "imgKB": 1190,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 28
+  },
+  "biggest": [
+   "583KB image smile.jpg",
+   "379KB image intro.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "65KB image plans.jpg",
+   "63KB image cta-bg-6.jpg",
+   "48KB image faq.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ismile@390": {
+  "h": 12071,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Stone dental model with a clear aligner",
+   "Clear aligner beside a stone dental model",
+   "Smiling patient holding a clear aligner"
+  ],
+  "oversize": [
+   "hero.jpg 2160->390",
+   "intro.jpg 1200->358",
+   "smile.jpg 1080->358"
+  ],
+  "imgNoDims": [
+   "hero.jpg",
+   "intro.jpg",
+   "plans.jpg",
+   "smile.jpg",
+   "layers.svg",
+   "spacing.svg",
+   "face-smile.svg",
+   "align-centre.svg",
+   "user-check.svg",
+   "eye.svg",
+   "scan.svg",
+   "sliders.svg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "Clear Path to a Better Smile"
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Clear Path to a Better Smile",
+   "H2 A Simple Digital Workflowfor Clear AlignerTreatment",
+   "H2 How the 3DDX iSmileWorkflow Works",
+   "H3 Submit Your Case",
+   "H3 Orthodontist Treatment Planning",
+   "H3 Review & Approve",
+   "H3 Choose Your Delivery",
+   "H3 Delivery & Treatment",
+   "H2 Choose the Treatment Option That Fits Your Case",
+   "H3 Design",
+   "H3 Esthetic - Up to 10 aligners",
+   "H3 SMART - Up to 30 aligners",
+   "H3 UNLIMITED - No Cap",
+   "H2 More Than Straightening Teeth",
+   "H3 Pre-Restorative Alignment",
+   "H3 Implant Space Optimization",
+   "H3 Esthetic Alignment",
+   "H3 Standalone Orthodontic Treatment",
+   "H2 Why Work With 3DDX iSmile?",
+   "H3 Orthodontist-Planned Cases",
+   "H3 Review Before Production",
+   "H3 Scanner-Friendly Workflow",
+   "H3 Flexible Treatment Options",
+   "H3 Premium Aligner Material",
+   "H3 Support From the iSmile & 3DDX Teams",
+   "H2 Common Questions From Practices Considering iSmile",
+   "H3 What happens if I don't understand the treatment plan?",
+   "H3 Do I need a specific scanner to submit a case?",
+   "H3 Who actually plans my case — is it automated?",
+   "H3 What's the difference between Digital Design and Complete Pr",
+   "H3 Who owns iSmile?",
+   "H3 If a refinement is needed, do I need to remove attachments b",
+   "H2 Ready to Start an iSmile Case?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Schedule a DEMO\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/ismile-clear-aligners/#primary",
+   "http://localhost:8080/ismile-clear-aligners/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Try iSmile Aligners now => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Schedule a DEMO => #",
+   "Start an iSmile Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"iSmile Clear Aligners\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"Clear Path to a Better Smile\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Orthodontist-planned clear aligner\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"iSmile combines digital treatment \"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Try iSmile Aligners now\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Schedule a DEMO\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Clear Aligners, Designed by Orthod\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 1\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 13px \"STEP 2\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "desc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/ismile-clear-aligners/",
+   "ogTitle": "iSmile Clear Aligners: Orthodontist-Planned Aligners | 3DDX",
+   "ogDesc": "Orthodontist-planned clear aligners with online plan review, four treatment plans, and a choice of production-ready files or finished aligners from 3DDX.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 448,
+   "lcpEl": "IMG hero.jpg",
+   "dom": 917,
+   "fcp": 448,
+   "ttfb": 335
+  },
+  "placeholderText": [
+   "Answer to be confirmed.",
+   "Answer to be confirmed."
+  ],
+  "loadMs": 1035,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1491,
+   "imgKB": 1077,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 26
+  },
+  "biggest": [
+   "583KB image smile.jpg",
+   "379KB image intro.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "63KB image cta-bg-6.jpg",
+   "38KB image hero.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "mobile-lab@1440": {
+  "h": 4831,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital dental equipment set up in a practice",
+   "The 3DDX Mobile Lab working in a practice",
+   "The 3DDX team supporting a case on site"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero-1.jpg",
+   "mobile-lab.jpg",
+   "clock-fast-forward.svg",
+   "cpu-chip-01.svg",
+   "lightning-01.svg",
+   "activity.svg",
+   "tool-02.svg",
+   "coins-stacked-01.svg",
+   "service-area.jpg"
+  ],
+  "lazyAboveFold": [
+   "mobile-lab.jpg"
+  ],
+  "h1": [
+   "Advanced Digital Workflows, Delivered Chairside."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Advanced Digital Workflows, Delivered Chairside.",
+   "H2 Mobile Lab for Same-Day Full-Arch Restorations",
+   "H3 Guided Surgery | MagnetiX™ GFMP (Guided Full Mouth Photogram",
+   "H3 Freehand Surgery | FMP (Full Mouth Photogrammetry)",
+   "H2 What We Deliver",
+   "H3 1. On-Site Digital Capture",
+   "H3 2. Data Validation",
+   "H3 3. Provisional Design & Printing",
+   "H3 4. Same-Day Provisional Delivery",
+   "H2 Why Work With 3DDX Mobile Lab Support?",
+   "H3 Same-day Delivery",
+   "H3 Advanced Digital Capabilities On-Site",
+   "H3 Less Workflow Disruption",
+   "H3 Real-Time Data Validation",
+   "H3 Experienced Technical Support",
+   "H3 Advanced Infrastructure Without Capital Investment",
+   "H2 Mobile Support Where You Need It.",
+   "H2 Ready to Bring the 3DDX Workflow to Your Practice?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Request Mobile Lab Support\"",
+   "\"Request Mobile Lab Support\"",
+   "\"Schedule a Mobile Lab Visit\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/mobile-lab-support/#primary",
+   "http://localhost:8080/mobile-lab-support/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request Mobile Lab Support => #",
+   "Schedule a Mobile Lab Visit => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Mobile Lab Support\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"Advanced Digital Workflows,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"On-site scanning, digital workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Designed for same-day full-arch im\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Service Area: Available for practi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request Mobile Lab Support\"",
+   "2.60 rgb(0, 161, 213) on 221,243,254 48px \"Deliver\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 20px \"Same-day Delivery\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Coordinate data capture, design, a\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "desc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/mobile-lab-support/",
+   "ogTitle": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "ogDesc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 424,
+   "lcpEl": "IMG hero-1.jpg",
+   "dom": 678,
+   "fcp": 424,
+   "ttfb": 308
+  },
+  "placeholderText": [],
+  "loadMs": 996,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1894,
+   "imgKB": 1484,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 20
+  },
+  "biggest": [
+   "758KB image service-area.jpg",
+   "571KB image mobile-lab.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "82KB image hero-1.jpg",
+   "63KB image cta-bg-6.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "mobile-lab@1024": {
+  "h": 4682,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital dental equipment set up in a practice",
+   "The 3DDX Mobile Lab working in a practice",
+   "The 3DDX team supporting a case on site"
+  ],
+  "oversize": [
+   "mobile-lab.jpg 1280->474",
+   "service-area.jpg 1264->459"
+  ],
+  "imgNoDims": [
+   "hero-1.jpg",
+   "mobile-lab.jpg",
+   "clock-fast-forward.svg",
+   "cpu-chip-01.svg",
+   "lightning-01.svg",
+   "activity.svg",
+   "tool-02.svg",
+   "coins-stacked-01.svg",
+   "service-area.jpg"
+  ],
+  "lazyAboveFold": [
+   "mobile-lab.jpg"
+  ],
+  "h1": [
+   "Advanced Digital Workflows, Delivered Chairside."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Advanced Digital Workflows, Delivered Chairside.",
+   "H2 Mobile Lab for Same-Day Full-Arch Restorations",
+   "H3 Guided Surgery | MagnetiX™ GFMP (Guided Full Mouth Photogram",
+   "H3 Freehand Surgery | FMP (Full Mouth Photogrammetry)",
+   "H2 What We Deliver",
+   "H3 1. On-Site Digital Capture",
+   "H3 2. Data Validation",
+   "H3 3. Provisional Design & Printing",
+   "H3 4. Same-Day Provisional Delivery",
+   "H2 Why Work With 3DDX Mobile Lab Support?",
+   "H3 Same-day Delivery",
+   "H3 Advanced Digital Capabilities On-Site",
+   "H3 Less Workflow Disruption",
+   "H3 Real-Time Data Validation",
+   "H3 Experienced Technical Support",
+   "H3 Advanced Infrastructure Without Capital Investment",
+   "H2 Mobile Support Where You Need It.",
+   "H2 Ready to Bring the 3DDX Workflow to Your Practice?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Request Mobile Lab Support\"",
+   "\"Request Mobile Lab Support\"",
+   "\"Schedule a Mobile Lab Visit\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/mobile-lab-support/#primary",
+   "http://localhost:8080/mobile-lab-support/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request Mobile Lab Support => #",
+   "Schedule a Mobile Lab Visit => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Mobile Lab Support\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Advanced Digital Workflows,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"On-site scanning, digital workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Designed for same-day full-arch im\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Service Area: Available for practi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request Mobile Lab Support\"",
+   "2.60 rgb(0, 161, 213) on 221,243,254 40px \"Deliver\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 20px \"Same-day Delivery\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Coordinate data capture, design, a\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "desc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/mobile-lab-support/",
+   "ogTitle": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "ogDesc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 408,
+   "lcpEl": "IMG hero-1.jpg",
+   "dom": 678,
+   "fcp": 408,
+   "ttfb": 288
+  },
+  "placeholderText": [],
+  "loadMs": 963,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1894,
+   "imgKB": 1484,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 20
+  },
+  "biggest": [
+   "758KB image service-area.jpg",
+   "571KB image mobile-lab.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "82KB image hero-1.jpg",
+   "63KB image cta-bg-6.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "mobile-lab@768": {
+  "h": 5632,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital dental equipment set up in a practice",
+   "The 3DDX Mobile Lab working in a practice",
+   "The 3DDX team supporting a case on site"
+  ],
+  "oversize": [
+   "hero-1.jpg 2160->768",
+   "mobile-lab.jpg 1280->341",
+   "service-area.jpg 1264->328"
+  ],
+  "imgNoDims": [
+   "hero-1.jpg",
+   "mobile-lab.jpg",
+   "clock-fast-forward.svg",
+   "cpu-chip-01.svg",
+   "lightning-01.svg",
+   "activity.svg",
+   "tool-02.svg",
+   "coins-stacked-01.svg",
+   "service-area.jpg"
+  ],
+  "lazyAboveFold": [
+   "mobile-lab.jpg"
+  ],
+  "h1": [
+   "Advanced Digital Workflows, Delivered Chairside."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Advanced Digital Workflows, Delivered Chairside.",
+   "H2 Mobile Lab for Same-Day Full-Arch Restorations",
+   "H3 Guided Surgery | MagnetiX™ GFMP (Guided Full Mouth Photogram",
+   "H3 Freehand Surgery | FMP (Full Mouth Photogrammetry)",
+   "H2 What We Deliver",
+   "H3 1. On-Site Digital Capture",
+   "H3 2. Data Validation",
+   "H3 3. Provisional Design & Printing",
+   "H3 4. Same-Day Provisional Delivery",
+   "H2 Why Work With 3DDX Mobile Lab Support?",
+   "H3 Same-day Delivery",
+   "H3 Advanced Digital Capabilities On-Site",
+   "H3 Less Workflow Disruption",
+   "H3 Real-Time Data Validation",
+   "H3 Experienced Technical Support",
+   "H3 Advanced Infrastructure Without Capital Investment",
+   "H2 Mobile Support Where You Need It.",
+   "H2 Ready to Bring the 3DDX Workflow to Your Practice?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Request Mobile Lab Support\"",
+   "\"Request Mobile Lab Support\"",
+   "\"Schedule a Mobile Lab Visit\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/mobile-lab-support/#primary",
+   "http://localhost:8080/mobile-lab-support/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request Mobile Lab Support => #",
+   "Schedule a Mobile Lab Visit => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Mobile Lab Support\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Advanced Digital Workflows,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"On-site scanning, digital workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Designed for same-day full-arch im\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Service Area: Available for practi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request Mobile Lab Support\"",
+   "2.60 rgb(0, 161, 213) on 221,243,254 40px \"Deliver\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 20px \"Same-day Delivery\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Coordinate data capture, design, a\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "desc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/mobile-lab-support/",
+   "ogTitle": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "ogDesc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 324,
+   "lcpEl": "IMG hero-1.jpg",
+   "dom": 678,
+   "fcp": 324,
+   "ttfb": 219
+  },
+  "placeholderText": [],
+  "loadMs": 896,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1894,
+   "imgKB": 1484,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 20
+  },
+  "biggest": [
+   "758KB image service-area.jpg",
+   "571KB image mobile-lab.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "82KB image hero-1.jpg",
+   "63KB image cta-bg-6.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "mobile-lab@390": {
+  "h": 7139,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital dental equipment set up in a practice",
+   "The 3DDX Mobile Lab working in a practice",
+   "The 3DDX team supporting a case on site"
+  ],
+  "oversize": [
+   "hero-1.jpg 2160->390",
+   "mobile-lab.jpg 1280->358",
+   "service-area.jpg 1264->358"
+  ],
+  "imgNoDims": [
+   "hero-1.jpg",
+   "mobile-lab.jpg",
+   "clock-fast-forward.svg",
+   "cpu-chip-01.svg",
+   "lightning-01.svg",
+   "activity.svg",
+   "tool-02.svg",
+   "coins-stacked-01.svg",
+   "service-area.jpg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "Advanced Digital Workflows, Delivered Chairside."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Advanced Digital Workflows, Delivered Chairside.",
+   "H2 Mobile Lab for Same-Day Full-Arch Restorations",
+   "H3 Guided Surgery | MagnetiX™ GFMP (Guided Full Mouth Photogram",
+   "H3 Freehand Surgery | FMP (Full Mouth Photogrammetry)",
+   "H2 What We Deliver",
+   "H3 1. On-Site Digital Capture",
+   "H3 2. Data Validation",
+   "H3 3. Provisional Design & Printing",
+   "H3 4. Same-Day Provisional Delivery",
+   "H2 Why Work With 3DDX Mobile Lab Support?",
+   "H3 Same-day Delivery",
+   "H3 Advanced Digital Capabilities On-Site",
+   "H3 Less Workflow Disruption",
+   "H3 Real-Time Data Validation",
+   "H3 Experienced Technical Support",
+   "H3 Advanced Infrastructure Without Capital Investment",
+   "H2 Mobile Support Where You Need It.",
+   "H2 Ready to Bring the 3DDX Workflow to Your Practice?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Request Mobile Lab Support\"",
+   "\"Request Mobile Lab Support\"",
+   "\"Schedule a Mobile Lab Visit\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/mobile-lab-support/#primary",
+   "http://localhost:8080/mobile-lab-support/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Request Mobile Lab Support => #",
+   "Schedule a Mobile Lab Visit => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Mobile Lab Support\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"Advanced Digital Workflows,\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"On-site scanning, digital workflow\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Designed for same-day full-arch im\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Service Area: Available for practi\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Request Mobile Lab Support\"",
+   "2.60 rgb(0, 161, 213) on 221,243,254 32px \"Deliver\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 20px \"Same-day Delivery\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Coordinate data capture, design, a\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "desc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/mobile-lab-support/",
+   "ogTitle": "Mobile Lab Support: Same-Day Full-Arch Workflows On Site | 3DDX",
+   "ogDesc": "The 3DDX Mobile Lab brings digital capture, data validation and on-site provisional printing to your practice for same-day full-arch restorations.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 396,
+   "lcpEl": "IMG hero-1.jpg",
+   "dom": 678,
+   "fcp": 396,
+   "ttfb": 259
+  },
+  "placeholderText": [],
+  "loadMs": 948,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 1894,
+   "imgKB": 1484,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 20
+  },
+  "biggest": [
+   "758KB image service-area.jpg",
+   "571KB image mobile-lab.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "82KB image hero-1.jpg",
+   "63KB image cta-bg-6.jpg",
+   "36KB stylesheet index.css?ver=1d6d507fdcdf547d79e9"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ai-planning@1440": {
+  "h": 9282,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital implant planning on a monitor",
+   "Clinician planning a case on a computer",
+   "Implant bridge above a surgical guide on a stone model",
+   "Transparent jaw model showing roots and nerves",
+   "Implant bridge on a model with a surgical guide",
+   "Two dental professionals reviewing a case",
+   "Clinician reviewing a restoration design on screen"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero-2.jpg",
+   "less-time.jpg",
+   "tile-approve.jpg",
+   "tile-modify.jpg",
+   "tile-optimize.jpg",
+   "tile-session.jpg",
+   "restoration.jpg",
+   "clock-stopwatch.svg",
+   "user-check-01.svg",
+   "users-03.svg",
+   "monitor-01.svg",
+   "transform.svg"
+  ],
+  "lazyAboveFold": [
+   "less-time.jpg"
+  ],
+  "h1": [
+   "AI-Powered Planning. Human- in-the-loop Clinical Expertise."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 AI-Powered Planning. Human- in-the-loop Clinical Expertise.",
+   "H2 Less Time Planning. Move Forward To Surgery Faster.",
+   "H2 How the 3DDX AI™ Planning Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Generate Your AI Plan",
+   "H3 Review & Refine",
+   "H3 Dentist Validation & Doctor Approval",
+   "H3 Choose Your Guide Delivery",
+   "H3 Continue to Restoration",
+   "H2 Expert Support When You Need It.",
+   "H3 Approve & Proceed",
+   "H3 Modify The Plan",
+   "H3 Request Plan Optimization",
+   "H3 Book a Live Fine-Tune Session",
+   "H2 Choose Your Guide Delivery Path",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 One Connected Workflow From Implant Plan to Restoration.",
+   "H2 Why Work With 3DDX AI™ Planning?",
+   "H3 AI Planning in Minutes",
+   "H3 A Dentist in the Loop",
+   "H3 Final Decisions Stay With You",
+   "H3 Faster Surgical Guide Turnaround",
+   "H3 Expert Support When Needed",
+   "H3 Planning, Surgery & Restoration With One Partner",
+   "H2 Ready to Move Your Next Case Forward?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/3ddx-ai-planning/#primary",
+   "http://localhost:8080/3ddx-ai-planning/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start AI Planning => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Access 3DDX Portal => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Book a Fine-Tuning Session => #",
+   "Explore Implant Restorations => /implant-supported-restorations/",
+   "Explore Guided Surgery Solutions => /guided-surgery-solutions/",
+   "Upload Scans for Guided Surgery => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"3DDX AI™ Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"AI-Powered Planning. Human-\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"in-the-loop Clinical Expertise.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 52px \"the-loop Clinical Expertise.\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Explore the first AI-powered impla\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Built directly into 3DDX Connect, \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start AI Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Access 3DDX Portal\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "desc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/3ddx-ai-planning/",
+   "ogTitle": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "ogDesc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.007,
+   "lcpMs": 364,
+   "lcpEl": "IMG hero-2.jpg",
+   "dom": 915,
+   "fcp": 364,
+   "ttfb": 240
+  },
+  "placeholderText": [],
+  "loadMs": 952,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 3751,
+   "imgKB": 3337,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1269KB image restoration.jpg",
+   "825KB image less-time.jpg",
+   "390KB image tile-session.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "286KB image tile-optimize.jpg",
+   "250KB image tile-modify.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ai-planning@1024": {
+  "h": 9246,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital implant planning on a monitor",
+   "Clinician planning a case on a computer",
+   "Implant bridge above a surgical guide on a stone model",
+   "Transparent jaw model showing roots and nerves",
+   "Implant bridge on a model with a surgical guide",
+   "Two dental professionals reviewing a case",
+   "Clinician reviewing a restoration design on screen"
+  ],
+  "oversize": [
+   "less-time.jpg 1264->459",
+   "tile-approve.jpg 1584->460",
+   "tile-modify.jpg 1036->458",
+   "tile-optimize.jpg 1036->458",
+   "restoration.jpg 1264->459"
+  ],
+  "imgNoDims": [
+   "hero-2.jpg",
+   "less-time.jpg",
+   "tile-approve.jpg",
+   "tile-modify.jpg",
+   "tile-optimize.jpg",
+   "tile-session.jpg",
+   "restoration.jpg",
+   "clock-stopwatch.svg",
+   "user-check-01.svg",
+   "users-03.svg",
+   "monitor-01.svg",
+   "transform.svg"
+  ],
+  "lazyAboveFold": [
+   "less-time.jpg"
+  ],
+  "h1": [
+   "AI-Powered Planning. Human- in-the-loop Clinical Expertise."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 AI-Powered Planning. Human- in-the-loop Clinical Expertise.",
+   "H2 Less Time Planning. Move Forward To Surgery Faster.",
+   "H2 How the 3DDX AI™ Planning Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Generate Your AI Plan",
+   "H3 Review & Refine",
+   "H3 Dentist Validation & Doctor Approval",
+   "H3 Choose Your Guide Delivery",
+   "H3 Continue to Restoration",
+   "H2 Expert Support When You Need It.",
+   "H3 Approve & Proceed",
+   "H3 Modify The Plan",
+   "H3 Request Plan Optimization",
+   "H3 Book a Live Fine-Tune Session",
+   "H2 Choose Your Guide Delivery Path",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 One Connected Workflow From Implant Plan to Restoration.",
+   "H2 Why Work With 3DDX AI™ Planning?",
+   "H3 AI Planning in Minutes",
+   "H3 A Dentist in the Loop",
+   "H3 Final Decisions Stay With You",
+   "H3 Faster Surgical Guide Turnaround",
+   "H3 Expert Support When Needed",
+   "H3 Planning, Surgery & Restoration With One Partner",
+   "H2 Ready to Move Your Next Case Forward?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/3ddx-ai-planning/#primary",
+   "http://localhost:8080/3ddx-ai-planning/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start AI Planning => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Access 3DDX Portal => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Book a Fine-Tuning Session => #",
+   "Explore Implant Restorations => /implant-supported-restorations/",
+   "Explore Guided Surgery Solutions => /guided-surgery-solutions/",
+   "Upload Scans for Guided Surgery => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"3DDX AI™ Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"AI-Powered Planning. Human-\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"in-the-loop Clinical Expertise.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 36px \"the-loop Clinical Expertise.\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Explore the first AI-powered impla\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Built directly into 3DDX Connect, \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start AI Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Access 3DDX Portal\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "desc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/3ddx-ai-planning/",
+   "ogTitle": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "ogDesc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.011,
+   "lcpMs": 440,
+   "lcpEl": "IMG hero-2.jpg",
+   "dom": 915,
+   "fcp": 440,
+   "ttfb": 312
+  },
+  "placeholderText": [],
+  "loadMs": 1044,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 3751,
+   "imgKB": 3337,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1269KB image restoration.jpg",
+   "825KB image less-time.jpg",
+   "390KB image tile-session.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "286KB image tile-optimize.jpg",
+   "250KB image tile-modify.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ai-planning@768": {
+  "h": 9977,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital implant planning on a monitor",
+   "Clinician planning a case on a computer",
+   "Implant bridge above a surgical guide on a stone model",
+   "Transparent jaw model showing roots and nerves",
+   "Implant bridge on a model with a surgical guide",
+   "Two dental professionals reviewing a case",
+   "Clinician reviewing a restoration design on screen"
+  ],
+  "oversize": [
+   "hero-2.jpg 2160->768",
+   "less-time.jpg 1264->328",
+   "tile-approve.jpg 1584->332",
+   "tile-modify.jpg 1036->330",
+   "tile-optimize.jpg 1036->330",
+   "restoration.jpg 1264->328"
+  ],
+  "imgNoDims": [
+   "hero-2.jpg",
+   "less-time.jpg",
+   "tile-approve.jpg",
+   "tile-modify.jpg",
+   "tile-optimize.jpg",
+   "tile-session.jpg",
+   "restoration.jpg",
+   "clock-stopwatch.svg",
+   "user-check-01.svg",
+   "users-03.svg",
+   "monitor-01.svg",
+   "transform.svg"
+  ],
+  "lazyAboveFold": [
+   "less-time.jpg"
+  ],
+  "h1": [
+   "AI-Powered Planning. Human- in-the-loop Clinical Expertise."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 AI-Powered Planning. Human- in-the-loop Clinical Expertise.",
+   "H2 Less Time Planning. Move Forward To Surgery Faster.",
+   "H2 How the 3DDX AI™ Planning Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Generate Your AI Plan",
+   "H3 Review & Refine",
+   "H3 Dentist Validation & Doctor Approval",
+   "H3 Choose Your Guide Delivery",
+   "H3 Continue to Restoration",
+   "H2 Expert Support When You Need It.",
+   "H3 Approve & Proceed",
+   "H3 Modify The Plan",
+   "H3 Request Plan Optimization",
+   "H3 Book a Live Fine-Tune Session",
+   "H2 Choose Your Guide Delivery Path",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 One Connected Workflow From Implant Plan to Restoration.",
+   "H2 Why Work With 3DDX AI™ Planning?",
+   "H3 AI Planning in Minutes",
+   "H3 A Dentist in the Loop",
+   "H3 Final Decisions Stay With You",
+   "H3 Faster Surgical Guide Turnaround",
+   "H3 Expert Support When Needed",
+   "H3 Planning, Surgery & Restoration With One Partner",
+   "H2 Ready to Move Your Next Case Forward?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/3ddx-ai-planning/#primary",
+   "http://localhost:8080/3ddx-ai-planning/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start AI Planning => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Access 3DDX Portal => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Book a Fine-Tuning Session => #",
+   "Explore Implant Restorations => /implant-supported-restorations/",
+   "Explore Guided Surgery Solutions => /guided-surgery-solutions/",
+   "Upload Scans for Guided Surgery => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"3DDX AI™ Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"AI-Powered Planning. Human-\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"in-the-loop Clinical Expertise.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 36px \"the-loop Clinical Expertise.\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Explore the first AI-powered impla\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Built directly into 3DDX Connect, \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start AI Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Access 3DDX Portal\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "desc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/3ddx-ai-planning/",
+   "ogTitle": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "ogDesc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.011,
+   "lcpMs": 376,
+   "lcpEl": "IMG hero-2.jpg",
+   "dom": 915,
+   "fcp": 376,
+   "ttfb": 252
+  },
+  "placeholderText": [],
+  "loadMs": 980,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 3751,
+   "imgKB": 3337,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1269KB image restoration.jpg",
+   "825KB image less-time.jpg",
+   "390KB image tile-session.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "286KB image tile-optimize.jpg",
+   "250KB image tile-modify.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "ai-planning@390": {
+  "h": 13096,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Digital implant planning on a monitor",
+   "Clinician planning a case on a computer",
+   "Implant bridge above a surgical guide on a stone model",
+   "Transparent jaw model showing roots and nerves",
+   "Implant bridge on a model with a surgical guide",
+   "Two dental professionals reviewing a case",
+   "Clinician reviewing a restoration design on screen"
+  ],
+  "oversize": [
+   "hero-2.jpg 2160->390",
+   "less-time.jpg 1264->358",
+   "tile-approve.jpg 1584->358",
+   "tile-modify.jpg 1036->356",
+   "tile-optimize.jpg 1036->356",
+   "restoration.jpg 1264->358"
+  ],
+  "imgNoDims": [
+   "hero-2.jpg",
+   "less-time.jpg",
+   "tile-approve.jpg",
+   "tile-modify.jpg",
+   "tile-optimize.jpg",
+   "tile-session.jpg",
+   "restoration.jpg",
+   "clock-stopwatch.svg",
+   "user-check-01.svg",
+   "users-03.svg",
+   "monitor-01.svg",
+   "transform.svg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "AI-Powered Planning. Human- in-the-loop Clinical Expertise."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 AI-Powered Planning. Human- in-the-loop Clinical Expertise.",
+   "H2 Less Time Planning. Move Forward To Surgery Faster.",
+   "H2 How the 3DDX AI™ Planning Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Generate Your AI Plan",
+   "H3 Review & Refine",
+   "H3 Dentist Validation & Doctor Approval",
+   "H3 Choose Your Guide Delivery",
+   "H3 Continue to Restoration",
+   "H2 Expert Support When You Need It.",
+   "H3 Approve & Proceed",
+   "H3 Modify The Plan",
+   "H3 Request Plan Optimization",
+   "H3 Book a Live Fine-Tune Session",
+   "H2 Choose Your Guide Delivery Path",
+   "H3 Digital Guide Design",
+   "H3 Physical Surgical Guide",
+   "H2 One Connected Workflow From Implant Plan to Restoration.",
+   "H2 Why Work With 3DDX AI™ Planning?",
+   "H3 AI Planning in Minutes",
+   "H3 A Dentist in the Loop",
+   "H3 Final Decisions Stay With You",
+   "H3 Faster Surgical Guide Turnaround",
+   "H3 Expert Support When Needed",
+   "H3 Planning, Surgery & Restoration With One Partner",
+   "H2 Ready to Move Your Next Case Forward?"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Book a Fine-Tuning Session\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/3ddx-ai-planning/#primary",
+   "http://localhost:8080/3ddx-ai-planning/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start AI Planning => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Access 3DDX Portal => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Book a Fine-Tuning Session => #",
+   "Explore Implant Restorations => /implant-supported-restorations/",
+   "Explore Guided Surgery Solutions => /guided-surgery-solutions/",
+   "Upload Scans for Guided Surgery => https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"3DDX AI™ Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"AI-Powered Planning. Human-\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"in-the-loop Clinical Expertise.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 30px \"the-loop Clinical Expertise.\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Explore the first AI-powered impla\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Built directly into 3DDX Connect, \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start AI Planning\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Access 3DDX Portal\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "desc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/3ddx-ai-planning/",
+   "ogTitle": "3DDX AI™ Planning: AI Implant Plans With a Dentist in the Loop | 3DDX",
+   "ogDesc": "Generate an AI implant plan in minutes, validated by a 3DDX dentist and approved by you, then get a guide design in two hours or a physical guide in two business days.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 1460,
+   "lcpEl": "IMG logo-3d-diagnostix.png",
+   "dom": 915,
+   "fcp": 676,
+   "ttfb": 523
+  },
+  "placeholderText": [],
+  "loadMs": 1285,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 3751,
+   "imgKB": 3337,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1269KB image restoration.jpg",
+   "825KB image less-time.jpg",
+   "390KB image tile-session.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "286KB image tile-optimize.jpg",
+   "250KB image tile-modify.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "digital-design@1440": {
+  "h": 9177,
+  "sw": 1440,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Printed dental models on a build plate",
+   "Clinician designing a restoration on a computer",
+   "Crowns and a bridge on dark dies",
+   "Implant-supported full-arch design",
+   "Anatomical dental model",
+   "Clear aligner on a dental model",
+   "Printed models on a build plate"
+  ],
+  "oversize": [],
+  "imgNoDims": [
+   "hero-3.jpg",
+   "intro-1.jpg",
+   "layers-1.svg",
+   "acc-crowns.jpg",
+   "target.svg",
+   "acc-implant.jpg",
+   "cube.svg",
+   "acc-models.jpg",
+   "face-smile-1.svg",
+   "acc-ortho.jpg",
+   "file-check.svg",
+   "acc-files.jpg"
+  ],
+  "lazyAboveFold": [
+   "intro-1.jpg"
+  ],
+  "h1": [
+   "Your Digital Design Partner. From Data Acquisition to Production-Ready Files."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Your Digital Design Partner. From Data Acquisition to Produc",
+   "H2 We Do The Design, You Manufacture",
+   "H2 One Design Partner. Multiple Applications.",
+   "H2 How the 3DDX Digital Design Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Our Team Creates the Design",
+   "H3 Review & Refine",
+   "H3 Receive Your Production-Ready Files",
+   "H3 Manufacture In-office",
+   "H2 Keep Production In-House. Extend Your Design Capacity.",
+   "H3 For Clinicians With In-Office Manufacturing",
+   "H3 For Dental Laboratories",
+   "H2 From Individual Products to Complete Digital Cases",
+   "H3 Individual Design Services",
+   "H3 Coordinated Case Design",
+   "H3 Complex Implant & Full-Arch Workflows",
+   "H2 Why Work With 3DDX Digital Design Services?",
+   "H3 Broad Digital Design Expertise",
+   "H3 Built for In-House Manufacturing",
+   "H3 Clinical & Restorative Understanding",
+   "H3 Flexible Design Support",
+   "H3 Scalable Design Capacity",
+   "H3 One Partner Across Your Digital Workflow",
+   "H2 Your Manufacturing Workflow Starts With theRight Design"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Explore Design Services\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/digital-design-services/#primary",
+   "http://localhost:8080/digital-design-services/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Digital Design Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Explore All-On-X Solutions → => /all-on-x/",
+   "Explore Design Services => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Digital Design Services\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 52px \"Your Digital Design Partner.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 52px \"From Data Acquisition to Productio\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Expert-led dental design services \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"From crowns and dentures to implan\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Digital Design Case\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Digital Design Support for Your En\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Explore 3DDX Digital Design Servic\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "desc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/digital-design-services/",
+   "ogTitle": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "ogDesc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.001,
+   "lcpMs": 564,
+   "lcpEl": "IMG hero-3.jpg",
+   "dom": 1118,
+   "fcp": 564,
+   "ttfb": 413
+  },
+  "placeholderText": [],
+  "loadMs": 1167,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 2079,
+   "imgKB": 1664,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1094KB image intro-1.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "295KB image acc-crowns.jpg",
+   "100KB image delivery-bg-1.jpg",
+   "97KB image hero-3.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "digital-design@1024": {
+  "h": 9102,
+  "sw": 1024,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Printed dental models on a build plate",
+   "Clinician designing a restoration on a computer",
+   "Crowns and a bridge on dark dies",
+   "Implant-supported full-arch design",
+   "Anatomical dental model",
+   "Clear aligner on a dental model",
+   "Printed models on a build plate"
+  ],
+  "oversize": [
+   "intro-1.jpg 1264->459",
+   "acc-crowns.jpg 800->316"
+  ],
+  "imgNoDims": [
+   "hero-3.jpg",
+   "intro-1.jpg",
+   "layers-1.svg",
+   "acc-crowns.jpg",
+   "target.svg",
+   "acc-implant.jpg",
+   "cube.svg",
+   "acc-models.jpg",
+   "face-smile-1.svg",
+   "acc-ortho.jpg",
+   "file-check.svg",
+   "acc-files.jpg"
+  ],
+  "lazyAboveFold": [
+   "intro-1.jpg"
+  ],
+  "h1": [
+   "Your Digital Design Partner. From Data Acquisition to Production-Ready Files."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Your Digital Design Partner. From Data Acquisition to Produc",
+   "H2 We Do The Design, You Manufacture",
+   "H2 One Design Partner. Multiple Applications.",
+   "H2 How the 3DDX Digital Design Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Our Team Creates the Design",
+   "H3 Review & Refine",
+   "H3 Receive Your Production-Ready Files",
+   "H3 Manufacture In-office",
+   "H2 Keep Production In-House. Extend Your Design Capacity.",
+   "H3 For Clinicians With In-Office Manufacturing",
+   "H3 For Dental Laboratories",
+   "H2 From Individual Products to Complete Digital Cases",
+   "H3 Individual Design Services",
+   "H3 Coordinated Case Design",
+   "H3 Complex Implant & Full-Arch Workflows",
+   "H2 Why Work With 3DDX Digital Design Services?",
+   "H3 Broad Digital Design Expertise",
+   "H3 Built for In-House Manufacturing",
+   "H3 Clinical & Restorative Understanding",
+   "H3 Flexible Design Support",
+   "H3 Scalable Design Capacity",
+   "H3 One Partner Across Your Digital Workflow",
+   "H2 Your Manufacturing Workflow Starts With theRight Design"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Explore Design Services\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/digital-design-services/#primary",
+   "http://localhost:8080/digital-design-services/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Digital Design Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Explore All-On-X Solutions → => /all-on-x/",
+   "Explore Design Services => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Digital Design Services\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Your Digital Design Partner.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 36px \"From Data Acquisition to Productio\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Expert-led dental design services \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"From crowns and dentures to implan\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Digital Design Case\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Digital Design Support for Your En\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Explore 3DDX Digital Design Servic\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "desc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/digital-design-services/",
+   "ogTitle": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "ogDesc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0.011,
+   "lcpMs": 496,
+   "lcpEl": "IMG hero-3.jpg",
+   "dom": 1118,
+   "fcp": 496,
+   "ttfb": 351
+  },
+  "placeholderText": [],
+  "loadMs": 1120,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 2079,
+   "imgKB": 1664,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1094KB image intro-1.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "295KB image acc-crowns.jpg",
+   "100KB image delivery-bg-1.jpg",
+   "97KB image hero-3.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "digital-design@768": {
+  "h": 9987,
+  "sw": 768,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Printed dental models on a build plate",
+   "Clinician designing a restoration on a computer",
+   "Crowns and a bridge on dark dies",
+   "Implant-supported full-arch design",
+   "Anatomical dental model",
+   "Clear aligner on a dental model",
+   "Printed models on a build plate"
+  ],
+  "oversize": [
+   "hero-3.jpg 2160->768",
+   "intro-1.jpg 1264->328",
+   "acc-crowns.jpg 800->224"
+  ],
+  "imgNoDims": [
+   "hero-3.jpg",
+   "intro-1.jpg",
+   "layers-1.svg",
+   "acc-crowns.jpg",
+   "target.svg",
+   "acc-implant.jpg",
+   "cube.svg",
+   "acc-models.jpg",
+   "face-smile-1.svg",
+   "acc-ortho.jpg",
+   "file-check.svg",
+   "acc-files.jpg"
+  ],
+  "lazyAboveFold": [
+   "intro-1.jpg"
+  ],
+  "h1": [
+   "Your Digital Design Partner. From Data Acquisition to Production-Ready Files."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Your Digital Design Partner. From Data Acquisition to Produc",
+   "H2 We Do The Design, You Manufacture",
+   "H2 One Design Partner. Multiple Applications.",
+   "H2 How the 3DDX Digital Design Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Our Team Creates the Design",
+   "H3 Review & Refine",
+   "H3 Receive Your Production-Ready Files",
+   "H3 Manufacture In-office",
+   "H2 Keep Production In-House. Extend Your Design Capacity.",
+   "H3 For Clinicians With In-Office Manufacturing",
+   "H3 For Dental Laboratories",
+   "H2 From Individual Products to Complete Digital Cases",
+   "H3 Individual Design Services",
+   "H3 Coordinated Case Design",
+   "H3 Complex Implant & Full-Arch Workflows",
+   "H2 Why Work With 3DDX Digital Design Services?",
+   "H3 Broad Digital Design Expertise",
+   "H3 Built for In-House Manufacturing",
+   "H3 Clinical & Restorative Understanding",
+   "H3 Flexible Design Support",
+   "H3 Scalable Design Capacity",
+   "H3 One Partner Across Your Digital Workflow",
+   "H2 Your Manufacturing Workflow Starts With theRight Design"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Explore Design Services\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/digital-design-services/#primary",
+   "http://localhost:8080/digital-design-services/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Digital Design Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Explore All-On-X Solutions → => /all-on-x/",
+   "Explore Design Services => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Digital Design Services\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 36px \"Your Digital Design Partner.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 36px \"From Data Acquisition to Productio\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Expert-led dental design services \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"From crowns and dentures to implan\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Digital Design Case\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Digital Design Support for Your En\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Explore 3DDX Digital Design Servic\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "desc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/digital-design-services/",
+   "ogTitle": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "ogDesc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 664,
+   "lcpEl": "IMG hero-3.jpg",
+   "dom": 1118,
+   "fcp": 664,
+   "ttfb": 475
+  },
+  "placeholderText": [],
+  "loadMs": 1304,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 2079,
+   "imgKB": 1664,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1094KB image intro-1.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "295KB image acc-crowns.jpg",
+   "100KB image delivery-bg-1.jpg",
+   "97KB image hero-3.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ },
+ "digital-design@390": {
+  "h": 13091,
+  "sw": 390,
+  "overflow": [],
+  "brokenImg": [],
+  "noAlt": [],
+  "emptyAlt": [],
+  "alts": [
+   "Printed dental models on a build plate",
+   "Clinician designing a restoration on a computer",
+   "Crowns and a bridge on dark dies",
+   "Implant-supported full-arch design",
+   "Anatomical dental model",
+   "Clear aligner on a dental model",
+   "Printed models on a build plate"
+  ],
+  "oversize": [
+   "hero-3.jpg 2160->390",
+   "intro-1.jpg 1264->358",
+   "acc-crowns.jpg 800->308"
+  ],
+  "imgNoDims": [
+   "hero-3.jpg",
+   "intro-1.jpg",
+   "layers-1.svg",
+   "acc-crowns.jpg",
+   "target.svg",
+   "acc-implant.jpg",
+   "cube.svg",
+   "acc-models.jpg",
+   "face-smile-1.svg",
+   "acc-ortho.jpg",
+   "file-check.svg",
+   "acc-files.jpg"
+  ],
+  "lazyAboveFold": [],
+  "h1": [
+   "Your Digital Design Partner. From Data Acquisition to Production-Ready Files."
+  ],
+  "headingSkips": [],
+  "outline": [
+   "H1 Your Digital Design Partner. From Data Acquisition to Produc",
+   "H2 We Do The Design, You Manufacture",
+   "H2 One Design Partner. Multiple Applications.",
+   "H2 How the 3DDX Digital Design Workflow Works",
+   "H3 Submit Your Case",
+   "H3 Our Team Creates the Design",
+   "H3 Review & Refine",
+   "H3 Receive Your Production-Ready Files",
+   "H3 Manufacture In-office",
+   "H2 Keep Production In-House. Extend Your Design Capacity.",
+   "H3 For Clinicians With In-Office Manufacturing",
+   "H3 For Dental Laboratories",
+   "H2 From Individual Products to Complete Digital Cases",
+   "H3 Individual Design Services",
+   "H3 Coordinated Case Design",
+   "H3 Complex Implant & Full-Arch Workflows",
+   "H2 Why Work With 3DDX Digital Design Services?",
+   "H3 Broad Digital Design Expertise",
+   "H3 Built for In-House Manufacturing",
+   "H3 Clinical & Restorative Understanding",
+   "H3 Flexible Design Support",
+   "H3 Scalable Design Capacity",
+   "H3 One Partner Across Your Digital Workflow",
+   "H2 Your Manufacturing Workflow Starts With theRight Design"
+  ],
+  "emptyHeadings": [],
+  "deadLinks": [
+   "\"Explore Design Services\""
+  ],
+  "hrefs": [
+   "http://localhost:8080/digital-design-services/#primary",
+   "http://localhost:8080/digital-design-services/#",
+   "http://localhost:8080/",
+   "http://localhost:8080/guided-surgery-solutions/",
+   "http://localhost:8080/all-on-x/",
+   "http://localhost:8080/restorative-solutions/",
+   "http://localhost:8080/magnetix-guided-surgery/",
+   "http://localhost:8080/photogrammetry/",
+   "http://localhost:8080/temporary-restorations-immediate-transitional/",
+   "http://localhost:8080/final-restorations/",
+   "http://localhost:8080/chairside-assistance/",
+   "http://localhost:8080/crowns-bridges/",
+   "http://localhost:8080/implant-supported-restorations/",
+   "http://localhost:8080/night-guards-splints/",
+   "http://localhost:8080/veneers/",
+   "http://localhost:8080/removable-restorations/",
+   "http://localhost:8080/ismile-clear-aligners/",
+   "http://localhost:8080/cbct-scan-analysis/",
+   "http://localhost:8080/mobile-lab-support/",
+   "http://localhost:8080/3ddx-ai-planning/",
+   "http://localhost:8080/digital-design-services/",
+   "https://3ddiagnostix.com/newconnect-ui/auth/sign-in"
+  ],
+  "mainLinks": [
+   "Home => /",
+   "Start a Digital Design Case => https://3ddiagnostix.com/newconnect-ui/auth/sign-in",
+   "Explore All-On-X Solutions → => /all-on-x/",
+   "Explore Design Services => #"
+  ],
+  "noName": [
+   "a in header#masthead.site-header.relative"
+  ],
+  "genericLinks": 0,
+  "blankTarget": 0,
+  "unlabeled": [],
+  "dupIds": [],
+  "badAria": [],
+  "landmarks": {
+   "main": 1,
+   "nav": 3,
+   "skip": true
+  },
+  "videos": [],
+  "smallTaps": [],
+  "tinyText": [],
+  "lowContrast": [
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Home\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"/\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Solutions\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"Digital Design Services\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 30px \"Your Digital Design Partner.\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 30px \"From Data Acquisition to Productio\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"Expert-led dental design services \"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 16px \"From crowns and dentures to implan\"",
+   "1.00 rgb(255, 255, 255) on 255,255,255 14px \"→\"",
+   "2.95 rgb(255, 255, 255) on 242,112,29 16px \"Start a Digital Design Case\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Digital Design Support for Your En\"",
+   "2.98 rgb(0, 161, 213) on 255,255,255 16px \"Explore 3DDX Digital Design Servic\""
+  ],
+  "seo": {
+   "lang": "en-US",
+   "title": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "desc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "canonical": "http://localhost:8080/digital-design-services/",
+   "ogTitle": "Digital Design Services: We Design, You Manufacture | 3DDX",
+   "ogDesc": "Expert-led dental digital design for practices and labs with in-house manufacturing: restorations, surgical guides, orthodontic appliances, models and production-ready files.",
+   "twitter": "summary_large_image",
+   "jsonld": [
+    "WebPage,BreadcrumbList,WebSite"
+   ],
+   "favicon": false
+  },
+  "perf": {
+   "cls": 0,
+   "lcpMs": 1148,
+   "lcpEl": "IMG hero-3.jpg",
+   "dom": 1118,
+   "fcp": 1148,
+   "ttfb": 887
+  },
+  "placeholderText": [],
+  "loadMs": 1865,
+  "console": [],
+  "net": [],
+  "weight": {
+   "totalKB": 2079,
+   "imgKB": 1664,
+   "jsKB": 16,
+   "cssKB": 36,
+   "fontKB": 341,
+   "videoKB": 0,
+   "n": 25
+  },
+  "biggest": [
+   "1094KB image intro-1.jpg",
+   "341KB font inter-variable.416b4cd0.woff2",
+   "295KB image acc-crowns.jpg",
+   "100KB image delivery-bg-1.jpg",
+   "97KB image hero-3.jpg",
+   "63KB image cta-bg-6.jpg"
+  ],
+  "third": [],
+  "uncompressed": []
+ }
+}

@@ -1,0 +1,8 @@
+
+exports/
+*.zip
+*.7z
+*.sql
+qa-review/*.jpg
+.env
+*.log
