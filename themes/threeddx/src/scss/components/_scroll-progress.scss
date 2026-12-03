@@ -1,0 +1,44 @@
+// Thin fixed bar showing how far the visitor has scrolled through the page
+// (see src/js/components/scroll-progress.js).
+.scroll-progress-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 60;
+	width: 100%;
+	height: 3px;
+	background: transparent;
+	pointer-events: none;
+}
+
+// The WP admin toolbar is fixed at top:0 with a z-index far above ours, so
+// while logged in it fully covers the bar unless we drop below it.
+body.admin-bar .scroll-progress-bar {
+	top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+	body.admin-bar .scroll-progress-bar {
+		top: 46px;
+	}
+}
+
+// Toolbar scrolls away at 600px and below (see _sticky-header.scss).
+@media screen and (max-width: 600px) {
+	body.admin-bar .scroll-progress-bar {
+		top: 0;
+	}
+}
+
+.scroll-progress-bar__fill {
+	display: block;
+	height: 100%;
+	width: 0%;
+	background: theme('colors.primary.500');
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-progress-bar__fill {
+		transition: none;
+	}
+}

@@ -68,7 +68,7 @@ if ( ! $has_stats_content ) {
 $progress_segments = 30;
 $filled_segments   = (int) round( $progress_segments * ( $progress_percent / 100 ) );
 ?>
-<section class="overflow-hidden bg-white px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-white px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="grid gap-lg md:grid-cols-2 md:items-start">
 
@@ -119,7 +119,7 @@ $filled_segments   = (int) round( $progress_segments * ( $progress_percent / 100
 					<?php endif; ?>
 
 					<?php if ( ! empty( $checklist ) ) : ?>
-						<ul class="mt-4 space-y-2">
+						<ul class="mt-4 space-y-2"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 							<?php foreach ( $checklist as $item ) : ?>
 								<?php if ( empty( $item['text'] ) ) : continue; endif; ?>
 								<li class="flex items-center gap-2 text-caption text-neutral-700">

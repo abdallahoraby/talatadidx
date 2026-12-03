@@ -1,0 +1,73 @@
+// Header logo size (template-parts/header/site-header.php).
+//
+// 48px tall wherever the header has room for it. The full menu shows from
+// 1100px and needs most of the row, so between 1100px and the theme's 1440px
+// desktop breakpoint the logo stays at its earlier 36px -- any larger and a
+// menu item ("Learning Center") wraps to two lines, which makes the row taller
+// than the 5rem the first section is pulled up by (_header-overlay.scss).
+.site-branding img {
+	width: auto;
+	height: 2.5rem;
+}
+
+// Tablet: the menu is collapsed to the hamburger, so there is room.
+@media (min-width: 768px) {
+	.site-branding img {
+		height: 3rem;
+	}
+}
+
+// Full menu visible.
+@media (min-width: 1100px) {
+	.site-branding img {
+		height: 2.25rem;
+	}
+}
+
+// Desktop: Figma logo group is 215 x 48.
+@media (min-width: 1440px) {
+	.site-branding img {
+		width: 215px;
+		height: auto;
+	}
+}
+
+// Figma "My account" (1075:4940): 46px tall, Inter 500 16px / 22.4px,
+// -0.16px tracking.
+@media (min-width: 768px) {
+	.site-header__account a {
+		height: 46px;
+		padding-block: 0;
+		line-height: 22.4px;
+		letter-spacing: -0.16px;
+	}
+}
+
+// Phones: logo, search, account button and hamburger need about 470px at the
+// sizes above, so a 390px row overflowed sideways. Below 480 the row and its
+// actions tighten up, and below 400 the logo shrinks a little more.
+@media (max-width: 479px) {
+	header.site-header {
+		padding-inline: 1rem;
+		gap: 0.5rem;
+	}
+
+	div.site-header__actions {
+		gap: 0.25rem;
+	}
+
+	.site-header__account a {
+		padding: 0.5rem 0.75rem;
+		font-size: 14px;
+	}
+
+	.site-branding img {
+		height: 2rem;
+	}
+}
+
+@media (max-width: 399px) {
+	.site-branding img {
+		height: 1.75rem;
+	}
+}

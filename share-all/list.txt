@@ -1,0 +1,7 @@
+/home-v2-concept/ home.html
+/magnetix-guided-surgery/ magnetix-guided-surgery.html
+/photogrammetry/ photogrammetry.html
+/temporary-restorations-immediate-transitional/ temporary-restorations.html
+/final-restorations/ final-restorations.html
+/chairside-assistance/ chairside-assistance.html
+/all-on-x/ all-on-x.html

@@ -1,0 +1,110 @@
+/**
+ * Demo Booking (Cards: Demo Booking). Draws the month grid from today in the
+ * Calendly style: weekdays from today on are bookable (bold cyan), weekends and
+ * past days are grey, the chosen day is a cyan circle. Picking a day updates the
+ * slot column's date; a slot opens the Calendly link for that date in a new tab
+ * (?month=YYYY-MM&date=YYYY-MM-DD).
+ */
+const pad = ( n ) => String( n ).padStart( 2, '0' );
+const iso = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }`;
+
+export default function initDemoBooking() {
+	document.querySelectorAll( '[data-demo-booking]' ).forEach( ( root ) => {
+		const grid = root.querySelector( '[data-db-grid]' );
+		const monthLabel = root.querySelector( '[data-db-month]' );
+		const dayLabel = root.querySelector( '[data-db-day]' );
+		const prev = root.querySelector( '[data-db-prev]' );
+		const next = root.querySelector( '[data-db-next]' );
+		const slots = [ ...root.querySelectorAll( '[data-db-slot]' ) ];
+		const base = root.dataset.calendly || '';
+		const today = new Date();
+		today.setHours( 0, 0, 0, 0 );
+		const bookable = ( d ) => d >= today && d.getDay() !== 0 && d.getDay() !== 6;
+
+		let selected = new Date( today );
+		while ( ! bookable( selected ) ) {
+			selected.setDate( selected.getDate() + 1 );
+		}
+		let view = new Date( selected.getFullYear(), selected.getMonth(), 1 );
+
+		const updateSlots = () => {
+			dayLabel.textContent = selected.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric' } );
+			slots.forEach( ( slot ) => {
+				if ( ! base ) {
+					return;
+				}
+				const url = new URL( base );
+				url.searchParams.set( 'month', iso( selected ).slice( 0, 7 ) );
+				url.searchParams.set( 'date', iso( selected ) );
+				slot.href = url.toString();
+			} );
+		};
+
+		const cell = 'flex h-11 w-11 items-center justify-center rounded-[22px] text-[15px] leading-[1.4] tracking-[-0.15px]';
+
+		const render = () => {
+			monthLabel.textContent = view.toLocaleDateString( 'en-US', { month: 'long', year: 'numeric' } );
+			prev.disabled = view <= new Date( today.getFullYear(), today.getMonth(), 1 );
+			grid.innerHTML = '';
+			const head = document.createElement( 'div' );
+			head.className = 'flex';
+			head.setAttribute( 'role', 'row' );
+			[ 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT' ].forEach( ( name ) => {
+				head.insertAdjacentHTML( 'beforeend', `<span role="columnheader" class="flex flex-1 justify-center"><span class="flex h-6 w-11 items-center justify-center text-[11px] font-medium leading-[1.4] tracking-[-0.11px] text-[rgba(82,82,82,0.8)]">${ name }</span></span>` );
+			} );
+			grid.appendChild( head );
+
+			const first = view.getDay();
+			const days = new Date( view.getFullYear(), view.getMonth() + 1, 0 ).getDate();
+			let row;
+			// Always six weeks, as Calendly draws it, so the card keeps one height.
+			for ( let i = 0; i < 42; i++ ) {
+				if ( i % 7 === 0 ) {
+					row = document.createElement( 'div' );
+					row.className = 'flex';
+					row.setAttribute( 'role', 'row' );
+					grid.appendChild( row );
+				}
+				const col = document.createElement( 'span' );
+				col.className = 'flex flex-1 justify-center';
+				col.setAttribute( 'role', 'gridcell' );
+				const n = i - first + 1;
+				if ( n >= 1 && n <= days ) {
+					const date = new Date( view.getFullYear(), view.getMonth(), n );
+					if ( bookable( date ) ) {
+						const btn = document.createElement( 'button' );
+						btn.type = 'button';
+						const on = iso( date ) === iso( selected );
+						btn.className = `${ cell } font-bold ${ on ? 'bg-primary-500 text-white' : 'text-primary-500 hover:bg-[rgba(0,161,213,0.08)]' }`;
+						btn.textContent = n;
+						btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+						btn.setAttribute( 'aria-label', date.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric' } ) );
+						btn.addEventListener( 'click', () => {
+							selected = date;
+							render();
+							updateSlots();
+						} );
+						col.appendChild( btn );
+					} else {
+						col.innerHTML = `<span class="${ cell } font-light text-[rgba(102,107,115,0.45)]">${ n }</span>`;
+					}
+				} else {
+					col.innerHTML = `<span class="${ cell }"></span>`;
+				}
+				row.appendChild( col );
+			}
+		};
+
+		prev.addEventListener( 'click', () => {
+			view = new Date( view.getFullYear(), view.getMonth() - 1, 1 );
+			render();
+		} );
+		next.addEventListener( 'click', () => {
+			view = new Date( view.getFullYear(), view.getMonth() + 1, 1 );
+			render();
+		} );
+
+		render();
+		updateSlots();
+	} );
+}

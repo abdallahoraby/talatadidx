@@ -148,4 +148,43 @@ return array(
 			),
 		),
 	),
+	array(
+		'key'        => 'layout_column_section-intro',
+		'name'       => 'column_section-intro',
+		'label'      => 'Column: Section Intro',
+		'category'   => 'Column',
+		'display'    => 'block',
+		'sub_fields' => array(
+			array(
+				'key'           => 'field_section_intro_heading',
+				'label'         => 'Heading',
+				'name'          => 'heading',
+				'type'          => 'textarea',
+				'rows'          => 2,
+				'new_lines'     => '',
+				'instructions'  => 'Wrap the cyan words in <span class="text-primary-500">…</span>.',
+				'default_value' => 'Restorative Excellence, <span class="text-primary-500">Connected Workflow</span>',
+			),
+			array(
+				'key'          => 'field_section_intro_description',
+				'label'        => 'Description',
+				'name'         => 'description',
+				'type'         => 'textarea',
+				'rows'         => 4,
+				'new_lines'    => '',
+			),
+			array(
+				'key'           => 'field_section_intro_background',
+				'label'         => 'Background',
+				'name'          => 'background',
+				'type'          => 'button_group',
+				'choices'       => array(
+					'light' => 'Light grey (#F9FAFB)',
+					'white' => 'White',
+				),
+				'default_value' => 'light',
+				'instructions'  => 'Keep neighbouring sections on the same background so they read as one panel.',
+			),
+		),
+	),
 );

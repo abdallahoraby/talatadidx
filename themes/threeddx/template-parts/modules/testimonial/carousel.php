@@ -9,6 +9,12 @@
  * @package threeddx
  */
 
+// "Spotlight" (2026 home page testimonials, Figma 7974:42870); see carousel-spotlight.php.
+if ( 'spotlight' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/carousel-spotlight.php';
+	return;
+}
+
 $badge          = get_sub_field( 'badge' );
 $testimonials   = get_sub_field( 'testimonials' );
 $gallery_images = get_sub_field( 'gallery_images' );
@@ -35,7 +41,7 @@ if ( ! $has_testimonial_content ) {
 
 $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
-<section class="grid gap-lg overflow-hidden px-6 py-16 md:grid-cols-2 md:items-center md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="grid gap-lg overflow-hidden px-6 md:grid-cols-2 md:items-center md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div>
 		<?php if ( $badge ) : ?>
@@ -81,6 +87,7 @@ $corner_class = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 								src="<?php echo esc_url( $author_photo['url'] ); ?>"
 								alt="<?php echo esc_attr( $author_photo['alt'] ); ?>"
 								class="h-12 w-12 rounded-full border-2 border-secondary-100 object-cover"
+								loading="lazy"
 							>
 						<?php else : ?>
 							<div class="h-12 w-12 rounded-full border-2 border-secondary-100 bg-neutral-200"></div>

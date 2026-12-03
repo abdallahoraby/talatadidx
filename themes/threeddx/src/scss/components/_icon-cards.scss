@@ -1,0 +1,111 @@
+// "Solutions Grid Section With Icon" cards (template-parts/modules/cards/
+// solutions-grid-section-with-icon.php).
+//
+// Only the hovered card carries the gradient; at rest every card is idle.
+//
+// A CSS gradient can't be transitioned, so the gradient sits on its own
+// layer (.sg-card__bg) that fades in with opacity.
+
+.sg-card {
+	isolation: isolate;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sg-card__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: theme('backgroundImage.brand-gradient');
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.sg-card__title {
+	color: theme('colors.neutral.900');
+	transition: color 0.3s ease;
+}
+
+.sg-card__text {
+	color: theme('colors.neutral.400');
+	transition: color 0.3s ease;
+}
+
+@mixin sg-card-active {
+	border-color: #00b4d8;
+
+	.sg-card__bg {
+		opacity: 1;
+	}
+
+	.sg-card__title,
+	.sg-card__text {
+		color: #fff;
+	}
+}
+
+// A bare SVG icon sits on its own chip, which lightens on the gradient.
+.sg-card__chip {
+	background-color: rgba(0, 161, 213, 0.14);
+	transition: background-color 0.3s ease;
+}
+
+.sg-card:hover,
+.sg-card--active {
+	@include sg-card-active;
+
+	.sg-card__chip {
+		background-color: #f0f9ff;
+	}
+}
+
+// "Highlight First Card": the first card hands its highlight over while any
+// other card is hovered, so only one card is ever lit, and takes it back
+// when the pointer leaves.
+.sg-grid:has(.sg-card:hover) .sg-card--active:not(:hover) {
+	border-color: #e6e6e6;
+
+	.sg-card__bg {
+		opacity: 0;
+	}
+
+	.sg-card__title {
+		color: theme('colors.neutral.900');
+	}
+
+	.sg-card__text {
+		color: theme('colors.neutral.400');
+	}
+
+	.sg-card__chip {
+		background-color: rgba(0, 161, 213, 0.14);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sg-card,
+	.sg-card__bg,
+	.sg-card__title,
+	.sg-card__text,
+	.sg-card__chip {
+		transition: none;
+	}
+}
+
+// From 768 each card is a 3-row subgrid (icon / title / text), so the cards in
+// one row share their title height: a row of one-line titles stays short and
+// a row with a two-line title lines every card's text up beneath it, as the
+// Batch 1 Figma "Key Benefits" rows do (8630:8779, 8630:9360).
+@media (min-width: 768px) {
+	.sg-grid > .sg-card {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 16px;
+	}
+
+	// "Text Under Its Title" (Guided Surgery, Figma 8202:35990): no shared rows.
+	.sg-grid--hug > .sg-card {
+		display: flex;
+		grid-row: auto;
+	}
+}

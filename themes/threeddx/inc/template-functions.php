@@ -17,7 +17,36 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'hfeed';
 	}
 
-	return $classes;
+	// Hero with the Figma full-bleed backdrop: the header's utility bar sits over the image (_header-overlay.scss).
+	// The new home page (template-home-v2.php) opens with the same kind of full-bleed hero (Figma 6824:15715).
+	// Every solution hero gets the same glass header as the home page, with or without the full-bleed backdrop (MagnetiX, Chairside Assistance).
+	if ( threeddx_has_full_bleed_hero() || threeddx_has_motion_hero() || is_page_template( 'template-home-v2.php' ) ) {
+		$classes[] = 'has-full-bleed-hero';
+	}
+
+	// Solution hero's "Dark Glossy Header" option (e.g. Chairside Assistance): a darker, glossy header over the hero (_header-overlay.scss).
+	if ( threeddx_has_motion_hero() && (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_glossy_header', true ) ) {
+		$classes[] = 'has-glossy-header';
+	}
+
+	// Hero Banner's "Home" layout (2026 home page, Figma 7974:42662): the video runs up under the
+	// header, which takes the dark glossy glass when the hero's "Dark Glossy Header" is on.
+	if ( is_singular() ) {
+		$page_id = get_queried_object_id();
+		$layouts = get_post_meta( $page_id, 'page_builder', true );
+
+		if ( is_array( $layouts ) && ! empty( $layouts[0] ) && 'hero_banner' === $layouts[0]
+			&& 'home' === get_post_meta( $page_id, 'page_builder_0_layout_style', true ) ) {
+			$classes[] = 'has-full-bleed-hero';
+			$classes[] = 'has-home-hero';
+
+			if ( (bool) get_post_meta( $page_id, 'page_builder_0_glossy_header', true ) ) {
+				$classes[] = 'has-glossy-header';
+			}
+		}
+	}
+
+	return array_unique( $classes );
 }
 add_filter( 'body_class', 'threeddx_body_classes' );
 
@@ -30,3 +59,33 @@ function threeddx_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'threeddx_pingback_header' );
+
+/**
+ * Length of a YouTube video as the Figma "3 Min" pill text ("4 MIN", or
+ * "50 SEC" under a minute), read from the video's watch page and cached for
+ * a week. Empty for non-YouTube links or when YouTube can't be reached.
+ *
+ * @param string $url YouTube watch, youtu.be or embed link.
+ * @return string
+ */
+function threeddx_youtube_duration( $url ) {
+	if ( ! preg_match( '~(?:youtu\.be/|v=|embed/)([A-Za-z0-9_-]{11})~', (string) $url, $m ) ) {
+		return '';
+	}
+	$key     = 'threeddx_yt_len_' . $m[1];
+	$seconds = get_transient( $key );
+	if ( false === $seconds ) {
+		$seconds  = 0;
+		$response = wp_remote_get( 'https://www.youtube.com/watch?v=' . $m[1] . '&hl=en', array( 'timeout' => 8, 'user-agent' => 'Mozilla/5.0' ) );
+		if ( ! is_wp_error( $response ) && preg_match( '/"lengthSeconds":"(\d+)"/', wp_remote_retrieve_body( $response ), $len ) ) {
+			$seconds = (int) $len[1];
+		}
+		// A failed lookup is retried after an hour rather than a week.
+		set_transient( $key, $seconds, $seconds ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+	}
+	$seconds = (int) $seconds;
+	if ( ! $seconds ) {
+		return '';
+	}
+	return $seconds < 60 ? $seconds . ' SEC' : max( 1, (int) round( $seconds / 60 ) ) . ' MIN';
+}

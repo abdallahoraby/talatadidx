@@ -28,7 +28,7 @@ if ( $category_id ) {
 
 $blog_query = new WP_Query( $query_args );
 ?>
-<section class="overflow-hidden px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
+<section class="overflow-hidden px-6 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
 
 	<div class="mb-8 flex items-start justify-between gap-4">
 		<div>

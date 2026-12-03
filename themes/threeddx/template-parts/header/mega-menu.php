@@ -6,13 +6,22 @@
  * category-level (2nd level) menu items -- see inc/class-mega-menu.php
  * and inc/class-acf-fields.php:register_menu_item_fields().
  *
- * Panel is dark (bg-primary-950) and spans the full header width via
- * `absolute inset-x-0` -- this resolves against the nearest positioned
- * ancestor, which is the <header class="relative"> in site-header.php, not
- * this <li>, so the <li>/<ul>/<nav> here are deliberately left `static`.
- * Open/close and hover-intent are handled in JS (src/js/components/
- * mega-menu.js), not pure CSS group-hover, so a full-width panel can be
- * triggered by a much smaller nav item.
+ * Layout follows Figma "Header - Option 3" (7387:14833, solutions state):
+ * tabs, then a full-width cyan-950 panel with the category list on the
+ * left, the open category's title and links in the middle and a
+ * "Featured Product" card on the right. Styling: src/scss/components/
+ * _mega-menu.scss.
+ *
+ * Panel spans the full header width via `absolute inset-x-0` -- this
+ * resolves against the nearest positioned ancestor, which is the
+ * <header class="relative"> in site-header.php, not this <li>, so the
+ * <li>/<ul>/<nav> here are deliberately left `static`. Open/close,
+ * hover-intent and category switching are handled in JS
+ * (src/js/components/mega-menu.js).
+ *
+ * A category with a page linked in Appearance > Menus navigates there on
+ * click; hovering or focusing it switches the panel. A category without
+ * children (e.g. "Shop") is a plain link with the Figma link arrow.
  *
  * Expects $args['tree'] from Threeddx_Mega_Menu::get_tree().
  *
@@ -24,78 +33,135 @@ $tree = ! empty( $args['tree'] ) ? $args['tree'] : array();
 if ( empty( $tree ) ) {
 	return;
 }
+
+$icons = get_template_directory_uri() . '/assets/images/mega-menu';
+
+$has_url = static function ( $url ) {
+	return $url && '#' !== $url;
+};
+
+// Figma (Batch 1, 8630:8418) shows the tab whose menu holds the current page
+// in its open look (cyan-500, Inter 700), e.g. "Solutions" on every solution page;
+// a plain link tab ("Contact Us", Figma 9931:11067) does the same on its own page.
+$current_id    = (int) get_queried_object_id();
+$holds_current = static function ( $items ) use ( &$holds_current, $current_id ) {
+	foreach ( $items as $child ) {
+		if ( $current_id && $current_id === $child['object_id'] ) {
+			return true;
+		}
+		if ( ! empty( $child['children'] ) && $holds_current( $child['children'] ) ) {
+			return true;
+		}
+	}
+	return false;
+};
 ?>
-<ul class="flex items-center gap-8">
-	<?php foreach ( $tree as $item ) : ?>
-		<?php $has_children = ! empty( $item['children'] ); ?>
+<ul class="mega-tabs">
+	<?php foreach ( $tree as $mi => $item ) : ?>
+		<?php
+		$has_children = ! empty( $item['children'] );
+		$is_current   = $has_children && $holds_current( $item['children'] );
+		?>
 		<li data-mega-item>
 			<?php if ( $has_children ) : ?>
 
-				<button type="button" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-white transition-colors" data-mega-trigger>
+				<button type="button" class="mega-tab<?php echo $is_current ? ' is-current' : ''; ?>" data-mega-trigger aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel-<?php echo esc_attr( $mi ); ?>">
 					<?php echo esc_html( $item['title'] ); ?>
-					<span class="h-3 w-3"><?php echo threeddx_icon( 'chevron-down' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</button>
 
-				<div class="absolute inset-x-0 top-full z-20 hidden bg-primary-950 shadow-2xl" data-mega-panel>
-					<div class="flex">
+				<?php
+				// Categories with their own links get a panel; a category without children is a plain link.
+				$first_panel = null;
+				foreach ( $item['children'] as $ci => $category ) {
+					if ( ! empty( $category['children'] ) ) {
+						$first_panel = $ci;
+						break;
+					}
+				}
+				?>
+				<div id="mega-panel-<?php echo esc_attr( $mi ); ?>" class="mega-panel absolute inset-x-0 top-full z-20 hidden" data-mega-panel>
+					<div class="mega-panel__inner">
 
-						<ul class="w-72 flex-shrink-0 divide-y divide-white/10 py-2">
+						<ul class="mega-categories">
 							<?php foreach ( $item['children'] as $ci => $category ) : ?>
-								<?php $category_has_children = ! empty( $category['children'] ); ?>
+								<?php
+								$category_has_children = ! empty( $category['children'] );
+								$is_active             = $ci === $first_panel;
+								$tag                   = $has_url( $category['url'] ) ? 'a' : 'button';
+								?>
 								<li>
-									<button
-										type="button"
-										class="flex w-full items-center justify-between px-6 py-3 text-left text-sm font-medium transition-colors <?php echo 0 === $ci ? 'bg-primary-500 text-white' : 'text-white hover:bg-white/5'; ?>"
-										data-mega-category
-										data-index="<?php echo esc_attr( $ci ); ?>"
+									<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										<?php if ( 'a' === $tag ) : ?>
+											href="<?php echo esc_url( $category['url'] ); ?>"
+											<?php echo $category['target'] ? 'target="' . esc_attr( $category['target'] ) . '" rel="noopener noreferrer"' : ''; ?>
+										<?php else : ?>
+											type="button"
+										<?php endif; ?>
+										class="mega-category<?php echo $category_has_children ? '' : ' mega-category--link'; ?><?php echo $is_active ? ' is-active' : ''; ?>"
+										<?php if ( $category_has_children ) : ?>
+											data-mega-category
+											data-index="<?php echo esc_attr( $ci ); ?>"
+										<?php endif; ?>
 									>
-										<?php echo esc_html( $category['title'] ); ?>
-										<span class="h-3 w-3">
-											<?php echo threeddx_icon( $category_has_children ? 'chevron-right' : 'arrow-diagonal' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-										</span>
-									</button>
+										<span><?php echo esc_html( $category['title'] ); ?></span>
+										<?php if ( $category_has_children ) : ?>
+											<img class="mega-icon mega-icon--default" src="<?php echo esc_url( $icons . '/arrow-right-grey.svg' ); ?>" width="12" height="12" alt="">
+											<img class="mega-icon mega-icon--active" src="<?php echo esc_url( $icons . '/arrow-right-white.svg' ); ?>" width="12" height="12" alt="">
+										<?php else : ?>
+											<img class="mega-icon mega-icon--default" src="<?php echo esc_url( $icons . '/link-white.svg' ); ?>" width="12" height="12" alt="">
+											<img class="mega-icon mega-icon--active" src="<?php echo esc_url( $icons . '/link-cyan.svg' ); ?>" width="12" height="12" alt="">
+										<?php endif; ?>
+									</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								</li>
 							<?php endforeach; ?>
 						</ul>
 
-						<div class="flex-1 p-8">
+						<div class="mega-category-panels">
 							<?php foreach ( $item['children'] as $ci => $category ) : ?>
-								<div class="flex h-full items-center gap-10 <?php echo 0 === $ci ? '' : 'hidden'; ?>" data-mega-category-panel data-index="<?php echo esc_attr( $ci ); ?>">
+								<?php if ( empty( $category['children'] ) ) : continue; endif; ?>
+								<div class="mega-category-panel <?php echo $ci === $first_panel ? '' : 'hidden'; ?>" data-mega-category-panel data-index="<?php echo esc_attr( $ci ); ?>">
 
-									<div class="flex-1">
-										<p class="mb-4 font-bold text-secondary-500"><?php echo esc_html( $category['title'] ); ?></p>
+									<div class="mega-links">
+										<?php if ( $has_url( $category['url'] ) ) : ?>
+											<a class="mega-links__title" href="<?php echo esc_url( $category['url'] ); ?>"><?php echo esc_html( $category['title'] ); ?></a>
+										<?php else : ?>
+											<p class="mega-links__title"><?php echo esc_html( $category['title'] ); ?></p>
+										<?php endif; ?>
 										<?php if ( ! empty( $category['description'] ) ) : ?>
-											<p class="mb-3 text-caption text-neutral-300"><?php echo esc_html( $category['description'] ); ?></p>
+											<p class="mega-links__desc"><?php echo esc_html( $category['description'] ); ?></p>
 										<?php endif; ?>
-
-										<?php if ( ! empty( $category['children'] ) ) : ?>
-											<ul class="grid grid-cols-2 gap-x-8 gap-y-3">
-												<?php foreach ( $category['children'] as $sub ) : ?>
-													<li>
-														<a href="<?php echo esc_url( $sub['url'] ); ?>" class="text-sm text-white/90 hover:text-white">
-															<?php echo esc_html( $sub['title'] ); ?>
-														</a>
-													</li>
-												<?php endforeach; ?>
-											</ul>
-										<?php endif; ?>
+										<ul class="mega-links__list">
+											<?php foreach ( $category['children'] as $sub ) : ?>
+												<li>
+													<a href="<?php echo esc_url( $sub['url'] ); ?>" class="mega-link<?php echo $has_url( $sub['url'] ) ? '' : ' mega-link--empty'; ?>"<?php echo $sub['target'] ? ' target="' . esc_attr( $sub['target'] ) . '" rel="noopener noreferrer"' : ''; ?>>
+														<?php echo esc_html( $sub['title'] ); ?>
+													</a>
+												</li>
+											<?php endforeach; ?>
+										</ul>
 									</div>
 
-									<?php if ( ! empty( $category['featured_image'] ) || ! empty( $category['featured_link']['url'] ) ) : ?>
-										<div class="w-48 flex-shrink-0">
-											<p class="mb-3 text-sm font-bold text-white">Featured Product</p>
-											<?php if ( ! empty( $category['featured_image'] ) ) : ?>
+									<?php
+									$featured_image = ! empty( $category['featured_image'] ) ? $category['featured_image'] : null;
+									$featured_link  = ! empty( $category['featured_link'] ) ? $category['featured_link'] : null;
+									?>
+									<?php if ( $featured_image || ! empty( $featured_link['title'] ) ) : ?>
+										<div class="mega-featured">
+											<p class="mega-featured__label"><?php esc_html_e( 'Featured Product', 'threeddx' ); ?></p>
+											<?php if ( $featured_image ) : ?>
 												<img
-													src="<?php echo esc_url( $category['featured_image']['url'] ); ?>"
-													alt="<?php echo esc_attr( $category['featured_image']['alt'] ); ?>"
-													class="mb-3 h-28 w-full rounded-xl object-cover"
+													src="<?php echo esc_url( $featured_image['sizes']['medium_large'] ?? $featured_image['url'] ); ?>"
+													alt="<?php echo esc_attr( $featured_image['alt'] ); ?>"
+													class="mega-featured__image no-hover-zoom"
 													loading="lazy"
 												>
 											<?php endif; ?>
-											<?php if ( ! empty( $category['featured_link']['url'] ) ) : ?>
-												<a href="<?php echo esc_url( $category['featured_link']['url'] ); ?>" class="text-sm text-neutral-300 hover:text-white">
-													<?php echo esc_html( $category['featured_link']['title'] ); ?>
-												</a>
+											<?php if ( ! empty( $featured_link['title'] ) ) : ?>
+												<?php if ( $has_url( $featured_link['url'] ?? '' ) ) : ?>
+													<a class="mega-featured__text" href="<?php echo esc_url( $featured_link['url'] ); ?>"><?php echo esc_html( $featured_link['title'] ); ?></a>
+												<?php else : ?>
+													<p class="mega-featured__text"><?php echo esc_html( $featured_link['title'] ); ?></p>
+												<?php endif; ?>
 											<?php endif; ?>
 										</div>
 									<?php endif; ?>
@@ -109,9 +175,11 @@ if ( empty( $tree ) ) {
 
 			<?php else : ?>
 
+				<?php $is_page = $current_id && $current_id === (int) $item['object_id']; ?>
 				<a
 					href="<?php echo esc_url( $item['url'] ); ?>"
-					class="py-2 font-medium text-white"
+					class="mega-tab<?php echo $is_page ? ' is-current' : ''; ?>"
+					<?php echo $is_page ? 'aria-current="page"' : ''; ?>
 					<?php echo $item['target'] ? 'target="' . esc_attr( $item['target'] ) . '"' : ''; ?>
 				>
 					<?php echo esc_html( $item['title'] ); ?>

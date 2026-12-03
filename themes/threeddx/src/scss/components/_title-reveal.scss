@@ -1,0 +1,42 @@
+// Reveals section titles word by word as they scroll into view (see
+// src/js/components/title-reveal.js). The inner wrapper is aria-hidden and
+// the heading carries an aria-label with the full text, since screen
+// readers shouldn't see one <span> per word.
+.title-reveal .title-reveal__word {
+	display: inline-block;
+	filter: blur(9px);
+	opacity: 0.25;
+	transform: translateY(16px);
+	transform-origin: left center;
+	transition:
+		filter 0.62s ease var(--word-delay, 0ms),
+		opacity 0.62s ease var(--word-delay, 0ms),
+		transform 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) var(--word-delay, 0ms);
+}
+
+.title-reveal.title-reveal--in-view .title-reveal__word {
+	filter: blur(0);
+	opacity: 1;
+	transform: translateY(0);
+}
+
+// Softer variant (data-title-reveal="soft"): each word follows the last
+// faster; the script also tightens the gap between words.
+.title-reveal.title-reveal--soft .title-reveal__word {
+	transition-duration: 0.35s;
+}
+
+// Scrolling back up: the title is simply there, with no word-by-word reveal
+// in either direction.
+.title-reveal.title-reveal--instant .title-reveal__word {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.title-reveal .title-reveal__word {
+		transition: none;
+		filter: none;
+		opacity: 1;
+		transform: none;
+	}
+}

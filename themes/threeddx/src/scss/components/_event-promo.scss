@@ -1,0 +1,345 @@
+// Event Promo banner (template-parts/modules/banner/event-promo.php).
+//
+// Source: Figma "Event Banner", 1280 x 198, 12px radius. Every measurement
+// below is in Figma pixels and multiplied by --u (= banner width / 1280) so
+// the desktop layout scales as one piece. The banner is its own size
+// container (cqw), so it responds to the space it is given, not the window.
+//
+// Layers, from the design:
+//   copy block      left 85, vertically centred, items centred, 1px gap
+//   heading line 1  Inter 700 48 / 1.4, -11px bottom margin
+//   heading line 2  Inter 400 32 / 1.4, +4.48px tracking, #F1F1F1
+//   date            Inter 700 38 / 1.4, -0.38px tracking
+//   photo           209 x 314, left 650, top -24 (clipped by the banner)
+//   speaker block   left 963, bottom 35, 12px vertical padding, 14px gap
+//   badge           Inter 500 16 / 1.4, pill 200px wide, 4px 8px padding, #F2701D
+//   name            Inter 700 37 / 40px, -1.11px, white @ 80%, 0 4px 4px shadow
+
+$ep-font-sans: 'Inter', sans-serif;
+
+.ep {
+	container-type: inline-size;
+	position: relative;
+	overflow: hidden;
+	border-radius: 12px;
+	color: #fff;
+	background-color: #0b5573;
+	// Artwork from the "Background Image" field; the gradient is the Figma
+	// colour ramp, used when no image is set.
+	background-image: var(
+		--ep-bg-image,
+		linear-gradient(
+			90deg,
+			#e07443 0%,
+			#b8785c 12%,
+			#9e7c6d 19.5%,
+			#898582 27%,
+			#68828c 35%,
+			#4b95b5 51%,
+			#147ba3 66%,
+			#0e698a 74%,
+			#0b5573 82%,
+			#06445d 90%,
+			#002f41 100%
+		)
+	);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+// ---------------------------------------------------------------- phone ---
+.ep__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 24px 20px;
+	text-align: center;
+}
+
+.ep__title {
+	margin: 0;
+	color: #fff;
+	font: 700 1rem / 1 $ep-font-sans;
+}
+
+.ep__line {
+	display: block;
+	color: #fff;
+	text-transform: uppercase;
+}
+
+.ep__line--1 {
+	font-size: clamp(22px, 7.4cqw, 30px);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.1;
+}
+
+.ep__line--2 {
+	margin-top: 4px;
+	font-size: clamp(11px, 3.5cqw, 16px);
+	font-weight: 300;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+}
+
+.ep__date {
+	margin: 6px 0 0;
+	color: #fff;
+	font-family: $ep-font-sans;
+	font-size: clamp(20px, 6cqw, 28px);
+	font-weight: 700;
+	letter-spacing: -0.0025em;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.ep__photo {
+	display: none;
+}
+
+.ep__speaker {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+}
+
+.ep__badge {
+	display: inline-block;
+	padding: 4px 15px;
+	border-radius: 999px;
+	background: #f2701d;
+	color: #fff;
+	font: 500 14px / 20px $ep-font-sans;
+	letter-spacing: -0.01em;
+}
+
+.ep__name {
+	margin: 0;
+	color: #fff;
+	font: 700 clamp(20px, 6.3cqw, 25px) / 1.1 $ep-font-sans;
+	letter-spacing: -0.01em;
+	text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+	text-transform: uppercase;
+}
+
+// --------------------------------------------------------------- tablet ---
+// Copy and speaker stack on the left, the photo fills the right column.
+@container (min-width: 560px) {
+	.ep__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 30%;
+		grid-template-rows: auto auto;
+		align-items: center;
+		gap: 0 16px;
+		min-height: 200px;
+		padding: 0;
+	}
+
+	// Padding sits on the text column only, so the photo can meet the top
+	// and bottom edges of the banner as in the design.
+	.ep__copy {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: end;
+		padding: 28px 0 0 28px;
+	}
+
+	.ep__speaker {
+		grid-column: 1;
+		grid-row: 2;
+		align-self: start;
+		padding: 12px 0 24px 28px;
+	}
+
+	.ep__photo {
+		display: block;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: stretch;
+		position: relative;
+		overflow: hidden;
+	}
+
+	// The cutout has ~8% of empty space above the head: pull it up so the
+	// hair meets the banner edge, as in the design.
+	.ep__photo img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		max-width: none;
+		height: auto;
+		transform: translateY(-7.4%);
+	}
+
+	.ep__line--1 {
+		font-size: clamp(28px, 4.8cqw, 40px);
+	}
+
+	.ep__line--2 {
+		font-size: clamp(13px, 2.6cqw, 22px);
+	}
+
+	.ep__date {
+		font-size: clamp(24px, 3.8cqw, 34px);
+	}
+
+	.ep__name {
+		font-size: clamp(21px, 3.2cqw, 29px);
+	}
+
+	.ep__badge {
+		font-size: 15px;
+	}
+}
+
+// -------------------------------------------------------------- desktop ---
+// Figma layout, scaled by --u. Absolutely positioned inside the banner only.
+@container (min-width: 900px) {
+	// A container query can't style its own container, so the 1280:198
+	// proportion lives on the inner wrapper.
+	.ep__inner {
+		--u: calc(100cqw / 1280);
+
+		position: relative;
+		display: block;
+		aspect-ratio: 1280 / 198;
+		min-height: 0;
+		padding: 0;
+		text-align: center;
+	}
+
+	// "Event Info Block": left 85, vertically centred, lines centred on
+	// each other; nowrap keeps the letter-spaced lines on one line, as in Figma.
+	.ep__copy {
+		position: absolute;
+		top: 50%;
+		left: calc(var(--u) * 85);
+		// Figma's block is 517 wide (the letter-spaced line 2's box), so the date centres under that, not under the narrower rendered lines.
+		width: calc(var(--u) * 517);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1px;
+		padding: 0;
+		transform: translateY(-50%);
+	}
+
+	.ep__title {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		// Lines start at the block's left edge, as Figma's left-aligned text boxes do.
+		align-self: stretch;
+	}
+
+	.ep__line {
+		white-space: nowrap;
+	}
+
+	.ep__line--1 {
+		margin-bottom: calc(var(--u) * -11);
+		font-size: calc(var(--u) * 48);
+		line-height: 1.4;
+		letter-spacing: 0;
+	}
+
+	.ep__line--2 {
+		margin-top: 0;
+		color: #f1f1f1;
+		font-size: calc(var(--u) * 32);
+		font-weight: 400;
+		line-height: 1.4;
+		letter-spacing: calc(var(--u) * 4.48);
+	}
+
+	.ep__date {
+		margin-top: 0;
+		font-size: calc(var(--u) * 38);
+		line-height: 1.4;
+		letter-spacing: calc(var(--u) * -0.38);
+		white-space: nowrap;
+	}
+
+	.ep__photo {
+		position: absolute;
+		top: calc(var(--u) * -24.08);
+		left: calc(var(--u) * 650);
+		width: calc(var(--u) * 209);
+		height: calc(var(--u) * 314);
+		overflow: visible;
+	}
+
+	.ep__photo img {
+		position: static;
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		object-fit: cover;
+		transform: none;
+	}
+
+	.ep__speaker {
+		position: absolute;
+		bottom: calc(var(--u) * 35.08);
+		left: calc(var(--u) * 963);
+		width: calc(var(--u) * 329);
+		padding: calc(var(--u) * 12) 0;
+		align-items: flex-start;
+		gap: calc(var(--u) * 14);
+		text-align: left;
+	}
+
+	.ep__badge {
+		width: calc(var(--u) * 200);
+		padding: calc(var(--u) * 4) calc(var(--u) * 8);
+		font-size: max(12px, calc(var(--u) * 16));
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.ep__name {
+		margin-left: 0;
+		color: rgba(255, 255, 255, 0.8);
+		font-size: calc(var(--u) * 37);
+		line-height: calc(var(--u) * 40);
+		letter-spacing: calc(var(--u) * -1.11);
+		text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+		white-space: nowrap;
+	}
+
+	// "Summit Type" (Final Restorations 8630:8998, Chairside 8630:8772): line 1
+	// Inter 700 48 / 1.2, -1.44px; line 2 Inter 300 40 / 1.4, #F1F1F1; date
+	// Inter 600 40 / 1.
+	.ep--summit .ep__line--1 {
+		line-height: 1.2;
+		letter-spacing: calc(var(--u) * -1.44);
+	}
+
+	.ep--summit .ep__line--2 {
+		font-size: calc(var(--u) * 40);
+		font-weight: 300;
+		letter-spacing: 0;
+	}
+
+	.ep--summit .ep__date {
+		font-size: calc(var(--u) * 40);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0;
+	}
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	.ep * {
+		transition: none;
+	}
+}

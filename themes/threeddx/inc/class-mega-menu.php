@@ -38,6 +38,7 @@ class Threeddx_Mega_Menu {
 				'ID'             => $menu_item->ID,
 				'title'          => $menu_item->title,
 				'url'            => $menu_item->url,
+				'object_id'      => (int) $menu_item->object_id,
 				'target'         => $menu_item->target,
 				'parent'         => (int) $menu_item->menu_item_parent,
 				'description'    => get_field( 'description', $menu_item->ID ),

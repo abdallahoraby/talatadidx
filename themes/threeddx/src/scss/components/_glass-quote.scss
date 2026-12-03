@@ -1,0 +1,21 @@
+// Quote card in "Workflow: Clinical Validation"
+// (template-parts/modules/workflow/clinical-validation.php).
+//
+// Figma 2846:25632: no fill, 1px inside stroke white @ 8%, 20px radius, GLASS
+// effect (radius 4, refraction 0.8, depth 20, light angle -45deg, intensity
+// 0.8), no drop shadow. On the light #F0F9FF panel the glass renders as a
+// near-white rim, a soft bluish band just inside the top/left edges and a
+// lighter band inside the bottom/right, with the centre left as the panel
+// colour -- approximated here with a 4px backdrop blur and two inset shadows.
+
+.cv-quote {
+	font-optical-sizing: none; // Figma renders Inter without the opsz axis.
+	border: 1px solid rgba(255, 255, 255, 0.75);
+	border-radius: 20px;
+	background: transparent;
+	box-shadow:
+		inset 6px 6px 10px -4px rgba(3, 43, 60, 0.07),
+		inset -6px -6px 10px -4px rgba(255, 255, 255, 0.8);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}

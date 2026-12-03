@@ -12,16 +12,21 @@ module.exports = {
 		'./src/js/**/*.js',
 	],
 	theme: {
+		// The desktop layout (lg) starts at 768px, as on the new home page, so
+		// widths between 768 and 1439 keep the desktop arrangement instead of
+		// collapsing to tablet. Exact 1440 values (80px margins, Figma px
+		// widths and type) sit behind xl.
 		screens: {
-			md: '768px', // Tablet
-			lg: '1440px', // Desktop
+			md: '768px', // Tablet type and spacing
+			lg: '768px', // Desktop layout
+			xl: '1440px', // Full desktop (Figma frame)
 		},
 		container: {
 			center: true,
 			padding: {
 				DEFAULT: '16px', // Mobile margin
 				md: '32px', // Tablet margin
-				lg: '80px', // Desktop margin
+				xl: '80px', // Desktop margin
 			},
 		},
 		extend: {
@@ -42,7 +47,7 @@ module.exports = {
 				primary: {
 					50: '#F0F9FF',
 					100: '#DDF3FE',
-					200: '#BCE4FE',
+					200: '#BCE7FE', // Figma cyan/200
 					300: '#8BD7FD',
 					400: '#35C3FC',
 					500: '#00A1D5',
@@ -105,11 +110,22 @@ module.exports = {
 					950: '#191401',
 				},
 			},
+			// Figma card gradient: light cyan on the left, darker blue on the right.
+			backgroundImage: {
+				'brand-gradient': 'linear-gradient(90deg, #00B4D8 0%, #0077B6 100%)',
+			},
 			fontFamily: {
 				display: [ '"Bebas Neue"', 'sans-serif' ],
 				sans: [ '"Inter"', 'sans-serif' ],
+				poppins: [ '"Poppins"', '"Inter"', 'sans-serif' ],
+				grotesk: [ '"Space Grotesk"', '"Inter"', 'sans-serif' ],
 			},
 			fontSize: {
+				// Bumped so text-lg renders at a consistent, larger 1.5rem.
+				lg: [ '1.5rem', '1.75rem' ],
+				xl: [ '1.25rem', '1.75rem' ],
+				'6xl': [ '4rem', '1' ],
+
 				// Display / Bebas Neue — [font-size, line-height]
 				'display-80': [ '80px', '48px' ],
 				// Per Figma inspector on the hero H1: 64px/70px line-height, 1px letter-spacing
@@ -128,6 +144,9 @@ module.exports = {
 				h4: [ '22px', '30px' ],
 				h5: [ '18px', '26px' ],
 
+				'2xl-140': [ '2rem', '140%' ],
+				'1rem': [ '1rem', '140%' ],
+
 				// Body & Small / Inter
 				paragraph: [ '16px', '24px' ],
 				caption: [ '14px', '20px' ],
@@ -138,6 +157,9 @@ module.exports = {
 				light: '300',
 				medium: '500',
 				bold: '700',
+			},
+			maxWidth: {
+				'7xl': '109rem',
 			},
 			// "Gaps" scale from the design system — kept separate from the
 			// default spacing scale (which already matches "Item spacing").

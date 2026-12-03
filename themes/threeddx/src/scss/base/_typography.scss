@@ -1,5 +1,9 @@
+// Figma renders Inter without optical sizing; Chrome would otherwise switch
+// large type to Inter's tighter Display cut, so headings came out narrower
+// and lines wrapped at different words than the design.
 body {
 	@apply font-sans text-neutral-900;
+	font-optical-sizing: none;
 }
 
 // Headings use Inter (font-sans), per the design system.
@@ -9,8 +13,20 @@ h1, h2, h3, h4, h5 {
 	@apply font-sans font-bold;
 }
 
+h1, h2, h3 {
+	color: rgba(3, 43, 60, 0.85); // #032B3C @ 85%, instead of body's near-black
+}
+
 h1 { @apply text-h1; }
-h2 { @apply text-h2; }
+h2 {
+	@apply text-h2;
+	// !important: components routinely override h2's size with their own
+	// responsive text-* utilities (e.g. md:text-4xl lg:text-5xl), which as
+	// classes would otherwise beat this plain element rule and skip the
+	// 110% -- this needs to hold for every h2, not just ones using the
+	// default text-h2 size.
+	line-height: 110% !important;
+}
 h3 { @apply text-h3; }
 h4 { @apply text-h4; }
 h5 { @apply text-h5; }

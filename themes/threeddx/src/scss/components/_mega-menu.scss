@@ -1,0 +1,234 @@
+// Mega menu (template-parts/header/mega-menu.php, src/js/components/mega-menu.js).
+//
+// Figma "Header - Option 3" (7387:14833, solutions state, at 1440px):
+//   tabs          16 x 12 padding, 8px radius, 1px apart, Inter 500 16 / 1.4
+//                 -0.16px, white; the open tab cyan-500 with Inter 700
+//   panel         cyan-950 #032B3C, 1px cyan-800 #0B5978 top rule, 40px sides
+//   categories    299px column (24px top/bottom and right padding, 1px
+//                 cyan-800 right rule), 275px items 12px apart, 16 x 8
+//                 padding, 4px radius; Inter 500 16 #E6E6E6 with a 12px grey
+//                 arrow; the open one cyan-500, Inter 700 white, white arrow.
+//                 A category without links ("Shop") shows the link arrow and
+//                 turns cyan-500 on hover.
+//   links         24px padding, 24px gap: Inter 500 20 orange-400 #FB894B
+//                 title, then Inter 500 14 / 1.4 #E6E6E6 links, 4px vertical
+//                 padding, 8px apart
+//   featured      271px column, 1px cyan-700 #116F94 left rule, 24px padding
+//                 and gap: Inter 700 14 white label, the image (800:550, 8px
+//                 radius), Inter 500 14 #F9FAFB text
+
+.mega-tabs {
+	display: flex;
+	align-items: center;
+	gap: 1px;
+}
+
+.mega-tab {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 16px;
+	border-radius: 8px;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+	white-space: nowrap;
+	transition: background-color 0.2s ease;
+
+	&:hover {
+		background-color: rgba(255, 255, 255, 0.08);
+	}
+
+	&.is-active,
+	&.is-current {
+		background-color: #00a1d5;
+		font-weight: 700;
+	}
+
+	// The desktop menu starts at 1100px; below 1280 the Figma 16px sides
+	// don't leave room for the logo and the account button, so they tighten.
+	@media (max-width: 1279px) {
+		padding-inline: 8px;
+	}
+}
+
+.mega-panel {
+	border-top: 1px solid #0b5978;
+	background-color: #032b3c;
+	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.mega-panel__inner {
+	display: flex;
+	padding: 0 40px;
+}
+
+.mega-categories {
+	display: flex;
+	width: 299px;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px 24px 24px 0;
+	border-right: 1px solid #0b5978;
+}
+
+.mega-category {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 16px;
+	border-radius: 4px;
+	color: #e6e6e6;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+	text-align: left;
+	transition: background-color 0.2s ease, color 0.2s ease;
+
+	&.is-active {
+		background-color: #00a1d5;
+		color: #fff;
+		font-weight: 700;
+	}
+
+	&--link:hover,
+	&--link:focus-visible {
+		color: #00a1d5;
+	}
+}
+
+.mega-icon {
+	width: 12px;
+	height: 12px;
+	flex: 0 0 auto;
+}
+
+.mega-icon--active,
+.mega-category.is-active .mega-icon--default,
+.mega-category--link:is(:hover, :focus-visible) .mega-icon--default {
+	display: none;
+}
+
+.mega-category.is-active .mega-icon--active,
+.mega-category--link:is(:hover, :focus-visible) .mega-icon--active {
+	display: block;
+}
+
+.mega-category-panels {
+	display: flex;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.mega-category-panel {
+	display: flex;
+	width: 100%;
+
+	&.hidden {
+		display: none;
+	}
+}
+
+.mega-links {
+	display: flex;
+	min-width: 0;
+	min-height: 336px;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 24px;
+	padding: 24px;
+}
+
+.mega-links__title {
+	align-self: flex-start;
+	color: #fb894b;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+a.mega-links__title:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.mega-links__desc {
+	margin-top: -12px;
+	color: #e6e6e6;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.mega-links__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mega-link {
+	display: inline-block;
+	min-width: 150px;
+	padding: 4px 8px 4px 0;
+	color: #e6e6e6;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	transition: color 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: #00a1d5;
+	}
+}
+
+.mega-featured {
+	display: flex;
+	width: 271px;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 24px;
+	padding: 24px;
+	border-left: 1px solid #116f94;
+}
+
+.mega-featured__label {
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.mega-featured__image {
+	width: 100%;
+	aspect-ratio: 800 / 550;
+	border-radius: 8px;
+	object-fit: cover;
+}
+
+.mega-featured__text {
+	overflow: hidden;
+	color: #f9fafb;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-overflow: ellipsis;
+}
+
+a.mega-featured__text:hover {
+	color: #fff;
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mega-tab,
+	.mega-category,
+	.mega-link {
+		transition: none;
+	}
+}

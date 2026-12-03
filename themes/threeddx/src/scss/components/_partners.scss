@@ -1,0 +1,87 @@
+// Company page partner modules (template-parts/modules/cards/partner-logos.php
+// and integration-bento.php).
+
+// Industry Partners marquee (Figma 9123:52896): two rows of 260px cards, 16px
+// apart, each row holding its set three times. Row 1 glides left, row 2
+// right; one cycle moves exactly one set (count x 276px). Hovering pauses.
+.pl-logo-row {
+	--pl-shift: calc(var(--pl-count, 6) * -276px);
+	animation: pl-marquee calc(var(--pl-count, 6) * 6s) linear infinite;
+
+	&--reverse {
+		transform: translateX(var(--pl-shift));
+		animation-name: pl-marquee-reverse;
+	}
+
+	&:hover {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes pl-marquee {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(var(--pl-shift));
+	}
+}
+
+@keyframes pl-marquee-reverse {
+	from {
+		transform: translateX(var(--pl-shift));
+	}
+
+	to {
+		transform: translateX(0);
+	}
+}
+
+// Integration intro tiles (Figma "Rings (animated)"): the rings breathe
+// outwards one after another.
+.ib-ring {
+	animation: ib-ring 4s ease-in-out infinite;
+}
+
+@keyframes ib-ring {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.25;
+	}
+
+	50% {
+		transform: scale(1.06);
+		opacity: 0.12;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pl-logo-row,
+	.ib-ring {
+		animation: none;
+	}
+}
+
+// Article Body contents list (template-parts/modules/cards/article-body.php,
+// src/js/components/article-body.js): the cyan marker glides between items
+// and the item text eases its colour and inset.
+.ab-toc-marker {
+	will-change: transform, height;
+
+	&.is-ready {
+		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}
+
+.ab-toc-link {
+	transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ab-toc-marker.is-ready,
+	.ab-toc-link {
+		transition: none;
+	}
+}

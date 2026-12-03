@@ -10,11 +10,9 @@
  * nav item that triggers it (see template-parts/header/mega-menu.php), so
  * open/close can't be pure CSS group-hover -- hence the JS here.
  *
- * Only `bg-primary-500` is ever toggled on trigger/category buttons --
- * `text-white` is their permanent base color (needed in both the active
- * and inactive state), not a hover-only class. An earlier version toggled
- * both, which stripped the text color entirely on close and left nav
- * items unreadable against the dark hero background.
+ * The open tab and the open category only get an `is-active` class; their
+ * colours (cyan-500 fill, bold text, white arrow) live in
+ * src/scss/components/_mega-menu.scss (Figma 7387:14833).
  */
 const CLOSE_DELAY = 150;
 
@@ -47,17 +45,29 @@ export default function initMegaMenu() {
 		const open = () => {
 			clearTimeout( closeTimer );
 			panel.classList.remove( 'hidden' );
-			trigger.classList.add( 'bg-primary-500' );
+			trigger.classList.add( 'is-active' );
+			trigger.setAttribute( 'aria-expanded', 'true' );
+			updateHeaderBackground();
+		};
+
+		const close = () => {
+			panel.classList.add( 'hidden' );
+			trigger.classList.remove( 'is-active' );
+			trigger.setAttribute( 'aria-expanded', 'false' );
 			updateHeaderBackground();
 		};
 
 		const scheduleClose = () => {
-			closeTimer = setTimeout( () => {
-				panel.classList.add( 'hidden' );
-				trigger.classList.remove( 'bg-primary-500' );
-				updateHeaderBackground();
-			}, CLOSE_DELAY );
+			closeTimer = setTimeout( close, CLOSE_DELAY );
 		};
+
+		item.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && ! panel.classList.contains( 'hidden' ) ) {
+				clearTimeout( closeTimer );
+				close();
+				trigger.focus();
+			}
+		} );
 
 		item.addEventListener( 'mouseenter', open );
 		item.addEventListener( 'mouseleave', scheduleClose );
@@ -76,9 +86,7 @@ export default function initMegaMenu() {
 
 		const setActiveCategory = ( index ) => {
 			categories.forEach( ( button ) => {
-				const isActive = button.dataset.index === index;
-				button.classList.toggle( 'bg-primary-500', isActive );
-				button.classList.toggle( 'hover:bg-white/5', ! isActive );
+				button.classList.toggle( 'is-active', button.dataset.index === index );
 			} );
 
 			categoryPanels.forEach( ( categoryPanel ) => {
@@ -86,9 +94,14 @@ export default function initMegaMenu() {
 			} );
 		};
 
+		// Hovering or focusing a category shows its links. A category that is a
+		// link (to its own page) still navigates on click.
 		categories.forEach( ( button ) => {
 			button.addEventListener( 'mouseenter', () => setActiveCategory( button.dataset.index ) );
-			button.addEventListener( 'click', () => setActiveCategory( button.dataset.index ) );
+			button.addEventListener( 'focus', () => setActiveCategory( button.dataset.index ) );
+			if ( button.tagName === 'BUTTON' ) {
+				button.addEventListener( 'click', () => setActiveCategory( button.dataset.index ) );
+			}
 		} );
 	} );
 }

@@ -1,0 +1,4519 @@
+[
+ {
+  "key": "home-final",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   },
+   {
+    "name": "Home: Our solutions band",
+    "figma": "9923:11044",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: Our solutions heading",
+    "figma": "9923:11044",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: Our solutions lead",
+    "figma": "9923:11044",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: before/after sliders",
+    "figma": "9923:11044",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Home: before/after captions",
+    "figma": "9923:11044",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Home: About copy column",
+    "figma": "7974:42681",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: About stats column",
+    "figma": "7974:42681",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: event banner at 1:1",
+    "figma": "7974:42792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Home: resources closed panels",
+    "figma": "7974:42919",
+    "status": "pass",
+    "checked": 3,
+    "issues": []
+   },
+   {
+    "name": "Home: delivery options",
+    "figma": "7974:42753",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "magnetix",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Workflow steps scroll box",
+    "figma": "8630:9387",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "photogrammetry",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Workflow steps scroll box",
+    "figma": "8630:9387",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "temporary-restorations",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name (summit)",
+    "figma": "8630:9002",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 1 (summit)",
+    "figma": "8630:8772",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 2 (summit)",
+    "figma": "8630:8773",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (summit)",
+    "figma": "8630:8998",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Workflow numbers (Temporary)",
+    "figma": "4301:64963",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "final-restorations",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name (summit)",
+    "figma": "8630:9002",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 1 (summit)",
+    "figma": "8630:8772",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 2 (summit)",
+    "figma": "8630:8773",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (summit)",
+    "figma": "8630:8998",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Zirconia panel labels",
+    "figma": "2277:30936",
+    "status": "pass",
+    "checked": 3,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "chairside",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name (summit)",
+    "figma": "8630:9002",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 1 (summit)",
+    "figma": "8630:8772",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: line 2 (summit)",
+    "figma": "8630:8773",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (summit)",
+    "figma": "8630:8998",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "all-on-x",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "restorative-solutions",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "crowns-bridges",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Route steps: card titles",
+    "figma": "8039:15941",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: descriptions",
+    "figma": "8039:15943",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: review step colour",
+    "figma": "8039:15999",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Route steps: row height",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Pathways: list headings (Crowns)",
+    "figma": "7518:40468",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Workflow steps scroll box",
+    "figma": "8630:9387",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "implant-supported",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Route steps: card titles",
+    "figma": "8039:15941",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: descriptions",
+    "figma": "8039:15943",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Route steps: review step colour",
+    "figma": "8039:15999",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Route steps: row height",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Pathways: list headings",
+    "figma": "7518:40727",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Accordion number labels",
+    "figma": "3157:28341",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "night-guards",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Route steps: card titles",
+    "figma": "8039:15941",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: descriptions",
+    "figma": "8039:15943",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: review step colour",
+    "figma": "8039:15999",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Route steps: row height",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Pathways: list headings",
+    "figma": "7518:40727",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Option number labels",
+    "figma": "2275:19913",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Option card titles",
+    "figma": "7518:40986",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "veneers",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Route steps: card titles",
+    "figma": "8039:15941",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: descriptions",
+    "figma": "8039:15943",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: review step colour",
+    "figma": "8039:15999",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Route steps: row height",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Pathways: list headings",
+    "figma": "7518:40727",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Accordion number labels",
+    "figma": "3157:28341",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Veneers materials heading",
+    "figma": "I7518:41291;2301:30005",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "removables",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: size",
+    "figma": "8630:9401",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: speaker name",
+    "figma": "7518:40662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Event banner: date (standard)",
+    "figma": "7518:40660",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Route steps: card titles",
+    "figma": "8039:15941",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: descriptions",
+    "figma": "8039:15943",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Route steps: review step colour",
+    "figma": "8039:15999",
+    "status": "pass",
+    "checked": 2,
+    "issues": []
+   },
+   {
+    "name": "Route steps: row height",
+    "status": "pass",
+    "checked": 5,
+    "issues": []
+   },
+   {
+    "name": "Pathways: list headings",
+    "figma": "7518:40727",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "Accordion number labels",
+    "figma": "3157:28341",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "guided-surgery",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "cbct",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "ismile",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "mobile-lab",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "ai-planning",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   },
+   {
+    "name": "AI Planning: Expert Support band",
+    "figma": "9517:10533",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "AI Planning: numbered columns",
+    "figma": "9517:10533",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "AI Planning: column titles",
+    "figma": "9517:10533",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "AI Planning: column text",
+    "figma": "9517:10533",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "AI Planning: video",
+    "figma": "9517:10593",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "digital-design",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "equipment-hub",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "scanning",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "guided-surgery-kits",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "aox-kit",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "pass",
+    "checked": 6,
+    "issues": []
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "3d-printing",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "education-hub",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "webinars-articles",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "workflow-hub",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "article-v2",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "article-v3",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "company",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "contact",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "faq",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "b2b",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "promotions",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "privacy",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "terms",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "license",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ },
+ {
+  "key": "digital-hub",
+  "results": [
+   {
+    "name": "Header: utility bar",
+    "figma": "1075:4884",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: utility links",
+    "figma": "1075:4898",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: social link frames",
+    "figma": "1075:4886",
+    "status": "pass",
+    "checked": 4,
+    "issues": []
+   },
+   {
+    "name": "Header: menu row",
+    "figma": "1075:4911",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: logo",
+    "figma": "1576:7452",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: sun badge",
+    "figma": "1575:6792",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Header: My account",
+    "figma": "1075:4940",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: padding",
+    "figma": "2284:2626",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: link rows",
+    "figma": "2284:2641",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: links",
+    "figma": "2284:2642",
+    "status": "pass",
+    "checked": 9,
+    "issues": []
+   },
+   {
+    "name": "Footer: Subscribe",
+    "figma": "2284:2635",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: Follow us",
+    "figma": "2284:2662",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Footer: heading",
+    "status": "pass",
+    "checked": 1,
+    "issues": []
+   },
+   {
+    "name": "Benefit card text",
+    "figma": "2282:2003",
+    "status": "n/a",
+    "issues": [
+     "selector matched nothing: .sg-card__text"
+    ]
+   }
+  ],
+  "fallbacks": {}
+ }
+]

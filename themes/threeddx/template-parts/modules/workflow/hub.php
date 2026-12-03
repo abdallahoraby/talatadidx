@@ -28,7 +28,7 @@ $corner_class    = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 
 $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_type && $video_oembed );
 ?>
-<section class="overflow-hidden bg-gradient-to-br from-white to-secondary-50/40 px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-gradient-to-br from-white to-secondary-50/40 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="max-w-2xl">
 		<?php if ( $badge ) : ?>
@@ -68,6 +68,7 @@ $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_
 										src="<?php echo esc_url( $video_poster['url'] ); ?>"
 										alt="<?php echo esc_attr( $video_poster['alt'] ); ?>"
 										class="h-full w-full object-cover grayscale"
+										loading="lazy"
 									>
 								<?php endif; ?>
 								<span class="absolute inset-0 flex items-center justify-center">
@@ -94,7 +95,7 @@ $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_
 						<div class="flex items-start gap-3">
 							<?php if ( $card_icon ) : ?>
 								<span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-secondary-500 p-2">
-									<img src="<?php echo esc_url( $card_icon['url'] ); ?>" alt="<?php echo esc_attr( $card_icon['alt'] ); ?>" class="h-full w-full object-contain">
+									<img src="<?php echo esc_url( $card_icon['url'] ); ?>" alt="<?php echo esc_attr( $card_icon['alt'] ); ?>" class="h-full w-full object-contain" loading="lazy">
 								</span>
 							<?php endif; ?>
 							<div>
@@ -118,7 +119,7 @@ $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_
 		</div>
 
 		<?php if ( ! empty( $steps ) ) : ?>
-			<div class="flex h-full flex-col justify-between divide-y divide-neutral-100">
+			<div class="flex h-full flex-col justify-between divide-y divide-neutral-100"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $step ) : ?>
 					<?php
 					$title       = ! empty( $step['title'] ) ? $step['title'] : '';

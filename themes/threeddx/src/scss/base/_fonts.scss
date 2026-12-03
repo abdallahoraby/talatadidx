@@ -15,3 +15,41 @@
 	font-style: normal;
 	font-display: swap;
 }
+
+// Figma footer: "Subscribe" is Poppins Regular, "Follow us:" Poppins Medium
+// (latin subset, @fontsource/poppins 5.0.8).
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Poppins';
+	src: url('../fonts/poppins-500.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+// Figma number labels on accordions and numbered lists ("01", "02" ...) are
+// Space Grotesk Bold (latin subset, @fontsource/space-grotesk 5.0.8).
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('../fonts/space-grotesk-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+// Figma video "N Min" pill (8630:8639): Sora Regular (latin subset,
+// @fontsource/sora 5.0.8).
+@font-face {
+	font-family: 'Sora';
+	src: url('../fonts/sora-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}

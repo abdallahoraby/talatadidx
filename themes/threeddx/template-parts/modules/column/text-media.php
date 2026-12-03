@@ -15,7 +15,7 @@ $video          = get_sub_field( 'video' );
 $video_poster   = get_sub_field( 'video_poster' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 ?>
-<section class="relative overflow-hidden bg-gradient-to-b from-neutral-950 to-neutral-900 px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="relative overflow-hidden bg-gradient-to-b from-neutral-950 to-neutral-900 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="pointer-events-none absolute right-0 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-primary-500/30 blur-3xl"></div>
 
@@ -48,7 +48,7 @@ $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 		<div class="relative">
 			<?php if ( 'video' === $media_type && $video ) : ?>
 				<video
-					class="w-full rounded-2xl"
+					class="w-full rounded-[32px]"
 					autoplay
 					muted
 					loop

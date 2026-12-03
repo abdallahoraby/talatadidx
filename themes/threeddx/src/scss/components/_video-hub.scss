@@ -1,0 +1,51 @@
+// "Cards: Video Hub" (template-parts/modules/cards/video-hub.php,
+// src/js/components/video-hub.js): one large player plus a grid of video cards.
+// The .vh-player and stage rules are shared with "Cards: Video Showcase".
+//
+// The script drops a .vh-player (iframe or <video>) into the large player's
+// stage, on top of its poster; it fades in once loaded. The card whose video is
+// playing carries aria-current="true".
+
+.vh-player {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #000;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+video.vh-player {
+	object-fit: contain;
+}
+
+.vh-player.is-ready {
+	opacity: 1;
+}
+
+// Once a video is loaded the poster's play button has done its job.
+[data-video-stage].is-playing [data-video-play] {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.vh-now {
+	display: none;
+}
+
+// The card in the large player: "Now playing" replaces its play button.
+[data-video-item][aria-current='true'] .vh-play {
+	display: none;
+}
+
+[data-video-item][aria-current='true'] .vh-now {
+	display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vh-player {
+		transition: none;
+	}
+}

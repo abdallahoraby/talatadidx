@@ -14,6 +14,52 @@ return array(
 		'display'    => 'block',
 		'sub_fields' => array(
 			array(
+				'key'           => 'field_faq_layout_style',
+				'label'         => 'Layout',
+				'name'          => 'layout_style',
+				'type'          => 'select',
+				'instructions'  => 'Split is the 2026 home page layout (Figma 7974:43041): eyebrow, heading, description and button on the left, the questions on the right. Quick links and the support avatar are not shown in it.',
+				'choices'       => array(
+					'default' => 'Stacked',
+					'split'   => 'Split',
+				),
+				'default_value' => 'default',
+			),
+			array(
+				'key'               => 'field_faq_description',
+				'label'             => 'Description',
+				'name'              => 'description',
+				'type'              => 'textarea',
+				'rows'              => 2,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_faq_layout_style',
+							'operator' => '==',
+							'value'    => 'split',
+						),
+					),
+				),
+			),
+			array(
+				'key'               => 'field_faq_button',
+				'label'             => 'Button',
+				'name'              => 'button',
+				'type'              => 'clone',
+				'clone'             => array( 'group_component_button' ),
+				'display'           => 'group',
+				'layout'            => 'block',
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_faq_layout_style',
+							'operator' => '==',
+							'value'    => 'split',
+						),
+					),
+				),
+			),
+			array(
 				'key'           => 'field_faq_eyebrow',
 				'label'         => 'Eyebrow',
 				'name'          => 'eyebrow',
@@ -114,6 +160,14 @@ return array(
 				'return_format' => 'array',
 				'preview_size'  => 'thumbnail',
 				'instructions'  => 'Small floating avatar bubble at the bottom of the section.',
+			),
+			array(
+				'key'           => 'field_faq_visual',
+				'label'         => 'Visual',
+				'name'          => 'visual',
+				'type'          => 'image',
+				'return_format' => 'array',
+				'instructions'  => 'Split layout only: makes the section a pale blue band with this photo in its bottom-left corner, 780x700 at 1440, already faded into #F0F9FF (iSmile). Hidden on phones.',
 			),
 			array(
 				'key'           => 'field_faq_corner_rounding',

@@ -1,0 +1,10 @@
+const puppeteer = require('../themes/threeddx/node_modules/puppeteer-core'); const os=require('os'),path=require('path'),fs=require('fs');
+const S=path.join(__dirname,'screenshots');const u=f=>'file:///'+path.join(S,f).split(path.sep).join('/');
+const names=['all-on-x','magnetix','temporary','chairside','final','photogrammetry','home'];
+(async()=>{const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,userDataDir:path.join(os.tmpdir(),'sh-'+Date.now())});
+const p=await b.newPage();await p.setViewport({width:1440,height:900});
+fs.writeFileSync(path.join(S,'_sheet.html'),`<body style="margin:0;display:flex;gap:6px;align-items:flex-start;background:#f0f">${names.map(n=>`<img src="${u(n+'-390.png')}" style="width:200px">`).join('')}</body>`);
+await p.goto(u('_sheet.html'));await p.evaluate(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>i.onload=r))));
+const H=await p.evaluate(()=>document.body.scrollHeight);fs.mkdirSync(path.join(S,'compare'),{recursive:true});
+for(let y=0,k=1;y<H;y+=1000,k++)await p.screenshot({path:path.join(S,'compare','mobile-sheet-'+String(k).padStart(2,'0')+'.png'),clip:{x:0,y,width:1440,height:Math.min(1000,H-y)},captureBeyondViewport:true});
+console.log(Math.ceil(H/1000));await b.close();})();

@@ -1,0 +1,46 @@
+// Keyboard focus and pressed states shared by every interactive element.
+//
+// Focus: a blue outline over a white gap, so the ring reads on light
+// surfaces and on the dark/gradient sections alike. :focus-visible keeps it
+// off for mouse clicks.
+:focus-visible {
+	outline: 2px solid #00a1d5;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #fff;
+}
+
+// Pressed feedback for buttons and button-styled links.
+button:not(:disabled):active,
+[role='button']:active,
+a[class*='rounded-xl'][class*='px-']:active,
+a[class*='rounded-lg'][class*='px-']:active {
+	transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button:not(:disabled):active,
+	[role='button']:active,
+	a[class*='rounded-xl'][class*='px-']:active,
+	a[class*='rounded-lg'][class*='px-']:active {
+		transform: none;
+	}
+}
+
+// Phones: footer and breadcrumb text links are 20-24px tall. An invisible
+// ::after widens what a finger can hit to about 44px without moving anything
+// (QA 2026-11-17, tap targets).
+@media (max-width: 767px) {
+	#colophon ul a,
+	#colophon a[href^='mailto:'],
+	nav[aria-label='Breadcrumb'] a {
+		position: relative;
+	}
+
+	#colophon ul a::after,
+	#colophon a[href^='mailto:']::after,
+	nav[aria-label='Breadcrumb'] a::after {
+		content: '';
+		position: absolute;
+		inset: -10px -6px;
+	}
+}

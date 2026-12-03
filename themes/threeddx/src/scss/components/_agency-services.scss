@@ -1,0 +1,329 @@
+// "Workflow: Agency Services" (template-parts/modules/workflow/agency-services.php),
+// matched to the All-on-X hub (Figma 6912:14449).
+//
+// Each card is solid black (#0D0E12) or white (1px cyan-300 border) at rest:
+// the number, title and description sit at the top, the tags at the bottom.
+// Hovering (or, for keyboard users, focusing the action link inside it)
+// turns the card dark and fades in its image, luminosity-blended over the
+// dark colour as in Figma's hover state, and reveals a 48px arrow circle
+// top-right that follows the card's own link. The first card
+// (.agency-card--active) wears that hover look at rest, and drops it while
+// any other card is hovered.
+//
+// From 768px the cards keep Figma's heights (454 / fill / 394 / 339 / 339 in
+// the order added) as minimums, so the three columns end level at 1136px on
+// a 1440 screen. Below that the admin "Height" tiers apply.
+
+.agency-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 32px;
+	isolation: isolate;
+	transition: background-color 0.4s ease, color 0.3s ease;
+}
+
+// The whole card follows its link (see src/js/components/agency-card-link.js),
+// not just the arrow button, so it should look clickable too.
+.agency-card:has(.agency-card__action) {
+	cursor: pointer;
+}
+
+.agency-card--compact {
+	min-height: 260px;
+}
+
+.agency-card--regular {
+	min-height: 300px;
+}
+
+.agency-card--tall {
+	min-height: 380px;
+}
+
+@media (min-width: theme('screens.lg')) {
+	.agency-card.agency-card--pos-1 {
+		min-height: 454px;
+	}
+
+	.agency-card.agency-card--pos-3 {
+		min-height: 394px;
+	}
+
+	.agency-card.agency-card--pos-4,
+	.agency-card.agency-card--pos-5 {
+		min-height: 339px;
+	}
+
+	// Column 1's last card fills the rest of the column (650px at 1440).
+	.agency-card.agency-card--fill {
+		flex: 1 1 auto;
+		min-height: 454px;
+	}
+}
+
+// -- Resting colour ----------------------------------------------------------
+.agency-card--black {
+	background: #0d0e12;
+	color: #fff;
+}
+
+.agency-card--black .agency-card__desc {
+	color: theme('colors.primary.50'); // #F0F9FF
+}
+
+.agency-card--white {
+	background: #fff;
+	border: 1px solid theme('colors.primary.300'); // #8BD7FD
+	color: theme('colors.primary.950'); // #032B3C
+}
+
+.agency-card--white .agency-card__title {
+	color: #0f1115;
+}
+
+.agency-card--white .agency-card__desc {
+	color: theme('colors.primary.950');
+}
+
+// -- Hover image --------------------------------------------------------------
+.agency-card__image {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: bottom;
+	mix-blend-mode: luminosity;
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.agency-card:has(.agency-card__image):hover,
+.agency-card:has(.agency-card__image):focus-within,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active {
+	background-color: #0d0e12;
+	color: #fff;
+}
+
+.agency-card:hover .agency-card__image,
+.agency-card:focus-within .agency-card__image,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__image {
+	opacity: 1;
+}
+
+// Figma's card 01 photo comes pre-darkened; the other cards' photos are
+// bright studio shots, so a veil keeps the white text readable over them.
+.agency-card:has(.agency-card__image)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: rgba(13, 14, 18, 0.4);
+	opacity: 0;
+	transition: opacity 0.4s ease;
+	pointer-events: none;
+}
+
+.agency-card:hover::after,
+.agency-card:focus-within::after,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active::after {
+	opacity: 1;
+}
+
+// ...but card 01's photo is already dark, and the veil on top made it read
+// darker than the others.
+.agency-card.agency-card--pos-1::after {
+	display: none;
+}
+
+.agency-card:has(.agency-card__image):hover .agency-card__title,
+.agency-card:has(.agency-card__image):focus-within .agency-card__title,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__title {
+	color: #fff;
+}
+
+.agency-card:has(.agency-card__image):hover .agency-card__desc,
+.agency-card:has(.agency-card__image):focus-within .agency-card__desc,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__desc {
+	color: theme('colors.primary.50');
+}
+
+// -- Content -------------------------------------------------------------
+.agency-card__content {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.agency-card__head {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+// Figma "Header 52": Inter 700 52/56, -2px.
+.agency-card__index {
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -2px;
+
+	@media (min-width: theme('screens.md')) {
+		font-size: 52px;
+		line-height: 56px;
+	}
+}
+
+.agency-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+// H4/Bold 24/1.4. Overrides the base h3 rule (_typography.scss), which
+// targets <h3> directly and so beats plain inheritance.
+.agency-card__title {
+	margin: 0;
+	color: inherit;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.4;
+	transition: color 0.3s ease;
+}
+
+// H5/Reg: Inter 300 20/1.4.
+.agency-card__desc {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 300;
+	line-height: 1.4;
+	transition: color 0.3s ease;
+
+	@media (min-width: theme('screens.md')) {
+		font-size: 20px;
+	}
+}
+
+.agency-card__tags {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.agency-card__tag {
+	border-radius: 999px;
+}
+
+// Dark card: white pills, Inter 300 16/1.4, 12px padding, 8px apart.
+.agency-card--black .agency-card__tags {
+	gap: 8px;
+}
+
+.agency-card--black .agency-card__tag {
+	background: #fff;
+	padding: 12px;
+	color: theme('colors.primary.950');
+	font-size: 16px;
+	font-weight: 300;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+}
+
+// Light card: cyan-950 pills with a 1px black rule, Inter 500 12/1.4, 12x16, 4px apart.
+.agency-card--white .agency-card__tags {
+	gap: 4px;
+}
+
+.agency-card--white .agency-card__tag {
+	border: 1px solid #000;
+	background: theme('colors.primary.950');
+	padding: 12px 16px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+// -- Hover action button: 48px circle, 1px white rule, 24px up-right arrow ----
+.agency-card__action {
+	position: absolute;
+	top: 32px;
+	right: 32px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border: 1px solid #fff;
+	border-radius: 50%;
+	color: #fff;
+	opacity: 0;
+	transform: translate(-4px, 4px) scale(0.9);
+	transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.agency-card__action:hover {
+	background: #fff;
+	color: theme('colors.primary.950');
+}
+
+.agency-card:hover .agency-card__action,
+.agency-card:focus-within .agency-card__action,
+.agency-card__action:focus-visible,
+.agency-services:not(:has(.agency-card:hover)) .agency-card--active .agency-card__action {
+	opacity: 1;
+	transform: translate(0, 0) scale(1);
+}
+
+// Touch has no hover to reveal it from -- keep it reachable without one,
+// drawn in the card's own text colour so it shows on white cards too.
+@media not (hover: hover) {
+	.agency-card__action {
+		border-color: currentColor;
+		opacity: 1;
+		transform: none;
+	}
+
+	.agency-card--white .agency-card__action {
+		color: theme('colors.primary.950');
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.agency-card,
+	.agency-card__image,
+	.agency-card__action,
+	.agency-card__title,
+	.agency-card__desc {
+		transition: none !important;
+	}
+}
+
+// "Alternating Rows" layout (agency-services-rows.php, All-on-X hub Figma
+// Batch 1 8630:9995): a #F9FAFB panel that starts right under the hero (the
+// 60px above the intro is its own padding) and runs down to the footer,
+// which follows with no gap.
+.site-main > section ~ section.agency-services--rows {
+	margin-top: 0;
+}
+
+body:has(.site-main > section.agency-services--rows:last-of-type) .site-footer {
+	margin-top: 0;
+}
+
+// Alternating Rows as the last section (Equipment hub, Figma 9276:10399): the
+// panel keeps 90px under the last row before the footer.
+@media (min-width: 1280px) {
+	.site-main > section.alt-rows:last-of-type {
+		padding-bottom: 90px;
+	}
+}

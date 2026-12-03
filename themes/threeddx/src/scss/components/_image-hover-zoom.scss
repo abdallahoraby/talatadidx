@@ -1,0 +1,31 @@
+// Card/grid photos zoom in slightly on hover. Scoped to .site-main so
+// header/footer chrome (logo, nav thumbnails) is untouched; skips
+// avatar/icon images (.rounded-full), small logos/icons
+// (object-contain -- this design system reserves object-cover for actual
+// photo thumbnails), and hero/LCP backgrounds (loading="eager") so those
+// don't zoom. Add .no-hover-zoom to any image that must stay put (e.g. a
+// positioned cutout like the event banner's speaker photo).
+// Images still playing an entrance (data-motion) are left to it; the zoom
+// applies once that attribute is removed.
+.site-main img:not(.rounded-full):not([loading='eager']):not([class*='object-contain']):not(.no-hover-zoom):not([data-motion]) {
+	transition: transform 0.5s ease;
+	transform: scale(1);
+}
+
+.site-main img:not(.rounded-full):not([loading='eager']):not([class*='object-contain']):not(.no-hover-zoom):not([data-motion]):hover {
+	transform: scale(1.06);
+}
+
+// Clips the zoomed image back to its frame. Only touches wrappers whose
+// sole child is the image itself, so composite cards that deliberately
+// float other content (badges, overlay panels) past the image's edge
+// keep that overflow untouched.
+.site-main div:has(> img:only-child:not(.no-hover-zoom)) {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-main img:not(.rounded-full):not([loading='eager']):not([class*='object-contain']):not(.no-hover-zoom) {
+		transition: none;
+	}
+}

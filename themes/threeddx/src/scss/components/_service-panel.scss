@@ -1,0 +1,25 @@
+// Service Panel (template-parts/modules/cards/service-panel.php).
+//
+// "Image Hover: Zoom In Place" (e.g. Chairside Assistance): on hover the
+// photo zooms in slightly (6%, over 0.5s, like the site-wide image zoom)
+// inside its own frame, which clips it, so the photo never grows past its
+// edges. The site-wide zoom can't clip here, because the frame also holds
+// the button, so the image opts out of it (.no-hover-zoom) and zooms here.
+.sp-image-zoom {
+	overflow: hidden;
+
+	img {
+		transform: scale(1);
+		transition: transform 0.5s ease;
+	}
+
+	&:hover img {
+		transform: scale(1.06);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sp-image-zoom img {
+		transition: none;
+	}
+}

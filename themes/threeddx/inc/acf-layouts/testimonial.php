@@ -14,6 +14,69 @@ return array(
 		'display'    => 'block',
 		'sub_fields' => array(
 			array(
+				'key'           => 'field_testimonial_layout_style',
+				'label'         => 'Layout',
+				'name'          => 'layout_style',
+				'type'          => 'select',
+				'instructions'  => 'Spotlight is the 2026 home page layout (Figma 7974:42870): heading and intro on a dark band, one card in focus with its photo over the top edge and the neighbours blurred either side. It uses the Badge as the small label above the heading, and the highlighted quote as the quote.',
+				'choices'       => array(
+					'default'   => 'Carousel with gallery',
+					'spotlight' => 'Spotlight',
+				),
+				'default_value' => 'default',
+			),
+			array(
+				'key'               => 'field_testimonial_heading',
+				'label'             => 'Heading',
+				'name'              => 'heading',
+				'type'              => 'textarea',
+				'rows'              => 2,
+				'new_lines'         => 'br',
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_testimonial_layout_style',
+							'operator' => '==',
+							'value'    => 'spotlight',
+						),
+					),
+				),
+			),
+			array(
+				'key'               => 'field_testimonial_description',
+				'label'             => 'Description',
+				'name'              => 'description',
+				'type'              => 'textarea',
+				'rows'              => 3,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_testimonial_layout_style',
+							'operator' => '==',
+							'value'    => 'spotlight',
+						),
+					),
+				),
+			),
+			array(
+				'key'               => 'field_testimonial_button',
+				'label'             => 'Button',
+				'name'              => 'button',
+				'type'              => 'clone',
+				'clone'             => array( 'group_component_button' ),
+				'display'           => 'group',
+				'layout'            => 'block',
+				'conditional_logic' => array(
+					array(
+						array(
+							'field'    => 'field_testimonial_layout_style',
+							'operator' => '==',
+							'value'    => 'spotlight',
+						),
+					),
+				),
+			),
+			array(
 				'key'           => 'field_testimonial_badge',
 				'label'         => 'Badge',
 				'name'          => 'badge',

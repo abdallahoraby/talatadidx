@@ -1,0 +1,113 @@
+// Hover outline for cards: a brand-coloured gradient that spins continuously
+// around the card's edge for as long as it is hovered, like a loading ring --
+// a comet-style sweep with a gap chasing itself around, rather than a flat
+// spinning line. Leaving fades it out.
+//
+// Technique adapted from the "Animated Border Gradient" pattern
+// (https://codepen.io/shshaw/pen/RwJwJJx): a registered custom property
+// driving a conic-gradient's rotation, animated by CSS alone. That pen paints
+// the gradient as the element's own background (via background-clip layering
+// between padding-box and border-box), which only works when the demo box
+// owns its whole background; our cards don't (photos, existing panel
+// backgrounds, etc.), so here the same rotating-gradient idea instead drives
+// a ::after ring, masked down to a thin border the same way the rest of this
+// file already did, layered on top of the card's real content.
+//
+// A tile whose visible card is one element inside it (an image) marks that
+// element data-outline-face: the ring is drawn on it, but hovering anywhere on
+// the tile (.card-outline-host) drives it.
+//
+// Classes are added by src/js/components/card-outline.js to the items of every
+// [data-reveal-group="card"], to steps that opt in (see threeddx_reveal_group())
+// and to anything carrying data-card-outline. The line is a ::after masked down
+// to a ring, so it follows whatever border radius the card already has.
+// --outline-angle is the registered custom property that spins -- it's what
+// lets the conic gradient's rotation actually animate.
+//
+// The line is a gradient, not a flat colour: --outline-color at the head/tail
+// and --outline-color-mid at the brightest point of the sweep.
+//
+// Per-card overrides, set by the script: --outline-color and
+// --outline-color-mid (from data-card-outline / data-card-outline-mid) and
+// --outline-inset (so the ring sits exactly over the card's own border, or
+// just inside it when the card clips its content).
+
+@property --outline-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+:root {
+	// The theme's brand gradient (tailwind.config.js brand-gradient): light cyan
+	// at the head/tail, deeper blue at the brightest point of the sweep.
+	--outline-color: #00b4d8;
+	--outline-color-mid: #0077b6;
+	--outline-width: 2px;
+	--outline-cycle: 2600ms;
+	--outline-fade: 300ms;
+}
+
+@keyframes card-outline-spin {
+	to {
+		--outline-angle: 360deg;
+	}
+}
+
+.card-outline::after {
+	content: '';
+	position: absolute;
+	inset: var(--outline-inset, -1px);
+	z-index: 20;
+	box-sizing: border-box;
+	padding: var(--outline-width);
+	border-radius: inherit;
+	pointer-events: none;
+	// A comet: fades in from the gap, brightens to --outline-color, peaks at
+	// --outline-color-mid opposite the gap, fades back down, then the gap.
+	// Transparent meets transparent at the seam, so the loop is seamless.
+	background: conic-gradient(
+		from var(--outline-angle),
+		transparent 0%,
+		var(--outline-color) 18%,
+		var(--outline-color-mid) 50%,
+		var(--outline-color) 82%,
+		transparent 100%
+	);
+	// Everything but a ring of --outline-width around the edge is masked away.
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity var(--outline-fade) ease;
+}
+
+// Touch screens have no hover to spin from, and a tap would leave it stuck.
+@media (hover: hover) {
+	.card-outline:hover::after,
+	.card-outline-host:hover .card-outline::after {
+		opacity: 1;
+		animation: card-outline-spin var(--outline-cycle) linear infinite;
+	}
+}
+
+// Keyboard users get the same cue.
+.card-outline:focus-visible::after {
+	opacity: 1;
+	animation: card-outline-spin var(--outline-cycle) linear infinite;
+}
+
+// No spinning motion: the outline simply appears as a full ring.
+@media (prefers-reduced-motion: reduce) {
+	.card-outline:hover::after,
+	.card-outline-host:hover .card-outline::after,
+	.card-outline:focus-visible::after {
+		animation: none;
+		background: conic-gradient(var(--outline-color), var(--outline-color-mid), var(--outline-color));
+	}
+
+	.card-outline::after {
+		transition-duration: 1ms;
+	}
+}

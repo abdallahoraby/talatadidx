@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MagnetiX™ Guided Surgery – 3D Diagnostix</title>
+	<meta name="description" content="MagnetiX™ – a stackable guided workflow for predictable full-arch implant outcomes, from surgery to final restoration.">
+	<link rel="stylesheet" href="css/style.css">
+	<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!--
+	WordPress mapping
+	=================
+	Every <section> carries data-acf-layout="…": the existing page_builder
+	layout whose fields fill it. Text marked with data-field="…" is that
+	layout's sub field. See WORDPRESS.md for the full mapping.
+-->
+
+<!-- ============ Header (theme header in WordPress) ============ -->
+<header class="nav" data-nav>
+	<a class="nav__logo" href="#top" aria-label="3D Diagnostix home">
+		<img src="assets/img/logo.png" alt="3D Diagnostix" width="150" height="40">
+	</a>
+	<nav class="nav__pill" aria-label="Page sections">
+		<span class="nav__switch" aria-hidden="true"><span></span></span>
+		<a href="#workflow">Workflow</a>
+		<a href="#pathways">Pathways</a>
+		<a href="#cases">Cases</a>
+		<a href="#learn">Learn</a>
+	</nav>
+	<a class="pill pill--dark nav__cta" href="#start"><span class="pill__dot"></span>Start a case</a>
+</header>
+
+<main id="top">
+
+	<!-- ============ 1. Hero · workflow_solution-hero ============ -->
+	<section class="hero" data-acf-layout="workflow_solution-hero">
+		<div class="hero__orb" aria-hidden="true" data-tilt>
+			<span class="hero__ring"></span>
+			<span class="hero__core">
+				<video src="assets/video/hero-guide.mp4" muted loop playsinline autoplay preload="auto"></video>
+			</span>
+		</div>
+
+		<figure class="hero__float hero__float--l" data-depth="18" aria-hidden="true">
+			<img src="assets/img/gfmr.png" alt="">
+			<figcaption>GFMR · Prefabricated</figcaption>
+		</figure>
+		<figure class="hero__float hero__float--r" data-depth="-14" aria-hidden="true">
+			<img src="assets/img/photogrammetry.png" alt="">
+			<figcaption>GFMP · Photogrammetry</figcaption>
+		</figure>
+
+		<div class="hero__copy">
+			<nav class="crumbs" aria-label="Breadcrumb" data-field="breadcrumbs">
+				<a href="#">Home</a><span>/</span><a href="#">Solutions</a><span>/</span><a href="#">All on X</a><span>/</span><b>MagnetiX™</b>
+			</nav>
+			<h1 class="hero__title">
+				<span class="line" data-field="heading_line_1"><span class="reveal-line">MagnetiX™</span></span>
+				<span class="line tone-mute" data-field="heading_line_2"><span class="reveal-line">Stackable <em>full-arch</em> surgery</span></span>
+			</h1>
+		</div>
+
+		<div class="hero__foot">
+			<p class="hero__lead" data-field="paragraphs[0]">A stackable guided workflow for predictable full-arch implant outcomes, from surgery to final restoration.</p>
+			<div class="hero__actions">
+				<a class="pill pill--dark" href="#start" data-field="button"><span class="pill__dot pill__dot--orange"></span>Start a Full-Arch Case</a>
+				<a class="pill" href="#validate" data-field="secondary_button">Book a Fine-Tuning Session</a>
+			</div>
+			<a class="hero__scroll" href="#statement"><span></span>Scroll</a>
+		</div>
+	</section>
+
+	<!-- ============ 2. Statement · hero paragraphs[1..] ============ -->
+	<section class="statement" id="statement" data-acf-layout="workflow_solution-hero (paragraphs)">
+		<p class="eyebrow">Why MagnetiX™</p>
+		<p class="statement__text" data-fill data-field="paragraphs[1] + paragraphs[2]">MagnetiX™ transforms complex All-on-X procedures into a structured, repeatable system where prosthetic planning and surgical sequencing are aligned before the first incision, with magnetic attachments holding every component in place.</p>
+	</section>
+
+	<!-- ============ 3. Numbers · counts from the page's repeaters ============ -->
+	<section class="numbers" data-acf-layout="(derived: steps / items / cards_workflow / delivery)">
+		<div class="numbers__row" data-reveal>
+			<div class="numbers__val"><b data-count="4">4</b></div>
+			<div class="numbers__label">Connected workflow steps, one system</div>
+			<span class="toggle" aria-hidden="true"><span></span></span>
+		</div>
+		<div class="numbers__row" data-reveal>
+			<div class="numbers__val"><b data-count="5">5</b></div>
+			<div class="numbers__label">Decisions validated with a 3DDX dentist before surgery</div>
+			<span class="toggle" aria-hidden="true"><span></span></span>
+		</div>
+		<div class="numbers__row" data-reveal>
+			<div class="numbers__val"><b data-count="2">2</b><small>PMMAs</small></div>
+			<div class="numbers__label">MagnetiX™ provisionals included in every GFMR package</div>
+			<span class="toggle" aria-hidden="true"><span></span></span>
+		</div>
+		<div class="numbers__row" data-reveal>
+			<div class="numbers__val"><b data-count="3">3</b>–<b data-count="5">5</b><small>days</small></div>
+			<div class="numbers__label">Turnaround for 3DDX-fabricated physical guides</div>
+			<span class="toggle" aria-hidden="true"><span></span></span>
+		</div>
+	</section>
+
+	<!-- ============ 4. Deep-blue story · workflow_steps ============ -->
+	<section class="story" id="workflow" data-story data-acf-layout="workflow_steps">
+		<div class="story__stage">
+			<div class="story__bg" aria-hidden="true">
+				<img src="assets/img/arch-dark.jpg" alt="">
+				<span class="story__bokeh"></span>
+			</div>
+
+			<div class="story__head">
+				<span class="eyebrow eyebrow--dark" data-field="badge">The MagnetiX™ GFMR workflow</span>
+				<span class="story__count"><b data-story-index>01</b>/04</span>
+			</div>
+
+			<div class="story__subject" data-story-subject aria-hidden="true">
+				<video src="assets/video/hero-guide.mp4" muted loop playsinline autoplay preload="auto"></video>
+				<span class="story__glow"></span>
+			</div>
+
+			<ol class="story__slides" data-field="steps">
+				<li class="story__slide is-active">
+					<h2>Prosthetically driven planning</h2>
+					<p>Your validated records become a precise digital treatment plan, driven by the restoration design that feeds implant planning.</p>
+				</li>
+				<li class="story__slide">
+					<h2>Stackable surgical guides</h2>
+					<p>Sequential guides — Pin Positioning (PPG), Bone Reduction (BRG) and Implant Surgical Guide (ISG) — give surgery a structured progression.</p>
+				</li>
+				<li class="story__slide">
+					<h2>Immediate provisionalization</h2>
+					<p>A prefabricated, stackable pickup restoration ready for intraoral pickup. <strong>Two MagnetiX™ PMMAs are included in the package.</strong></p>
+				</li>
+				<li class="story__slide">
+					<h2>Final restorations</h2>
+					<p>Physical records with the backup provisional, or digital records via photogrammetry: 3DDX delivers definitive zirconia with passive fit, function and esthetics.</p>
+				</li>
+			</ol>
+
+			<div class="story__progress" aria-hidden="true"><span data-story-bar></span></div>
+		</div>
+	</section>
+
+	<!-- ============ 5. Pathways · workflow_cards ============ -->
+	<section class="paths" id="pathways" data-acf-layout="workflow_cards">
+		<header class="sec-head">
+			<span class="eyebrow" data-field="badge_workflow">Two pathways, one system</span>
+			<h2 class="title" data-split data-field="heading_workflow">Temporary <span class="tone-mute">restoration pathways</span></h2>
+		</header>
+
+		<div class="paths__grid" data-field="cards_workflow">
+			<article class="path" data-reveal>
+				<div class="path__media"><img src="assets/img/gfmr.png" alt="GFMR stackable pickup restoration" loading="lazy"></div>
+				<div class="path__body">
+					<span class="tag tag--cyan">Prefabricated · GFMR</span>
+					<h3>Guided Full Mouth Restoration</h3>
+					<p>Stackable pickup restorations, designed before surgery and delivered immediately after implant placement.</p>
+					<details class="path__more" open>
+						<summary>Designed to deliver</summary>
+						<ul><li>Same-day fixed restorations for immediate function</li><li>Restoratively driven workflows reduce chairside adjustments</li></ul>
+					</details>
+					<details class="path__more">
+						<summary>Best for</summary>
+						<ul><li>Guided surgery for accurate implant placement</li><li>Same-day protocols for full-arch rehabilitation</li></ul>
+					</details>
+					<details class="path__more">
+						<summary>Chairside support</summary>
+						<ul><li>Temporary restoration pickup</li><li>Restoration refinement and finishing</li><li>Coordination to avoid hiccups during surgery</li></ul>
+					</details>
+				</div>
+			</article>
+
+			<article class="path" data-reveal>
+				<div class="path__media"><img src="assets/img/photogrammetry.png" alt="Photogrammetry scanner and restoration" loading="lazy"></div>
+				<div class="path__body">
+					<span class="tag tag--orange">Post-fabricated · GFMP &amp; FMP</span>
+					<h3>Guided Full Mouth Photogrammetry</h3>
+					<p>Screw-retained restorations made after surgery from verified implant positions. Works for guided or freehand surgery.</p>
+					<details class="path__more" open>
+						<summary>Designed to deliver</summary>
+						<ul><li>Micron-level accuracy for passive provisional fit</li><li>Restorative flexibility, freehand or guided</li><li>Predictable progression to final restorations</li></ul>
+					</details>
+					<details class="path__more">
+						<summary>Supported technologies</summary>
+						<ul><li>Photogrammetry systems</li><li>Grammetry workflows X</li></ul>
+					</details>
+					<details class="path__more">
+						<summary>Chairside photogrammetry support</summary>
+						<ul><li>Capturing verified implant positions to accelerate provisionalization</li></ul>
+					</details>
+					<a class="pill pill--line" href="#">Explore photogrammetry workflows</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<!-- ============ 6. Validation · workflow_clinical-validation ============ -->
+	<section class="validate" id="validate" data-acf-layout="workflow_clinical-validation">
+		<div class="validate__intro">
+			<span class="eyebrow">Mandatory fine-tuning</span>
+			<h2 class="title" data-split data-field="title">Every case is <span class="tone-mute">clinically validated</span></h2>
+			<p class="muted" data-field="description">An online fine-tuning session with a 3DDX dentist is mandatory for every MagnetiX™ case.</p>
+			<figure class="validate__img">
+				<img src="assets/img/stackable-guide.png" alt="MagnetiX stackable guide on a full-arch model" loading="lazy" data-field="image">
+				<blockquote data-field="quote">“By the time surgery begins, key decisions have already been made.”</blockquote>
+			</figure>
+		</div>
+
+		<div class="validate__panel" data-checklist>
+			<div class="validate__meter">
+				<span><b data-check-count>0</b>/5 validated</span>
+				<span class="validate__bar"><span data-check-bar></span></span>
+			</div>
+			<p class="validate__intro-line" data-field="list_intro">During this collaborative review, clinicians can:</p>
+			<ul class="checks" data-field="items">
+				<li><span>Confirm prosthetic design and prosthetic space</span><span class="toggle"><span></span></span></li>
+				<li><span>Validate implant positioning</span><span class="toggle"><span></span></span></li>
+				<li><span>Refine angulation and depth</span><span class="toggle"><span></span></span></li>
+				<li><span>Review surgical sequencing</span><span class="toggle"><span></span></span></li>
+				<li><span>Align treatment with final restorative objectives</span><span class="toggle"><span></span></span></li>
+			</ul>
+			<a class="pill pill--dark" href="#" data-field="button"><span class="pill__dot"></span>Book a Fine-Tuning Session</a>
+		</div>
+	</section>
+
+	<!-- ============ 7. Light tunnel · cards_cta-container (no buttons) ============ -->
+	<section class="tunnel" data-tunnel data-acf-layout="cards_cta-container">
+		<canvas class="tunnel__canvas" aria-hidden="true"></canvas>
+		<div class="tunnel__word" aria-hidden="true" data-words="Plan,Validate,Guide,Detect,Restore">Plan</div>
+		<div class="tunnel__copy">
+			<h2 data-field="title">Surgical guides for stress-free, safe and predictable surgeries</h2>
+			<p class="tunnel__sub" data-field="subheading"><span class="pulse"></span>Drill-deviation detection</p>
+			<p data-field="description">MagnetiX™ guide components detach from each other if the drill deviates from its planned direction and orientation. They stay attached, and allow drilling, only when the drill is correctly positioned — so the planned implant position is achieved accurately.</p>
+		</div>
+	</section>
+
+	<!-- ============ 8. Delivery · cards_delivery-options ============ -->
+	<section class="delivery" data-acf-layout="cards_delivery-options">
+		<header class="sec-head sec-head--center">
+			<span class="eyebrow" data-field="badge">Guide delivery options</span>
+			<h2 class="title" data-split data-field="heading">Choose <span class="tone-mute">digital or physical</span> production</h2>
+		</header>
+
+		<div class="switcher" data-switcher>
+			<div class="switcher__toggle" role="tablist" aria-label="Delivery option">
+				<span class="switcher__knob" aria-hidden="true"></span>
+				<button role="tab" aria-selected="true" aria-controls="opt-digital" id="tab-digital">Digital guide design</button>
+				<button role="tab" aria-selected="false" aria-controls="opt-physical" id="tab-physical">Physical guides</button>
+			</div>
+
+			<div class="switcher__panels" data-field="cards">
+				<div class="option is-active" role="tabpanel" id="opt-digital" aria-labelledby="tab-digital">
+					<div class="option__copy">
+						<h3>Manufacturing-ready guide files for in-office 3D printing.</h3>
+						<p class="eyebrow">Best for</p>
+						<ul><li>Practices with 3D-printing capabilities</li><li>Super Rush production workflows</li><li>Affordable cost per case</li><li>Same-day processing</li></ul>
+					</div>
+					<div class="option__art option__art--digital" aria-hidden="true">
+						<span class="wire"></span><span class="wire"></span><span class="wire"></span>
+						<b>.STL</b>
+					</div>
+				</div>
+				<div class="option" role="tabpanel" id="opt-physical" aria-labelledby="tab-physical" hidden>
+					<div class="option__copy">
+						<h3>Professionally fabricated guides and prosthesis, quality-controlled by 3DDX.</h3>
+						<p class="eyebrow">Best for</p>
+						<ul><li>Practices preferring outsourced production</li><li>Turnkey workflows, less staff involvement</li><li>Hassle-free fabrication</li><li>3–5 business day turnaround</li></ul>
+					</div>
+					<div class="option__art option__art--physical" aria-hidden="true">
+						<img src="assets/img/gfmr-box.png" alt="" loading="lazy">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ 9. Cases · cards_case-studies ============ -->
+	<section class="cases" id="cases" data-acf-layout="cards_case-studies">
+		<header class="sec-head sec-head--center">
+			<span class="eyebrow" data-field="badge">Proven in clinical practice</span>
+			<h2 class="title" data-split data-field="heading">Real cases. <span class="tone-mute">Real outcomes.</span></h2>
+			<p class="muted" data-field="description">Validated and documented full-arch rehabilitations by experienced implant clinicians such as <b>Dr. Michael A. Pikos</b> and <b>Dr. Curry Leavitt</b>.</p>
+		</header>
+
+		<div class="deck" data-deck data-field="case_studies">
+			<article class="deck__card" style="--i:0">
+				<span class="deck__no">01</span>
+				<h3>The Utilization of an End-to-end Digital Workflow to Maximize Full Mouth Rehabilitation Success using MagnetiX™ Guides</h3>
+				<p class="deck__by">Dr. Michael A. Pikos</p>
+				<a class="deck__dl" href="#">Download PDF <span>↓</span></a>
+			</article>
+			<article class="deck__card" style="--i:1">
+				<span class="deck__no">02</span>
+				<h3>The Immediacy and Accuracy of Guided Full Arch Rehabilitation Using MagnetiX™ Stackable Guides</h3>
+				<p class="deck__by">Dr. Curry Leavitt, DMD</p>
+				<a class="deck__dl" href="#">Download PDF <span>↓</span></a>
+			</article>
+			<article class="deck__card" style="--i:2">
+				<span class="deck__no">03</span>
+				<h3>Maxillary Full-Arch Immediate Load Success: Streamlining the Workflow with MagnetiX™ GFMR</h3>
+				<p class="deck__by">Dr. A. Pikos</p>
+				<a class="deck__dl" href="#">Download PDF <span>↓</span></a>
+			</article>
+		</div>
+
+		<ul class="logos" data-field="highlights" aria-label="Case studies demonstrate">
+			<li>End-to-end digital</li><li>Immediate load</li><li>Stackable guided surgery</li><li>Predictable transitions</li><li>Efficient provisionalization</li>
+		</ul>
+	</section>
+
+	<!-- ============ 10. Process + before/after · workflow_process_workflow_section ============ -->
+	<section class="process" data-acf-layout="workflow_process_workflow_section">
+		<header class="sec-head">
+			<span class="eyebrow" data-field="intro_badge">Learn the workflow</span>
+			<h2 class="title" data-split data-field="title">From planning <span class="tone-mute">to final restoration</span></h2>
+		</header>
+
+		<ol class="process__steps" data-field="steps" data-reveal>
+			<li><b>01</b>Treatment planning</li>
+			<li><b>02</b>Mandatory fine-tuning</li>
+			<li><b>03</b>MagnetiX™ stackable guides</li>
+			<li><b>04</b>Implant placement</li>
+			<li><b>05</b>Immediate provisionalization</li>
+		</ol>
+
+		<div class="compare" data-compare style="--pos:50%">
+			<img src="assets/img/after.png" alt="After treatment" loading="lazy" data-field="image_after">
+			<div class="compare__before"><img src="assets/img/before.jpg" alt="Before treatment" loading="lazy" data-field="image_before"></div>
+			<span class="compare__label compare__label--l">Before</span>
+			<span class="compare__label compare__label--r">After</span>
+			<span class="compare__handle" aria-hidden="true"><span>⟷</span></span>
+			<input type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
+		</div>
+	</section>
+
+	<!-- ============ 11. Glow gallery · cards_video-hub ============ -->
+	<section class="glow" id="learn" data-acf-layout="cards_video-hub">
+		<header class="sec-head sec-head--center">
+			<span class="eyebrow eyebrow--dark">Watch &amp; learn</span>
+			<h2 class="title title--light" data-split data-field="heading">The 3DDX <span class="tone-glow">full restorative journey</span></h2>
+		</header>
+		<div class="glow__row" data-field="videos">
+			<button class="glow__card" data-video="hge5fRmISY8" style="--hue:195">
+				<img src="assets/img/video-thumb.png" alt="" loading="lazy">
+				<span class="glow__time">1 min</span>
+				<span class="glow__title">How to create a fully guided case order on 3DDX Connect</span>
+				<span class="glow__play" aria-hidden="true">▶</span>
+			</button>
+			<button class="glow__card" data-video="kGu9_i4M5do" style="--hue:320">
+				<img src="assets/img/video-thumb.png" alt="" loading="lazy">
+				<span class="glow__time">5 min</span>
+				<span class="glow__title">MagnetiX hands-on model tutorial</span>
+				<span class="glow__play" aria-hidden="true">▶</span>
+			</button>
+			<button class="glow__card" data-video="x_CmUlV7mOY" style="--hue:150">
+				<img src="assets/img/video-thumb.png" alt="" loading="lazy">
+				<span class="glow__time">72 min</span>
+				<span class="glow__title">MagnetiX GFMR surgery by Dr. Michael A. Pikos</span>
+				<span class="glow__play" aria-hidden="true">▶</span>
+			</button>
+		</div>
+	</section>
+
+	<!-- ============ 12. Benefits · cards_solutions-grid-section-with-icon ============ -->
+	<section class="benefits" data-acf-layout="cards_solutions-grid-section-with-icon">
+		<header class="sec-head">
+			<span class="eyebrow" data-field="badge">Key benefits</span>
+			<h2 class="title" data-split data-field="title">Why leading clinicians <span class="tone-mute">choose MagnetiX™</span></h2>
+		</header>
+		<div class="rows" data-field="cards">
+			<details class="row" open><summary><b>01</b>Expert clinical validation<i></i></summary><p>Every case undergoes rigorous review and collaborative fine-tuning by 3DDX dentists, resolving critical decisions before surgery and aligning the surgical and restorative phases.</p></details>
+			<details class="row"><summary><b>02</b>Proprietary stackable technology<i></i></summary><p>The self-aligning MagnetiX™ guide system simplifies surgical execution and gives enhanced control and repeatable consistency through complex procedures.</p></details>
+			<details class="row"><summary><b>03</b>Restoration-first approach<i></i></summary><p>Planning is driven by the definitive prosthetic design, anchoring implant placement in long-term functional and aesthetic predictability.</p></details>
+			<details class="row"><summary><b>04</b>Photogrammetry-integrated precision<i></i></summary><p>Optimised for high-precision digital capture, supporting accurate implant positioning and seamless passive-fit restorations.</p></details>
+			<details class="row"><summary><b>05</b>Scalable clinical workflows<i></i></summary><p>Refined protocols and structured sequencing cut chairside time and treatment timelines, helping advanced practices standardise full-arch treatment.</p></details>
+			<details class="row"><summary><b>06</b>Flexible production pathways<i></i></summary><p>3DDX-fabricated physical guides or digital design files for in-office printing — integrate the workflow into your preferred production model.</p></details>
+		</div>
+	</section>
+
+	<!-- ============ 13. Big type + CTA · cards_cta-container (with buttons) ============ -->
+	<section class="finale" id="start" data-acf-layout="cards_cta-container">
+		<div class="finale__marquee" aria-hidden="true" data-marquee>
+			<span>MagnetiX™ <i>where precision</i> meets confidence — MagnetiX™ <i>where precision</i> meets confidence —</span>
+		</div>
+		<div class="finale__card">
+			<span class="hero__ring hero__ring--small" aria-hidden="true"></span>
+			<span class="eyebrow" data-field="badge_text">Ready when you are</span>
+			<h2 class="title" data-split data-field="title">Execute full-arch cases <span class="tone-mute">with confidence</span></h2>
+			<p class="muted" data-field="description">A patented workflow connecting collaborative planning, stackable guided surgery, photogrammetry precision and restorative accuracy in one ecosystem.</p>
+			<div class="hero__actions hero__actions--center">
+				<a class="pill pill--dark" href="#" data-field="button"><span class="pill__dot pill__dot--orange"></span>Start a Full-Arch Case</a>
+				<a class="pill" href="#" data-field="secondary_button">Book a Fine-Tuning Session</a>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- ============ Footer (theme footer in WordPress) ============ -->
+<footer class="foot">
+	<img src="assets/img/logo.png" alt="3D Diagnostix" width="120" height="32">
+	<p>© 3D Diagnostix · <a href="mailto:info@3ddx.com">info@3ddx.com</a> · 617-820-5279</p>
+</footer>
+
+<div class="lightbox" data-lightbox hidden>
+	<button class="lightbox__close" aria-label="Close video">×</button>
+	<div class="lightbox__frame"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

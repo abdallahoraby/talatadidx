@@ -53,7 +53,7 @@ if ( ! $has_card_content ) {
 	);
 }
 ?>
-<section class="bg-dot-grid relative overflow-hidden bg-primary-950 px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
+<section class="bg-dot-grid relative overflow-hidden bg-primary-950 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>" data-post-carousel>
 
 	<div class="flex items-start justify-between gap-6">
 		<div class="max-w-2xl">
@@ -85,7 +85,7 @@ if ( ! $has_card_content ) {
 		</div>
 	</div>
 
-	<div class="mt-10 flex gap-4 overflow-x-auto" data-carousel-track data-post-carousel-track data-expandable-group>
+	<div class="mt-10 flex gap-4 overflow-x-auto" data-carousel-track data-post-carousel-track data-expandable-group<?php echo threeddx_reveal_group( 'card', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<?php foreach ( $cards as $i => $card ) : ?>
 			<?php
 			$image       = ! empty( $card['image'] ) ? $card['image'] : null;
@@ -117,7 +117,7 @@ if ( ! $has_card_content ) {
 
 				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center opacity-100 transition-opacity duration-300 group-data-[active=true]/card:pointer-events-none group-data-[active=true]/card:opacity-0">
 					<?php if ( $icon ) : ?>
-						<img src="<?php echo esc_url( $icon['url'] ); ?>" alt="" class="h-14 w-14 object-contain">
+						<img src="<?php echo esc_url( $icon['url'] ); ?>" alt="" class="h-14 w-14 object-contain" loading="lazy">
 					<?php endif; ?>
 					<?php if ( $title ) : ?>
 						<p class="font-bold text-white"><?php echo esc_html( $title ); ?></p>
@@ -127,7 +127,7 @@ if ( ! $has_card_content ) {
 				<div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 transition-opacity duration-300 group-data-[active=true]/card:opacity-100">
 					<?php if ( $icon ) : ?>
 						<span class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90">
-							<img src="<?php echo esc_url( $icon['url'] ); ?>" alt="" class="h-6 w-6 object-contain">
+							<img src="<?php echo esc_url( $icon['url'] ); ?>" alt="" class="h-6 w-6 object-contain" loading="lazy">
 						</span>
 					<?php endif; ?>
 					<?php if ( $title ) : ?>

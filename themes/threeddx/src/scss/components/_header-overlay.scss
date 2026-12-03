@@ -1,8 +1,88 @@
+// Header heights the hero pull-ups below rely on. Phones: an 80px main row
+// and a 36px utility bar. From 768 the Figma header (107px): a 75px row
+// under a 32px bar (template-parts/header/site-header.php).
+:root {
+	--header-row: 5rem;
+	--header-bar: 36px;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--header-row: 75px;
+		--header-bar: 32px;
+	}
+}
+
 // The header's main row is transparent and floats over the page's first
 // section (see template-parts/header/site-header.php) -- pull that first
 // section up behind it by exactly the transparent row's height. Targets
 // "whichever module rendered first" generically via the wrapper in
 // page.php, rather than editing every module template individually.
 .site-main > :first-child {
-	margin-top: -5rem;
+	margin-top: calc(-1 * var(--header-row));
+}
+
+// Full-bleed hero ("Full-Bleed Backdrop" on the solution hero, e.g.
+// Photogrammetry, Figma 4215:42219): the utility bar floats over the image
+// too, as a glass strip -- 10% black, 7.5px backdrop blur, 1px white 10%
+// bottom rule -- so the hero starts at the very top of the page. The bar is
+// held at --header-bar so the pull-up is exact at every width. Once the page scrolls
+// the bar turns to a darker glass, matching the main row's dark glass
+// (_sticky-header.scss).
+.has-full-bleed-hero {
+	.site-header-bar {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: var(--header-bar);
+		padding-top: 0;
+		padding-bottom: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		background-color: rgba(0, 0, 0, 0.1);
+		-webkit-backdrop-filter: blur(7.5px);
+		backdrop-filter: blur(7.5px);
+		transition: background-color 0.3s ease;
+	}
+
+	.site-header-wrapper.is-scrolled .site-header-bar {
+		background-color: rgba(0, 0, 0, 0.6);
+		-webkit-backdrop-filter: blur(16px) saturate(140%);
+		backdrop-filter: blur(16px) saturate(140%);
+	}
+
+	.site-main > :first-child {
+		margin-top: calc(-1 * (var(--header-row) + var(--header-bar)));
+	}
+}
+
+// "Dark Glossy Header" on the solution hero (e.g. Chairside Assistance): the
+// header over the hero is a darker, glossy glass instead of floating
+// transparent. The menu row gets a deep navy fill (primary-950, 78% at the
+// top to 55% at the bottom) over a blurred, saturated backdrop, a 1px light
+// rim along its top and a soft white sheen over its upper half; the top bar
+// turns to black 50% glass. The row's glass is the same ::before that
+// _sticky-header.scss fades in on scroll, so it simply stays on here.
+.has-glossy-header {
+	.site-header-bar {
+		border-bottom-color: rgba(255, 255, 255, 0.12);
+		background-color: rgba(0, 0, 0, 0.5);
+		-webkit-backdrop-filter: blur(16px) saturate(140%);
+		backdrop-filter: blur(16px) saturate(140%);
+	}
+
+	#masthead::before {
+		border-bottom-color: rgba(255, 255, 255, 0.12);
+		background: linear-gradient(180deg, rgba(3, 43, 60, 0.78) 0%, rgba(3, 43, 60, 0.55) 100%);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.18);
+		opacity: 1;
+	}
+
+	#masthead::after {
+		content: '';
+		position: absolute;
+		inset: 0 0 50%;
+		z-index: -1;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+		pointer-events: none;
+	}
 }

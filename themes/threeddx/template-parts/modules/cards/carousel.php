@@ -10,6 +10,12 @@
  * @package threeddx
  */
 
+// "Expanding cards" (2026 home page "What we do", Figma 7974:42702); see carousel-expanding.php.
+if ( 'expanding' === get_sub_field( 'layout_style' ) ) {
+	include __DIR__ . '/carousel-expanding.php';
+	return;
+}
+
 $heading          = get_sub_field( 'heading' );
 $description      = get_sub_field( 'description' );
 $cards            = get_sub_field( 'cards' );
@@ -25,7 +31,7 @@ $bg_classes = array(
 	'white'         => 'bg-white',
 );
 ?>
-<section class="overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-950 to-primary-950 px-6 py-16 md:px-16 <?php echo esc_attr( $corner_class ); ?>">
+<section class="overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-950 to-primary-950 px-6 py-16 md:px-16 xl:px-20 <?php echo esc_attr( $corner_class ); ?>">
 
 	<div class="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
 		<div>
@@ -60,7 +66,7 @@ $bg_classes = array(
 	</div>
 
 	<?php if ( ! empty( $cards ) ) : ?>
-		<div class="flex snap-x snap-mandatory gap-lg overflow-x-auto pb-2" data-carousel-track>
+		<div class="flex snap-x snap-mandatory gap-lg overflow-x-auto pb-2" data-carousel-track<?php echo threeddx_reveal_group( 'card', 'x' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php foreach ( $cards as $card ) : ?>
 				<?php
 				$type       = ! empty( $card['card_type'] ) ? $card['card_type'] : 'image_title';
@@ -99,6 +105,7 @@ $bg_classes = array(
 														src="<?php echo esc_url( $avatar_img['url'] ); ?>"
 														alt="<?php echo esc_attr( $avatar_img['alt'] ); ?>"
 														class="h-7 w-7 rounded-full border-2 border-white/50 object-cover <?php echo $i > 0 ? '-ml-2' : ''; ?>"
+														loading="lazy"
 													>
 												<?php endforeach; ?>
 											</div>

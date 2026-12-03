@@ -1,0 +1,93 @@
+// Uniform 80px gap between the page's top-level flexible-content sections
+// (template-parts/modules/*/*.php, one <section> each, concatenated directly
+// into <main class="site-main"> by class-flexible-content.php with no wrapper
+// or gap of their own -- see threeddx_render_flexible_content()).
+//
+// Every section still keeps its own horizontal padding, and where its own
+// <section> tag *is* the visible panel (a full-bleed background sits right on
+// it, not on a nested div -- carousel, text-media, faq/accordion, solutions/ai,
+// solutions/expandable, workflow/hub, workflow/image_text_steps, workflow/steps)
+// it keeps its own internal padding for that panel's content too. Neither is
+// touched here: this is purely the blank space between one section and the
+// next, added as margin (outside a section's own border-box) so it can never
+// collide with a self-backgrounded panel's internal padding, and it reads the
+// same 80px regardless of which two module types happen to be neighbours.
+//
+// The very first section has its own placement rule (_header-overlay.scss
+// pulls it up behind the transparent floating header) and is deliberately
+// left out here via the `~` general-sibling combinator, which matches any
+// section that has an earlier <section> sibling -- i.e. every section except
+// the first one. `~` rather than the stricter `+` (immediately-adjacent)
+// combinator on purpose: several module templates append their own trailing
+// <style> block right after their closing </section>, which would sit
+// between two sections and break a `+` match, but never breaks `~`.
+.site-main > section ~ section {
+	margin-top: 80px;
+}
+
+// One template (workflow/process_workflow_section.php) renders its own
+// heading as a plain <div> in front of its real <section> -- merged so there
+// is no double gap *within* that one module -- rather than as a second
+// <section> of its own. Marked [data-section-lead] so it still gets the
+// standard lead-in when something real precedes it.
+.site-main > section ~ [data-section-lead] {
+	margin-top: 80px;
+}
+
+// Batch 2 "panel" sections (Column: Section Intro, Cards: Alternating Rows,
+// Banner: Photo CTA) each paint their own background and carry Figma's exact
+// top padding, so they sit flush against whatever comes before them and
+// read as one continuous #F9FAFB panel (Restorations hub, Figma 8074:63349).
+// Like the All-on-X rows block, a panel that ends the page meets the footer
+// with no gap.
+.site-main > section ~ section.section-panel {
+	margin-top: 0;
+}
+
+body:has(.site-main > section.section-panel:last-of-type) .site-footer {
+	margin-top: 0;
+}
+
+// Workflow: Route Steps ends on its own 64px of padding and fades to white,
+// so the next section starts right under it (Crowns & Bridges, Figma
+// 7518:40452 -> 7518:40460).
+.site-main > section.route-steps + section {
+	margin-top: 0;
+}
+
+// A solid route panel (Removable Restorations, Figma 7518:41340) has a hard
+// bottom edge, so the next section keeps the usual 80px gap.
+.site-main > section.route-steps.route-steps--solid + section {
+	margin-top: 80px;
+}
+
+// Batch 3 bands (threeddx_band(), Guided Surgery Figma 8202:35328): each
+// section is a full-width band carrying Figma's own top and bottom padding,
+// so bands sit flush against each other and against the hero. Padding is
+// Figma's from 1440, capped at 64px on tablets and 48px on phones.
+.site-main > section.band {
+	padding-top: min(var(--band-pt, 0px), 48px);
+	padding-bottom: min(var(--band-pb, 0px), 48px);
+
+	@media (min-width: 768px) {
+		padding-top: min(var(--band-pt, 0px), 64px);
+		padding-bottom: min(var(--band-pb, 0px), 64px);
+	}
+
+	@media (min-width: 1440px) {
+		padding-top: var(--band-pt, 0px);
+		padding-bottom: var(--band-pb, 0px);
+	}
+}
+
+.site-main > section ~ section.band,
+.site-main > section.band + section.band,
+.site-main > section.route-steps.route-steps--solid + section.band {
+	margin-top: 0;
+}
+
+// A page that ends on a band meets the footer with no gap (the band's own
+// bottom padding is the space).
+body:has(.site-main > section.band:last-of-type) .site-footer {
+	margin-top: 0;
+}
