@@ -55,12 +55,30 @@ $holds_current = static function ( $items ) use ( &$holds_current, $current_id )
 	}
 	return false;
 };
+// Only one tab looks current. A page can sit under several menus (Promotions is also
+// "Monthly offers" under Company and a link under Learning Center), so the tab that
+// is the page itself wins, else the first menu holding it.
+$current_tab = null;
+foreach ( $tree as $ti => $top ) {
+	if ( $current_id && $current_id === (int) $top['object_id'] ) {
+		$current_tab = $ti;
+		break;
+	}
+}
+if ( null === $current_tab ) {
+	foreach ( $tree as $ti => $top ) {
+		if ( ! empty( $top['children'] ) && $holds_current( $top['children'] ) ) {
+			$current_tab = $ti;
+			break;
+		}
+	}
+}
 ?>
 <ul class="mega-tabs">
 	<?php foreach ( $tree as $mi => $item ) : ?>
 		<?php
 		$has_children = ! empty( $item['children'] );
-		$is_current   = $has_children && $holds_current( $item['children'] );
+		$is_current   = $has_children && $current_tab === $mi;
 		?>
 		<li data-mega-item>
 			<?php if ( $has_children ) : ?>
@@ -175,7 +193,7 @@ $holds_current = static function ( $items ) use ( &$holds_current, $current_id )
 
 			<?php else : ?>
 
-				<?php $is_page = $current_id && $current_id === (int) $item['object_id']; ?>
+				<?php $is_page = $current_tab === $mi; ?>
 				<a
 					href="<?php echo esc_url( $item['url'] ); ?>"
 					class="mega-tab<?php echo $is_page ? ' is-current' : ''; ?>"
