@@ -36,7 +36,8 @@
 	.route-card,
 	.route-phase {
 		opacity: 0;
-		transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+		// Slow enough to watch (Aia): a 1s fade with a gentle glide.
+		transition: opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.route-card {
@@ -44,7 +45,7 @@
 	}
 
 	.route-phase {
-		transition-delay: 0.12s;
+		transition-delay: 0.2s;
 	}
 
 	@media (min-width: 1024px) {
@@ -64,13 +65,13 @@
 	}
 
 	// The second step of a pair follows the first.
-	.route-step.is-shown + .route-step.is-shown:not(.route-step--finale) {
+	.route-step--pair-second {
 		.route-card {
-			transition-delay: 0.15s;
+			transition-delay: 0.35s;
 		}
 
 		.route-phase {
-			transition-delay: 0.27s;
+			transition-delay: 0.55s;
 		}
 	}
 

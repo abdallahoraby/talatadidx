@@ -177,7 +177,7 @@ if ( $solid_bg ) {
 						</li>
 						<?php continue; ?>
 					<?php endif; ?>
-					<li class="route-step <?php echo $card_left ? 'route-step--card-left' : 'route-step--card-right'; ?> grid <?php echo $b3 ? 'min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)]' : 'min-[1024px]:min-h-[400px] xl:h-[400px] xl:grid-rows-[400px]'; ?> min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
+					<li class="route-step <?php echo $card_left ? 'route-step--card-left' : 'route-step--card-right'; ?> grid min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">

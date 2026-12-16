@@ -16,6 +16,13 @@
  *
  * Without JavaScript, or with reduced motion, the section stays as drawn:
  * every step visible and the route complete.
+ *
+ * From 1024px the rows are also tightened (Aia: two steps on one screen).
+ * The cards alternate sides, so a row only has to be tall enough that a card
+ * clears the phase name beside the next card, and the next card on its own
+ * side; the shortest such row height (never taller than the design's, never
+ * under 240px) is used for every row of the section, and the list gets room
+ * above and below for a first or last card taller than its row.
  */
 
 const HEAD = 0.6;
@@ -45,6 +52,7 @@ function setup( list ) {
 		}
 	} );
 
+	groups.forEach( ( group ) => group[ 1 ] && group[ 1 ].classList.add( 'route-step--pair-second' ) );
 	list.classList.add( 'route-draw-ready' );
 
 	return () => {
@@ -88,11 +96,77 @@ function setup( list ) {
 	};
 }
 
+const GAP = 32;
+const MIN_ROW = 240;
+
+function compact( list ) {
+	const section = list.closest( '.route-steps' );
+	const rows = Array.from( list.children ).filter( ( el ) => el.classList.contains( 'route-step' ) && ! el.classList.contains( 'route-step--finale' ) );
+	const finale = list.querySelector( '.route-step--finale' );
+	const design = parseFloat( getComputedStyle( section ).getPropertyValue( '--row-h' ) ) || 400;
+
+	return () => {
+		list.style.removeProperty( '--row-h' );
+		list.style.paddingTop = '';
+		list.style.paddingBottom = '';
+		if ( window.innerWidth < 1024 || rows.length < 2 ) {
+			return;
+		}
+		const card = rows.map( ( r ) => r.querySelector( '.route-card' ).offsetHeight );
+		const phase = rows.map( ( r ) => r.querySelector( '.route-phase' ).offsetHeight );
+		let row = MIN_ROW;
+		for ( let i = 0; i < rows.length - 1; i++ ) {
+			row = Math.max( row, ( phase[ i ] / 2 ) + ( card[ i + 1 ] / 2 ) + GAP, ( card[ i ] / 2 ) + ( phase[ i + 1 ] / 2 ) + GAP );
+			if ( i < rows.length - 2 ) {
+				row = Math.max( row, ( ( card[ i ] / 2 ) + ( card[ i + 2 ] / 2 ) + GAP ) / 2 );
+			}
+		}
+		const last = rows.length - 1;
+		if ( finale ) {
+			// The last card must not spill into the finale's lead-in.
+			const lead = parseFloat( getComputedStyle( finale ).paddingTop ) || 40;
+			row = Math.max( row, card[ last ] - ( 2 * Math.max( 0, lead - GAP ) ) );
+		}
+		row = Math.round( Math.min( design, row ) );
+		list.style.setProperty( '--row-h', row + 'px' );
+		// Keep the first and last steps clear of the header and the buttons.
+		const boxOf = ( i ) => {
+			const c = rows[ i ].querySelector( '.route-card' ).getBoundingClientRect();
+			const ph = rows[ i ].querySelector( '.route-phase' ).getBoundingClientRect();
+			return { top: Math.min( c.top, ph.top ), bottom: Math.max( c.bottom, ph.bottom ) };
+		};
+		const before = list.previousElementSibling;
+		if ( before ) {
+			const clash = before.getBoundingClientRect().bottom + GAP - boxOf( 0 ).top;
+			if ( clash > 0 ) {
+				list.style.paddingTop = Math.ceil( clash ) + 'px';
+			}
+		}
+		const after = list.nextElementSibling;
+		if ( after && ! finale ) {
+			const clash = boxOf( last ).bottom + GAP - after.getBoundingClientRect().top;
+			if ( clash > 0 ) {
+				list.style.paddingBottom = Math.ceil( clash ) + 'px';
+			}
+		}
+	};
+}
+
 export default function initRouteDraw() {
+	const lists = Array.from( document.querySelectorAll( '[data-route-draw]' ) );
+	const tighten = lists.map( compact );
+	const relayout = () => tighten.forEach( ( fn ) => fn() );
+	relayout();
+	window.addEventListener( 'resize', relayout );
+	window.addEventListener( 'load', relayout );
+	if ( document.fonts ) {
+		document.fonts.ready.then( relayout );
+	}
+
 	if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
 		return;
 	}
-	const updates = Array.from( document.querySelectorAll( '[data-route-draw]' ) ).map( setup ).filter( Boolean );
+	const updates = lists.map( setup ).filter( Boolean );
 	if ( ! updates.length ) {
 		return;
 	}
