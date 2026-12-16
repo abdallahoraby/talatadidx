@@ -630,7 +630,7 @@ $hf-dur: 800ms;
 	color: #78d9ef;
 	font-size: 16px;
 	font-weight: 500;
-	line-height: 1.4;
+	line-height: 16px;
 	letter-spacing: -0.16px;
 }
 
@@ -704,14 +704,17 @@ $hf-dur: 800ms;
 	}
 }
 
+// The card images are Figma's own crops (11068:14666): 652 x 343, sitting
+// 112px down in the open card; a closed card shows the same picture greyed
+// and feathered, 640 wide from -96px, as Figma's closed state does.
 .hf-wwd__image {
 	position: absolute;
-	top: calc(116 * var(--uc));
-	left: calc(-50 * var(--uc));
-	width: calc(802 * var(--uc));
+	top: calc(227 * var(--uc));
+	left: calc(-96 * var(--uc));
+	width: calc(640 * var(--uc));
 	max-width: none;
 	height: auto;
-	transition: top $hf-dur $hf-ease, left $hf-dur $hf-ease, opacity $hf-dur $hf-ease, filter $hf-dur $hf-ease;
+	transition: top $hf-dur $hf-ease, left $hf-dur $hf-ease, width $hf-dur $hf-ease, opacity $hf-dur $hf-ease, filter $hf-dur $hf-ease;
 
 	// Figma: the closed cards show the photo greyed, screen-blended at 75%
 	// into the navy and feathered at its edges.
@@ -726,15 +729,16 @@ $hf-dur: 800ms;
 	}
 
 	@include phone {
-		top: 150px;
-		left: -40px;
-		width: 480px;
+		top: 130px;
+		left: 0;
+		width: 100%;
 	}
 
 	.is-active > & {
 		@include md {
-			top: calc(193 * var(--uc));
-			left: calc(-87 * var(--uc));
+			top: calc(112 * var(--uc));
+			left: 0;
+			width: calc(652 * var(--uc));
 		}
 	}
 }
@@ -776,7 +780,8 @@ $hf-dur: 800ms;
 	padding: 24px;
 
 	@include md {
-		min-height: calc(185 * var(--uc));
+		justify-content: flex-start;
+		min-height: 0;
 		padding: calc(24 * var(--uc)) calc(32 * var(--uc));
 		transition: padding $hf-dur $hf-ease;
 
@@ -800,9 +805,10 @@ $hf-dur: 800ms;
 	font-weight: 700;
 	line-height: 1.1;
 
+	// Figma 11068:14666: closed cards 32px, the open one 40px.
 	@include md {
 		max-width: none;
-		font-size: calc(40 * var(--uc));
+		font-size: calc(32 * var(--uc));
 		white-space: nowrap;
 
 		&--long {
@@ -1122,6 +1128,11 @@ $hf-dur: 800ms;
 	align-items: center;
 	background: #f7fafb;
 	text-align: center;
+
+	// Industry Partners (map at the top) sits on white in Figma 7974:42948.
+	&:has(.hf-logos__bg--top) {
+		background: #fff;
+	}
 }
 
 .hf-logos--rows {
@@ -1308,7 +1319,7 @@ a.hf-logos__item:hover {
 	color: #bce7fe;
 	font-size: 20px;
 	font-weight: 700;
-	line-height: 1.4;
+	line-height: 16px; // a 16px-tall line in Figma 7974:42870
 }
 
 .hf-testi__title {
@@ -1741,7 +1752,7 @@ a.hf-logos__item:hover {
 		font-size: 32px;
 
 		@include md {
-			top: calc(40 * var(--uc));
+			top: calc(32 * var(--uc));
 			max-width: none;
 			font-size: calc(40 * var(--uc));
 		}
@@ -1783,7 +1794,7 @@ a.hf-logos__item:hover {
 	.hf-panels--blue & {
 		@include md {
 			flex-direction: row;
-			align-items: flex-end;
+			align-items: center;
 			justify-content: space-between;
 			gap: 32px;
 		}
@@ -1792,10 +1803,10 @@ a.hf-logos__item:hover {
 
 .hf-panels__desc {
 	color: #fff;
-	font-size: 16px;
+	font-size: fl(16, 18);
 	font-weight: 500;
-	line-height: 1.4;
-	letter-spacing: -0.16px;
+	line-height: 1.45;
+	letter-spacing: 0;
 
 	.hf-panels--blue & {
 		font-size: fl(16, 18);
@@ -1803,13 +1814,21 @@ a.hf-logos__item:hover {
 		letter-spacing: 0;
 
 		@include md {
-			max-width: 455px;
+			flex: 1 1 0;
+			max-width: none;
 		}
 	}
 }
 
 .hf-panels__button {
 	flex-shrink: 0;
+
+	// Figma: a 158 x 46 cyan pill.
+	@include md {
+		min-width: 158px;
+		min-height: 46px;
+		justify-content: center;
+	}
 }
 
 // ----------------------------------------------------------- image banner ---
@@ -1873,6 +1892,7 @@ a.hf-image-banner__link:hover {
 		align-self: stretch;
 		height: auto;
 		min-height: 205px;
+		max-height: 205px;
 	}
 }
 
