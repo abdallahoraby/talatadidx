@@ -46,7 +46,6 @@ return array(
 	array( 'implant-supported-restorations', 'page_builder_7_image', 'implant-supported-restorations-review.jpg' ),
 	array( 'ismile-clear-aligners', 'page_builder_3_background_image', 'ismile-clear-aligners-plans.jpg' ),
 	array( 'ismile-clear-aligners', 'page_builder_4_image', 'ismile-clear-aligners-smile.jpg' ),
-	array( 'ismile-clear-aligners', 'page_builder_6_image', 'ismile-clear-aligners-faq-visual-1.jpg' ),
 	array( 'mobile-lab-support', 'page_builder_1_image', 'mobile-lab-support-mobile-lab.jpg' ),
 	array( 'mobile-lab-support', 'page_builder_3_image', 'mobile-lab-support-service-area.jpg' ),
 	array( 'removable-restorations', 'page_builder_1_items_0_image', 'removable-restorations-accordion-complete.jpg' ),
@@ -76,4 +75,5 @@ return array(
 	array( 'workflow-hub', 'page_builder_3_webinars_4_image', 'workflow-hub-webinar-5.jpg' ),
 	array( 'workflow-hub', 'page_builder_3_webinars_5_image', 'workflow-hub-webinar-6.jpg' ),
 	array( 'workflow-hub', 'page_builder_3_webinars_6_image', 'workflow-hub-tutorial-7.jpg' ),
+	array( 'temporary-restorations-immediate-transitional', 'page_builder_2_cards_workflow_1_image', 'temporary-restorations-gfmp-card.png' ),
 );

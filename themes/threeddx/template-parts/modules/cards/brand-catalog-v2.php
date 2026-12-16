@@ -133,14 +133,14 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 			<?php $video_block(); ?>
 		<?php endif; ?>
 
-		<div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 md:px-10 xl:px-20">
+		<div class="mx-auto flex w-full max-w-7xl flex-col <?php echo $sprint ? 'gap-10' : 'gap-6'; ?> px-4 md:px-10 xl:px-20">
 			<?php foreach ( $groups as $gi => $group ) : ?>
 				<?php
 				$products = ! empty( $group['products'] ) && is_array( $group['products'] ) ? $group['products'] : array();
 				$paras_g  = array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) ( $group['text'] ?? '' ) ) ) ) );
 				?>
 				<?php if ( true ) : // Figma 2026-12: Shining 3D groups now share the SprintRay layout. ?>
-					<div class="flex flex-col <?php echo ! empty( $group['round_images'] ) ? 'gap-9' : 'gap-6'; ?> pb-8 <?php echo 0 === $gi ? 'pt-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 40, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<div class="flex flex-col <?php echo ! empty( $group['round_images'] ) ? 'gap-9' : 'gap-6'; ?> pb-8 <?php echo ( 0 === $gi && $sprint ) ? 'pt-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 40, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
 							<div class="flex flex-col gap-5">
 								<h3 class="text-[32px] font-semibold leading-none text-primary-950 md:-my-[5.5px] md:text-[40px] md:leading-[40px]"><?php echo esc_html( $group['title'] ?? '' ); ?></h3>

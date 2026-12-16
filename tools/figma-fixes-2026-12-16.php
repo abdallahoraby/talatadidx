@@ -190,6 +190,36 @@ if ( $edu ) {
 	}
 }
 
+// FAQ contact card (Figma 10791:13974): channel tiles read 'Label: value'.
+$faq = get_page_by_path( 'faq' );
+if ( $faq ) {
+	$rows = array_keys( (array) get_post_meta( $faq->ID, 'page_builder', true ), 'cards_contact-band', true );
+	foreach ( $rows as $i ) {
+		update_post_meta( $faq->ID, "page_builder_{$i}_channels_1_label", 'Email at: info@3ddx.com or cs@3ddx.com' );
+		update_post_meta( $faq->ID, "page_builder_{$i}_channels_3_label", 'Website: Live chat' );
+	}
+}
+
+// Closing CTA backgrounds: each Batch 3 page and B2B has its own photo in Figma (they all shared cta-bg-6).
+foreach ( array( 'guided-surgery-solutions', 'cbct-scan-analysis', 'ismile-clear-aligners', 'mobile-lab-support', '3ddx-ai-planning', 'digital-design-services', 'b2b-solutions' ) as $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( ! $page ) {
+		continue;
+	}
+	$id = seed_media( 'figma-2026-12/cta/' . $slug . '.png' );
+	foreach ( array_keys( (array) get_post_meta( $page->ID, 'page_builder', true ), 'cards_cta-container', true ) as $i ) {
+		if ( $id ) {
+			update_post_meta( $page->ID, "page_builder_{$i}_bg_image", $id );
+		}
+	}
+}
+
+// Temporary Restorations: Figma 8630:8424 sets the pathways heading on two lines.
+$temp = get_page_by_path( 'temporary-restorations-immediate-transitional' );
+if ( $temp ) {
+	update_post_meta( $temp->ID, 'page_builder_2_heading_workflow', 'Temporary Restoration<br>Pathways' );
+}
+
 // Photos: [ page slug, meta key, asset file under figma-2026-12/photos/ ].
 $photos = array();
 if ( file_exists( __DIR__ . '/figma-photos-2026-12-16.php' ) ) {

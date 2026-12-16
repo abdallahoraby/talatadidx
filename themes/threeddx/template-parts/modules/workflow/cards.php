@@ -76,7 +76,7 @@ $themes = array(
 
 					<?php if ( $heading ) : ?>
 						<h2 class="<?php echo ( $batch2 && ! $badge ) ? '' : 'mt-4'; ?> text-3xl font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[48px]">
-							<?php echo esc_html( $heading ); ?>
+							<?php echo wp_kses( $heading, array( 'br' => array() ) ); ?>
 						</h2>
 					<?php endif; ?>
 

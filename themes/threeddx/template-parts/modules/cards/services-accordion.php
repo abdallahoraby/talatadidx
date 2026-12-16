@@ -69,8 +69,9 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 				</summary>
 				<div class="flex flex-col gap-6 px-6 pb-6 md:flex-row md:gap-10 md:px-8 md:pb-8">
 					<?php if ( ! empty( $image['url'] ) ) : ?>
-						<div class="flex-none self-start overflow-hidden rounded-3xl bg-neutral-100 md:w-[36%] xl:w-[400px]">
-							<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $item['title'] ?? '' ) ); ?>" class="block h-auto w-full" loading="lazy">
+						<?php // Figma 2026-12: a 400x370 frame the photo fills (as Figma shows it). ?>
+						<div class="aspect-[400/370] flex-none self-start overflow-hidden rounded-3xl bg-neutral-100 md:w-[36%] xl:w-[400px]">
+							<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $item['title'] ?? '' ) ); ?>" class="block h-full w-full object-cover" loading="lazy">
 						</div>
 					<?php endif; ?>
 					<div class="flex min-w-0 flex-1 flex-col gap-5 border-t border-neutral-200 pt-5">
