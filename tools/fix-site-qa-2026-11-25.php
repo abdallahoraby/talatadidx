@@ -11,7 +11,7 @@
  *   (Figma's prototype sends them to Contact Us only because the portal isn't in the file).
  */
 
-$portal  = 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in';
+$portal  = 'https://3ddiagnostix.com/newconnect-ui/';
 $contact = home_url( '/contact-us/' );
 
 function sq_page( $slug ) {

@@ -10,7 +10,7 @@ require_once __DIR__ . '/seed-lib.php';
 
 $f       = 'batch2/implant-supported/';
 $icons   = 'batch2/crowns-bridges/icons/';
-$connect = 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in';
+$connect = 'https://3ddiagnostix.com/newconnect-ui/';
 
 $check_items = fn( $items ) => array_map( fn( $t ) => array( 'text' => $t ), $items );
 

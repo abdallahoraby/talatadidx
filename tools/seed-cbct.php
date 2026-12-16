@@ -9,7 +9,7 @@
 require_once __DIR__ . '/seed-lib.php';
 
 $f       = 'batch3/cbct/';
-$connect = 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in';
+$connect = 'https://3ddiagnostix.com/newconnect-ui/';
 
 $band = fn( $top, $bottom ) => array( 'band_top' => $top, 'band_bottom' => $bottom );
 $icon = fn( $name ) => seed_media( 'batch3/cbct/icons/' . $name . '.svg' );

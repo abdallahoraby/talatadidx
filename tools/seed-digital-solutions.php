@@ -101,7 +101,7 @@ $rows = array(
 		'badge'            => '',
 		'heading'          => 'Lorem Ipsum Dolor<br>Sit Amet Consectetur',
 		'description'      => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-		'button'           => array( 'title' => 'Start a Case', 'url' => 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in', 'target' => '_blank' ),
+		'button'           => array( 'title' => 'Start a Case', 'url' => 'https://3ddiagnostix.com/newconnect-ui/', 'target' => '_blank' ),
 		'background_image' => ds_media( $f . 'cta.jpg' ),
 		'background'       => 'light',
 	),

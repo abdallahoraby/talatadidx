@@ -147,3 +147,19 @@
 **صفحات قديمة لسه منشورة:** `/sample-page/`، `/hello-world/` (فورم الكومنتات بيبعت لـ `wp-comments-post.php`)، `/home-v2-concept/` (21 لينك `#`: Explore …، Read More ×5، Start now ×4، View all FAQs، Read clinician testimonials …).
 
 **لينكات اليوتيوب:** كل الفيديوهات (Education Hub، Workflow Hub، MagnetiX، Photogrammetry، Temporary، Final، AI Planning) بتفتح عادي ✅. الـ share links بتاعة LinkedIn و X في صفحات المقالات حالياً بتشارك `localhost:8080`، ودي هتتظبط لوحدها لما الموقع يتنشر على الدومين الحقيقي.
+
+---
+
+## Update (same day): filled from the old site www.3ddx.com
+
+Tool: `tools/fill-from-old-site-2026-12-16.php` (+ `tools/old-site-legal.json`). DB snapshot before the change: `Desktop/3DDX/db-backups/threeddx_before-old-site-fill_20261216.sql` (outside the repo).
+
+- Privacy Policy and Terms and Conditions: full text from `/privacy-policy/` and `/terms-of-service/` (16 and 17 sections). The hero still says "Last updated: November 2026" (from Figma); the old site shows no date.
+- Socials (footer + top bar): Facebook, X, YouTube, Instagram from the old site footer. LinkedIn and TikTok: not on the old site, still `#`.
+- Join fine-tune: `https://calendly.com/3ddx-ft` (the old site's Fine-Tune booking link).
+- Shop (mega menu): `https://shop.3ddx.com/`.
+- My account and all "Start a … Case" buttons (74 stored values): `https://3ddiagnostix.com/newconnect-ui/` (old site's ORDER SERVICES; answers 200, the old `/auth/sign-in` answered 404). Seed scripts updated too.
+- Webinars & Articles: 7 video links (2 featured + 5 library cards), matched by YouTube title. "Understanding the MagnetiX™ Design Technology" has no matching video on the old site.
+- Link audit rerun: no 404s left.
+
+Not on the old site (still open): License text, Equipment/Digital Solutions copy, LinkedIn/TikTok, Remote access, Digital storage services, iSmile Calendly (the only Calendly is Fine-Tune's), newsletter target (old site uses Mailchimp for WordPress; the list itself isn't visible from outside), MagnetiX and Workflow Hub PDFs, Implant tutorial video, Vatech EzScan (the old site links the same dead vatechezscan.com) and Chicago Implant Institute (same domain). The 8 "Explore more" articles exist as old blog posts on www.3ddx.com; not linked, since those URLs go away when the new site replaces the old one. The old blog also has one spam post (`/tippmixpro-telefonszam-…/`).

@@ -99,7 +99,7 @@ $rows = array(
 		'badge'            => '',
 		'heading'          => 'Build Your Restorative<br><span class="text-primary-500">Workflow with Confidence</span>',
 		'description'      => 'From everyday restorative cases to complex rehabilitations, 3DDX delivers digitally designed solutions that combine clinical precision, esthetic excellence, and flexible manufacturing to support predictable patient outcomes.',
-		'button'           => array( 'title' => 'Start a Restoration Case', 'url' => 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in', 'target' => '_blank' ),
+		'button'           => array( 'title' => 'Start a Restoration Case', 'url' => 'https://3ddiagnostix.com/newconnect-ui/', 'target' => '_blank' ),
 		'background_image' => rs_media( $f . 'cta-bg.jpg' ),
 		'background'       => 'light',
 	),
