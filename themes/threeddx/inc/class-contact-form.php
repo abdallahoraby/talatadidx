@@ -90,3 +90,86 @@ add_action(
 		);
 	}
 );
+
+/**
+ * "You're scheduled!" overlay (Aia, 2026-12-16, design "Overlay · Form Success · Booking").
+ * Opens after a booking: when the iSmile "Schedule a Demo" form comes back sent
+ * (?contact=sent&via=demo), or when an embedded Calendly widget reports
+ * calendly.event_scheduled. Close, the X, the backdrop or Esc hide it.
+ */
+function threeddx_booking_success_modal() {
+	?>
+	<div class="tdx-booked" data-booked hidden role="dialog" aria-modal="true" aria-labelledby="tdx-booked-title" aria-describedby="tdx-booked-text">
+		<div class="tdx-booked__card">
+			<button type="button" class="tdx-booked__x" data-booked-close aria-label="<?php esc_attr_e( 'Close', 'threeddx' ); ?>">
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+			<span class="tdx-booked__badge" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</span>
+			<h2 class="tdx-booked__title" id="tdx-booked-title"><?php esc_html_e( "You're scheduled!", 'threeddx' ); ?></h2>
+			<p class="tdx-booked__text" id="tdx-booked-text"><?php esc_html_e( 'Your meeting is booked. A calendar invitation has been sent to your email.', 'threeddx' ); ?></p>
+			<button type="button" class="tdx-booked__btn" data-booked-close><?php esc_html_e( 'Close', 'threeddx' ); ?></button>
+		</div>
+	</div>
+	<style>
+		.tdx-booked { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+		.tdx-booked[hidden] { display: none; }
+		.tdx-booked__card { position: relative; display: flex; width: 100%; max-width: 560px; flex-direction: column; align-items: center; gap: 0; padding: 48px 40px 40px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 32px 64px rgba(3, 20, 31, 0.35); }
+		.tdx-booked__x { position: absolute; top: 24px; right: 24px; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; color: #0e2a38; background: none; border: 0; cursor: pointer; }
+		.tdx-booked__x svg { width: 24px; height: 24px; }
+		.tdx-booked__badge { display: flex; width: 78px; height: 78px; align-items: center; justify-content: center; border-radius: 50%; background: #e1f1f9; color: #2f9fd6; }
+		.tdx-booked__badge svg { width: 36px; height: 36px; }
+		.tdx-booked__title { margin-top: 28px; color: #0e2a38; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -0.26px; }
+		.tdx-booked__text { max-width: 460px; margin-top: 24px; color: #1f2f38; font-size: 16px; font-weight: 400; line-height: 1.6; }
+		.tdx-booked__btn { margin-top: 40px; min-width: 172px; padding: 14px 40px; border: 0; border-radius: 999px; background: #e57936; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.4; cursor: pointer; transition: background-color 0.2s ease; }
+		.tdx-booked__btn:hover { background: #d0682a; }
+		@media (max-width: 480px) { .tdx-booked__card { padding: 44px 24px 28px; } .tdx-booked__title { font-size: 22px; } .tdx-booked__text { font-size: 15px; } }
+	</style>
+	<script>
+	( function () {
+		var modal = document.querySelector( '[data-booked]' );
+		if ( ! modal ) {
+			return;
+		}
+		var last = null;
+		function open() {
+			last = document.activeElement;
+			modal.hidden = false;
+			document.documentElement.style.overflow = 'hidden';
+			modal.querySelector( '.tdx-booked__btn' ).focus();
+		}
+		function close() {
+			modal.hidden = true;
+			document.documentElement.style.overflow = '';
+			if ( last && last.focus ) {
+				last.focus();
+			}
+		}
+		modal.querySelectorAll( '[data-booked-close]' ).forEach( function ( b ) { b.addEventListener( 'click', close ); } );
+		modal.addEventListener( 'click', function ( e ) { if ( e.target === modal ) { close(); } } );
+		document.addEventListener( 'keydown', function ( e ) { if ( 'Escape' === e.key && ! modal.hidden ) { close(); } } );
+
+		// The iSmile demo form came back sent: show the overlay once, then tidy the address.
+		var q = new URLSearchParams( location.search );
+		if ( 'sent' === q.get( 'contact' ) && 'demo' === q.get( 'via' ) ) {
+			open();
+			var line = document.querySelector( '[data-demo-booking] [role=status]' ); // The overlay replaces the no-JS thank-you line.
+			if ( line ) {
+				line.remove();
+			}
+			q.delete( 'contact' );
+			q.delete( 'via' );
+			history.replaceState( null, '', location.pathname + ( q.toString() ? '?' + q : '' ) + location.hash );
+		}
+		// An embedded Calendly widget finished a booking.
+		window.addEventListener( 'message', function ( e ) {
+			if ( /(^|\.)calendly\.com$/.test( ( e.origin || '' ).replace( /^https?:\/\//, '' ) ) && e.data && 'calendly.event_scheduled' === e.data.event ) {
+				open();
+			}
+		} );
+	}() );
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'threeddx_booking_success_modal', 30 );
