@@ -96,6 +96,8 @@ add_action(
  * Opens after a booking: when the iSmile "Schedule a Demo" form comes back sent
  * (?contact=sent&via=demo), or when an embedded Calendly widget reports
  * calendly.event_scheduled. Close, the X, the backdrop or Esc hide it.
+ * The same overlay thanks visitors for the Contact Us and Promotions "Claim an
+ * offer" forms (?contact=sent), with Aia's message wording.
  */
 function threeddx_booking_success_modal() {
 	?>
@@ -133,7 +135,14 @@ function threeddx_booking_success_modal() {
 			return;
 		}
 		var last = null;
-		function open() {
+		var texts = {
+			booked: [ <?php echo wp_json_encode( __( "You're scheduled!", 'threeddx' ) ); ?>, <?php echo wp_json_encode( __( 'Your meeting is booked. A calendar invitation has been sent to your email.', 'threeddx' ) ); ?> ],
+			message: [ <?php echo wp_json_encode( __( 'Thank you! Your message has been sent.', 'threeddx' ) ); ?>, <?php echo wp_json_encode( __( 'Our team will get back to you as soon as possible.', 'threeddx' ) ); ?> ]
+		};
+		function open( kind ) {
+			var t = texts[ kind ] || texts.booked;
+			modal.querySelector( '.tdx-booked__title' ).textContent = t[0];
+			modal.querySelector( '.tdx-booked__text' ).textContent = t[1];
 			last = document.activeElement;
 			modal.hidden = false;
 			document.documentElement.style.overflow = 'hidden';
@@ -150,14 +159,16 @@ function threeddx_booking_success_modal() {
 		modal.addEventListener( 'click', function ( e ) { if ( e.target === modal ) { close(); } } );
 		document.addEventListener( 'keydown', function ( e ) { if ( 'Escape' === e.key && ! modal.hidden ) { close(); } } );
 
-		// The iSmile demo form came back sent: show the overlay once, then tidy the address.
+		// A form came back sent (iSmile demo, Contact Us, Claim an offer): show the
+		// overlay once, drop the no-JS thank-you line, then tidy the address.
 		var q = new URLSearchParams( location.search );
-		if ( 'sent' === q.get( 'contact' ) && 'demo' === q.get( 'via' ) ) {
-			open();
-			var line = document.querySelector( '[data-demo-booking] [role=status]' ); // The overlay replaces the no-JS thank-you line.
-			if ( line ) {
-				line.remove();
-			}
+		if ( 'sent' === q.get( 'contact' ) ) {
+			open( 'demo' === q.get( 'via' ) ? 'booked' : 'message' );
+			document.querySelectorAll( 'p[role=status]' ).forEach( function ( line ) {
+				if ( /^\s*Thank/.test( line.textContent ) ) {
+					line.remove();
+				}
+			} );
 			q.delete( 'contact' );
 			q.delete( 'via' );
 			history.replaceState( null, '', location.pathname + ( q.toString() ? '?' + q : '' ) + location.hash );
@@ -165,7 +176,7 @@ function threeddx_booking_success_modal() {
 		// An embedded Calendly widget finished a booking.
 		window.addEventListener( 'message', function ( e ) {
 			if ( /(^|\.)calendly\.com$/.test( ( e.origin || '' ).replace( /^https?:\/\//, '' ) ) && e.data && 'calendly.event_scheduled' === e.data.event ) {
-				open();
+				open( 'booked' );
 			}
 		} );
 	}() );
