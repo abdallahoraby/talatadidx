@@ -53,7 +53,8 @@ $arrow = '<svg class="h-[18px] w-[18px] transition-transform duration-300 group-
 					$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					$pdf   = $video['button'] ?? null;
 					?>
-					<div class="flex flex-col items-start gap-3">
+					<?php // No spinning hover outline round the video + PDF card (Aia, 16 Dec). ?>
+					<div class="flex flex-col items-start gap-3" data-card-outline="off">
 						<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[628/353] w-full overflow-hidden rounded-3xl bg-primary-950">
 							<?php if ( ! empty( $video['image']['url'] ) ) : ?>
 								<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
