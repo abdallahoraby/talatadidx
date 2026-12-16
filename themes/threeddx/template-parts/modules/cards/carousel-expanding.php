@@ -6,8 +6,9 @@
  * on a navy gradient with the Description as an intro on the right, then a
  * row of 598px cards running off the right edge, prev/next arrows centred
  * below. The active card is 652px wide, #00A1D5, with its image at the bottom and a frosted panel holding the description
- * and an "Explore ..." link; the others are 448px, #0A2532, showing the
- * number, title and a darkened image. The arrows (or a click on a card)
+ * and an "Explore ..." link; the others are 448px, #032B3C, showing the
+ * number, title (on one line; 32px when long) and the photo greyed and
+ * feathered into the navy. The arrows (or a click on a card)
  * make the next card active: it widens over 800ms ease-in-out and the row
  * slides to keep it in view. Phones get a swipeable row of open cards.
  * Behaviour: src/js/components/home-final.js; styles: _home-final.scss.
@@ -55,7 +56,7 @@ $uid     = 'hf-wwd-' . get_row_index();
 					<div class="hf-wwd__top">
 						<span class="hf-wwd__count"><?php echo esc_html( ( $i + 1 ) . '/' . $total ); ?></span>
 						<?php if ( ! empty( $card['title'] ) ) : ?>
-							<h3 class="hf-wwd__card-title">
+							<h3 class="hf-wwd__card-title<?php echo mb_strlen( $card['title'] ) > 18 ? ' hf-wwd__card-title--long' : ''; ?>">
 								<button type="button" class="hf-wwd__select" data-hf-select<?php echo $is_active ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $card['title'] ); ?></button>
 							</h3>
 						<?php endif; ?>

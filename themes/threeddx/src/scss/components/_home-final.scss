@@ -681,7 +681,7 @@ $hf-dur: 800ms;
 	position: relative;
 	flex: 0 0 auto;
 	overflow: hidden;
-	background: #0a2532;
+	background: #032b3c;
 
 	@include phone {
 		flex-basis: 86%;
@@ -711,7 +711,19 @@ $hf-dur: 800ms;
 	width: calc(802 * var(--uc));
 	max-width: none;
 	height: auto;
-	transition: top $hf-dur $hf-ease, left $hf-dur $hf-ease;
+	transition: top $hf-dur $hf-ease, left $hf-dur $hf-ease, opacity $hf-dur $hf-ease, filter $hf-dur $hf-ease;
+
+	// Figma: the closed cards show the photo greyed, screen-blended at 75%
+	// into the navy and feathered at its edges.
+	@include md {
+		.hf-wwd__card:not(.is-active) > & {
+			opacity: 0.75;
+			filter: grayscale(1);
+			mix-blend-mode: screen;
+			-webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+			mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+		}
+	}
 
 	@include phone {
 		top: 150px;
@@ -730,8 +742,8 @@ $hf-dur: 800ms;
 .hf-wwd__shade {
 	position: absolute;
 	inset: auto 0 0;
-	height: calc(470 * var(--uc));
-	background: linear-gradient(88.135deg, rgba(10, 37, 50, 0.2) 16.27%, rgba(10, 37, 50, 0.8) 128.75%);
+	height: 100%;
+	background: linear-gradient(180deg, rgba(10, 37, 50, 0) 0%, rgba(10, 37, 50, 0) 30%, rgba(10, 37, 50, 0.8) 100%);
 	pointer-events: none;
 
 	.is-active > &,
@@ -765,7 +777,12 @@ $hf-dur: 800ms;
 
 	@include md {
 		min-height: calc(185 * var(--uc));
-		padding: calc(24 * var(--uc)) calc(60 * var(--uc));
+		padding: calc(24 * var(--uc)) calc(32 * var(--uc));
+		transition: padding $hf-dur $hf-ease;
+
+		.is-active > & {
+			padding-inline: calc(60 * var(--uc));
+		}
 	}
 }
 
@@ -784,8 +801,18 @@ $hf-dur: 800ms;
 	line-height: 1.1;
 
 	@include md {
-		max-width: calc(328 * var(--uc));
+		max-width: none;
 		font-size: calc(40 * var(--uc));
+		white-space: nowrap;
+
+		&--long {
+			font-size: calc(32 * var(--uc));
+		}
+
+		.is-active & {
+			font-size: calc(40 * var(--uc));
+			white-space: normal;
+		}
 	}
 }
 
@@ -807,16 +834,16 @@ $hf-dur: 800ms;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 16px;
+	gap: 6px;
 	width: 100%;
-	padding: 24px;
-	background: rgba(255, 255, 255, 0.5);
+	padding: 16px 24px;
+	background: rgba(245, 245, 247, 0.82);
 	-webkit-backdrop-filter: blur(10.55px);
 	backdrop-filter: blur(10.55px);
 
 	@include md {
 		width: calc(652 * var(--uc));
-		padding: calc(28 * var(--uc)) calc(60 * var(--uc));
+		padding: calc(16 * var(--uc)) calc(32 * var(--uc));
 		opacity: 0;
 		visibility: hidden;
 		transform: translateY(16px);
@@ -832,8 +859,8 @@ $hf-dur: 800ms;
 }
 
 .hf-wwd__desc {
-	color: #032b3c;
-	font-size: fl(15, 20);
+	color: #0f1f2b;
+	font-size: 15px;
 	font-weight: 500;
 	line-height: 1.4;
 
@@ -1466,8 +1493,11 @@ a.hf-logos__item:hover {
 // ---------------------------------------------------------------- panels ---
 // Resources (Figma 7974:42919): 566 tall, 12px gaps, 8px corners, the open
 // card 683 of 1320 (flex-grow 3.409 against 1 for the others).
-// Human Element (7974:43006): 479 tall, 2px gaps, square, open card 495
-// (flex-grow 1.813).
+// Human Element (7974:43006): 479 tall, 4px gaps, 8px corners, open card
+// 495 (flex-grow 1.813).
+// Both (Figma 11265:15134 / 11265:15192): the closed cards are the photo in
+// greyscale under a navy tint (#032B3D 55% to 90%), the open one in colour
+// with the tint only over its top 30%, and a frosted navy strip.
 .hf-panels {
 	--grow: 3.284; // 683 open : 208 closed
 	--open-w: 683;
@@ -1475,7 +1505,7 @@ a.hf-logos__item:hover {
 	// Figma 7974:42919: the closed cards sit 4px apart (683 + 3 x 208 + 3 x 4 = 1320).
 	--gap: 4px;
 	--radius: 8px;
-	--closed-bg: #0a2532;
+	--closed-bg: #032b3d;
 	--shade-w: 200;
 	display: flex;
 	flex-direction: column;
@@ -1493,9 +1523,9 @@ a.hf-logos__item:hover {
 	--grow: 1.813;
 	--open-w: 495;
 	--row-h: 479;
-	--gap: 2px;
-	--radius: 0;
-	--closed-bg: #032b3c;
+	--gap: 4px;
+	--radius: 8px;
+	--closed-bg: #032b3d;
 	--shade-w: 276;
 	background: #fff4ef;
 
@@ -1612,7 +1642,6 @@ a.hf-logos__item:hover {
 
 	&.is-active {
 		height: 440px;
-		background: #35c3fc;
 		cursor: default;
 
 		@include md {
@@ -1626,16 +1655,29 @@ a.hf-logos__item:hover {
 		outline-offset: 2px;
 	}
 
-	// Keeps the white title readable over a light photo once the card opens.
+	// Navy tint: full on the closed cards, the open one keeps it over its top
+	// 30% only so the white title stays readable.
+	&::before,
 	&::after {
 		content: '';
 		position: absolute;
-		inset: 0 0 auto;
-		height: 40%;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
-		opacity: 0;
+		z-index: 1;
+		inset: 0;
 		transition: opacity $hf-dur $hf-ease;
 		pointer-events: none;
+	}
+
+	&::before {
+		background: linear-gradient(180deg, rgba(3, 43, 61, 0.55) 0%, rgba(3, 43, 61, 0.9) 100%);
+	}
+
+	&::after {
+		background: linear-gradient(180deg, rgba(3, 43, 61, 0.55) 0%, rgba(3, 43, 61, 0) 30%);
+		opacity: 0;
+	}
+
+	&.is-active::before {
+		opacity: 0;
 	}
 
 	&.is-active::after {
@@ -1659,6 +1701,7 @@ a.hf-logos__item:hover {
 }
 
 .hf-panels__shade {
+	display: none; // replaced by the card's navy tint (Figma 11265:15134)
 	position: absolute;
 	inset: 0 auto 0 0;
 	width: 100%;
@@ -1677,7 +1720,7 @@ a.hf-logos__item:hover {
 
 .hf-panels__card-title {
 	position: absolute;
-	z-index: 1;
+	z-index: 2;
 	top: 24px;
 	left: 24px;
 	right: 24px;
@@ -1688,9 +1731,10 @@ a.hf-logos__item:hover {
 	transition: font-size $hf-dur $hf-ease, top $hf-dur $hf-ease;
 
 	@include md {
-		top: calc(33 * var(--uc));
+		top: calc(32 * var(--uc));
 		max-width: calc(261 * var(--uc) - 48px);
 		font-size: calc(32 * var(--uc));
+		line-height: 1.15;
 	}
 
 	.is-active > & {
@@ -1706,7 +1750,7 @@ a.hf-logos__item:hover {
 
 .hf-panels__strip {
 	position: absolute;
-	z-index: 1;
+	z-index: 2;
 	bottom: 0;
 	left: 0;
 	display: flex;
@@ -1715,7 +1759,9 @@ a.hf-logos__item:hover {
 	gap: 16px;
 	width: 100%;
 	padding: 24px;
-	background: rgba(0, 0, 0, 0.25);
+	background: rgba(3, 43, 61, 0.35);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity 0.35s ease, visibility 0s linear 0.35s;
@@ -1730,18 +1776,16 @@ a.hf-logos__item:hover {
 		transition: opacity 0.5s ease 0.45s, visibility 0s;
 	}
 
-	.hf-panels--blue & {
-		background: rgba(111, 111, 111, 0.3);
-		-webkit-backdrop-filter: blur(5.5px);
-		backdrop-filter: blur(5.5px);
+	@include md {
+		padding: 24px 32px;
+	}
 
+	.hf-panels--blue & {
 		@include md {
 			flex-direction: row;
 			align-items: flex-end;
 			justify-content: space-between;
-			gap: 24px;
-			min-height: calc(148 * var(--uc));
-			padding: calc(32 * var(--uc)) 24px;
+			gap: 32px;
 		}
 	}
 }
@@ -1754,7 +1798,8 @@ a.hf-logos__item:hover {
 	letter-spacing: -0.16px;
 
 	.hf-panels--blue & {
-		font-size: fl(16, 20);
+		font-size: fl(16, 18);
+		line-height: 1.45;
 		letter-spacing: 0;
 
 		@include md {
@@ -1793,6 +1838,116 @@ a.hf-logos__item:hover {
 a.hf-image-banner__link:hover {
 	transform: translateY(-2px);
 	box-shadow: 0 12px 30px rgba(3, 43, 60, 0.18);
+}
+
+// Built form (Figma 10926:14131): black, 205 tall, visual 330 x 205, 40px
+// gaps, 48px right padding.
+.hf-image-banner__box {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	overflow: hidden;
+	padding-bottom: 24px;
+	border-radius: 16px;
+	background: #000;
+	color: #fff;
+
+	@include md {
+		flex-direction: row;
+		align-items: center;
+		gap: fl(24, 40);
+		min-height: 205px;
+		padding: 0 fl(24, 48) 0 0;
+	}
+}
+
+.hf-image-banner__visual {
+	flex: 0 0 auto;
+	width: 100%;
+	height: 205px;
+	object-fit: cover;
+
+	@include md {
+		width: fl(220, 330);
+		align-self: stretch;
+		height: auto;
+		min-height: 205px;
+	}
+}
+
+.hf-image-banner__text {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	padding: 0 24px;
+
+	@include md {
+		padding: 0;
+	}
+}
+
+.hf-image-banner__heading {
+	margin: 0;
+	color: #fff;
+	font-size: fl(32, 40);
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.hf-image-banner__desc {
+	margin: 0;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 300;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+
+	.text-primary-500 {
+		color: #00a1d5;
+	}
+}
+
+.hf-image-banner__button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: 46px;
+	margin: 0 24px;
+	padding: 0 20px;
+	border-radius: 999px;
+	background: #f2701d;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.3s ease;
+
+	@include md {
+		margin: 0;
+	}
+
+	img {
+		width: 18px;
+		height: 18px;
+		transition: transform 0.3s ease;
+	}
+
+	&:hover {
+		background: #d95f12;
+		color: #fff;
+
+		img {
+			transform: translateX(3px);
+		}
+	}
 }
 
 // -------------------------------------------------------------- cta panel ---
