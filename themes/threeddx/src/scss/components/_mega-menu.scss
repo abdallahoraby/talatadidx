@@ -54,6 +54,19 @@
 	}
 }
 
+// Figma 9.2 (10346:19255): an open menu turns the utility bar navy too, and
+// the tab of the page you are on steps back so only the open tab is lit.
+.site-header-wrapper.is-mega-open {
+	.site-header-bar {
+		background-color: #032b3c;
+	}
+
+	.mega-tab.is-current:not(.is-active) {
+		background-color: transparent;
+		font-weight: 500;
+	}
+}
+
 .mega-panel {
 	border-top: 1px solid #0b5978;
 	background-color: #032b3c;
@@ -209,8 +222,9 @@ a.mega-links__title:hover {
 	transition: color 0.2s ease;
 
 	&:hover,
-	&:focus-visible {
-		color: #00a1d5;
+	&:focus-visible,
+	&.is-current {
+		color: #00a1d5; // Figma Mega Menu Link: Hover and Selected.
 	}
 }
 

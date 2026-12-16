@@ -170,7 +170,8 @@ if ( null === $current_tab ) {
 										<ul class="mega-links__list">
 											<?php foreach ( $category['children'] as $sub ) : ?>
 												<li>
-													<a href="<?php echo esc_url( $sub['url'] ); ?>" class="mega-link<?php echo $has_url( $sub['url'] ) ? '' : ' mega-link--empty'; ?>"<?php echo $sub['target'] ? ' target="' . esc_attr( $sub['target'] ) . '" rel="noopener noreferrer"' : ''; ?>>
+													<?php $sub_current = $current_id && (int) ( $sub['object_id'] ?? 0 ) === $current_id; // Figma "Selected": the page you are on, in cyan. ?>
+													<a href="<?php echo esc_url( $sub['url'] ); ?>" class="mega-link<?php echo $has_url( $sub['url'] ) ? '' : ' mega-link--empty'; ?><?php echo $sub_current ? ' is-current' : ''; ?>"<?php echo $sub_current ? ' aria-current="page"' : ''; ?><?php echo $sub['target'] ? ' target="' . esc_attr( $sub['target'] ) . '" rel="noopener noreferrer"' : ''; ?>>
 														<?php echo esc_html( $sub['title'] ); ?>
 													</a>
 												</li>
@@ -191,6 +192,12 @@ if ( null === $current_tab ) {
 													src="<?php echo esc_url( $featured_image['sizes']['medium_large'] ?? $featured_image['url'] ); ?>"
 													alt="<?php echo esc_attr( $featured_image['alt'] ); ?>"
 													class="mega-featured__image no-hover-zoom"
+													<?php
+													// Figma (893:9497) shows the All-on-X photo shorter, 223 x 138 with 16px corners.
+													if ( 0 === strpos( wp_basename( (string) ( $featured_image['url'] ?? '' ) ), 'all-on-x' ) ) :
+														?>
+														style="aspect-ratio: 223 / 138; border-radius: 16px;"
+													<?php endif; ?>
 													loading="lazy"
 												>
 											<?php endif; ?>

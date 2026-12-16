@@ -106,7 +106,7 @@ foreach ( $menus as $tab_title => $categories ) {
 		if ( $image ) {
 			$img = seed_media( 'figma-2026-12/mega-menu/' . $image, $title );
 			update_field( 'field_menu_featured_image', $img, $cat_id );
-			update_field( 'field_menu_featured_link', array( 'title' => $featured_text, 'url' => '', 'target' => '' ), $cat_id );
+			update_field( 'field_menu_featured_link', array( 'title' => $featured_text, 'url' => '#', 'target' => '' ), $cat_id );
 		} else {
 			update_field( 'field_menu_featured_image', '', $cat_id );
 			update_field( 'field_menu_featured_link', '', $cat_id );
