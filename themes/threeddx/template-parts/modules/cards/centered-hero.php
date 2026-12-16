@@ -2,16 +2,13 @@
 /**
  * Cards: Centered Hero layout (cards_centered-hero).
  *
- * Contact Us hero (Figma 9933:11220): a 480px band (Legal pages 10350:14444:
- * 360px, the "Height" field) under the header with the
- * photo and its navy gradient baked into one backdrop, and centred, 20px
- * apart: a glass pill label (white at 20%, 1px white at 40%, 20x8 padding,
- * 16/1.4 medium white), a 48/1.2 bold white heading and a 760px 20/1.4
- * medium text in white at 70%.
- *
- * The header row keeps its #262626 bar above the backdrop, as in Figma: the
- * page pulls its first section up behind the transparent header row, so this
- * section pads itself back down by exactly that row.
+ * Contact Us and the Legal pages. Figma of 24 Nov 2026 (Contact 9931:11067,
+ * Privacy Policy V2 11148:15738, Terms V2 11148:15457, License 10350:15001)
+ * draws them as the shared page hero (_page-hero.scss): the black header band,
+ * a 600px photo with 32px bottom corners and, left-aligned at x80 and centred
+ * in the photo, a "Home › {Label}" breadcrumb (14/1.4 light), 16px under it a
+ * 52/56 bold heading and, 20px under that, the 16/1.4 medium text in a 130px
+ * box. The old "Height" field no longer applies.
  *
  * @package threeddx
  */
@@ -20,22 +17,35 @@ $label   = get_sub_field( 'label' );
 $heading = get_sub_field( 'heading' );
 $text    = get_sub_field( 'text' );
 $image   = get_sub_field( 'background_image' );
-$height  = (int) get_sub_field( 'height' );
-$css     = ( $height ? '--hero-h:' . $height . 'px;' : '' ) . ( ! empty( $image['url'] ) ? 'background-image:url("' . esc_url( $image['url'] ) . '")' : '' );
-$bg      = $css ? ' style="' . esc_attr( $css ) . '"' : '';
 ?>
 
-<section class="bg-[#262626] pt-[var(--header-row)] font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="relative flex <?php echo $height && $height < 400 ? 'min-h-[300px]' : 'min-h-[400px]'; ?> items-center justify-center overflow-hidden bg-primary-950 bg-cover bg-center px-4 py-20 md:px-10 xl:h-[var(--hero-h,480px)] xl:px-20"<?php echo $bg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-		<div class="relative flex flex-col items-center gap-5 text-center">
-			<?php if ( $label ) : ?>
-				<span class="rounded-full border border-white/40 bg-white/20 px-5 py-2 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-[6px]"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 200, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $label ); ?></span>
-			<?php endif; ?>
+<section class="page-hero text-left font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+
+	<div class="page-hero__media" aria-hidden="true">
+		<?php if ( ! empty( $image['url'] ) ) : ?>
+			<img
+				src="<?php echo esc_url( $image['url'] ); ?>"
+				alt=""
+				fetchpriority="high"
+				loading="eager"
+				<?php echo threeddx_motion( array( 'fade' => false, 'scale' => 1.06, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			>
+		<?php endif; ?>
+		<div class="page-hero__glow"></div>
+	</div>
+
+	<div class="page-hero__body">
+		<div class="max-w-[760px]">
+			<nav class="mb-4 flex flex-wrap items-center gap-1 text-sm font-light leading-[1.4] text-white" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex min-h-[24px] items-center md:min-h-0"><?php esc_html_e( 'Home', 'threeddx' ); ?></a>
+				<span aria-hidden="true">›</span>
+				<span aria-current="page"><?php echo esc_html( $label ? $label : get_the_title() ); ?></span>
+			</nav>
 			<?php if ( $heading ) : ?>
-				<h1 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 320, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $heading ); ?></h1>
+				<h1 class="text-[36px] font-bold leading-[1.1] tracking-[-2px] text-white md:text-[52px] md:!leading-[56px]"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $heading ); ?></h1>
 			<?php endif; ?>
 			<?php if ( $text ) : ?>
-				<p class="max-w-[760px] text-[18px] font-medium !leading-[1.4] text-white/70 md:text-xl"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 460, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $text ); ?></p>
+				<p class="mt-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white xl:min-h-[130px]"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $text ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>

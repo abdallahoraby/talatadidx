@@ -121,7 +121,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<div class="hidden flex-wrap items-center gap-3 font-medium md:flex">
+		<div class="hidden flex-nowrap items-center gap-3 whitespace-nowrap font-medium min-[1100px]:flex">
 			<?php $utility_links = array_values( array_filter( $utility_links, fn( $l ) => ! empty( $l['label'] ) ) ); ?>
 			<?php foreach ( $utility_links as $i => $link ) : ?>
 				<?php if ( $i ) : ?>

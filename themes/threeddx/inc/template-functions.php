@@ -24,9 +24,14 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'has-full-bleed-hero';
 	}
 
-	// Solution hero's "Dark Glossy Header" option (e.g. Chairside Assistance): a darker, glossy header over the hero (_header-overlay.scss).
-	if ( threeddx_has_motion_hero() && (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_glossy_header', true ) ) {
-		$classes[] = 'has-glossy-header';
+	// Figma page hero of 24 Nov 2026 (_page-hero.scss): the hub hero banner and the centred hero (Legal, Contact)
+	// also pull up behind the whole header, which sits on the hero's black band. The solution hero's
+	// "Dark Glossy Header" option no longer applies: Figma's header is the same black bar on every page.
+	if ( is_singular() ) {
+		$first_layouts = get_post_meta( get_queried_object_id(), 'page_builder', true );
+		if ( is_array( $first_layouts ) && ! empty( $first_layouts[0] ) && in_array( $first_layouts[0], array( 'workflow_hero-banner', 'cards_centered-hero' ), true ) ) {
+			$classes[] = 'has-full-bleed-hero';
+		}
 	}
 
 	// Hero Banner's "Home" layout (2026 home page, Figma 7974:42662): the video runs up under the

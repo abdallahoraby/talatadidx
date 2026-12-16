@@ -97,15 +97,22 @@ $video_block = function () use ( $video, $poster, $icons, $heading ) {
 // Shining's 24px in and 13px under the photo's middle); $name_gap: 16 or 20.
 $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arrow ) {
 	$cards = '';
+	// Figma (2026-12): a row of more than 3 shows 353px cards (321px photos) running past the edge, with a prev/next pair over its top right.
+	$many = count( $products ) > 3;
 	foreach ( $products as $product ) {
 		$img   = ! empty( $product['image']['url'] ) ? '<div class="relative h-[260px] overflow-hidden md:h-[316px] ' . $radius . ' bg-neutral-100"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy"></div>' : '';
 		$name  = ! empty( $product['name'] ) ? '<p class="text-xl font-bold leading-[1.4] text-primary-950">' . esc_html( $product['name'] ) . '</p>' : '';
 		$tag   = ! empty( $product['link']['url'] ) ? 'a href="' . esc_url( $product['link']['url'] ) . '"' : 'article';
 		$close = ! empty( $product['link']['url'] ) ? 'a' : 'article';
-		$cards .= '<' . $tag . ' class="group flex w-[280px] flex-none snap-start flex-col ' . ( 20 === $name_gap ? 'gap-5' : 'gap-4' ) . ' ' . ( $two ? 'md:w-[calc((100%-20px)/2)]' : 'md:w-[calc((100%-48px)/3)]' ) . ' rounded-3xl border border-[#E5E7EB] bg-white px-4 pb-6 pt-4 [filter:drop-shadow(0_4px_8px_rgba(0,0,0,0.03))]">' . $img . $name . '</' . $close . '>';
+		$cards .= '<' . $tag . ' class="group flex w-[280px] flex-none snap-start flex-col ' . ( 20 === $name_gap ? 'gap-5' : 'gap-4' ) . ' ' . ( $many ? 'md:w-[353px]' : ( $two ? 'md:w-[calc((100%-20px)/2)]' : 'md:w-[calc((100%-48px)/3)]' ) ) . ' rounded-3xl border border-[#E5E7EB] bg-white px-4 pb-6 pt-4 [filter:drop-shadow(0_4px_8px_rgba(0,0,0,0.03))]">' . $img . $name . '</' . $close . '>';
 	}
 	$btn  = 'absolute z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[3px_2px_15px_rgba(0,0,0,0.06)] ' . 'top-[124px] ' . ( $two ? 'md:top-[166px]' : 'md:top-[158px]' );
 	$btns = '';
+	if ( $many ) {
+		$pair = 'flex h-10 w-10 items-center justify-center rounded-full border border-[#00A1D5]/20 bg-white shadow-[3px_2px_15px_rgba(0,0,0,0.06)] transition-colors hover:bg-[#F0F9FF]';
+		$btns = '<div class="mb-4 flex justify-end gap-3 md:absolute md:-top-16 md:right-0 md:z-10 md:mb-0"><button type="button" class="' . $pair . ' [&_svg]:rotate-180" data-catalog-arrow="prev" aria-label="' . esc_attr__( 'Previous products', 'threeddx' ) . '">' . $arrow . '</button><button type="button" class="' . $pair . '" data-catalog-arrow="next" aria-label="' . esc_attr__( 'More products', 'threeddx' ) . '">' . $arrow . '</button></div>';
+		$mode = 'none';
+	}
 	if ( in_array( $mode, array( 'prev', 'both' ), true ) ) {
 		$btns .= '<button type="button" class="' . $btn . ' ' . 'left-3 ' . ( $two ? 'md:left-[41px]' : 'md:left-[46px]' ) . ' [&_svg]:rotate-180" data-catalog-arrow="prev" aria-label="' . esc_attr__( 'Previous products', 'threeddx' ) . '">' . $arrow . '</button>';
 	}
@@ -126,13 +133,13 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 			<?php $video_block(); ?>
 		<?php endif; ?>
 
-		<div class="mx-auto flex w-full max-w-7xl flex-col <?php echo $sprint ? 'gap-10' : 'gap-6'; ?> px-4 md:px-10 xl:px-20">
+		<div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 md:px-10 xl:px-20">
 			<?php foreach ( $groups as $gi => $group ) : ?>
 				<?php
 				$products = ! empty( $group['products'] ) && is_array( $group['products'] ) ? $group['products'] : array();
 				$paras_g  = array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) ( $group['text'] ?? '' ) ) ) ) );
 				?>
-				<?php if ( $sprint ) : ?>
+				<?php if ( true ) : // Figma 2026-12: Shining 3D groups now share the SprintRay layout. ?>
 					<div class="flex flex-col <?php echo ! empty( $group['round_images'] ) ? 'gap-9' : 'gap-6'; ?> pb-8 <?php echo 0 === $gi ? 'pt-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 40, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
 							<div class="flex flex-col gap-5">
@@ -147,7 +154,7 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 							</div>
 							<?php echo $link( $group['header_button'] ?? null, $orange ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
-						<?php echo $track( $products, false, ! empty( $group['round_images'] ) ? 'rounded-3xl' : 'rounded-2xl', $group['arrow'] ?? 'none' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $track( $products, false, ( ! empty( $group['round_images'] ) || ! $sprint ) ? 'rounded-3xl' : 'rounded-2xl', $group['arrow'] ?? 'none' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php if ( ! empty( $group['button']['url'] ) ) : ?>
 							<div class="flex justify-end"><?php echo $link( $group['button'], $outline ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 						<?php endif; ?>

@@ -103,8 +103,10 @@ $cards_scroll   = (bool) get_sub_field( 'cards_scroll' );
 					$text  = ! empty( $step['description'] ) ? $step['description'] : '';
 					// "Active Step" shows one card in its hover look at rest (group-[.is-active] mirrors every group-hover).
 					$is_active = $active_step === $index + 1;
+					// Batch 2 (Crowns 7518:40523, Removables): the active card is white with a 2px #00A1D5 outline, the others at 60% opacity.
+					$outline_active = $batch2 && $active_step > 0;
 					?>
-					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 xl:p-[23px] shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $is_active ? ' is-active' : ''; ?>" data-card-outline="off">
+					<div class="group relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-white p-6 xl:p-[23px] shadow-[3px_2px_13.3px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:border-[#0095C7] hover:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)] [&.is-active]:border-[#0095C7] [&.is-active]:shadow-[3px_2px_13.3px_rgba(0,0,0,0.1)]<?php echo $outline_active ? ( $is_active ? ' outline outline-2 -outline-offset-1 outline-[#00A1D5] border-transparent' : ' opacity-60 hover:opacity-100' ) : ( $is_active ? ' is-active' : '' ); ?>" data-card-outline="off">
 						<?php // Gradient sits in its own layer so it can fade in; CSS can't transition a gradient background directly. ?>
 						<div class="pointer-events-none absolute inset-0 bg-brand-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-[.is-active]:opacity-100" aria-hidden="true"></div>
 						<div class="relative flex flex-col items-start gap-4">

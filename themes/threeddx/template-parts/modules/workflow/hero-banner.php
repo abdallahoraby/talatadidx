@@ -31,35 +31,27 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 
 <?php if ( $full_bleed ) : ?>
 
-	<?php // Full-bleed backdrop (All-on-X hub, Figma Batch 1 8630:9990): the whole header (utility bar + nav) floats over the photo, which covers the 600px hero under a rgba(5,33,43,.1) veil. Below the 107px header the copy sits at the bottom of an 80px-padded box, and Figma's copy ends with a blank 28px line, so its last text line sits 108px above the hero's bottom at 1440. ?>
-	<section class="relative flex flex-col overflow-hidden text-center min-h-[520px] md:min-h-[560px] xl:min-h-[600px] <?php echo esc_attr( $corner_class ); ?>">
+	<?php // Hub hero (All-on-X 8630:9990, Restorative Solutions 8074:63343, Digital Solutions 10347:14277; Figma of 24 Nov 2026, _page-hero.scss): the copy is left-aligned at x80, 760px wide, centred in the 600px photo: a 52/56 bold heading (blue word, then white), 20px under it the subheading (24px on All-on-X, 20px on the Batch 2 hubs), a blank line of the same size, then the 20/1.4 description. ?>
+	<section class="page-hero text-left"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-		<div class="absolute inset-0 bg-[#071c26]" aria-hidden="true">
+		<div class="page-hero__media" aria-hidden="true">
 			<?php if ( $bg_image ) : ?>
 				<img
 					src="<?php echo esc_url( $bg_image['url'] ); ?>"
 					alt=""
-					class="absolute inset-0 h-full w-full object-cover"
 					fetchpriority="high"
 					loading="eager"
+					<?php echo threeddx_motion( array( 'fade' => false, 'scale' => 1.06, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				>
 			<?php endif; ?>
-			<?php if ( $glow ) : ?>
-				<?php // Figma 8086:63652 / 8086:63655: a 317px fade to black along the bottom, then an 867 × 910 #0A91B0 ellipse blurred by 365px whose top sits 424px down (107px header + 317), 338px from the left at 1440. ?>
-				<div class="absolute inset-x-0 bottom-0 h-[317px] bg-gradient-to-b from-transparent to-black to-[89.423%]"></div>
-				<div class="pointer-events-none absolute left-[calc(50%-382px)] top-[424px] h-[910px] w-[867px] rounded-full bg-[#0A91B0] blur-[365px]"></div>
-			<?php else : ?>
-				<div class="absolute inset-0 bg-[rgba(5,33,43,0.1)]"></div>
-			<?php endif; ?>
+			<div class="page-hero__glow"></div>
 		</div>
 
-		<?php // Glow: Figma centres a 165px copy box in the space under the header, so the heading's top sits 271px down and longer copy runs on below it. ?>
-		<div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-12 pt-[148px] md:px-10 md:pb-20 xl:p-20 <?php echo $glow ? 'xl:items-start xl:pt-[271px]' : 'xl:items-end xl:pb-[108px] xl:pt-[187px]'; ?>">
-			<?php // Figma's copy box is 879 wide on All-on-X, 868 on the Batch 2 heroes. ?>
-			<div class="mx-auto w-full <?php echo $glow ? 'max-w-[868px]' : 'max-w-[879px]'; ?>">
+		<div class="page-hero__body">
+			<div class="max-w-[760px]">
 
 				<?php if ( $heading || $heading_accent ) : ?>
-					<<?php echo esc_html( $heading_tag ); ?> class="text-[40px] font-bold leading-[1.1] tracking-[-2px] text-white md:text-[52px] md:!leading-[56px] xl:text-[64px]">
+					<<?php echo esc_html( $heading_tag ); ?> class="text-[36px] font-bold leading-[1.1] tracking-[-2px] text-white md:text-[52px] md:!leading-[56px]"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php if ( $heading ) : ?>
 							<span class="text-primary-500"><?php echo esc_html( $heading ); ?></span>
 						<?php endif; ?>
@@ -70,20 +62,18 @@ $heading_tag = $is_h1 ? 'h1' : 'h2';
 				<?php endif; ?>
 
 				<?php if ( $subheading || $description ) : ?>
-					<div class="mt-5 font-medium leading-[1.4] text-white md:min-h-[130px]">
+					<div class="mt-5 font-medium leading-[1.4] text-white"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php if ( $subheading ) : ?>
 							<p class="text-xl leading-[1.4]<?php echo $glow ? '' : ' md:text-[24px]'; ?>"><?php echo esc_html( $subheading ); ?></p>
 						<?php endif; ?>
 						<?php if ( $description ) : ?>
-							<?php // Figma leaves a blank 24px line between the two. ?>
-							<?php // Phones: 18px, under the 20px subheading (text-lg is 24px in this theme). ?>
-							<p class="<?php echo $subheading ? ( $glow ? 'mt-6 md:mt-7' : 'mt-6 md:mt-[33.6px]' ) : ''; ?> text-[18px] leading-[1.4] md:text-xl md:leading-[1.4]"><?php echo esc_html( $description ); ?></p>
+							<p class="<?php echo $subheading ? ( $glow ? 'mt-7' : 'mt-7 md:mt-[33.6px]' ) : ''; ?> text-[18px] leading-[1.4] md:text-xl md:leading-[1.4]"><?php echo esc_html( $description ); ?></p>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $button['link']['url'] ) ) : ?>
-					<div class="mt-8 flex justify-center">
+					<div class="mt-8 flex">
 						<?php threeddx_button( $button ); ?>
 					</div>
 				<?php endif; ?>

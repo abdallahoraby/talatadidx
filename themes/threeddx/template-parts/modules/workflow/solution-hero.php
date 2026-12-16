@@ -82,45 +82,23 @@ $button_class = function ( $style ) {
 ?>
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
-<section class="relative overflow-hidden text-left <?php echo $batch2 ? 'xl:min-h-[var(--hero-min-h,600px)]' : ''; ?><?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?> <?php echo esc_attr( $corner_class ); ?>"<?php echo $section_style ? ' style="' . esc_attr( $section_style ) . '"' : ''; ?><?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php // Figma page hero of 24 Nov 2026 (_page-hero.scss): black header band, a 600px photo with 32px bottom corners, the copy left-aligned at x80 and centred in the photo. ?>
+<section class="page-hero text-left<?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-	<div class="absolute inset-0">
+	<div class="page-hero__media" aria-hidden="true">
 		<?php if ( $bg_image ) : ?>
-			<?php
-			// Full-bleed backdrop (Figma 4215:42219): the image spans the full width, top-aligned, at 106.62% of the hero's height (the rounded frame clips the rest), and the load zoom settles back to 100% instead of staying at 108%.
-			// Batch 1 crops each page's photo its own way; "Photo Crop" picks it.
-			$photo_crops  = array(
-				'top'     => 'absolute inset-x-0 top-0 h-[106.62%] w-full object-cover object-top',
-				'cover'   => 'absolute inset-0 h-full w-full object-cover',
-				'centred' => 'absolute inset-x-0 top-[-1.37%] h-[102.74%] w-full object-cover',
-			);
-			$photo_crop   = get_sub_field( 'photo_crop' );
-			$image_class  = $full_bleed ? ( $photo_crops[ $photo_crop ] ?? $photo_crops['top'] ) : 'h-full w-full object-cover';
-			$image_motion = $full_bleed
-				? array( 'fade' => false, 'scale' => 1.08, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' )
-				: array( 'fade' => false, 'end_scale' => 1.08, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' );
-			?>
 			<img
 				src="<?php echo esc_url( $bg_image['url'] ); ?>"
-				alt="<?php echo esc_attr( $bg_image['alt'] ); ?>"
-				class="<?php echo esc_attr( $image_class ); ?>"
+				alt=""
 				fetchpriority="high"
 				loading="eager"
-				<?php echo threeddx_motion( $image_motion ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo threeddx_motion( array( 'fade' => false, 'scale' => 1.06, 'end_scale' => 1, 'duration' => 1200, 'keep' => true, 'ease' => 'ease-out' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			>
 		<?php endif; ?>
-
-		<?php if ( $full_bleed ) : ?>
-			<?php // Figma glow: an 867x910 #0A91B0 ellipse with a 730.7 layer blur, its corner 337px in and 409px down on the 1440x663 frame -- kept in proportion at other widths (blur 365px = 25.35vw at 1440). Above the image, behind the copy. ?>
-			<div class="pointer-events-none absolute left-[23.4%] top-[61.7%] aspect-[867/910] w-[60.2%] rounded-[50%] bg-[#0A91B0] [filter:blur(min(365px,25.35vw))]" aria-hidden="true"></div>
-		<?php endif; ?>
+		<div class="page-hero__glow"></div>
 	</div>
 
-	<?php // The first section is pulled up behind the transparent floating header (_header-overlay.scss: 5rem, plus the 36px utility bar when that floats too), at every screen width -- so top padding is a flat value that clears it. With the full-bleed backdrop the breadcrumb starts 171px down at 1440, as in Figma. ?>
-	<?php // Tall paragraph block (Chairside Assistance, Batch 1 Figma 8630:8671): the breadcrumb starts 171px down (107px header + 64px) and the copy block is a fixed 268px, so the paragraphs keep a 99.4px box and the hero is 581px tall at 1440. ?>
-	<?php // Every solution hero now sits under the floating glass utility bar too, as on the home page. Batch 1 Figma puts every breadcrumb 171px down (107px header + 64px), MagnetiX (8630:9391) included. ?>
-	<?php // With a set top padding (the later Batch 2 pages) the copy keeps 58px clear of the bottom, as in Figma, so a taller block still fits the 600px frame. ?>
-	<div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:px-10 xl:px-20 pt-[148px] xl:pt-[var(--hero-pt,171px)]<?php echo $padding_top ? ' xl:pb-[58px]' : ''; ?>">
+	<div class="page-hero__body">
 
 		<?php if ( ! empty( $breadcrumbs ) ) : ?>
 
@@ -147,7 +125,7 @@ $button_class = function ( $style ) {
 		<?php endif; ?>
 
 		<?php if ( $heading_line_1 || $heading_line_2 ) : ?>
-			<h1 class="<?php echo $batch2 ? '' : 'max-w-[775px]'; ?> text-3xl font-bold leading-tight text-white md:text-4xl xl:text-[52px] xl:leading-[56px] xl:tracking-[-2px]">
+			<h1 class="max-w-[760px] text-3xl font-bold leading-tight text-white md:text-4xl xl:text-[52px] xl:leading-[56px] xl:tracking-[-2px]">
 				<?php if ( $heading_line_1 ) : ?>
 					<span class="block"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo wp_kses_post( $heading_line_1 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<?php endif; ?>
@@ -159,7 +137,7 @@ $button_class = function ( $style ) {
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
 			<?php // 760, not Figma's 759: Chrome sets a few Figma lines (Scanning 9123:50130) 0.8px wider, and they would wrap one word early. ?>
-			<div class="mt-5 <?php echo $batch2 ? 'max-w-[760px] xl:min-h-[130px]' : 'max-w-[775px]'; ?> space-y-[22.4px]<?php echo $lead_box ? ' xl:min-h-[99.4px]' : ''; ?><?php echo $copy_min_h ? ' xl:min-h-[var(--copy-min-h)]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="mt-5 max-w-[760px] space-y-[22.4px]"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
 						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base tracking-[-0.16px]'; ?> font-medium leading-[1.4] text-white">

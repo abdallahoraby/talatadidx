@@ -1,0 +1,83 @@
+// Page hero, Figma "Final Screens" as of 24 Nov 2026 (e.g. Crowns & Bridges 7518:40431,
+// All-on-X hub 8630:9990, Privacy Policy V2 11148:15738): every page opens with a 707px
+// block, the 107px header on solid black and, under it, a 600px photo with 32px bottom
+// corners. The photo carries Figma's tone layers (baked into the exported image), a
+// left-to-right navy fade (rgba(2,19,28) at 88% / 70% / 25% / 0 at 0 / 35 / 62 / 85%)
+// and the #0A91B0 glow ellipse (867 x 910 at 337, 302, layer blur 730.7). The copy is
+// left-aligned at x80, 760px wide, centred top to bottom in the 600px photo.
+//
+// Used by the solution hero, the hub hero banner and the centred hero (Legal, Contact).
+// The page's first section is pulled up behind the header bar and row
+// (_header-overlay.scss, .has-full-bleed-hero), so the hero pads itself back down.
+
+.page-hero {
+	position: relative;
+	overflow: hidden;
+	border-radius: 0 0 32px 32px;
+	background-color: #000;
+	padding-top: calc(var(--header-row) + var(--header-bar));
+}
+
+.page-hero__media {
+	position: absolute;
+	inset: calc(var(--header-row) + var(--header-bar)) 0 0;
+	overflow: hidden;
+	border-radius: 0 0 32px 32px;
+	background-color: #051a24;
+
+	img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, rgba(2, 19, 28, 0.88) 0%, rgba(2, 19, 28, 0.7) 35%, rgba(2, 19, 28, 0.25) 62%, rgba(2, 19, 28, 0) 85%);
+		pointer-events: none;
+	}
+}
+
+// Glow: 867 x 910 at 337, 302 of the 1440 x 600 photo, kept in proportion at other widths.
+.page-hero__glow {
+	position: absolute;
+	top: 50.33%;
+	left: 23.4%;
+	z-index: 1;
+	width: 60.2%;
+	aspect-ratio: 867 / 910;
+	border-radius: 50%;
+	background-color: #0a91b0;
+	filter: blur(min(365px, 25.35vw));
+	pointer-events: none;
+}
+
+.page-hero__body {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 480px;
+	max-width: 80rem;
+	margin-inline: auto;
+	padding: 48px 16px;
+
+	@media (min-width: 640px) {
+		padding-inline: 24px;
+	}
+
+	@media (min-width: 768px) {
+		min-height: 560px;
+		padding: 56px 40px;
+	}
+
+	@media (min-width: 1280px) {
+		min-height: 600px;
+		padding: 40px 80px;
+	}
+}
