@@ -67,7 +67,7 @@ $rows = array(
 			),
 			array(
 				'image'      => seed_media( $f . 'featured-2.jpg', 'Dr. Jonathan Misch' ),
-				'cover_text' => 'Achieving Optimal Tissue Stability with Socket Shielding and Surgical Guides',
+				'cover_text' => '', // The current picture (attachment 1522) has the title baked in, like card 1.
 				'eyebrow'    => '3DDX & Misch – Recorded Session · Dr. Jonathan Misch, DDS, MS',
 				'title'      => 'Beyond the PROS Concepts: Achieving Optimal Tissue Stability with Socket Shielding and Surgical Guides',
 				'text'       => 'Combining implant design principles with advanced surgical techniques for long-term esthetic success.',
