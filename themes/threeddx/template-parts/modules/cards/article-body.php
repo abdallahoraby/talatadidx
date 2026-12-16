@@ -132,6 +132,12 @@ $share_links = array(
 $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3 4.5 8.5 2 6" stroke="#00A1D5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $pill  = 'inline-flex items-center justify-center rounded-[40px] border border-[rgba(0,161,213,0.3)] px-[11px] py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500';
 $quote = '<span class="font-display text-[80px] leading-[48px] text-secondary-500">&ldquo;</span>';
+
+// V4 (Figma 11105:15161): one column, the post text laid out with integrated photos and a CTA banner.
+if ( 'v4' === $design ) {
+	include locate_template( 'template-parts/modules/cards/article-body-v4.php' );
+	return;
+}
 ?>
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> bg-white font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?> data-article-body>

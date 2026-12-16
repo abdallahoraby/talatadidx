@@ -5436,7 +5436,7 @@ return array(
                     'label' => 'Design',
                     'name'  => 'design',
                     'type'  => 'button_group',
-                    'choices' => array( 'steps' => 'With steps (16px section spacing)', 'long' => 'Long-form (20px section spacing)' ),
+                    'choices' => array( 'steps' => 'With steps (16px section spacing)', 'long' => 'Long-form (20px section spacing)', 'v4' => 'V4: one column, integrated photos, CTA banner (articles, Figma 11105:15161)' ),
                     'default_value' => 'steps',
                 ),
                 array(
