@@ -23,7 +23,7 @@ if ( 'posts' === get_sub_field( 'source' ) ) { // Testimonials list in WP admin.
 }
 $icons        = get_template_directory_uri() . '/assets/home-final/icons/';
 ?>
-<section class="hf-section hf-testi" data-hf-spotlight style="--hf-quote-line: url('<?php echo esc_url( $icons . 'quote-line.svg' ); ?>');" aria-roledescription="carousel" aria-label="<?php echo esc_attr( wp_strip_all_tags( $heading ? $heading : __( 'Testimonials', 'threeddx' ) ) ); ?>">
+<section id="testimonials" class="hf-section hf-testi" data-hf-spotlight style="scroll-margin-top: 120px; --hf-quote-line: url('<?php echo esc_url( $icons . 'quote-line.svg' ); ?>');" aria-roledescription="carousel" aria-label="<?php echo esc_attr( wp_strip_all_tags( $heading ? $heading : __( 'Testimonials', 'threeddx' ) ) ); ?>">
 	<div class="hf-split-head hf-testi__head">
 		<div class="hf-testi__heading" data-hf-reveal>
 			<?php if ( $badge ) : ?>

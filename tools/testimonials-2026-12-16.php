@@ -72,20 +72,25 @@ if ( $old && 'trash' !== $old->post_status ) {
 	WP_CLI::log( "Testimonials page {$old->ID} moved to the trash" );
 }
 $rows = get_field( 'page_builder', $company->ID );
-$rows = array_values( array_filter( $rows, fn( $r ) => 'testimonial_grid' !== $r['acf_fc_layout'] ) );
+// Later the same day (Aia): the section uses the Home testimonials design, the
+// "Spotlight" carousel, with every testimonial (count 0) and no "All Testimonials" button.
+$rows = array_values( array_filter( $rows, fn( $r ) => ! in_array( $r['acf_fc_layout'], array( 'testimonial_grid', 'testimonial_carousel' ), true ) ) );
 $new  = array();
 foreach ( $rows as $r ) {
 	$new[] = $r;
 	if ( 'cards_reason-grid' === $r['acf_fc_layout'] ) {
 		$new[] = array(
-			'acf_fc_layout' => 'testimonial_grid',
-			'badge'         => 'Testimonials',
-			'heading'       => 'Trusted By Dental Professionals',
-			'intro'         => '',
-			'style'         => 'scroll',
-			'count'         => 0,
-			'band_top'      => 96,
-			'band_bottom'   => 96,
+			'acf_fc_layout'   => 'testimonial_carousel',
+			'layout_style'    => 'spotlight',
+			'badge'           => 'Testimonials',
+			'heading'         => "Trusted By\nDental Professionals",
+			'description'     => 'Because our main focus is your convenience and providing outstanding quality, with dedicated customer support agents and in-house doctors available from 8am to 8pm EST, this is what our clients have to say about us.',
+			'button'          => array( 'link' => '', 'style' => 'primary', 'icon' => 'none' ),
+			'source'          => 'posts',
+			'count'           => 0,
+			'testimonials'    => array(),
+			'gallery_images'  => false,
+			'corner_rounding' => 'none',
 		);
 	}
 }
