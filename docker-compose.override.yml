@@ -1,4 +1,19 @@
 services:
   wordpress:
+    environment:
+      # Local only: mu-plugins/local-mailpit.php sends all site email to Mailpit.
+      THREEDDX_SMTP_HOST: mailpit
+      THREEDDX_SMTP_PORT: 1025
     volumes:
       - ./themes/threeddx:/var/www/html/wp-content/themes/threeddx
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+
+  # Catches every email the local site sends; read them at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: threeddx_mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+    networks:
+      - flairstech_network
