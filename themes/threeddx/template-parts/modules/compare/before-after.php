@@ -145,25 +145,20 @@ if ( ! $lines && ! $cases ) {
 	.bac__layer--before {
 		clip-path: inset(0 calc(100% - var(--split)) 0 0);
 	}
-	/* Each image is fitted to the slider height and centred on its own half,
-	   which is how Figma crops the two 314 x 420 halves. */
+	/* Both photos fill the whole slider (same box, kept in proportion), so the
+	   split always sits exactly under the handle wherever it is dragged. Before,
+	   each photo only covered its own half at its natural width, and a wider
+	   "before" photo ended short of the handle, showing the "after" one. */
 	.bac__img {
 		position: absolute;
-		top: 0;
+		inset: 0;
+		width: 100%;
 		height: 100%;
-		width: auto;
-		min-width: 50%;
 		max-width: none;
 		object-fit: cover;
-		transform: translateX(-50%);
+		object-position: center;
 		pointer-events: none;
 		user-select: none;
-	}
-	.bac__img--before {
-		left: 25%;
-	}
-	.bac__img--after {
-		left: 75%;
 	}
 	.bac__handle {
 		position: absolute;
