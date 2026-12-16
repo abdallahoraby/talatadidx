@@ -35,14 +35,13 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> relative overflow-hidden bg-primary-950 font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
+	<?php // Figma 2026-12 (9123:46105): a 1032px square at x 571, 249px above the band, 90% opacity, with a #116F94 colour wash, a light cyan screen and a radial fade mask; the band crops it. ?>
 	<?php if ( ! empty( $image['url'] ) ) : ?>
-		<img
-			src="<?php echo esc_url( $image['url'] ); ?>"
-			alt=""
-			class="pointer-events-none absolute right-0 top-0 hidden w-[56.94%] max-w-[820px] lg:block"
-			loading="lazy"
-			aria-hidden="true"
-		>
+		<div class="pointer-events-none absolute left-[39.65%] top-[-17.29vw] isolate hidden aspect-square w-[71.67vw] opacity-90 [mask-image:radial-gradient(50%_50%_at_50%_50%,#000_0%,rgba(0,0,0,0.95)_55%,transparent_100%)] lg:block" aria-hidden="true">
+			<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+			<span class="absolute inset-0 bg-[#116f948c] mix-blend-color"></span>
+			<span class="absolute inset-0 bg-[#00a1d51f] mix-blend-screen"></span>
+		</div>
 	<?php endif; ?>
 
 	<div class="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-10 xl:px-20">

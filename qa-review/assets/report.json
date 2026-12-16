@@ -1,0 +1,2643 @@
+{
+ "3d-printing": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "3d-printing-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 771,
+    "w": 224,
+    "h": 44,
+    "r": 0,
+    "mode": "FIT",
+    "name": "Logo · SprintRay"
+   },
+   "l": {
+    "x": 80,
+    "y": 771,
+    "w": 224,
+    "h": 44,
+    "r": 0,
+    "kind": "img",
+    "fit": "contain",
+    "src": "sprintray-logo.png",
+    "nat": 5.12396694214876,
+    "bw": 224,
+    "bh": 44,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 0,
+    "y": 1188,
+    "w": 1440,
+    "h": 720,
+    "r": 0,
+    "mode": "V",
+    "name": "SprintRay Video · "
+   },
+   "l": {
+    "x": 0,
+    "y": 1189,
+    "w": 1440,
+    "h": 720,
+    "r": 0,
+    "kind": "video",
+    "fit": "cover",
+    "src": "Restore-10-sec-cutdown-no-audio.mp4",
+    "nat": 1.7777777777777777,
+    "bw": 1440,
+    "bh": 720,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 2258,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · Pro Series"
+   },
+   "l": {
+    "x": 97,
+    "y": 2262,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-pro-series.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 532,
+    "y": 2258,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · NanoPrint"
+   },
+   "l": {
+    "x": 532,
+    "y": 2262,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-nanoprint.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 966,
+    "y": 2258,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · Midas"
+   },
+   "l": {
+    "x": 966,
+    "y": 2262,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-midas.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 2919,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · NanoWash"
+   },
+   "l": {
+    "x": 97,
+    "y": 2924,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-nanowash.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 476,
+    "y": 2919,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · NanoCure"
+   },
+   "l": {
+    "x": 476,
+    "y": 2924,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-nanocure.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 855,
+    "y": 2919,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · PureCure2"
+   },
+   "l": {
+    "x": 855,
+    "y": 2924,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-purecure2.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 1234,
+    "y": 2919,
+    "w": 126,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · ProWash S"
+   },
+   "l": {
+    "x": 1234,
+    "y": 2924,
+    "w": 126,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-prowash-s.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 3614,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Image · Surgical G"
+   },
+   "l": {
+    "x": 97,
+    "y": 3620,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-surgical-guide.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 476,
+    "y": 3614,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Image · Dental Mod"
+   },
+   "l": {
+    "x": 476,
+    "y": 3620,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-dental-model.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 855,
+    "y": 3614,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Image · Night Guar"
+   },
+   "l": {
+    "x": 855,
+    "y": 3620,
+    "w": 321,
+    "h": 316,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-night-guard.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 1234,
+    "y": 3614,
+    "w": 126,
+    "h": 316,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Image · Denture Ba"
+   },
+   "l": {
+    "x": 1234,
+    "y": 3620,
+    "w": 126,
+    "h": 316,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "sprintray-denture-base.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 0,
+    "y": 4177,
+    "w": 1440,
+    "h": 720,
+    "r": 0,
+    "mode": "V",
+    "name": "Shining 3D Video ·"
+   },
+   "l": {
+    "x": 0,
+    "y": 4183,
+    "w": 1440,
+    "h": 720,
+    "r": 0,
+    "kind": "video",
+    "fit": "cover",
+    "src": "new%20L4k%20banner.mp4",
+    "nat": 1.900990099009901,
+    "bw": 1440,
+    "bh": 720,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 4937,
+    "w": 198,
+    "h": 52,
+    "r": 0,
+    "mode": "FIT",
+    "name": "Logo · Shining 3D "
+   },
+   "l": {
+    "x": 80,
+    "y": 4943,
+    "w": 198,
+    "h": 52,
+    "r": 0,
+    "kind": "img",
+    "fit": "contain",
+    "src": "shining-logo.png",
+    "nat": 3.803680981595092,
+    "bw": 198,
+    "bh": 52,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 5556,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIL",
+    "name": "Image · AccuFab-L4"
+   },
+   "l": {
+    "x": 97,
+    "y": 5564,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-accufab-l4d.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 532,
+    "y": 5556,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIL",
+    "name": "Image · AccuFab-CE"
+   },
+   "l": {
+    "x": 532,
+    "y": 5564,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-accufab-cel.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 966,
+    "y": 5556,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · AccuFab-F1"
+   },
+   "l": {
+    "x": 966,
+    "y": 5564,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-accufab-f1.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 6245,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · FabWash"
+   },
+   "l": {
+    "x": 97,
+    "y": 6255,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-fabwash.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 532,
+    "y": 6245,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · FabCure 2"
+   },
+   "l": {
+    "x": 532,
+    "y": 6255,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-fabcure-2.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 966,
+    "y": 6245,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · FabCure N2"
+   },
+   "l": {
+    "x": 966,
+    "y": 6255,
+    "w": 377,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-fabcure-n2.jpg",
+    "nat": 1.1930379746835442,
+    "bw": 376.65625,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 97,
+    "y": 6934,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · All-on-X P"
+   },
+   "l": {
+    "x": 97,
+    "y": 6945,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-cx100.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 476,
+    "y": 6934,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · Dental & I"
+   },
+   "l": {
+    "x": 476,
+    "y": 6945,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-dental-implant-model.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 855,
+    "y": 6934,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · Denture Ba"
+   },
+   "l": {
+    "x": 855,
+    "y": 6945,
+    "w": 321,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-dt01.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 1234,
+    "y": 6934,
+    "w": 126,
+    "h": 316,
+    "r": 16,
+    "mode": "FIT",
+    "name": "Image · Splint"
+   },
+   "l": {
+    "x": 1234,
+    "y": 6945,
+    "w": 126,
+    "h": 316,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "shining-splint.jpg",
+    "nat": 1.0158227848101267,
+    "bw": 321,
+    "bh": 316,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 81,
+    "y": 7894,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Image"
+   },
+   "l": {
+    "x": 81,
+    "y": 7905,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "svc-setup.jpg",
+    "nat": 1.490566037735849,
+    "bw": 300,
+    "bh": 220,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 407,
+    "y": 7894,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Image"
+   },
+   "l": {
+    "x": 407,
+    "y": 7905,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "svc-training.jpg",
+    "nat": 1.7916666666666667,
+    "bw": 300,
+    "bh": 220,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 733,
+    "y": 7894,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "mode": "FIT",
+    "name": "Image"
+   },
+   "l": {
+    "x": 733,
+    "y": 7905,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "3d-printing-solutions-svc-design.jpg",
+    "nat": 1.3636363636363635,
+    "bw": 300,
+    "bh": 220,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 1059,
+    "y": 7894,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Image"
+   },
+   "l": {
+    "x": 1059,
+    "y": 7905,
+    "w": 300,
+    "h": 220,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "svc-support.jpg",
+    "nat": 0.5581395348837209,
+    "bw": 300,
+    "bh": 220,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 8505,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 8516,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg-3.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "crowns-bridges": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 728,
+    "y": 787,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "mode": "V",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 787,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "intro-cad.jpg",
+    "nat": 1.1992409867172675,
+    "bw": 632,
+    "bh": 527,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 3871,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 3516,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guides-dot-wave.png",
+    "nat": 3.148861646234676,
+    "bw": 1320.0625,
+    "bh": 419.203125,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 5282,
+    "w": 615,
+    "h": 496,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Dental Crown & Bri"
+   },
+   "l": {
+    "x": 80,
+    "y": 4936,
+    "w": 615,
+    "h": 496,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-materials.jpg",
+    "nat": 1.4173387096774193,
+    "bw": 615,
+    "bh": 496,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 516,
+    "y": 6313,
+    "w": 406,
+    "h": 329,
+    "r": 30,
+    "mode": "FIL",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 517,
+    "y": 5949,
+    "w": 407,
+    "h": 332,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-case-anterior-bridges.jpg",
+    "nat": 1.344984802431611,
+    "bw": 406.984375,
+    "bh": 331.796875,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 951,
+    "y": 6313,
+    "w": 396,
+    "h": 328,
+    "r": 30,
+    "mode": "FIL",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 953,
+    "y": 5949,
+    "w": 407,
+    "h": 332,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-case-posterior-bridges.jp",
+    "nat": 1.5121951219512195,
+    "bw": 407,
+    "bh": 331.8125,
+    "circ": false
+   },
+   "issues": [
+    "size 407x332, Figma 396x328"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 6314,
+    "w": 405,
+    "h": 330,
+    "r": 30,
+    "mode": "FIL",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 80,
+    "y": 5949,
+    "w": 407,
+    "h": 332,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-case-single-crowns.jpg",
+    "nat": 1.4720121028744326,
+    "bw": 406.984375,
+    "bh": 331.796875,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 6980,
+    "w": 1280,
+    "h": 320,
+    "r": 0,
+    "mode": "CRO",
+    "name": "Guides Image"
+   },
+   "l": {
+    "x": 80,
+    "y": 6617,
+    "w": 1280,
+    "h": 784,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "Case-Studies-Section-e1790550353557.png",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 783.578125,
+    "circ": false
+   },
+   "issues": [
+    "size 1280x784, Figma 1280x320",
+    "corners 32px, Figma 0px"
+   ]
+  },
+  {
+   "f": {
+    "x": 783,
+    "y": 7148,
+    "w": 513,
+    "h": 254,
+    "r": 16,
+    "mode": "FIL",
+    "name": "Scanner 1"
+   },
+   "l": {
+    "x": 784,
+    "y": 6787,
+    "w": 511,
+    "h": 252,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-review-viewer.jpg",
+    "nat": 1.5132743362831858,
+    "bw": 511,
+    "bh": 252,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 783,
+    "y": 7418,
+    "w": 191,
+    "h": 218,
+    "r": 16,
+    "mode": "CRO",
+    "name": "Elite system 2"
+   },
+   "l": {
+    "x": 784,
+    "y": 7057,
+    "w": 190,
+    "h": 216,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-review-small-1.jpg",
+    "nat": 0.8911290322580645,
+    "bw": 189.84375,
+    "bh": 216,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 990,
+    "y": 7418,
+    "w": 305,
+    "h": 218,
+    "r": 16,
+    "mode": "FIL",
+    "name": "Temp 1"
+   },
+   "l": {
+    "x": 992,
+    "y": 7057,
+    "w": 303,
+    "h": 216,
+    "r": 16,
+    "kind": "img",
+    "fit": "cover",
+    "src": "crowns-bridges-review-small-2.jpg",
+    "nat": 1.8608870967741935,
+    "bw": 303.15625,
+    "bh": 216,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 730,
+    "y": 7842,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Speaker Photo - Sa"
+   },
+   "l": {
+    "x": 730,
+    "y": 7480,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ad7826467ebc5e8ebf88f087739649b5131ec853",
+    "nat": 0.6666666666666666,
+    "bw": 209,
+    "bh": 314,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 8972,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 8598,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg-1.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "implant-supported": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "implant-supported-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 727,
+    "y": 787,
+    "w": 633,
+    "h": 528,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 787,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "intro.jpg",
+    "nat": 1.1988636363636365,
+    "bw": 632,
+    "bh": 527,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 3743,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 3632,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guides-dot-wave.png",
+    "nat": 3.148861646234676,
+    "bw": 1320.0625,
+    "bh": 419.203125,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 705,
+    "y": 5094,
+    "w": 655,
+    "h": 394,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Registration syste"
+   },
+   "l": {
+    "x": 705,
+    "y": 4980,
+    "w": 655,
+    "h": 394,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "implant-supported-restorations-accordion",
+    "nat": 1.7880710659898478,
+    "bw": 654.53125,
+    "bh": 394,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 96,
+    "y": 6203,
+    "w": 374,
+    "h": 331,
+    "r": 37,
+    "mode": "FIT",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 97,
+    "y": 6091,
+    "w": 373,
+    "h": 330,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "material-pmma.jpg",
+    "nat": 1.1282051282051282,
+    "bw": 372.984375,
+    "bh": 330.09375,
+    "circ": false
+   },
+   "issues": [
+    "corners 30px, Figma 37px"
+   ]
+  },
+  {
+   "f": {
+    "x": 532,
+    "y": 6203,
+    "w": 374,
+    "h": 331,
+    "r": 33,
+    "mode": "FIL",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 534,
+    "y": 6091,
+    "w": 373,
+    "h": 330,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "material-monolithic.jpg",
+    "nat": 1.1282051282051282,
+    "bw": 372.984375,
+    "bh": 330.09375,
+    "circ": false
+   },
+   "issues": [
+    "corners 30px, Figma 33px"
+   ]
+  },
+  {
+   "f": {
+    "x": 967,
+    "y": 6203,
+    "w": 371,
+    "h": 330,
+    "r": 35,
+    "mode": "FIL",
+    "name": "blog-img-02-890x66"
+   },
+   "l": {
+    "x": 970,
+    "y": 6091,
+    "w": 373,
+    "h": 330,
+    "r": 30,
+    "kind": "img",
+    "fit": "cover",
+    "src": "material-layered.jpg",
+    "nat": 1.1242424242424243,
+    "bw": 373,
+    "bh": 330.109375,
+    "circ": false
+   },
+   "issues": [
+    "corners 30px, Figma 35px"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 7114,
+    "w": 1280,
+    "h": 602,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 67"
+   },
+   "l": {
+    "x": 80,
+    "y": 7001,
+    "w": 1280,
+    "h": 602,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "video-poster.jpg",
+    "nat": 2.12624584717608,
+    "bw": 1280,
+    "bh": 602,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 728,
+    "y": 7889,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 7779,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "implant-supported-restorations-review.jp",
+    "nat": 1.8604651162790697,
+    "bw": 632,
+    "bh": 527,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 730,
+    "y": 9212,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Speaker Photo - Sa"
+   },
+   "l": {
+    "x": 730,
+    "y": 9108,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ad7826467ebc5e8ebf88f087739649b5131ec853",
+    "nat": 0.6666666666666666,
+    "bw": 209,
+    "bh": 314,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 10292,
+    "w": 1280,
+    "h": 607,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 10181,
+    "w": 1280,
+    "h": 608,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg-2.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 607.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "veneers": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "veneers-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 727,
+    "y": 787,
+    "w": 633,
+    "h": 528,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 787,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "veneers-intro-1.jpg",
+    "nat": 1.335856196783349,
+    "bw": 632,
+    "bh": 527,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 705,
+    "y": 1609,
+    "w": 654,
+    "h": 651,
+    "r": 24,
+    "mode": "FIL",
+    "name": "grammetry workflow"
+   },
+   "l": {
+    "x": 705,
+    "y": 1606,
+    "w": 655,
+    "h": 651,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "veneers-accordion-single.jpg",
+    "nat": 1.5005727376861397,
+    "bw": 654.53125,
+    "bh": 651,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 730,
+    "y": 2391,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Speaker Photo - Sa"
+   },
+   "l": {
+    "x": 730,
+    "y": 2347,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ad7826467ebc5e8ebf88f087739649b5131ec853",
+    "nat": 0.6666666666666666,
+    "bw": 209,
+    "bh": 314,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 5131,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 4915,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guides-dot-wave.png",
+    "nat": 3.148861646234676,
+    "bw": 1320.0625,
+    "bh": 419.203125,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 6506,
+    "w": 615,
+    "h": 496,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Dental Crown & Bri"
+   },
+   "l": {
+    "x": 80,
+    "y": 6296,
+    "w": 615,
+    "h": 496,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "veneers-materials-1.jpg",
+    "nat": 1.2409274193548387,
+    "bw": 615,
+    "bh": 496,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 7874,
+    "w": 1280,
+    "h": 579,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147227976"
+   },
+   "l": {
+    "x": 80,
+    "y": 7667,
+    "w": 1280,
+    "h": 580,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg-4.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 579.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "removables": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "removables-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 705,
+    "y": 885,
+    "w": 655,
+    "h": 394,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Registration syste"
+   },
+   "l": {
+    "x": 705,
+    "y": 885,
+    "w": 655,
+    "h": 394,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "removable-restorations-accordion-complet",
+    "nat": 1.4475138121546962,
+    "bw": 654.53125,
+    "bh": 394,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 730,
+    "y": 4141,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Speaker Photo - Sa"
+   },
+   "l": {
+    "x": 730,
+    "y": 3922,
+    "w": 209,
+    "h": 198,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ad7826467ebc5e8ebf88f087739649b5131ec853",
+    "nat": 0.6666666666666666,
+    "bw": 209,
+    "bh": 314,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 4419,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 4200,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guides-dot-wave.png",
+    "nat": 3.148861646234676,
+    "bw": 1320.0625,
+    "bh": 419.203125,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 5756,
+    "w": 615,
+    "h": 490,
+    "r": 24,
+    "mode": "FIL",
+    "name": "GFMP 1"
+   },
+   "l": {
+    "x": 80,
+    "y": 5541,
+    "w": 615,
+    "h": 496,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "removable-restorations-treatment-plannin",
+    "nat": 1.333673469387755,
+    "bw": 615,
+    "bh": 496,
+    "circ": false
+   },
+   "issues": [
+    "size 615x496, Figma 615x490"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 7438,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147227976"
+   },
+   "l": {
+    "x": 80,
+    "y": 7229,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg-5.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "digital-design": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "digital-design-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 728,
+    "y": 775,
+    "w": 632,
+    "h": 602,
+    "r": 32,
+    "mode": "FIL",
+    "name": "2nd section.png (c"
+   },
+   "l": {
+    "x": 728,
+    "y": 775,
+    "w": 632,
+    "h": 602,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "digital-design-services-intro-1.jpg",
+    "nat": 1.049792531120332,
+    "bw": 632,
+    "bh": 602.015625,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 113,
+    "y": 1713,
+    "w": 400,
+    "h": 371,
+    "r": 20,
+    "mode": "FIL",
+    "name": "Category image"
+   },
+   "l": {
+    "x": 113,
+    "y": 1713,
+    "w": 400,
+    "h": 371,
+    "r": 20,
+    "kind": "img",
+    "fit": "cover",
+    "src": "digital-design-services-acc-crowns.jpg",
+    "nat": 1.3342318059299192,
+    "bw": 400,
+    "bh": 371,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 5581,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 4902,
+    "w": 1280,
+    "h": 883,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "delivery-bg-1.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 883.109375,
+    "circ": false
+   },
+   "issues": [
+    "size 1280x883, Figma 1280x419",
+    "corners 32px, Figma 0px"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 8023,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 7343,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "digital-design-services.png",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "ismile": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ismile-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 760,
+    "y": 803,
+    "w": 600,
+    "h": 616,
+    "r": 24,
+    "mode": "CRO",
+    "name": "Video · Cover → Po"
+   },
+   "l": {
+    "x": 760,
+    "y": 803,
+    "w": 600,
+    "h": 616,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "intro.jpg",
+    "nat": 1.1538461538461537,
+    "bw": 600,
+    "bh": 616,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 618,
+    "y": 3821,
+    "w": 819,
+    "h": 576,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Picture"
+   },
+   "l": {
+    "x": 600,
+    "y": 3420,
+    "w": 840,
+    "h": 638,
+    "r": 0,
+    "kind": "img",
+    "fit": "fill",
+    "src": "ismile-clear-aligners-plans.jpg",
+    "nat": 1.3160032493907392,
+    "bw": 839.9375,
+    "bh": 638.234375,
+    "circ": false
+   },
+   "issues": [
+    "size 840x638, Figma 819x576",
+    "x 600, Figma 618"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 5103,
+    "w": 540,
+    "h": 410,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Before / After"
+   },
+   "l": {
+    "x": 80,
+    "y": 4702,
+    "w": 540,
+    "h": 410,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "ismile-clear-aligners-smile.jpg",
+    "nat": 1.3170731707317074,
+    "bw": 540,
+    "bh": 410,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 0,
+    "y": 6546,
+    "w": 780,
+    "h": 700,
+    "r": 0,
+    "mode": "FIL",
+    "name": "iSmile Image"
+   },
+   "l": {
+    "x": 0,
+    "y": 6387,
+    "w": 780,
+    "h": 700,
+    "r": 0,
+    "kind": "img",
+    "fit": "fill",
+    "src": "faq-visual-1.jpg",
+    "nat": 1.1142857142857143,
+    "bw": 780,
+    "bh": 700,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 8141,
+    "w": 1280,
+    "h": 607,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 8109,
+    "w": 1280,
+    "h": 608,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "ismile-clear-aligners.png",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 607.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "b2b": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "b2b-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 751,
+    "y": 1135,
+    "w": 560,
+    "h": 294,
+    "r": 20,
+    "mode": "FIT",
+    "name": "Image"
+   },
+   "l": {
+    "x": 751,
+    "y": 958,
+    "w": 560,
+    "h": 294,
+    "r": 20,
+    "kind": "img",
+    "fit": "cover",
+    "src": "b2b-model-design-production.jpg",
+    "nat": 2.2099447513812156,
+    "bw": 560,
+    "bh": 294,
+    "circ": false
+   },
+   "issues": [
+    "fit cover, Figma contain"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 3428,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": null,
+   "issues": [
+    "missing on the live page"
+   ]
+  }
+ ],
+ "mobile-lab": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "mobile-lab-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 720,
+    "y": 803,
+    "w": 640,
+    "h": 394,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Image"
+   },
+   "l": {
+    "x": 720,
+    "y": 803,
+    "w": 640,
+    "h": 394,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "mobile-lab-support-mobile-lab.jpg",
+    "nat": 1.4128035320088301,
+    "bw": 640,
+    "bh": 394,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 728,
+    "y": 2947,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 2947,
+    "w": 632,
+    "h": 527,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "mobile-lab-support-service-area.jpg",
+    "nat": 1.2001897533206831,
+    "bw": 632,
+    "bh": 527,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 3666,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 3666,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "mobile-lab-support.png",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "scanning": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "scanning-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 771,
+    "w": 198,
+    "h": 52,
+    "r": 0,
+    "mode": "FIT",
+    "name": "Logo · Shining 3D "
+   },
+   "l": {
+    "x": 80,
+    "y": 771,
+    "w": 198,
+    "h": 52,
+    "r": 0,
+    "kind": "img",
+    "fit": "fill",
+    "src": "logo-shining3d.png",
+    "nat": 3.8076923076923075,
+    "bw": 198,
+    "bh": 52,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 121,
+    "y": 1131,
+    "w": 560,
+    "h": 400,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Image · Aoralscan "
+   },
+   "l": {
+    "x": 121,
+    "y": 1131,
+    "w": 560,
+    "h": 400,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "featured-aoralscan-elite.png",
+    "nat": 1.4,
+    "bw": 560,
+    "bh": 400,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 105,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "mode": "FIT",
+    "name": "Image · Aoralscan "
+   },
+   "l": {
+    "x": 105,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "aoralscan-elf.png",
+    "nat": 1.3692307692307693,
+    "bw": 355.328125,
+    "bh": 260.234375,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 542,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Image · Aoralscan "
+   },
+   "l": {
+    "x": 542,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "aoralscan-3.png",
+    "nat": 1.3692307692307693,
+    "bw": 355.328125,
+    "bh": 260.234375,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 980,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Image · Aoralscan "
+   },
+   "l": {
+    "x": 980,
+    "y": 1629,
+    "w": 355,
+    "h": 260,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "aoralscan-3-wireless.png",
+    "nat": 1.3692307692307693,
+    "bw": 355.34375,
+    "bh": 260.25,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 651,
+    "y": 2242,
+    "w": 764,
+    "h": 713,
+    "r": 0,
+    "mode": "CRO",
+    "name": "Picture"
+   },
+   "l": {
+    "x": 620,
+    "y": 2234,
+    "w": 820,
+    "h": 818,
+    "r": 0,
+    "kind": "img",
+    "fit": "fill",
+    "src": "metismile-bg.png",
+    "nat": 1.1388888888888888,
+    "bw": 999.921875,
+    "bh": 877.96875,
+    "circ": false
+   },
+   "issues": [
+    "size 820x818, Figma 764x713",
+    "x 620, Figma 651"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 3909,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 3870,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "cta-bg.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ],
+ "guided-surgery": [
+  {
+   "f": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Header image"
+   },
+   "l": {
+    "x": 0,
+    "y": 107,
+    "w": 1440,
+    "h": 600,
+    "r": 0,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guided-surgery-scaled.jpg",
+    "nat": 2.3992502343017805,
+    "bw": 1440,
+    "bh": 600,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 728,
+    "y": 803,
+    "w": 632,
+    "h": 568,
+    "r": 32,
+    "mode": "FIL",
+    "name": "image 93"
+   },
+   "l": {
+    "x": 728,
+    "y": 803,
+    "w": 632,
+    "h": 569,
+    "r": 32,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guided-surgery-solutions-intro-2.jpg",
+    "nat": 1.295825771324864,
+    "bw": 632,
+    "bh": 568.75,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 571,
+    "y": 1467,
+    "w": 869,
+    "h": 783,
+    "r": 0,
+    "mode": "FIL",
+    "name": "Picture"
+   },
+   "l": {
+    "x": 620,
+    "y": 1468,
+    "w": 820,
+    "h": 820,
+    "r": 0,
+    "kind": "img",
+    "fit": "fill",
+    "src": "guided-surgery-solutions-complexity.jpg",
+    "nat": 1,
+    "bw": 819.921875,
+    "bh": 819.921875,
+    "circ": false
+   },
+   "issues": [
+    "size 820x820, Figma 869x783",
+    "x 620, Figma 571"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 6850,
+    "w": 628,
+    "h": 661,
+    "r": 24,
+    "mode": "FIL",
+    "name": "Image"
+   },
+   "l": {
+    "x": 80,
+    "y": 6177,
+    "w": 628,
+    "h": 663,
+    "r": 24,
+    "kind": "img",
+    "fit": "cover",
+    "src": "guided-surgery-solutions-validate.jpg",
+    "nat": 1.3440405748098057,
+    "bw": 628,
+    "bh": 662.890625,
+    "circ": false
+   },
+   "issues": []
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 7603,
+    "w": 1280,
+    "h": 419,
+    "r": 0,
+    "mode": "CRO",
+    "name": "image 19"
+   },
+   "l": {
+    "x": 80,
+    "y": 6932,
+    "w": 1280,
+    "h": 712,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "delivery-bg.jpg",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 711.9375,
+    "circ": false
+   },
+   "issues": [
+    "size 1280x712, Figma 1280x419",
+    "corners 32px, Figma 0px"
+   ]
+  },
+  {
+   "f": {
+    "x": 80,
+    "y": 9217,
+    "w": 1280,
+    "h": 551,
+    "r": 32,
+    "mode": "FIL",
+    "name": "Frame 2147228030"
+   },
+   "l": {
+    "x": 80,
+    "y": 8551,
+    "w": 1280,
+    "h": 552,
+    "r": 32,
+    "kind": "bg",
+    "fit": "cover",
+    "src": "guided-surgery-solutions.png",
+    "nat": 0,
+    "bw": 1280,
+    "bh": 551.578125,
+    "circ": false
+   },
+   "issues": []
+  }
+ ]
+}

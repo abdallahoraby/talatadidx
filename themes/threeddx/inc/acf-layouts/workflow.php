@@ -292,6 +292,18 @@ return array(
 				'instructions'  => 'Shows this step (1, 2, ...) in its gradient hover look at rest, as the MagnetiX Figma does with step 2. 0 leaves every step plain until hovered.',
 			),
 			array(
+				'key'           => 'field_workflow_steps_image_radius',
+				'label'         => 'Photo Corners',
+				'name'          => 'image_radius',
+				'type'          => 'button_group',
+				'choices'       => array(
+					'32' => '32px',
+					'24' => '24px',
+				),
+				'default_value' => '32',
+				'instructions'  => 'Corner rounding of the photo or video under the heading. Veneers and Removables use 24px in Figma, the rest 32px.',
+			),
+			array(
 				'key'           => 'field_workflow_steps_cards_align',
 				'label'         => 'Cards Alignment',
 				'name'          => 'cards_align',

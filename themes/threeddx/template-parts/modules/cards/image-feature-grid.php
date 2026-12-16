@@ -77,7 +77,7 @@ $boxed        = 'boxed' === get_sub_field( 'card_style' );
 				<div class="group text-left<?php echo $boxed ? ' rounded-2xl border border-neutral-200 p-4' : ''; ?><?php echo $batch2 ? ' lg:grid lg:grid-rows-subgrid' : ''; ?>"<?php echo $batch2 ? ' style="grid-row: span ' . ( 2 + $para_rows ) . '"' : ''; ?>>
 
 					<?php if ( ! empty( $item['image']['url'] ) ) : ?>
-						<div class="mb-4 <?php echo $boxed ? 'aspect-[374/331]' : 'aspect-[406/331]'; ?> overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-3xl rounded-br-[30px]' ); ?>" data-outline-face>
+						<div class="mb-4 <?php echo $boxed ? 'aspect-[374/331]' : 'aspect-[406/331]'; ?> overflow-hidden bg-neutral-100 <?php echo esc_attr( $corner_class ?: 'rounded-[30px]' ); ?>" data-outline-face>
 							<img
 								src="<?php echo esc_url( $item['image']['url'] ); ?>"
 								alt="<?php echo esc_attr( threeddx_image_alt( $item['image'], $item['title'] ?? '' ) ); ?>"

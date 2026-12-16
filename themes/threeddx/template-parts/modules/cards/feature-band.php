@@ -40,17 +40,19 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 ?>
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> relative isolate overflow-hidden bg-primary-950 font-sans text-white [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php // Figma 2026-12: the picture is the band's visible crop, exported as is (Scanning 764x713 at x 651, y 10, lightened; Kits 689x389 at x 736, y 6). ?>
 	<?php if ( ! empty( $image['url'] ) ) : ?>
-		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] md:right-auto md:left-[43.06%] md:top-[-60px] md:w-[69.44%]" loading="lazy" aria-hidden="true">
+		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] md:right-auto <?php echo $choice ? 'md:left-[51.11%] md:top-[6px] md:w-[47.85%] md:aspect-[689/389]' : 'md:left-[45.21%] md:top-[10px] md:w-[53.06%] md:aspect-[764/713] mix-blend-lighten'; ?> object-cover" loading="lazy" aria-hidden="true">
 	<?php endif; ?>
 
-	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-5' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
-		<div class="flex max-w-[873px] flex-col items-start gap-4<?php echo $choice ? ' md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php // Figma 2026-12: copy 600px wide; the kit columns start 113px under the subtitle (Kits 9123:50280). ?>
+	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-5 md:gap-[68px]' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
+		<div class="flex max-w-[600px] flex-col items-start gap-4<?php echo $choice ? ' md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#BCE7FE] backdrop-blur-[2px]"><?php echo esc_html( $badge ); ?></span>
 			<?php endif; ?>
 			<?php if ( $heading ) : ?>
-				<h2 class="<?php echo $choice ? 'max-w-[600px]' : 'max-w-[743px]'; ?> text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
+				<h2 class="max-w-[600px] text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-white md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
 			<?php endif; ?>
 			<?php if ( $paras ) : ?>
 				<div class="flex flex-col gap-[22px] text-base font-light leading-[1.4] tracking-[-0.16px] text-white">
@@ -79,7 +81,7 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 						<?php
 						// Figma columns: 411 / 459 / 411 — rules between them, 48px inside each rule.
 						// Below 1024 the three-column version stacks (no rules); the two-column choice keeps its columns from 768.
-						$pad = 0 === $i ? ( $choice ? 'md:pr-12' : 'min-[1024px]:pr-12' ) : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'min-[1024px]:border-l min-[1024px]:border-white min-[1024px]:pl-12' : 'min-[1024px]:border-l min-[1024px]:border-white min-[1024px]:px-12' ) );
+						$pad = 0 === $i ? ( $choice ? 'md:pr-12' : 'min-[1024px]:pr-12' ) : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'min-[1024px]:pl-12' : 'min-[1024px]:px-12' ) );
 							// Figma colours the first title #F0F9FF, the others white, and marked ("accent") ones cyan.
 							$title_color = ! empty( $cap['accent'] ) ? 'text-primary-500' : ( 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
 						?>

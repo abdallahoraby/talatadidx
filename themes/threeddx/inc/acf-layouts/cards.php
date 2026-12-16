@@ -1534,6 +1534,13 @@ return array(
         'display'    => 'block',
         'sub_fields' => array(
             array(
+                'key'          => 'field_systems_accordion_image_height',
+                'label'        => 'Photo Height at 1440 (px)',
+                'name'         => 'image_height',
+                'type'         => 'number',
+                'instructions' => 'Batch 2 design only. 0 = 494. Figma 2026-12: Implant-Supported and Removables 394, Veneers 651.',
+            ),
+            array(
                 'key'           => 'field_systems_accordion_badge',
                 'label'         => 'Badge',
                 'name'          => 'badge',
@@ -5768,6 +5775,7 @@ return array(
                         array( 'key' => 'field_pm_image_side', 'label' => 'Photo Side', 'name' => 'image_side', 'type' => 'button_group', 'choices' => array( 'right' => 'Right', 'left' => 'Left' ), 'default_value' => 'right' ),
                         array( 'key' => 'field_pm_key_label', 'label' => 'Key Value Label', 'name' => 'key_label', 'type' => 'text', 'default_value' => 'Key Value' ),
                         array( 'key' => 'field_pm_key_values', 'label' => 'Key Values (one per line)', 'name' => 'key_values', 'type' => 'textarea', 'rows' => 5 ),
+                        array( 'key' => 'field_pm_image_height', 'label' => 'Photo Height at 1440 (px, 0 = match the text)', 'name' => 'image_height', 'type' => 'number', 'instructions' => 'Figma 2026-12: 294 / 256 / 338.' ),
                         array( 'key' => 'field_pm_key_height', 'label' => 'Key Value Card Height at 1440 (px, 0 = auto)', 'name' => 'key_height', 'type' => 'number' ),
                         array( 'key' => 'field_pm_scope_label', 'label' => 'Scope Label', 'name' => 'scope_label', 'type' => 'text' ),
                         array( 'key' => 'field_pm_scope', 'label' => 'Scope Items (one per line)', 'name' => 'scope', 'type' => 'textarea', 'rows' => 4 ),

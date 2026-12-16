@@ -14,6 +14,7 @@ $video_poster   = get_sub_field( 'video_poster' );
 $steps          = get_sub_field( 'steps' );
 $corner_class   = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $active_step    = (int) get_sub_field( 'active_step' );
+$photo_radius   = '24' === (string) get_sub_field( 'image_radius' ) ? 'rounded-3xl' : 'rounded-[32px]';
 // Batch 2 (Crowns & Bridges materials, Figma 7518:40515): the photo is 496px tall.
 $batch2         = 'batch2' === get_sub_field( 'design' );
 $cards_bottom   = 'bottom' === get_sub_field( 'cards_align' );
@@ -69,7 +70,7 @@ $cards_scroll   = (bool) get_sub_field( 'cards_scroll' );
 				<div class="pt-6 lg:pt-6">
 				<?php // Batch 1 Figma: the MagnetiX video box is 496px tall (8630:9456); the Photogrammetry photo below is 486px (8630:9178). ?>
 				<video
-					class="w-full rounded-[32px] object-cover xl:h-[496px]"
+					class="w-full <?php echo esc_attr( $photo_radius ); ?> object-cover xl:h-[496px]"
 					autoplay
 					muted
 					loop
@@ -86,7 +87,7 @@ $cards_scroll   = (bool) get_sub_field( 'cards_scroll' );
 					<img
 						src="<?php echo esc_url( $video_poster['url'] ); ?>"
 						alt="<?php echo esc_attr( $video_poster['alt'] ?? '' ); ?>"
-						class="w-full rounded-[32px] object-cover <?php echo $batch2 ? 'xl:h-[496px]' : 'xl:h-[486px]'; ?>"
+						class="w-full <?php echo esc_attr( $photo_radius ); ?> object-cover <?php echo $batch2 ? 'xl:h-[496px]' : 'xl:h-[486px]'; ?>"
 						loading="lazy"
 					>
 				</div>

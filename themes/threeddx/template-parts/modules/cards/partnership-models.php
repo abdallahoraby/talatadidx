@@ -89,7 +89,8 @@ $card_row = function ( $label, $text, $height, $tone ) use ( $check, $lines ) {
 						<?php endif; ?>
 					</div>
 					<?php if ( ! empty( $image['url'] ) ) : ?>
-						<div class="relative aspect-[560/400] overflow-hidden rounded-[20px] min-[1024px]:aspect-auto min-[1024px]:w-[45%] min-[1024px]:flex-none xl:w-[560px]<?php echo $image_left ? ' min-[1024px]:order-1' : ''; ?>">
+						<?php $img_h = (int) ( $model['image_height'] ?? 0 ); // Figma: each model's photo has its own height (294 / 256 / 338). ?>
+						<div class="relative aspect-[560/400] overflow-hidden rounded-[20px] min-[1024px]:aspect-auto min-[1024px]:w-[45%] min-[1024px]:flex-none xl:w-[560px]<?php echo $img_h ? ' min-[1024px]:h-[var(--img-h)] min-[1024px]:self-center' : ''; ?><?php echo $image_left ? ' min-[1024px]:order-1' : ''; ?>"<?php echo $img_h ? ' style="--img-h:' . $img_h . 'px"' : ''; ?>>
 							<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $model['title'] ) ); ?>" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
 						</div>
 					<?php endif; ?>

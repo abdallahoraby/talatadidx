@@ -29,6 +29,7 @@ $bottom_bg_wave     = (bool) get_sub_field( 'bottom_bg_wave' );
 $description        = get_sub_field( 'description' );
 // Batch 2 (Implant-Supported "Solutions for Single & Multi-Unit Implant Cases", Figma 7518:40767): a lead under the heading, 16px card corners, items open onto a paragraph, and a 654x494 photo at the top of the row instead of one stretched to the list's height.
 $batch2             = 'batch2' === get_sub_field( 'design' );
+$photo_h            = (int) get_sub_field( 'image_height' );
 // Veneers "Designed for Individual Teeth or Complete Smile Transformations" (Figma 7518:41512): a centred header and 16px item copy right under the title.
 $centred            = 'centre' === get_sub_field( 'header_align' );
 $small_text         = 'small' === get_sub_field( 'open_text_size' );
@@ -136,7 +137,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 				</div>
 
 				<?php // Fixed frame: Figma crops each photo to it (655:458 on its own, the accordion's full height beside it). ?>
-				<div class="relative overflow-hidden rounded-3xl bg-neutral-100 <?php echo $batch2 ? 'aspect-[654/494] lg:sticky lg:top-28' : 'aspect-[655/458] lg:aspect-auto lg:h-full'; ?>">
+				<div class="relative overflow-hidden rounded-3xl bg-neutral-100 <?php echo $batch2 ? 'aspect-[654/494] lg:sticky lg:top-28' . ( $photo_h ? ' lg:aspect-auto lg:h-[var(--photo-h)]' : '' ) : 'aspect-[655/458] lg:aspect-auto lg:h-full'; ?>"<?php echo $batch2 && $photo_h ? ' style="--photo-h:' . $photo_h . 'px"' : ''; ?>>
 					<?php foreach ( $items as $index => $item ) :
 						if ( empty( $item['image']['url'] ) ) {
 							continue;

@@ -72,7 +72,7 @@ $band    = threeddx_band();
 		</div>
 
 		<?php if ( ! empty( $image['url'] ) ) : ?>
-			<div class="overflow-hidden bg-neutral-100 <?php echo $tint ? 'aspect-[632/527] rounded-[32px]' : ( $aside ? 'aspect-[632/478] rounded-[32px]' : 'aspect-[600/520] rounded-3xl' ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="overflow-hidden bg-neutral-100 <?php echo $tint ? 'aspect-[632/527] rounded-[32px]' : ( $aside ? 'aspect-[632/478] rounded-[32px]' : 'aspect-[600/616] rounded-3xl' ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"

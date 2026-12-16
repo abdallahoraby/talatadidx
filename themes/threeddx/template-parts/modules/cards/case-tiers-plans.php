@@ -33,7 +33,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 		<img
 			src="<?php echo esc_url( $image['url'] ); ?>"
 			alt=""
-			class="pointer-events-none absolute right-0 top-0 hidden w-[58.33%] max-w-[840px] lg:block"
+			class="pointer-events-none absolute left-[42.92%] top-0 hidden aspect-[819/576] w-[56.875%] max-w-none object-cover mix-blend-lighten lg:block"
 			loading="lazy"
 			aria-hidden="true"
 		>

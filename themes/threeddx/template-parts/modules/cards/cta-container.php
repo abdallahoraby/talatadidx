@@ -30,7 +30,7 @@ $secondary_button = get_sub_field( 'secondary_button' );
 $tertiary_button  = get_sub_field( 'tertiary_button' );
 $bg_image         = get_sub_field( 'bg_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
-// Batch 3 (Guided Surgery, Figma 8202:36005): the panel is a fixed 551px at 1440 with the copy centred in it, 20px under the heading.
+// Batch 3 (Guided Surgery, Figma 8202:36005): the panel is a fixed 551px at 1440, 20px under the heading. Figma 2026-12: the 419px copy block sits centred in it (66px above and below), so at 1440 the padding drops to 66px and the panel stays 551px instead of growing to 580.
 $min_height       = (int) get_sub_field( 'min_height' );
 // Batch 4 (Guided Surgery Kits, Figma 9123:50414): related-solution tags under the buttons.
 $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
@@ -79,7 +79,7 @@ $arrows = array(
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $min_height ? ' style="' . esc_attr( $band['style'] . ( $min_height ? '--cta-min-h:' . $min_height . 'px' : '' ) ) . '"' : ''; ?>>
 	<div
-		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] <?php echo $min_height ? 'flex flex-col justify-center xl:min-h-[var(--cta-min-h)]' : ''; ?> <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
+		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] <?php echo $min_height ? 'flex flex-col justify-center xl:min-h-[var(--cta-min-h)]' : ''; ?> <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?><?php echo $min_height >= 551 && ! $figma_padding ? ' xl:py-[66px]' : ''; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
 		<?php if ( $has_bg ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
