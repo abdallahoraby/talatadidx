@@ -7,9 +7,12 @@
  * (580px title, 120px gap, 580px description), then two 628 x 420 before/after
  * sliders with 24px corners, 24px apart, each with a bold caption 16px below.
  *
- * At rest each half shows its image centred and fitted to the slider height,
- * the way Figma crops the two 314px halves. Dragging the handle (or arrow
- * keys) moves the split; src/js/components/compare-slider.js drives every
+ * Figma draws the two photos side by side: "Before" (in greyscale) fills the
+ * left half and "After" fills the right half, each cropped to its own half
+ * (object-fit: cover), so the whole subject shows on both sides. Dragging the
+ * handle (or arrow keys) moves the split: the left half grows to the handle and
+ * the right half takes the rest, so the split always sits under the handle and
+ * neither photo is ever stretched; src/js/components/compare-slider.js drives every
  * [data-compare-slider] on the page, so no extra script is needed.
  *
  * Styles live in this file so the module carries no build dependency.
@@ -64,7 +67,7 @@ if ( ! $lines && ! $cases ) {
 						<span class="bac__label bac__label--after" aria-hidden="true">After</span>
 						<div class="bac__handle" data-compare-handle role="slider" tabindex="0" aria-label="<?php echo esc_attr( $caption ? $caption . ': before/after position' : 'Before/after position' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
 							<span class="bac__knob">
-								<svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M6.5 1 2 6l4.5 5M11.5 1 16 6l-4.5 5" stroke="#032B3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/figma-2026-12/before-after/arrows.svg' ); ?>" width="18" height="12" alt="" class="bac__arrows no-hover-zoom" draggable="false">
 							</span>
 						</div>
 					</div>
@@ -98,7 +101,7 @@ if ( ! $lines && ! $cases ) {
 		font-weight: 700;
 		line-height: 1.2;
 		letter-spacing: -0.03em;
-		color: #032b3c;
+		color: #282828;
 	}
 	.bac__line {
 		display: block;
@@ -137,18 +140,24 @@ if ( ! $lines && ! $cases ) {
 	.bac__slider.is-dragging {
 		user-select: none;
 	}
+	/* Figma 9923:11044: two halves side by side, each photo cropped to its own
+	   half. The halves follow the handle, so the split is always under it. */
 	.bac__layer {
 		position: absolute;
-		inset: 0;
+		inset-block: 0;
 		overflow: hidden;
 	}
 	.bac__layer--before {
-		clip-path: inset(0 calc(100% - var(--split)) 0 0);
+		left: 0;
+		width: var(--split);
 	}
-	/* Both photos fill the whole slider (same box, kept in proportion), so the
-	   split always sits exactly under the handle wherever it is dragged. Before,
-	   each photo only covered its own half at its natural width, and a wider
-	   "before" photo ended short of the handle, showing the "after" one. */
+	.bac__layer--after {
+		right: 0;
+		width: calc(100% - var(--split));
+	}
+	.bac__img--before {
+		filter: grayscale(1);
+	}
 	.bac__img {
 		position: absolute;
 		inset: 0;
@@ -188,8 +197,14 @@ if ( ! $lines && ! $cases ) {
 		height: 44px;
 		border-radius: 22px;
 		background: #fff;
-		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 		transform: translate(-50%, -50%);
+	}
+	.bac__arrows {
+		display: block;
+		width: 18px;
+		height: 12px;
+		pointer-events: none;
 	}
 	.bac__label {
 		position: absolute;
@@ -199,8 +214,8 @@ if ( ! $lines && ! $cases ) {
 		border: 1px solid rgba(255, 255, 255, 0.4);
 		border-radius: 100px;
 		background: rgba(255, 255, 255, 0.2);
-		-webkit-backdrop-filter: blur(12px);
-		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
 		color: #fff;
 		font-size: 16px;
 		font-weight: 500;
