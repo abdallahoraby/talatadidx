@@ -31,6 +31,7 @@ import initArticleBody from './components/article-body';
 import initFaqHub from './components/faq-hub';
 import initPromoFilters from './components/promo-filters';
 import initDemoBooking from './components/demo-booking';
+import initRouteDraw from './components/route-draw';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -58,6 +59,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initFaqHub();
 	initPromoFilters();
 	initDemoBooking();
+	initRouteDraw();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

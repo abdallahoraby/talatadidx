@@ -25,6 +25,10 @@
  * option tiles inside a card, and a last "finale" step drawn as a wide cyan
  * card the route runs into.
  *
+ * On scroll (src/js/components/route-draw.js) the steps come in two at a
+ * time and the route draws itself down the page, light at the top and darker
+ * as it fills, lighting each dot as it passes; scrolling back up undoes it.
+ *
  * @package threeddx
  */
 
@@ -112,7 +116,7 @@ if ( $solid_bg ) {
 		<?php endif; ?>
 
 		<?php if ( $steps ) : ?>
-			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:gap-0 <?php echo $b3 ? 'min-[1024px]:mt-0' : 'min-[1024px]:mt-6'; ?> <?php echo $loose_gap ? 'xl:mt-16' : ''; ?>"<?php echo threeddx_reveal_group( 'step' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<ol class="mt-10 flex flex-col gap-6 min-[1024px]:gap-0 <?php echo $b3 ? 'min-[1024px]:mt-0' : 'min-[1024px]:mt-6'; ?> <?php echo $loose_gap ? 'xl:mt-16' : ''; ?>" data-route-draw>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$card_left  = 0 === $index % 2;
@@ -140,9 +144,9 @@ if ( $solid_bg ) {
 						<li class="route-step route-step--finale relative <?php echo $tags_label ? 'min-[1024px]:pb-[57px] min-[1024px]:pt-[110px]' : ( 'min-[1024px]:pt-10 ' . ( $compact ? 'min-[1024px]:pb-8' : 'min-[1024px]:pb-[72px]' ) ); ?>">
 							<svg class="absolute left-[calc(50%-40px)] top-0 hidden w-12 min-[1024px]:block <?php echo $tags_label ? 'h-[110px]' : 'h-10'; ?>" viewBox="0 0 48 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
 								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
-								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round"/>
+								<path d="<?php echo $wide_finale ? 'M40 0C34 16 26 26 15 40' : 'M40 0 10 40'; ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" class="route-line"/>
 							</svg>
-							<article class="relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8<?php echo $wide_finale ? ' md:px-14' : ''; ?>">
+							<article class="route-card relative mx-auto flex max-w-[960px] flex-col gap-4 rounded-[36px] [font-optical-sizing:none] bg-[linear-gradient(to_bottom_right,#00A1D5,#0A6F94)] p-6 text-white shadow-[0_30px_70px_rgba(0,161,213,0.5)] md:flex-row md:items-center md:gap-10 md:p-8<?php echo $wide_finale ? ' md:px-14' : ''; ?>">
 								<span class="flex-none text-[96px] font-bold leading-none text-white/90 md:w-24 md:text-center md:text-[130px] md:leading-[130px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 								<div class="flex min-w-0 flex-1 flex-col <?php echo $tags_label ? 'gap-5' : 'gap-3'; ?>">
 									<p class="text-[13px] font-bold leading-[15px] tracking-[2.08px] text-[#BFF0FF]">
@@ -173,23 +177,23 @@ if ( $solid_bg ) {
 						</li>
 						<?php continue; ?>
 					<?php endif; ?>
-					<li class="route-step grid <?php echo $b3 ? 'min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)]' : 'min-[1024px]:min-h-[400px] xl:h-[400px] xl:grid-rows-[400px]'; ?> min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
+					<li class="route-step <?php echo $card_left ? 'route-step--card-left' : 'route-step--card-right'; ?> grid <?php echo $b3 ? 'min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)]' : 'min-[1024px]:min-h-[400px] xl:h-[400px] xl:grid-rows-[400px]'; ?> min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">
 							<svg class="absolute inset-y-0 left-1/2 h-full -translate-x-1/2 <?php echo $b3 ? 'w-40' : 'w-full'; ?>" viewBox="560 0 160 400" preserveAspectRatio="none" fill="none">
 								<?php foreach ( array_filter( array( $is_first ? '' : $route_in, $route_last ? '' : $route_out ) ) as $piece ) : ?>
 									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-									<path d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+									<path class="route-line" d="<?php echo esc_attr( $piece ); ?>" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 								<?php endforeach; ?>
 							</svg>
-							<span class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-500/[0.18]">
+							<span class="route-dot absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-500/[0.18]">
 								<span class="h-[22px] w-[22px] rounded-full border-4 border-white bg-primary-500"></span>
 							</span>
 						</div>
 
 						<?php // Phase: the 150px number at 16% and the phase name, on the side facing the card, hugging the route. ?>
-						<div class="mb-3 flex items-baseline gap-3 min-[1024px]:row-start-1 min-[1024px]:mb-0 min-[1024px]:block <?php echo $card_left ? 'min-[1024px]:col-start-3' : 'min-[1024px]:col-start-1 min-[1024px]:text-right'; ?>">
+						<div class="route-phase mb-3 flex items-baseline gap-3 min-[1024px]:row-start-1 min-[1024px]:mb-0 min-[1024px]:block <?php echo $card_left ? 'min-[1024px]:col-start-3' : 'min-[1024px]:col-start-1 min-[1024px]:text-right'; ?>">
 							<span class="text-[48px] font-bold leading-none text-primary-500/[0.16] min-[1024px]:relative min-[1024px]:-top-3 min-[1024px]:block min-[1024px]:h-[150px] min-[1024px]:text-[120px] min-[1024px]:leading-[150px] xl:text-[150px]" aria-hidden="true"><?php echo esc_html( $number ); ?></span>
 							<?php if ( ! empty( $step['phase'] ) ) : ?>
 								<span class="text-xl leading-[1.2] text-primary-950 min-[1024px]:mt-1 min-[1024px]:block <?php echo $b3 ? 'font-semibold tracking-[-0.2px] min-[1024px]:text-[22px] min-[1024px]:leading-[27px]' : 'font-bold min-[1024px]:text-2xl min-[1024px]:!leading-[1.2]'; ?>"><?php echo esc_html( $step['phase'] ); ?></span>
@@ -197,7 +201,7 @@ if ( $solid_bg ) {
 						</div>
 
 						<?php // Card: 28px corners, 32px padding, 14px between its parts. ?>
-						<article class="flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $rounded ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
+						<article class="route-card flex flex-col gap-[14px] border bg-white p-6 min-[1024px]:row-start-1 md:p-8 <?php echo $rounded ? 'rounded-3xl' : 'rounded-[28px]'; ?><?php echo $card_min ? ' xl:min-h-[var(--card-min-h)]' : ''; ?> <?php echo $b3 ? 'border-[#E9EAEA] shadow-[0_24px_48px_rgba(3,43,60,0.28)]' : 'border-[#DCEAF0] shadow-[0_24px_24px_rgba(3,43,60,0.28)]'; ?> <?php echo $card_left ? 'min-[1024px]:col-start-1' : 'min-[1024px]:col-start-3'; ?>"<?php echo $card_min ? ' style="--card-min-h: ' . $card_min . 'px"' : ''; ?>>
 							<p class="text-[13px] font-bold tracking-[2.08px] text-primary-500 <?php echo $b3 ? 'leading-normal' : 'leading-[normal]'; ?>">
 								<?php /* translators: %d: step number. */ echo esc_html( sprintf( __( 'STEP %d', 'threeddx' ), $number ) ); ?>
 							</p>

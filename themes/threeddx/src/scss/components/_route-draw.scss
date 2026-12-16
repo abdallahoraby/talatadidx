@@ -1,0 +1,84 @@
+// Route Steps scroll animation (src/js/components/route-draw.js).
+// Everything here waits for .route-draw-ready, which the script adds, so the
+// section shows complete without JavaScript or with reduced motion.
+
+.route-draw-ready {
+	// The thin route line: uncovered from the top as the tip passes, in a
+	// colour that deepens as more of the route is drawn.
+	.route-line {
+		stroke: var(--route-color, #00a1d5);
+		clip-path: inset(0 0 calc((1 - var(--route-p, 0)) * 100%) 0) stroke-box;
+	}
+
+	// Dots: pale until the route reaches them, then filled with a short pop.
+	.route-dot {
+		transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.45s ease;
+		transform: translate(-50%, -50%) scale(0.8);
+		background-color: rgb(0 161 213 / 0.08);
+
+		> span {
+			transition: background-color 0.45s ease;
+			background-color: #cdeffa;
+		}
+
+		&.is-on {
+			transform: translate(-50%, -50%) scale(1);
+			background-color: rgb(0 161 213 / 0.18);
+
+			> span {
+				background-color: var(--route-color, #00a1d5);
+			}
+		}
+	}
+
+	// Steps: each pair fades in and slides from its own side, the phase a beat
+	// after its card.
+	.route-card,
+	.route-phase {
+		opacity: 0;
+		transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.route-card {
+		transform: translateY(32px);
+	}
+
+	.route-phase {
+		transition-delay: 0.12s;
+	}
+
+	@media (min-width: 1024px) {
+		.route-step--card-left .route-card,
+		.route-step--card-right .route-phase {
+			transform: translateX(-40px);
+		}
+
+		.route-step--card-right .route-card,
+		.route-step--card-left .route-phase {
+			transform: translateX(40px);
+		}
+
+		.route-step--finale .route-card {
+			transform: translateY(40px) scale(0.97);
+		}
+	}
+
+	// The second step of a pair follows the first.
+	.route-step.is-shown + .route-step.is-shown:not(.route-step--finale) {
+		.route-card {
+			transition-delay: 0.15s;
+		}
+
+		.route-phase {
+			transition-delay: 0.27s;
+		}
+	}
+
+	.route-step.is-shown {
+		.route-card,
+		.route-phase {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
