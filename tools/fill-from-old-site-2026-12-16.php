@@ -42,6 +42,7 @@ foreach ( array( 'privacy-policy' => array( 'privacy', true ), 'terms-and-condit
 
 // 2. Socials (footer: Figma order linkedin, facebook, x, youtube, instagram, tiktok; top bar: linkedin, x, youtube, instagram).
 $real = array(
+	'linkedin'  => 'https://www.linkedin.com/company/3d-diagnostix/', // From Aia, 2026-12-16.
 	'facebook'  => 'https://www.facebook.com/3D.Diagnostix/',
 	'x'         => 'https://x.com/3ddx_3ddx',
 	'youtube'   => 'https://www.youtube.com/channel/UCK34ASlbOEhpIIkjGCTdoqQ',
