@@ -220,6 +220,15 @@ if ( $temp ) {
 	update_post_meta( $temp->ID, 'page_builder_2_heading_workflow', 'Temporary Restoration<br>Pathways' );
 }
 
+// Home hero: the header video had gone missing from the field (only the poster showed); put it back.
+$front = (int) get_option( 'page_on_front' );
+if ( $front && ! get_post_meta( $front, 'page_builder_0_background_video', true ) ) {
+	$vid = seed_media( 'home-v2/video/3ddx-website-header-2026.mp4' );
+	if ( $vid ) {
+		update_post_meta( $front, 'page_builder_0_background_video', $vid );
+	}
+}
+
 // Photos: [ page slug, meta key, asset file under figma-2026-12/photos/ ].
 $photos = array();
 if ( file_exists( __DIR__ . '/figma-photos-2026-12-16.php' ) ) {
