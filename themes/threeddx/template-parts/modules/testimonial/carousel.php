@@ -17,6 +17,9 @@ if ( 'spotlight' === get_sub_field( 'layout_style' ) ) {
 
 $badge          = get_sub_field( 'badge' );
 $testimonials   = get_sub_field( 'testimonials' );
+if ( 'posts' === get_sub_field( 'source' ) ) { // Testimonials list in WP admin.
+	$testimonials = threeddx_testimonial_rows( (int) get_sub_field( 'count' ) );
+}
 $gallery_images = get_sub_field( 'gallery_images' );
 
 $has_testimonial_content = false;

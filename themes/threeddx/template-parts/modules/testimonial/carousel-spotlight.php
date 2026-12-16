@@ -18,6 +18,9 @@ $heading      = get_sub_field( 'heading' );
 $description  = get_sub_field( 'description' );
 $button       = get_sub_field( 'button' );
 $testimonials = is_array( get_sub_field( 'testimonials' ) ) ? array_values( get_sub_field( 'testimonials' ) ) : array();
+if ( 'posts' === get_sub_field( 'source' ) ) { // Testimonials list in WP admin.
+	$testimonials = threeddx_testimonial_rows( (int) get_sub_field( 'count' ) );
+}
 $icons        = get_template_directory_uri() . '/assets/home-final/icons/';
 ?>
 <section class="hf-section hf-testi" data-hf-spotlight style="--hf-quote-line: url('<?php echo esc_url( $icons . 'quote-line.svg' ); ?>');" aria-roledescription="carousel" aria-label="<?php echo esc_attr( wp_strip_all_tags( $heading ? $heading : __( 'Testimonials', 'threeddx' ) ) ); ?>">

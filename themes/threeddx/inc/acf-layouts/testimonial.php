@@ -84,7 +84,29 @@ return array(
 				'default_value' => 'Testimonial',
 			),
 			array(
+				'key'           => 'field_testimonial_source',
+				'label'         => 'Testimonials From',
+				'name'          => 'source',
+				'type'          => 'select',
+				'choices'       => array(
+					'manual' => 'The list below',
+					'posts'  => 'Testimonials list (Testimonials in WP admin)',
+				),
+				'default_value' => 'manual',
+			),
+			array(
+				'key'               => 'field_testimonial_count',
+				'label'             => 'How Many',
+				'name'              => 'count',
+				'type'              => 'number',
+				'min'               => 0,
+				'default_value'     => 4,
+				'instructions'      => 'The first ones in the list (0 = all).',
+				'conditional_logic' => array( array( array( 'field' => 'field_testimonial_source', 'operator' => '==', 'value' => 'posts' ) ) ),
+			),
+			array(
 				'key'          => 'field_testimonial_items',
+				'conditional_logic' => array( array( array( 'field' => 'field_testimonial_source', 'operator' => '!=', 'value' => 'posts' ) ) ),
 				'label'        => 'Testimonials',
 				'name'         => 'testimonials',
 				'type'         => 'repeater',
@@ -173,6 +195,46 @@ return array(
 				'clone'   => array( 'field_component_corner_rounding' ),
 				'display' => 'seamless',
 			),
+		),
+	),
+	array(
+		'key'        => 'layout_testimonial_grid',
+		'name'       => 'testimonial_grid',
+		'label'      => 'Testimonial: Grid (all testimonials)',
+		'category'   => 'Testimonial',
+		'display'    => 'block',
+		'sub_fields' => array_merge(
+			array(
+				array(
+					'key'   => 'field_testimonial_grid_badge',
+					'label' => 'Small Label',
+					'name'  => 'badge',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'field_testimonial_grid_heading',
+					'label' => 'Heading',
+					'name'  => 'heading',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'field_testimonial_grid_intro',
+					'label' => 'Intro',
+					'name'  => 'intro',
+					'type'  => 'textarea',
+					'rows'  => 3,
+				),
+				array(
+					'key'           => 'field_testimonial_grid_count',
+					'label'         => 'How Many',
+					'name'          => 'count',
+					'type'          => 'number',
+					'min'           => 0,
+					'default_value' => 0,
+					'instructions'  => 'From the Testimonials list in WP admin, in its order (0 = all).',
+				),
+			),
+			threeddx_band_fields( 'testimonial_grid' )
 		),
 	),
 );

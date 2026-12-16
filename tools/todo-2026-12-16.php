@@ -121,3 +121,14 @@ foreach ( $cols as &$col ) {
 unset( $col, $link );
 update_field( 'footer_columns', $cols, 'option' );
 WP_CLI::log( 'Footer: Services -> Promotions' );
+
+// Saving the formatted Page Builder rows back adds a <br /> to every line break of the
+// "br" textareas (Home: "Trusted By / Dental Professionals", "years in / Digital
+// Dentistry"). Put them back to plain line breaks.
+global $wpdb;
+$br_rows = $wpdb->get_results( "SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key REGEXP '^page_builder_[0-9]+_(heading|stats_[0-9]+_label)$' AND meta_value LIKE '%<br />%'" );
+foreach ( $br_rows as $br_row ) {
+	$wpdb->update( $wpdb->postmeta, array( 'meta_value' => preg_replace( '#(\s*<br\s*/?>\s*)+#i', "\n", $br_row->meta_value ) ), array( 'meta_id' => $br_row->meta_id ) );
+}
+wp_cache_flush();
+WP_CLI::log( count( $br_rows ) . ' doubled line break field(s) repaired' );

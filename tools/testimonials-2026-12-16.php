@@ -1,0 +1,132 @@
+<?php
+/**
+ * Testimonials (Aia, 2026-12-16): the 10 testimonials of www.3ddx.com/company/testimonials/
+ * become the Testimonials list in WP admin, in the old page's order. Home shows the first 4
+ * (as the old home did), and the new Company › Testimonials page (/company/testimonials/,
+ * the old URL) shows them all. Home's "All Testimonials" button opens that page.
+ *
+ * Run (idempotent; testimonials matched by name):
+ *   docker cp tools/testimonials-2026-12-16.php threeddx_app:/tmp/
+ *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/testimonials-2026-12-16.php
+ */
+
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+// Name, role / place, quote, photo (a local file name already in the Media Library, or an old-site URL).
+$up    = 'https://www.3ddx.com/wp-content/uploads/';
+$items = array(
+	array( 'Dr. Daniel Van Galder, DMD', 'Marietta, Georgia', '3D Diagnostix provides high quality service and manages to do it with an excellent turn around time. They are extremely responsive, generous and knowledgeable. They truly treat their customer right and do everything they can to help you grow and be successful.', 'testimonial-van-galder' ),
+	array( 'Michelle Buechele, DMD', 'Tavares, Florida', 'Buying the guided surgery kit from 3D Diagnostix was an easy and affordable way to start using guided implants without being restricted to one implant system. It even comes with a fixation drill and pins.', 'testimonial-buechele' ),
+	array( 'Paresh Patel, DDS', 'Lenoir, NC', '3DDX has made my job easier. I love the planning software and I am thinking about getting a digital printer for my new office. Everyone I have had the pleasure of talking to at 3DDX has not only been helpful, but very prompt when I have a question.', $up . '2024/05/60ef549c99d5495ab80220a0_drpatel.png' ),
+	array( 'Steve Rasner DMD, MAGS, DICOI', 'Director Rasner Institute — Vineland, New Jersey', '3D Diagnostix provides impeccable time-saving guidance with implant surgeries and their team is very skilled. No question is too small. No request is too large.', 'testimonial-rasner' ),
+	array( 'Dr. Bernard Friedland, B.Ch.D., MSc., J.D.', 'Head, Division of Oral & Maxillofacial Radiology, Harvard School of Dental Medicine — Boston, MA', '3D Diagnostix Inc. has saved us time and effort and has enabled us to provide superior diagnostic services to our clients. The number of referrals to our center has steadily increased over the months, due in part to our use of 3DDX.', $up . '2024/04/Dr.-Bernard-Friedland.jpg' ),
+	array( 'Randolph R. Resnik, BS, DMD, MDS', 'Director, Misch Resnik Implant Institute', 'Having dependable and high quality 3D support services is critical in conducting our courses. 3D Diagnostix provides us with the most thorough and accurate reconstructions that are unparalleled in the industry. Their state-of-the-art diagnostic capabilities and services make it user friendly and simple for doctors. They’re the ones to go with.', $up . '2024/04/Randolph-R.-Resnik.jpg' ),
+	array( 'Scott D. Ganz, DMD', 'Prosthodontics, Maxillofacial Prosthetics & Implant Dentistry — Fort Lee, NJ', '3D Diagnostix has taken the initiative in filling a quickly increasing and vital need providing clinicians with a means to navigate through the confusing world of CT and CBCT data through their simple yet elegant online interface and their diverse offerings.', $up . '2024/04/Scott-D.-Ganz.jpg' ),
+	array( 'Robert W. Emery, DDS, Diplomate ABOMS', 'Washington, DC', '3D Diagnostix has taken the initiative in filling a quickly increasing and vital need providing clinicians with a means to navigate through the confusing world of CT and CBCT data through their simple yet elegant online interface and their diverse offerings.', $up . '2024/04/Robert-W.-Emery.jpg' ),
+	array( 'Dr. Hector L. Briceno', 'Winter Garden, FL', 'I will never trust any other company. You guys are the best.', $up . '2024/04/Dr.-Hector-L.-Briceno.jpg' ),
+	array( 'Catherine Rodriguez', 'Chief Operations Officer, Institute of Volumetric Imaging LLC — Orlando, FL', 'It is a pleasure to work with a company that is customer service driven and that continues to strive for the latest technology. The method used to transfer the reports via the web is the best feature this program has had for us. Quick turnaround time is key, and with your system that has happened every time.', $up . '2024/04/Catherine-Rodriguez.jpg' ),
+);
+
+$photo = function ( $src, $post_id, $alt ) {
+	if ( 0 !== strpos( $src, 'http' ) ) {
+		$found = get_posts( array( 'post_type' => 'attachment', 'name' => $src, 'post_status' => 'inherit', 'fields' => 'ids', 'numberposts' => 1 ) );
+		return $found ? (int) $found[0] : 0;
+	}
+	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any', 'meta_key' => '_threeddx_source', 'meta_value' => $src, 'fields' => 'ids', 'numberposts' => 1 ) );
+	if ( $found ) {
+		return (int) $found[0];
+	}
+	$id = media_sideload_image( $src, $post_id, $alt, 'id' );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( "$src: " . $id->get_error_message() );
+		return 0;
+	}
+	update_post_meta( $id, '_threeddx_source', $src );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	return (int) $id;
+};
+
+foreach ( $items as $i => list( $name, $role, $quote, $src ) ) {
+	$existing = get_posts( array( 'post_type' => 'testimonial', 'post_status' => 'any', 'title' => $name, 'numberposts' => 1 ) );
+	$post_id  = $existing ? $existing[0]->ID : wp_insert_post( array( 'post_type' => 'testimonial', 'post_status' => 'publish', 'post_title' => $name ) );
+	wp_update_post( array( 'ID' => $post_id, 'menu_order' => $i + 1, 'post_status' => 'publish' ) );
+	update_field( 'quote', $quote, $post_id );
+	update_field( 'role', $role, $post_id );
+	update_field( 'rating', 5, $post_id );
+	$thumb = $photo( $src, $post_id, $name );
+	if ( $thumb ) {
+		set_post_thumbnail( $post_id, $thumb );
+	}
+	WP_CLI::log( "Testimonial $post_id: $name" . ( $thumb ? '' : ' (no photo)' ) );
+}
+
+// Company › Testimonials page (old URL /company/testimonials/).
+$company = get_page_by_path( 'company' );
+$page    = get_page_by_path( 'company/testimonials' );
+$page_id = $page ? $page->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Testimonials', 'post_name' => 'testimonials', 'post_parent' => $company->ID ) );
+
+$home     = (int) get_option( 'page_on_front' );
+$home_pb  = get_field( 'page_builder', $home );
+$carousel = null;
+foreach ( $home_pb as $r ) {
+	if ( 'testimonial_carousel' === $r['acf_fc_layout'] ) {
+		$carousel = $r;
+	}
+}
+$hero = get_field( 'page_builder', $company->ID )[0];
+$hero['heading_line_1'] = 'Testimonials';
+$hero['heading_line_2'] = '';
+$hero['breadcrumbs']    = array(
+	array( 'label' => 'Home', 'url' => home_url( '/' ) ),
+	array( 'label' => 'Company', 'url' => get_permalink( $company ) ),
+	array( 'label' => 'Testimonials', 'url' => '' ),
+);
+$hero['button']           = array( 'link' => '', 'style' => 'primary', 'icon' => 'none' );
+$hero['secondary_button'] = array( 'link' => '', 'style' => 'outline', 'icon' => 'none' );
+if ( ! empty( $carousel['description'] ) ) {
+	$hero['paragraphs'] = array( array( 'text' => $carousel['description'] ) );
+}
+update_field(
+	'page_builder',
+	array(
+		$hero,
+		array(
+			'acf_fc_layout' => 'testimonial_grid',
+			'badge'         => 'Testimonials',
+			'heading'       => 'Trusted By Dental Professionals',
+			'intro'         => '',
+			'count'         => 0,
+			'band_top'      => 96, // Flush with the hero and the footer, padded inside the pale band.
+			'band_bottom'   => 120,
+		),
+	),
+	$page_id
+);
+WP_CLI::log( "Testimonials page: $page_id " . get_permalink( $page_id ) );
+
+// Home: the first 4 from the list, and "All Testimonials" opens the new page.
+foreach ( $home_pb as &$r ) {
+	if ( 'testimonial_carousel' === $r['acf_fc_layout'] ) {
+		$r['source'] = 'posts';
+		$r['count']  = 4;
+		if ( isset( $r['button']['link'] ) && is_array( $r['button']['link'] ) ) {
+			$r['button']['link']['url'] = wp_make_link_relative( get_permalink( $page_id ) );
+		}
+	}
+}
+unset( $r );
+update_field( 'page_builder', $home_pb, $home );
+WP_CLI::log( 'Home: 4 testimonials from the list, All Testimonials -> ' . get_permalink( $page_id ) );
+
+// Saving the formatted Page Builder rows back adds a <br /> to every line break of the
+// "br" textareas (Home: "Trusted By / Dental Professionals", "years in / Digital
+// Dentistry"). Put them back to plain line breaks.
+global $wpdb;
+$br_rows = $wpdb->get_results( "SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key REGEXP '^page_builder_[0-9]+_(heading|stats_[0-9]+_label)$' AND meta_value LIKE '%<br />%'" );
+foreach ( $br_rows as $br_row ) {
+	$wpdb->update( $wpdb->postmeta, array( 'meta_value' => preg_replace( '#(\s*<br\s*/?>\s*)+#i', "\n", $br_row->meta_value ) ), array( 'meta_id' => $br_row->meta_id ) );
+}
+wp_cache_flush();
+WP_CLI::log( count( $br_rows ) . ' doubled line break field(s) repaired' );
