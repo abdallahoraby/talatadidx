@@ -4,8 +4,9 @@
  * "Webinars & Articles" under Learning Center. Run with:
  *   docker cp tools/link-menu-pages.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/link-menu-pages.php
- * Idempotent. Items with no page yet (Simple/Complex Cases, Photogrammetry Kits, Digital storage services, Shop)
- * stay "#". Other solutions opens the Digital Solutions hub. Promotions, its offers and the top-level Promotions tab open /promotions/.
+ * Idempotent. Simple/Complex Cases open their tiers on Guided Surgery Solutions (#simple-cases, #complex-cases, ids
+ * from the Case Tiers titles) and Photogrammetry Kits opens the Photogrammetry page (Aia, 2026-12-16). Items with no
+ * page yet (Digital storage services, Shop) stay "#". Other solutions opens the Digital Solutions hub. Promotions, its offers and the top-level Promotions tab open /promotions/.
  *
  * Partner items link the Company page sections by their heading anchors (#educational-partners,
  * #industry-partners, #integration-partners).
@@ -46,12 +47,22 @@ $learning = null;
 $has_webinars = false;
 foreach ( $items as $item ) {
 	$parent = $parents[ $item->menu_item_parent ] ?? '';
-	switch ( $item->title ) {
+	// Titles come back HTML-encoded ("Webinars &#038; Articles"); decode so the checks below match.
+	switch ( html_entity_decode( $item->title, ENT_QUOTES, 'UTF-8' ) ) {
 		case 'Partners':
 			$page_link( $item, 'company', 'educational-partners' );
 			break;
 		case 'Educational Partners':
 			$page_link( $item, 'company', 'educational-partners' );
+			break;
+		case 'Simple Cases':
+			$page_link( $item, 'guided-surgery-solutions', 'simple-cases' );
+			break;
+		case 'Complex Cases':
+			$page_link( $item, 'guided-surgery-solutions', 'complex-cases' );
+			break;
+		case 'Photogrammetry Kits':
+			$page_link( $item, 'photogrammetry' );
 			break;
 		case 'Other solutions':
 			$page_link( $item, 'digital-solutions' );

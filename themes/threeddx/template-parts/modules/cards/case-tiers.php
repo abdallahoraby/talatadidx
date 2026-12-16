@@ -71,7 +71,8 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 			<div class="mt-12 grid gap-12 md:mt-5 md:grid-cols-3 md:gap-10 xl:gap-24"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $tiers as $tier ) : ?>
 					<?php $points = array_filter( (array) ( $tier['points'] ?? array() ), fn( $p ) => ! empty( $p['text'] ) ); ?>
-					<div class="flex flex-col gap-5">
+					<?php // Each tier carries an anchor from its title (e.g. #simple-cases) so the mega menu can open it. ?>
+					<div class="flex flex-col gap-5"<?php echo ! empty( $tier['title'] ) ? ' id="' . esc_attr( sanitize_title( $tier['title'] ) ) . '" style="scroll-margin-top:140px"' : ''; ?>>
 						<?php if ( ! empty( $tier['title'] ) ) : ?>
 							<h3 class="text-[28px] font-bold leading-[1.1] text-primary-400 xl:text-[32px]"><?php echo esc_html( $tier['title'] ); ?></h3>
 						<?php endif; ?>
