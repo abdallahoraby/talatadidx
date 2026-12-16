@@ -1,0 +1,163 @@
+{
+ "tag": "qa1797434953453",
+ "results": [
+  {
+   "ok": true,
+   "item": "8 iSmile date/time",
+   "msg": "{\"d\":\"Monday, December 21, 2026\",\"t\":\"10:30am\",\"z\":\"Eastern Time (US & Canada)\",\"pressedTime\":1}"
+  },
+  {
+   "ok": true,
+   "item": "8 iSmile popup",
+   "msg": "You're scheduled! Your meeting is booked. A calendar invitation has been sent to your email. Close"
+  },
+  {
+   "ok": true,
+   "item": "8 iSmile email",
+   "msg": "to aia.mahmoud@flairstech.com subj \"New demo request from QA Demo qa1797434953453\" \"Name: QA Demo qa1797434953453 Email: qa1797434953453-demo@example.com Phone: Practice: Offer: Demo: Monday, December 21,\""
+  },
+  {
+   "ok": true,
+   "item": "18 popup /contact-us/",
+   "msg": "Thank you! Your message has been sent. Our team will get back to you as soon as possible. Close"
+  },
+  {
+   "ok": true,
+   "item": "18 form reset /contact-us/",
+   "msg": "fields empty"
+  },
+  {
+   "ok": true,
+   "item": "18 email /contact-us/",
+   "msg": "to aia.mahmoud@flairstech.com \"New website message from QA Contact qa1797434953453\""
+  },
+  {
+   "ok": true,
+   "item": "18 popup /promotions/",
+   "msg": "Thank you! Your message has been sent. Our team will get back to you as soon as possible. Close"
+  },
+  {
+   "ok": true,
+   "item": "18 form reset /promotions/",
+   "msg": "fields empty"
+  },
+  {
+   "ok": true,
+   "item": "18 email /promotions/",
+   "msg": "to aia.mahmoud@flairstech.com \"New website message from QA Offer qa1797434953453\""
+  },
+  {
+   "ok": true,
+   "item": "9 subscribe #footer-newsletter",
+   "msg": "\"Thanks for subscribing! Subscribed\" button \"Subscribed\" rgb(34, 197, 94) reload=false"
+  },
+  {
+   "item": "9 email",
+   "email": "qa1797434953453-footer-newsletter@example.com"
+  },
+  {
+   "ok": true,
+   "item": "9 subscribe #promo-newsletter",
+   "msg": "\"Email Thanks for subscribing! Subscribed\" button \"Subscribed\" rgb(34, 197, 94) reload=false"
+  },
+  {
+   "item": "9 email",
+   "email": "qa1797434953453-promo-newsletter@example.com"
+  },
+  {
+   "ok": true,
+   "item": "13 Home testimonials",
+   "msg": "{\"slides\":0,\"names\":4,\"btn\":\"/company/#testimonials\"}"
+  },
+  {
+   "ok": true,
+   "item": "13 Company testimonials",
+   "msg": "{\"why\":true,\"testimonials\":true,\"afterWhy\":true,\"slides\":0,\"arrows\":2,\"allBtn\":false,\"gapAboveWhy\":48,\"whyPadTop\":48,\"gapBeforeTestimonials\":\"0+60\"}"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /",
+   "msg": "closed lit=[] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /promotions/",
+   "msg": "closed lit=[\"Promotions\"] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /company/",
+   "msg": "closed lit=[\"Company\"] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /guided-surgery-solutions/",
+   "msg": "closed lit=[\"Solutions\"] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /education-hub/",
+   "msg": "closed lit=[\"Learning Center\"] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /faq/",
+   "msg": "closed lit=[] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "14 tabs /contact-us/",
+   "msg": "closed lit=[\"Contact Us\"] of 5; menu open lit=[\"Solutions\"]"
+  },
+  {
+   "ok": true,
+   "item": "15 mega menu",
+   "msg": "{\"panels\":3,\"captions\":9,\"images\":26,\"labels\":32,\"notTitleCase\":[],\"selected\":[\"Guided Surgery Solutions rgb(0, 161, 213)\"]}"
+  },
+  {
+   "ok": true,
+   "item": "20 Home videos",
+   "msg": "[{\"cls\":\"hf-hero__video\",\"src\":\"3ddx-website-header-2026.mp4\",\"ready\":4,\"paused\":false,\"t\":3.8,\"err\":null}]"
+  },
+  {
+   "ok": true,
+   "item": "20 Home hero playing",
+   "msg": "{\"cls\":\"hf-hero__video\",\"src\":\"3ddx-website-header-2026.mp4\",\"ready\":4,\"paused\":false,\"t\":3.8,\"err\":null}"
+  },
+  {
+   "ok": false,
+   "item": "20 About video",
+   "msg": "[]"
+  },
+  {
+   "ok": false,
+   "item": "19 before/after",
+   "msg": "[]"
+  },
+  {
+   "ok": true,
+   "item": "22 Home JS errors",
+   "msg": "none"
+  },
+  {
+   "ok": false,
+   "item": "17 videos /workflow-hub/",
+   "msg": "10 YouTube links (need 12); placeholders []; first click -> lightbox https://www.youtube.com/embed/ptrREBunB18?autoplay=1&playsinline=1&rel=0&modestb"
+  },
+  {
+   "ok": true,
+   "item": "17 videos /education-hub/",
+   "msg": "10 YouTube links (need 3); placeholders []; first click -> lightbox https://www.youtube.com/embed/zr6TX9EcINg?autoplay=1&playsinline=1&rel=0&modestb"
+  },
+  {
+   "ok": true,
+   "item": "17 videos /webinars-articles/",
+   "msg": "6 YouTube links (need 1); placeholders []; first click -> lightbox https://www.youtube.com/embed/x_CmUlV7mOY?autoplay=1&playsinline=1&rel=0&modestb"
+  },
+  {
+   "ok": true,
+   "item": "17 videos /implant-supported-restorations/",
+   "msg": "1 YouTube links (need 1); placeholders []; first click -> lightbox https://www.youtube.com/embed/g5YlqmP0ogA?autoplay=1&playsinline=1&rel=0&modestb"
+  }
+ ]
+}

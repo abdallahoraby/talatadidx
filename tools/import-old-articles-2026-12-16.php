@@ -20,6 +20,20 @@
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/import-old-articles-2026-12-16.php
  */
 
+if ( ! function_exists( 'threeddx_old_article_link_map' ) ) {
+	// Old-site links inside the articles -> where that page lives now (same list in tools/fix-verify-2026-12-16.php).
+	function threeddx_old_article_link_map() {
+		return array(
+			home_url( '/services/surgical-guides/' )                              => home_url( '/guided-surgery-solutions/' ),
+			home_url( '/services/restorations/' )                                 => home_url( '/final-restorations/' ),
+			home_url( '/services/dental-radiology-reports/' )                     => home_url( '/cbct-scan-analysis/' ),
+			home_url( '/services/all-on-x-solutions-full-arch-guided-surgery/' ) => home_url( '/all-on-x/' ),
+			home_url( '/finetune/' )                                              => 'https://calendly.com/3ddx-ft',
+			'https://3ddiagnostix.com/newconnect-ui/auth/sign-in'                 => 'https://3ddiagnostix.com/newconnect-ui/',
+		);
+	}
+}
+
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -73,6 +87,8 @@ $clean = function ( $html, $post_id ) use ( $sideload ) {
 	$html = preg_replace( '#<p>\s*(&nbsp;)?\s*</p>#i', '', $html );
 	// Links to the old site's own pages point to the same path here.
 	$html = str_replace( array( 'https://www.3ddx.com/', 'https://3ddx.com/' ), home_url( '/' ), $html );
+	// Old-site pages that have a different address (or none) on the new site.
+	$html = strtr( $html, threeddx_old_article_link_map() );
 	return trim( preg_replace( "/\n{3,}/", "\n\n", $html ) );
 };
 
