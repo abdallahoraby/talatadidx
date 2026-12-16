@@ -12,6 +12,11 @@
  */
 
 $secondary_button = get_sub_field( 'secondary_button' );
+// The Home hero always has its header video: if the field is ever emptied (a script that
+// re-saves the whole Page Builder drops file fields), fall back to the theme's copy.
+if ( empty( $bg_video ) && 'image' !== $bg_type ) {
+	$bg_video = get_template_directory_uri() . '/assets/home-v2/video/3ddx-website-header-2026.mp4';
+}
 $poster_url       = ! empty( $bg_video_poster['url'] ) ? $bg_video_poster['url'] : ( ! empty( $bg_image['url'] ) ? $bg_image['url'] : '' );
 ?>
 <section class="hf-section hf-hero">

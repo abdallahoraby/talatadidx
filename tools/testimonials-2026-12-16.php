@@ -108,18 +108,19 @@ WP_CLI::log( "Company: testimonials row after Why 3DDX? ($anchor)" );
 
 // Home: the first 4 from the list, and "All Testimonials" opens the Company section.
 $home    = (int) get_option( 'page_on_front' );
-$home_pb = get_field( 'page_builder', $home );
-foreach ( $home_pb as &$r ) {
-	if ( 'testimonial_carousel' === $r['acf_fc_layout'] ) {
-		$r['source'] = 'posts';
-		$r['count']  = 4;
-		if ( isset( $r['button']['link'] ) && is_array( $r['button']['link'] ) ) {
-			$r['button']['link']['url'] = $anchor;
+// Write only the testimonial row's own meta: saving the whole formatted Page Builder back
+// empties file fields such as the hero video (they come back as URLs, not attachment ids).
+foreach ( get_field( 'page_builder', $home, false ) ?: array() as $i => $layout ) {
+	if ( 'testimonial_carousel' === ( is_array( $layout ) ? $layout['acf_fc_layout'] : $layout ) ) {
+		update_post_meta( $home, "page_builder_{$i}_source", 'posts' );
+		update_post_meta( $home, "page_builder_{$i}_count", 4 );
+		$link = get_post_meta( $home, "page_builder_{$i}_button_link", true );
+		if ( is_array( $link ) ) {
+			$link['url'] = $anchor;
+			update_post_meta( $home, "page_builder_{$i}_button_link", $link );
 		}
 	}
 }
-unset( $r );
-update_field( 'page_builder', $home_pb, $home );
 WP_CLI::log( "Home: 4 testimonials from the list, All Testimonials -> $anchor" );
 
 // Saving the formatted Page Builder rows back adds a <br /> to every line break of the
