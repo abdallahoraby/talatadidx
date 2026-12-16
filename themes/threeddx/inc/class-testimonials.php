@@ -113,3 +113,14 @@ if ( ! function_exists( 'threeddx_testimonial_rows' ) ) :
 		return $rows;
 	}
 endif;
+
+// The old site's /company/testimonials/ page now lives as a section of the Company page.
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_404() && 'company/testimonials' === trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			wp_safe_redirect( home_url( '/company/#testimonials' ), 301 );
+			exit;
+		}
+	}
+);

@@ -225,6 +225,17 @@ return array(
 					'rows'  => 3,
 				),
 				array(
+					'key'           => 'field_testimonial_grid_style',
+					'label'         => 'Layout',
+					'name'          => 'style',
+					'type'          => 'select',
+					'choices'       => array(
+						'grid'   => 'Grid (3 columns)',
+						'scroll' => 'Scrolling row (arrows, swipe; anchor #testimonials)',
+					),
+					'default_value' => 'grid',
+				),
+				array(
 					'key'           => 'field_testimonial_grid_count',
 					'label'         => 'How Many',
 					'name'          => 'count',

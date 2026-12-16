@@ -2,8 +2,8 @@
 /**
  * Testimonials (Aia, 2026-12-16): the 10 testimonials of www.3ddx.com/company/testimonials/
  * become the Testimonials list in WP admin, in the old page's order. Home shows the first 4
- * (as the old home did), and the new Company › Testimonials page (/company/testimonials/,
- * the old URL) shows them all. Home's "All Testimonials" button opens that page.
+ * (as the old home did); the Company page shows them all in a scrolling row after
+ * "Why 3DDX?", and Home's "All Testimonials" button opens it (/company/#testimonials).
  *
  * Run (idempotent; testimonials matched by name):
  *   docker cp tools/testimonials-2026-12-16.php threeddx_app:/tmp/
@@ -62,63 +62,52 @@ foreach ( $items as $i => list( $name, $role, $quote, $src ) ) {
 	WP_CLI::log( "Testimonial $post_id: $name" . ( $thumb ? '' : ' (no photo)' ) );
 }
 
-// Company › Testimonials page (old URL /company/testimonials/).
+// All testimonials on the Company page itself, right after "Why 3DDX?", in a row that
+// scrolls sideways (Aia: no separate page). The Testimonials page made earlier the same
+// day (/company/testimonials/) goes to the trash.
 $company = get_page_by_path( 'company' );
-$page    = get_page_by_path( 'company/testimonials' );
-$page_id = $page ? $page->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Testimonials', 'post_name' => 'testimonials', 'post_parent' => $company->ID ) );
-
-$home     = (int) get_option( 'page_on_front' );
-$home_pb  = get_field( 'page_builder', $home );
-$carousel = null;
-foreach ( $home_pb as $r ) {
-	if ( 'testimonial_carousel' === $r['acf_fc_layout'] ) {
-		$carousel = $r;
-	}
+$old     = get_page_by_path( 'company/testimonials' );
+if ( $old && 'trash' !== $old->post_status ) {
+	wp_trash_post( $old->ID );
+	WP_CLI::log( "Testimonials page {$old->ID} moved to the trash" );
 }
-$hero = get_field( 'page_builder', $company->ID )[0];
-$hero['heading_line_1'] = 'Testimonials';
-$hero['heading_line_2'] = '';
-$hero['breadcrumbs']    = array(
-	array( 'label' => 'Home', 'url' => home_url( '/' ) ),
-	array( 'label' => 'Company', 'url' => get_permalink( $company ) ),
-	array( 'label' => 'Testimonials', 'url' => '' ),
-);
-$hero['button']           = array( 'link' => '', 'style' => 'primary', 'icon' => 'none' );
-$hero['secondary_button'] = array( 'link' => '', 'style' => 'outline', 'icon' => 'none' );
-if ( ! empty( $carousel['description'] ) ) {
-	$hero['paragraphs'] = array( array( 'text' => $carousel['description'] ) );
-}
-update_field(
-	'page_builder',
-	array(
-		$hero,
-		array(
+$rows = get_field( 'page_builder', $company->ID );
+$rows = array_values( array_filter( $rows, fn( $r ) => 'testimonial_grid' !== $r['acf_fc_layout'] ) );
+$new  = array();
+foreach ( $rows as $r ) {
+	$new[] = $r;
+	if ( 'cards_reason-grid' === $r['acf_fc_layout'] ) {
+		$new[] = array(
 			'acf_fc_layout' => 'testimonial_grid',
 			'badge'         => 'Testimonials',
 			'heading'       => 'Trusted By Dental Professionals',
 			'intro'         => '',
+			'style'         => 'scroll',
 			'count'         => 0,
-			'band_top'      => 96, // Flush with the hero and the footer, padded inside the pale band.
-			'band_bottom'   => 120,
-		),
-	),
-	$page_id
-);
-WP_CLI::log( "Testimonials page: $page_id " . get_permalink( $page_id ) );
+			'band_top'      => 96,
+			'band_bottom'   => 96,
+		);
+	}
+}
+update_field( 'page_builder', $new, $company->ID );
+$anchor = wp_make_link_relative( get_permalink( $company ) ) . '#testimonials';
+WP_CLI::log( "Company: testimonials row after Why 3DDX? ($anchor)" );
 
-// Home: the first 4 from the list, and "All Testimonials" opens the new page.
+// Home: the first 4 from the list, and "All Testimonials" opens the Company section.
+$home    = (int) get_option( 'page_on_front' );
+$home_pb = get_field( 'page_builder', $home );
 foreach ( $home_pb as &$r ) {
 	if ( 'testimonial_carousel' === $r['acf_fc_layout'] ) {
 		$r['source'] = 'posts';
 		$r['count']  = 4;
 		if ( isset( $r['button']['link'] ) && is_array( $r['button']['link'] ) ) {
-			$r['button']['link']['url'] = wp_make_link_relative( get_permalink( $page_id ) );
+			$r['button']['link']['url'] = $anchor;
 		}
 	}
 }
 unset( $r );
 update_field( 'page_builder', $home_pb, $home );
-WP_CLI::log( 'Home: 4 testimonials from the list, All Testimonials -> ' . get_permalink( $page_id ) );
+WP_CLI::log( "Home: 4 testimonials from the list, All Testimonials -> $anchor" );
 
 // Saving the formatted Page Builder rows back adds a <br /> to every line break of the
 // "br" textareas (Home: "Trusted By / Dental Professionals", "years in / Digital
