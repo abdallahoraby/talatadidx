@@ -51,6 +51,53 @@ $gap = 'long' === $design ? 'gap-5' : 'gap-4';
 $uid = wp_unique_id( 'article-' );
 $sec = fn( $s ) => $uid . '-' . sanitize_title( $s );
 
+// On an article post (Posts in WP admin, shown through the Article Template
+// page), empty fields fall back to the post: the lead to its excerpt, the
+// photo to its featured image, the category to its first category and the
+// read time to its length. A "Post content" block prints the editor text,
+// and its headings (h2, or h3 when there are none) join the contents list.
+$content_html = '';
+if ( is_singular( 'post' ) ) {
+	$post_id = get_queried_object_id();
+	if ( ! $lead && has_excerpt( $post_id ) ) {
+		$lead = get_the_excerpt( $post_id );
+	}
+	if ( empty( $image['url'] ) && has_post_thumbnail( $post_id ) ) {
+		$thumb = get_post_thumbnail_id( $post_id );
+		$image = array( 'ID' => $thumb, 'url' => wp_get_attachment_image_url( $thumb, 'large' ) );
+	}
+	if ( ! $category ) {
+		$cats     = array_filter( get_the_category( $post_id ), fn( $c ) => 'uncategorized' !== $c->slug );
+		$category = $cats ? reset( $cats )->name : '';
+	}
+	if ( ! $read ) {
+		$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) );
+		/* translators: %d: minutes. */
+		$read = sprintf( __( '%d min read', 'threeddx' ), max( 1, (int) ceil( $words / 200 ) ) );
+	}
+}
+foreach ( $blocks as $b ) {
+	if ( 'content' === $b['type'] && '' === $content_html ) {
+		$content_html = apply_filters( 'the_content', get_post_field( 'post_content', get_queried_object_id() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$level        = preg_match( '/<h2[\s>]/i', $content_html ) ? 'h2' : 'h3';
+		$content_toc  = array();
+		$content_html = preg_replace_callback(
+			'#<' . $level . '([^>]*)>(.*?)</' . $level . '>#is',
+			function ( $m ) use ( $level, $sec, &$content_toc ) {
+				$text = trim( html_entity_decode( wp_strip_all_tags( $m[2] ), ENT_QUOTES, 'UTF-8' ) );
+				if ( '' === $text ) {
+					return $m[0];
+				}
+				$id            = $sec( $text );
+				$content_toc[] = array( $id, $text );
+				$attrs         = preg_replace( '/\s(id|data-ab-section)="[^"]*"/i', '', $m[1] );
+				return '<' . $level . $attrs . ' id="' . esc_attr( $id ) . '" data-ab-section>' . $m[2] . '</' . $level . '>';
+			},
+			$content_html
+		);
+	}
+}
+
 // Contents list.
 $toc = array();
 if ( ! empty( $glance['text'] ) ) {
@@ -65,6 +112,8 @@ foreach ( $blocks as $b ) {
 		$toc[] = array( $sec( $b['heading'] ), $b['heading'] );
 	} elseif ( 'quote' === $b['type'] && ! empty( $b['toc'] ) ) {
 		$toc[] = array( $sec( $b['toc'] ), $b['toc'] );
+	} elseif ( 'content' === $b['type'] && ! empty( $content_toc ) ) {
+		$toc = array_merge( $toc, $content_toc );
 	}
 }
 
@@ -214,6 +263,9 @@ $quote = '<span class="font-display text-[80px] leading-[48px] text-secondary-50
 							<figcaption class="text-sm font-light leading-[1.4] text-[#737373]"><?php echo esc_html( $b['caption'] ); ?></figcaption>
 						<?php endif; ?>
 					</figure>
+
+				<?php elseif ( 'content' === $b['type'] && $content_html ) : ?>
+					<div class="article-content"><?php echo $content_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- post content, already filtered. ?></div>
 
 				<?php elseif ( 'quote' === $b['type'] && ! empty( $b['text'] ) ) : ?>
 					<blockquote<?php echo ! empty( $b['toc'] ) ? ' id="' . esc_attr( $sec( $b['toc'] ) ) . '" data-ab-section' : ''; ?> class="scroll-mt-32 rounded-[20px] bg-primary-950 py-2">

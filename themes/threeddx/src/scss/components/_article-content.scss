@@ -1,0 +1,82 @@
+// Post content inside "Cards: Article Body" (block type "Post content"), the
+// text written in the WordPress editor for an article post. Styled like the
+// module's own blocks: 32/1.1 bold navy section headings, 16/1.4 light #3B3B3B
+// paragraphs, cyan check chips on bullets, 20px-cornered photos.
+
+.article-content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	color: #3b3b3b;
+	font-size: 16px;
+	font-weight: 300;
+	line-height: 1.4;
+	letter-spacing: -0.16px;
+
+	> * { margin: 0; }
+
+	h2, h3, h4, h5 {
+		color: theme('colors.primary.950');
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: 0;
+		scroll-margin-top: 8rem;
+	}
+	h2 { margin-top: 32px; font-size: 28px; @media (min-width: 768px) { font-size: 32px; } }
+	h3 { margin-top: 16px; font-size: 22px; line-height: 1.2; @media (min-width: 768px) { font-size: 24px; } }
+	h4, h5 { margin-top: 8px; font-size: 20px; line-height: 1.3; }
+	> :first-child { margin-top: 0; }
+
+	b, strong { font-weight: 600; color: #1a1a1a; }
+	a { color: theme('colors.primary.500'); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+	a:hover { color: theme('colors.primary.600'); }
+
+	ul, ol { display: flex; flex-direction: column; gap: 12px; padding: 0; list-style: none; }
+	ol { counter-reset: ac; }
+	li { position: relative; padding-left: 32px; font-weight: 400; }
+	ul > li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 1px;
+		width: 20px;
+		height: 20px;
+		border-radius: 10px;
+		background: rgba(0, 161, 213, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M10 3 4.5 8.5 2 6' stroke='%2300A1D5' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+	}
+	ol > li { counter-increment: ac; }
+	ol > li::before {
+		content: counter(ac);
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 22px;
+		height: 22px;
+		border-radius: 6px;
+		background: linear-gradient(90deg, #00b4d8 0%, #0077b6 100%);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 22px;
+		text-align: center;
+	}
+
+	// The old blog placed its photos at 300-420px; keep them that size, centred.
+	img { display: block; width: auto; max-width: min(100%, 560px); max-height: 420px; height: auto; margin: 8px auto; border-radius: 20px; object-fit: contain; }
+	li img { max-width: min(100%, 360px); max-height: 240px; margin: 12px 0; }
+	figure { display: flex; flex-direction: column; gap: 12px; }
+	figcaption { font-size: 14px; color: #737373; }
+
+	table { width: 100%; border-collapse: collapse; font-size: 15px; overflow-x: auto; display: block; }
+	th, td { padding: 12px 14px; border: 1px solid #dbe5eb; text-align: left; vertical-align: top; }
+	tr:first-child td, th { background: #f0f9ff; font-weight: 600; color: theme('colors.primary.950'); }
+
+	blockquote {
+		padding: 24px;
+		border-radius: 20px;
+		background: theme('colors.primary.950');
+		color: #fff;
+		font-size: 18px;
+		font-weight: 500;
+	}
+}

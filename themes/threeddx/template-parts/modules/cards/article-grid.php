@@ -16,6 +16,29 @@
 $heading  = get_sub_field( 'heading' );
 $intro    = get_sub_field( 'intro' );
 $articles = array_values( (array) get_sub_field( 'articles' ) );
+// "Latest posts": the newest published posts become the cards (featured image,
+// title, "Explore more" to the post), skipping the post being read.
+if ( 'latest' === get_sub_field( 'source' ) ) {
+	$articles = array();
+	$latest   = get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'numberposts'      => max( 1, (int) get_sub_field( 'count' ) ?: 3 ),
+			'exclude'          => is_singular( 'post' ) ? array( get_queried_object_id() ) : array(),
+			'suppress_filters' => false,
+		)
+	);
+	foreach ( $latest as $p ) {
+		$thumb      = get_post_thumbnail_id( $p );
+		$articles[] = array(
+			'image' => $thumb ? array( 'url' => wp_get_attachment_image_url( $thumb, 'large' ), 'alt' => get_post_meta( $thumb, '_wp_attachment_image_alt', true ) ) : array(),
+			'badge' => '',
+			'title' => get_the_title( $p ),
+			'link'  => array( 'url' => get_permalink( $p ), 'title' => '', 'target' => '' ),
+		);
+	}
+}
 $band     = threeddx_band();
 // Article page "Continue exploring" (Figma 9848:69433): #F0F9FF band, a 48/1.2
 // heading over a 20/1.4 medium #4D4D4D line, a "View all" link at the right

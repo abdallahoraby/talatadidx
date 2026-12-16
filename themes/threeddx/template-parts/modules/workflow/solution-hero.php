@@ -33,6 +33,22 @@ $copy_min_h       = (int) get_sub_field( 'copy_min_height' );
 $copy_style       = ( $copy_width || $copy_min_h ) ? ' style="' . ( $copy_width ? 'max-width: ' . $copy_width . 'px;' : '' ) . ( $copy_min_h ? '--copy-min-h: ' . $copy_min_h . 'px;' : '' ) . '"' : '';
 $min_height       = (int) get_sub_field( 'min_height' );
 $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
+
+// "{title}" in a heading line or breadcrumb label is the title of the page or
+// post being shown (the Article Template page uses it for every article post).
+// An article post with both heading lines empty shows its title.
+$page_title     = get_the_title( get_queried_object_id() );
+$heading_line_1 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_1 );
+$heading_line_2 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_2 );
+if ( ! $heading_line_1 && ! $heading_line_2 && is_singular( 'post' ) ) {
+	$heading_line_1 = esc_html( $page_title );
+}
+if ( is_array( $breadcrumbs ) ) {
+	foreach ( $breadcrumbs as &$crumb_item ) {
+		$crumb_item['label'] = str_replace( '{title}', $page_title, (string) ( $crumb_item['label'] ?? '' ) );
+	}
+	unset( $crumb_item );
+}
 $section_style    = ( $padding_top ? '--hero-pt: ' . $padding_top . 'px;' : '' ) . ( $min_height ? '--hero-min-h: ' . $min_height . 'px;' : '' );
 
 // Figma rounds the full-bleed hero's bottom corners at 32px at every width.

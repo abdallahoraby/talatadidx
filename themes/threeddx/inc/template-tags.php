@@ -644,3 +644,16 @@ if ( ! function_exists( 'wp_body_open' ) ) :
 		do_action( 'wp_body_open' );
 	}
 endif;
+
+if ( ! function_exists( 'threeddx_article_template_id' ) ) :
+	/**
+	 * The "Article Template" page whose sections draw every article post
+	 * (single.php). Found by its slug, article-template, in any status.
+	 *
+	 * @return int Page ID, or 0.
+	 */
+	function threeddx_article_template_id() {
+		$page = get_page_by_path( 'article-template', OBJECT, 'page' );
+		return $page && 'trash' !== $page->post_status ? (int) $page->ID : 0;
+	}
+endif;

@@ -1,8 +1,13 @@
 <?php
 /**
- * The template for displaying all single posts
+ * Single post: an article.
  *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#single-post
+ * Every article post is drawn by the sections of the "Article Template" page
+ * (Pages in WP admin, kept private), so all articles share the All-on-X Guide
+ * design: hero with the post title, the article body (post content, contents
+ * list, share buttons, sidebar box), "Continue exploring" with the latest
+ * posts, and the closing banner. Change that page once to change every
+ * article. A post with its own Page Builder sections uses those instead.
  *
  * @package threeddx
  */
@@ -16,21 +21,17 @@ get_header();
 		while ( have_posts() ) :
 			the_post();
 
-			get_template_part( 'template-parts/content', get_post_type() );
+			$template_id = threeddx_article_template_id();
 
-			the_post_navigation(
-				array(
-					'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous:', 'threeddx' ) . '</span> <span class="nav-title">%title</span>',
-					'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next:', 'threeddx' ) . '</span> <span class="nav-title">%title</span>',
-				)
-			);
+			if ( have_rows( 'page_builder', get_the_ID() ) ) {
+				threeddx_render_flexible_content( get_the_ID() );
+			} elseif ( $template_id ) {
+				threeddx_render_flexible_content( $template_id );
+			} else {
+				get_template_part( 'template-parts/content', get_post_type() );
+			}
 
-			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
-
-		endwhile; // End of the loop.
+		endwhile;
 		?>
 
 	</main><!-- #main -->
