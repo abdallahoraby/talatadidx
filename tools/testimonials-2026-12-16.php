@@ -90,6 +90,14 @@ foreach ( $rows as $r ) {
 	}
 }
 update_field( 'page_builder', $new, $company->ID );
+// Spacing (Aia): less space above "Why 3DDX?", and room between its cards and the
+// pale testimonials band.
+foreach ( get_field( 'page_builder', $company->ID, false ) ?: array() as $i => $layout ) {
+	if ( 'cards_reason-grid' === ( is_array( $layout ) ? $layout['acf_fc_layout'] : $layout ) ) {
+		update_post_meta( $company->ID, "page_builder_{$i}_band_top", '48' );
+		update_post_meta( $company->ID, "page_builder_{$i}_band_bottom", '96' );
+	}
+}
 $anchor = wp_make_link_relative( get_permalink( $company ) ) . '#testimonials';
 WP_CLI::log( "Company: testimonials row after Why 3DDX? ($anchor)" );
 

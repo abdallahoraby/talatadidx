@@ -30,7 +30,8 @@ if ( ! $items ) {
 }
 ?>
 
-<section<?php echo $scroll ? ' id="testimonials" style="scroll-margin-top:120px"' : ''; ?> class="<?php echo esc_attr( $band['class'] ); ?> bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?>>
+<?php $section_style = trim( $band['style'] . ( $scroll ? 'scroll-margin-top:120px;' : '' ) ); // One style attribute: a second one is ignored. ?>
+<section<?php echo $scroll ? ' id="testimonials"' : ''; ?> class="<?php echo esc_attr( $band['class'] ); ?> bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $section_style ? ' style="' . esc_attr( $section_style ) . '"' : ''; ?>>
 	<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:gap-14 md:px-10 xl:px-20">
 
 		<?php if ( $badge || $heading || $intro || $scroll ) : ?>
