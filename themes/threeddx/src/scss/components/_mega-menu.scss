@@ -188,6 +188,7 @@ a.mega-links__title:hover {
 
 // Figma (893:9496): the links sit in two columns 48px apart, left one first.
 .mega-links__list {
+	max-width: 742px; // Same column positions in every panel, with or without a Featured image.
 	column-gap: 48px;
 	columns: 2;
 

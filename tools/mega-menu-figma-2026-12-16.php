@@ -127,3 +127,22 @@ foreach ( $menus as $tab_title => $categories ) {
 	$items = wp_get_nav_menu_items( $menu_id, array( 'update_post_term_cache' => false ) );
 }
 wp_cache_flush();
+
+// Every menu label in Title Case (Aia, 2026-12-16): small words stay lower
+// case unless first (to, of, and, &, on, in, for, the, a, an, or, with, x).
+$small = array( 'to', 'of', 'and', 'on', 'in', 'for', 'the', 'a', 'an', 'or', 'with', 'by', 'at' );
+foreach ( wp_get_nav_menu_items( $menu_id, array( 'update_post_term_cache' => false ) ) as $item ) {
+	$words = explode( ' ', html_entity_decode( $item->title ) );
+	foreach ( $words as $i => $w ) {
+		if ( '' === $w || preg_match( '/^[a-z]+[A-Z]/', $w ) || ( $i > 0 && in_array( strtolower( $w ), $small, true ) ) ) { // iSmile stays as the brand writes it.
+			continue;
+		}
+		$words[ $i ] = mb_strtoupper( mb_substr( $w, 0, 1 ) ) . mb_substr( $w, 1 );
+	}
+	$title = implode( ' ', $words );
+	if ( $title !== html_entity_decode( $item->title ) ) {
+		wp_update_post( array( 'ID' => $item->ID, 'post_title' => $title ) );
+		WP_CLI::log( "Title Case: {$item->title} -> $title" );
+	}
+}
+wp_cache_flush();
