@@ -165,10 +165,36 @@ a.mega-links__title:hover {
 	line-height: 1.4;
 }
 
-.mega-links__list {
+// A panel without links (Learning Center, Figma 10414:15954): a short text,
+// then "Go to … →". Paragraphs 14/1.5 #e6e6e6 at 80%, 520px wide, 20px apart.
+.mega-links__body {
 	display: flex;
+	max-width: 520px;
 	flex-direction: column;
-	gap: 8px;
+	gap: 20px;
+}
+
+.mega-links__text {
+	color: #e6e6e6;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+	opacity: 0.8;
+
+	p + p {
+		margin-top: 21px; // Figma's empty line between the two paragraphs.
+	}
+}
+
+// Figma (893:9496): the links sit in two columns 48px apart, left one first.
+.mega-links__list {
+	column-gap: 48px;
+	columns: 2;
+
+	> li {
+		break-inside: avoid;
+		padding-bottom: 8px;
+	}
 }
 
 .mega-link {

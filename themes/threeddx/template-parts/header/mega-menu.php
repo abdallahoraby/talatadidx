@@ -88,10 +88,14 @@ if ( null === $current_tab ) {
 				</button>
 
 				<?php
-				// Categories with their own links get a panel; a category without children is a plain link.
+				// A category with links, a text or a featured image gets a panel (Learning
+				// Center's panels have no links, Figma 10414:15954); a bare one (Shop) is a plain link.
+				$has_panel   = static function ( $category ) {
+					return ! empty( $category['children'] ) || ! empty( $category['description'] ) || ! empty( $category['featured_image'] );
+				};
 				$first_panel = null;
 				foreach ( $item['children'] as $ci => $category ) {
-					if ( ! empty( $category['children'] ) ) {
+					if ( $has_panel( $category ) ) {
 						$first_panel = $ci;
 						break;
 					}
@@ -103,7 +107,7 @@ if ( null === $current_tab ) {
 						<ul class="mega-categories">
 							<?php foreach ( $item['children'] as $ci => $category ) : ?>
 								<?php
-								$category_has_children = ! empty( $category['children'] );
+								$category_has_children = $has_panel( $category );
 								$is_active             = $ci === $first_panel;
 								$tag                   = $has_url( $category['url'] ) ? 'a' : 'button';
 								?>
@@ -136,7 +140,7 @@ if ( null === $current_tab ) {
 
 						<div class="mega-category-panels">
 							<?php foreach ( $item['children'] as $ci => $category ) : ?>
-								<?php if ( empty( $category['children'] ) ) : continue; endif; ?>
+								<?php if ( ! $has_panel( $category ) ) : continue; endif; ?>
 								<div class="mega-category-panel <?php echo $ci === $first_panel ? '' : 'hidden'; ?>" data-mega-category-panel data-index="<?php echo esc_attr( $ci ); ?>">
 
 									<div class="mega-links">
@@ -145,6 +149,21 @@ if ( null === $current_tab ) {
 										<?php else : ?>
 											<p class="mega-links__title"><?php echo esc_html( $category['title'] ); ?></p>
 										<?php endif; ?>
+										<?php if ( empty( $category['children'] ) ) : ?>
+											<div class="mega-links__body">
+												<?php if ( ! empty( $category['description'] ) ) : ?>
+													<div class="mega-links__text">
+														<?php foreach ( preg_split( '/\R\s*\R/', trim( $category['description'] ) ) as $para ) : ?>
+															<p><?php echo esc_html( $para ); ?></p>
+														<?php endforeach; ?>
+													</div>
+												<?php endif; ?>
+												<?php if ( $has_url( $category['url'] ) ) : ?>
+													<?php /* translators: %s: Learning Center page name. */ ?>
+													<a class="mega-link" href="<?php echo esc_url( $category['url'] ); ?>"><?php echo esc_html( sprintf( __( 'Go to %s →', 'threeddx' ), $category['title'] ) ); ?></a>
+												<?php endif; ?>
+											</div>
+										<?php else : ?>
 										<?php if ( ! empty( $category['description'] ) ) : ?>
 											<p class="mega-links__desc"><?php echo esc_html( $category['description'] ); ?></p>
 										<?php endif; ?>
@@ -157,6 +176,7 @@ if ( null === $current_tab ) {
 												</li>
 											<?php endforeach; ?>
 										</ul>
+										<?php endif; ?>
 									</div>
 
 									<?php
