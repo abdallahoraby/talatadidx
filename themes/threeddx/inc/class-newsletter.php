@@ -95,6 +95,9 @@ function threeddx_handle_subscribe() {
 	$source = isset( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : 'footer';
 	$anchor = isset( $_POST['anchor'] ) ? sanitize_html_class( wp_unslash( $_POST['anchor'] ) ) : '';
 	$go     = function ( $ok ) use ( $back, $source, $anchor ) {
+		if ( ! empty( $_POST['ajax'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce is checked below.
+			wp_send_json( array( 'ok' => (bool) $ok ) );
+		}
 		wp_safe_redirect( add_query_arg( array( 'subscribed' => $ok ? '1' : '0', 'via' => $source ), $back ) . ( $anchor ? '#' . $anchor : '' ) );
 		exit;
 	};
@@ -126,6 +129,78 @@ function threeddx_handle_subscribe() {
 }
 add_action( 'admin_post_threeddx_subscribe', 'threeddx_handle_subscribe' );
 add_action( 'admin_post_nopriv_threeddx_subscribe', 'threeddx_handle_subscribe' );
+
+/**
+ * Subscribes without leaving the page (Aia, 2026-12-16): the pill turns into
+ * "Thanks for subscribing!" with a green "Subscribed" button, same size and shape.
+ * Without JavaScript the form still posts and the line under it says thanks.
+ */
+function threeddx_subscribe_script() {
+	?>
+	<script>
+	( function () {
+		var check = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:20px;height:20px;flex:none"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5"/><path d="m8 12.2 2.7 2.8L16 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+		function done( form ) {
+			var input = form.querySelector( 'input[type=email]' );
+			var button = form.querySelector( 'button[type=submit]' );
+			var icon = form.querySelector( ':scope > svg, :scope > img' );
+			var msg = document.createElement( 'span' );
+			msg.setAttribute( 'role', 'status' );
+			msg.className = input.className.replace( /placeholder:\S+/g, '' );
+			msg.style.cssText = 'display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+			msg.textContent = <?php echo wp_json_encode( __( 'Thanks for subscribing!', 'threeddx' ) ); ?>;
+			if ( icon ) {
+				var ok = document.createElement( 'span' );
+				ok.innerHTML = check;
+				ok.style.cssText = 'display:flex;color:#00A1D5;flex:none';
+				icon.replaceWith( ok );
+			}
+			input.replaceWith( msg );
+			button.disabled = true;
+			button.style.cssText = 'background:#22C55E;cursor:default;display:inline-flex;align-items:center;gap:8px';
+			button.innerHTML = check + '<span>' + <?php echo wp_json_encode( __( 'Subscribed', 'threeddx' ) ); ?> + '</span>';
+			var note = form.nextElementSibling;
+			if ( note && 'status' === note.getAttribute( 'role' ) ) {
+				note.remove();
+			}
+		}
+		document.querySelectorAll( 'form input[name=action][value=threeddx_subscribe]' ).forEach( function ( field ) {
+			var form = field.form;
+			var via = new URLSearchParams( location.search );
+			if ( '1' === via.get( 'subscribed' ) && form.querySelector( 'input[name=source]' ).value === via.get( 'via' ) ) {
+				done( form );
+			}
+			form.addEventListener( 'submit', function ( e ) {
+				e.preventDefault();
+				var button = form.querySelector( 'button[type=submit]' );
+				if ( button.disabled ) {
+					return;
+				}
+				button.disabled = true;
+				var data = new FormData( form );
+				data.append( 'ajax', '1' );
+				// form.action is the hidden "action" field here, so read the attribute.
+				fetch( form.getAttribute( 'action' ), { method: 'POST', body: data, credentials: 'same-origin' } )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( r ) {
+						if ( r && r.ok ) {
+							done( form );
+						} else {
+							button.disabled = false;
+							var input = form.querySelector( 'input[type=email]' );
+							input.setCustomValidity( <?php echo wp_json_encode( __( 'Please enter a valid email address.', 'threeddx' ) ); ?> );
+							input.reportValidity();
+							input.addEventListener( 'input', function () { input.setCustomValidity( '' ); }, { once: true } );
+						}
+					} )
+					.catch( function () { button.disabled = false; form.submit(); } );
+			} );
+		} );
+	}() );
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'threeddx_subscribe_script', 30 );
 
 /**
  * WP admin > Subscribers.
