@@ -1503,7 +1503,7 @@ array(
             'name'          => 'cta_description',
             'type'          => 'textarea',
             'rows'          => 3,
-            'default_value' => 'Choose your coordinated system that brings digital precision and restorative excellence together in one connected pathway.',
+            'default_value' => 'Choose your coordinated system that brings digital precision and restorative excellency together in one connected pathway.',
         ),
         array(
             'key'   => 'field_agency_services_cta_button',
