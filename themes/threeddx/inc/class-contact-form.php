@@ -35,14 +35,21 @@ function threeddx_handle_contact_form() {
 	$practice = sanitize_text_field( wp_unslash( $_POST['practice'] ?? '' ) );
 	$message  = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
 	$offer    = sanitize_text_field( wp_unslash( $_POST['offer'] ?? '' ) ); // Promo: Claim an Offer; its message is optional.
+	// Demo Booking (iSmile "Schedule a Demo"): the chosen day and time; its message is optional too.
+	$demo = trim( sanitize_text_field( wp_unslash( $_POST['demo_date'] ?? '' ) ) . ' ' . sanitize_text_field( wp_unslash( $_POST['demo_time'] ?? '' ) ) );
+	$zone = sanitize_text_field( wp_unslash( $_POST['demo_zone'] ?? '' ) );
 
-	if ( '' === $name || ! is_email( $email ) || ( '' === $message && '' === $offer ) ) {
+	if ( '' === $name || ! is_email( $email ) || ( '' === $message && '' === $offer && '' === $demo ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) );
 		exit;
 	}
 
 	$to      = get_option( 'threeddx_contact_recipient' ) ?: get_option( 'admin_email' );
-	$subject = sprintf( /* translators: %s: sender name. */ __( 'New website message from %s', 'threeddx' ), $name );
+	$subject = $demo
+		/* translators: %s: sender name. */
+		? sprintf( __( 'New demo request from %s', 'threeddx' ), $name )
+		/* translators: %s: sender name. */
+		: sprintf( __( 'New website message from %s', 'threeddx' ), $name );
 	$body    = implode(
 		"\n",
 		array(
@@ -51,6 +58,7 @@ function threeddx_handle_contact_form() {
 			__( 'Phone:', 'threeddx' ) . ' ' . $phone,
 			__( 'Practice:', 'threeddx' ) . ' ' . $practice,
 			__( 'Offer:', 'threeddx' ) . ' ' . $offer,
+			__( 'Demo:', 'threeddx' ) . ' ' . $demo . ( $zone ? ' (' . $zone . ')' : '' ),
 			'',
 			$message,
 			'',

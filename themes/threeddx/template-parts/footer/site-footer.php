@@ -113,20 +113,24 @@ if ( empty( $columns ) ) {
 				<?php if ( $gf_form_id && function_exists( 'gravity_form' ) ) : ?>
 					<?php gravity_form( absint( $gf_form_id ), false, false, false, '', true ); ?>
 				<?php else : ?>
-					<!-- Placeholder — replace once Gravity Forms is installed and a newsletter form ID is set in Theme Settings > Footer -->
-					<div class="flex items-center gap-1 rounded-full bg-white py-2 pl-4 pr-2">
+					<?php // No Gravity Forms form set: the theme form saves the email (inc/class-newsletter.php, WP admin > Subscribers). ?>
+					<form id="footer-newsletter" class="flex items-center gap-1 rounded-full bg-white py-2 pl-4 pr-2" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+						<?php threeddx_subscribe_fields( 'footer', 'footer-newsletter' ); ?>
 						<svg class="h-4 w-4 flex-none text-[#004257]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						<input
 							type="email"
 							aria-label="<?php esc_attr_e( 'Your email address', 'threeddx' ); ?>"
 							class="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm font-light leading-[1.4] text-[#004257] placeholder:text-[#004257] focus:outline-none focus:ring-0"
+							name="email"
+							required
+							autocomplete="email"
 							placeholder="Your Email Address"
-							disabled
 						>
-						<button type="button" class="flex-none whitespace-nowrap rounded-full bg-primary-500 px-4 py-2 font-poppins text-sm font-normal leading-[1.4] text-white" disabled>
+						<button type="submit" class="flex-none whitespace-nowrap rounded-full bg-primary-500 px-4 py-2 font-poppins text-sm font-normal leading-[1.4] text-white transition-colors hover:bg-primary-600">
 							<?php esc_html_e( 'Subscribe', 'threeddx' ); ?>
 						</button>
-					</div>
+					</form>
+					<?php threeddx_subscribe_notice( 'footer', 'text-[#E6E6E6]' ); ?>
 				<?php endif; ?>
 			</div>
 		</div>

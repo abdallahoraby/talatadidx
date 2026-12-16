@@ -2,7 +2,9 @@
  * Demo Booking (Cards: Demo Booking). Draws the month grid from today in the
  * Calendly style: weekdays from today on are bookable (bold cyan), weekends and
  * past days are grey, the chosen day is a cyan circle. Picking a day updates the
- * slot column's date; a slot opens the Calendly link for that date in a new tab
+ * slot column's date; picking a slot marks it and fills the hidden day/time
+ * fields, the summary line and enables Submit. The form posts to the contact
+ * handler; with a Calendly link set, Submit opens Calendly for that day instead
  * (?month=YYYY-MM&date=YYYY-MM-DD).
  */
 const pad = ( n ) => String( n ).padStart( 2, '0' );
@@ -17,6 +19,11 @@ export default function initDemoBooking() {
 		const next = root.querySelector( '[data-db-next]' );
 		const slots = [ ...root.querySelectorAll( '[data-db-slot]' ) ];
 		const base = root.dataset.calendly || '';
+		const dateInput = root.querySelector( '[data-db-date-input]' );
+		const timeInput = root.querySelector( '[data-db-time-input]' );
+		const summary = root.querySelector( '[data-db-summary]' );
+		const submit = root.querySelector( '[data-db-submit]' );
+		let time = '';
 		const today = new Date();
 		today.setHours( 0, 0, 0, 0 );
 		const bookable = ( d ) => d >= today && d.getDay() !== 0 && d.getDay() !== 6;
@@ -27,18 +34,41 @@ export default function initDemoBooking() {
 		}
 		let view = new Date( selected.getFullYear(), selected.getMonth(), 1 );
 
+		const longDay = ( d ) => d.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' } );
+
 		const updateSlots = () => {
 			dayLabel.textContent = selected.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric' } );
-			slots.forEach( ( slot ) => {
-				if ( ! base ) {
-					return;
-				}
+			slots.forEach( ( slot ) => slot.setAttribute( 'aria-pressed', slot.dataset.dbSlot === time ? 'true' : 'false' ) );
+			if ( dateInput ) {
+				dateInput.value = longDay( selected );
+				timeInput.value = time;
+			}
+			if ( summary && time ) {
+				summary.textContent = `${ longDay( selected ) } at ${ time }`;
+			}
+			if ( submit ) {
+				submit.disabled = ! time;
+			}
+		};
+
+		slots.forEach( ( slot ) => slot.addEventListener( 'click', () => {
+			time = slot.dataset.dbSlot;
+			updateSlots();
+		} ) );
+
+		root.addEventListener( 'submit', ( event ) => {
+			if ( ! time ) {
+				event.preventDefault();
+				return;
+			}
+			if ( base ) {
+				event.preventDefault();
 				const url = new URL( base );
 				url.searchParams.set( 'month', iso( selected ).slice( 0, 7 ) );
 				url.searchParams.set( 'date', iso( selected ) );
-				slot.href = url.toString();
-			} );
-		};
+				window.open( url.toString(), '_blank', 'noopener' );
+			}
+		} );
 
 		const cell = 'flex h-11 w-11 items-center justify-center rounded-[22px] text-[15px] leading-[1.4] tracking-[-0.15px]';
 

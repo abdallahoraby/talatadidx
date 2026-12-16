@@ -151,20 +151,13 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 	</div>
 
 	<?php // The desktop menu needs ~1000px; below 1100px the hamburger + mobile-menu.php panel take over. ?>
-	<?php // At 1440 the tabs start where Figma has them (x 396.75: logo 24 + 215, the 24px gap, then 133.75), leaving the extra search button on the right. ?>
+	<?php // At 1440 the tabs start where Figma has them (x 396.75: logo 24 + 215, the 24px gap, then 133.75). ?>
 	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[166.75px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 
 	<div class="site-header__actions flex shrink-0 items-center gap-2 md:gap-3">
-		<button type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 active:bg-white/20 min-[1100px]:h-9 min-[1100px]:w-9" data-search-toggle aria-label="<?php esc_attr_e( 'Search', 'threeddx' ); ?>">
-			<span class="h-4 w-4"><?php echo threeddx_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-		</button>
-		<?php // Decorative only, per user confirmation -- not a functional light/dark toggle. ?>
-		<?php // Figma: 42.5px badge with a 20px icon, 24px before My account. ?>
-		<span class="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white md:mr-3 md:flex xl:h-[42.5px] xl:w-[42.5px]" aria-hidden="true">
-			<span class="h-4 w-4 xl:h-5 xl:w-5"><?php echo threeddx_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-		</span>
+		<?php // Aia 2026-12-16: no search and no light/dark badge in the header. ?>
 		<?php if ( $account_button ) : ?>
 			<span class="site-header__account"><?php threeddx_button( $account_button ); ?></span>
 		<?php endif; ?>
@@ -183,9 +176,6 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 		</button>
 	</div>
 
-	<div class="absolute inset-x-0 top-full z-30 hidden border-t border-neutral-100 bg-white p-4 shadow-lg" data-search-panel>
-		<?php get_search_form(); ?>
-	</div>
 
 	<?php get_template_part( 'template-parts/header/mobile-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 </header><!-- #masthead -->

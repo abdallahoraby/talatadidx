@@ -1364,9 +1364,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/digital-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -1527,20 +1527,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -2909,9 +2900,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/license/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -3072,20 +3063,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -4564,9 +4546,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/terms-and-conditions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -4727,20 +4709,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -6066,8 +6039,8 @@
      "zone": "main",
      "where": "New to 3DDX? Start here.",
      "text": "Learn more about surgical guides →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/guided-surgery-solutions/",
+     "abs": "http://localhost:8080/guided-surgery-solutions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6121,8 +6094,8 @@
      "zone": "main",
      "where": "Plan faster with AI, reviewed by a 3DDX dentist.",
      "text": "Watch the 3-minute tutorial →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/3ddx-ai-planning/",
+     "abs": "http://localhost:8080/3ddx-ai-planning/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6132,8 +6105,8 @@
      "zone": "main",
      "where": "Full-arch packages and restorative specials.",
      "text": "Learn more about full-arch restorations →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/final-restorations/",
+     "abs": "http://localhost:8080/final-restorations/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6143,8 +6116,8 @@
      "zone": "main",
      "where": "Complex full-arch cases, planned and guided.",
      "text": "Learn more about pterygoid cases →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/all-on-x/",
+     "abs": "http://localhost:8080/all-on-x/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6209,8 +6182,8 @@
      "zone": "main",
      "where": "Full-arch zirconia finals, the digital way.",
      "text": "Learn more about digital zirconia →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/final-restorations/",
+     "abs": "http://localhost:8080/final-restorations/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6231,8 +6204,8 @@
      "zone": "main",
      "where": "Crowns that look natural, at a special price.",
      "text": "Learn more about crowns →",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "/crowns-bridges/",
+     "abs": "http://localhost:8080/crowns-bridges/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6461,9 +6434,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -6624,20 +6597,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "form",
      "zone": "main",
-     "where": "Get new promotions first",
+     "where": "promo-newsletter",
      "text": "Subscribe",
-     "raw": "#",
-     "abs": "http://localhost:8080/promotions/#",
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     },
     {
@@ -6650,12 +6614,12 @@
      "visible": true
     },
     {
-     "kind": "button-no-action?",
+     "kind": "form",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -8013,9 +7977,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/b2b-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -8176,20 +8140,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -9547,9 +9502,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/faq/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -9710,20 +9665,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -11059,9 +11005,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/contact-us/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -11222,15 +11168,6 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "form",
      "zone": "main",
      "where": "Send Us a Message",
      "text": "Send Message",
@@ -11239,12 +11176,12 @@
      "visible": true
     },
     {
-     "kind": "button-no-action?",
+     "kind": "form",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -12613,17 +12550,6 @@
      "kind": "a",
      "zone": "main",
      "where": "Educational Partners",
-     "text": "Chicago Implant Institutechicagoimplantinstitute.com",
-     "raw": "https://chicagoimplantinstitute.com",
-     "abs": "https://chicagoimplantinstitute.com/",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
-     "where": "Educational Partners",
      "text": "Implant Education Companywww.implantedco.com",
      "raw": "https://www.implantedco.com",
      "abs": "https://www.implantedco.com/",
@@ -13141,9 +13067,9 @@
      "kind": "a",
      "zone": "main",
      "where": "Integration Partners",
-     "text": "Vatech EzScan vatechezscan.com",
-     "raw": "https://vatechezscan.com",
-     "abs": "https://vatechezscan.com/",
+     "text": "Vatech EzScan vatech.uk.com/ezscan-air",
+     "raw": "https://vatech.uk.com/ezscan-air/",
+     "abs": "https://vatech.uk.com/ezscan-air/",
      "visible": true,
      "anchorOk": null,
      "target": "_blank"
@@ -13174,9 +13100,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/company/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -13337,20 +13263,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -14829,9 +14746,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/all-on-x-guide-long-form/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -14992,20 +14909,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -16484,9 +16392,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/all-on-x-guide/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -16647,20 +16555,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -18029,9 +17928,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/workflow-hub/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -18192,20 +18091,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -19695,9 +19585,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/webinars-articles/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -19858,20 +19748,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -21251,9 +21132,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/education-hub/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -21414,20 +21295,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -22884,9 +22756,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/3d-printing-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -23047,20 +22919,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -24440,9 +24303,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/aox-kit/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -24603,20 +24466,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -25985,9 +25839,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/guided-surgery-kits/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -26148,20 +26002,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -27585,9 +27430,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/scanning-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -27748,20 +27593,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -29097,9 +28933,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/equipment-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -29260,20 +29096,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -30599,8 +30426,8 @@
      "zone": "main",
      "where": "Your Manufacturing Workflow Starts With theRight D",
      "text": "Explore Design Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/digital-design-services/#",
+     "raw": "/contact-us/",
+     "abs": "http://localhost:8080/contact-us/",
      "visible": true,
      "anchorOk": null,
      "target": "_self"
@@ -30620,9 +30447,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/digital-design-services/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -30783,20 +30610,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -32187,9 +32005,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/3ddx-ai-planning/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -32350,20 +32168,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -33699,9 +33508,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/mobile-lab-support/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -33862,20 +33671,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -35188,61 +34988,6 @@
     {
      "kind": "a",
      "zone": "main",
-     "where": "Schedule a Demo.",
-     "text": "9:00am",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
-     "where": "Schedule a Demo.",
-     "text": "10:30am",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
-     "where": "Schedule a Demo.",
-     "text": "12:00pm",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
-     "where": "Schedule a Demo.",
-     "text": "2:30pm",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
-     "where": "Schedule a Demo.",
-     "text": "4:00pm",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
-     "visible": true,
-     "anchorOk": null,
-     "target": "_blank"
-    },
-    {
-     "kind": "a",
-     "zone": "main",
      "where": "Ready to Start an iSmile Case?",
      "text": "Start an iSmile Case",
      "raw": "https://3ddiagnostix.com/newconnect-ui/",
@@ -35266,9 +35011,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/ismile-clear-aligners/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -35429,12 +35174,21 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
+     "zone": "main",
+     "where": "Schedule a Demo.",
      "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
+     "visible": true
+    },
+    {
+     "kind": "form",
+     "zone": "footer",
+     "where": "footer-newsletter",
+     "text": "Subscribe",
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
+     "visible": true
     },
     {
      "kind": "data-calendly",
@@ -35443,15 +35197,6 @@
      "text": "Select a Date & Time 30 min December 2026 SUNMONTUEWEDTHUFRISAT1234567",
      "raw": "",
      "abs": "",
-     "visible": true
-    },
-    {
-     "kind": "button-no-action?",
-     "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
-     "text": "Subscribe",
-     "raw": null,
-     "abs": null,
      "visible": true
     }
    ]
@@ -36787,9 +36532,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/cbct-scan-analysis/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -36950,20 +36695,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -38332,9 +38068,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/guided-surgery-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -38495,20 +38231,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -39877,9 +39604,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/removable-restorations/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -40040,20 +39767,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -41422,9 +41140,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/veneers/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -41585,20 +41303,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -42967,9 +42676,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/night-guards-splints/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -43130,20 +42839,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -44480,8 +44180,8 @@
      "zone": "main",
      "where": "How to Create a Temporary RestorationOrder with 3D",
      "text": "Play video: How to Create a Temporary RestorationOrder with 3DDX",
-     "raw": "#",
-     "abs": "http://localhost:8080/implant-supported-restorations/#",
+     "raw": "https://www.youtube.com/watch?v=g5YlqmP0ogA",
+     "abs": "https://www.youtube.com/watch?v=g5YlqmP0ogA",
      "visible": true,
      "anchorOk": null,
      "target": "_blank"
@@ -44534,9 +44234,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/implant-supported-restorations/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -44697,20 +44397,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -46112,9 +45803,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/crowns-bridges/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -46275,20 +45966,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -47646,9 +47328,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/restorative-solutions/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -47809,20 +47491,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -49137,8 +48810,8 @@
      "zone": "main",
      "where": "One workflow. Many Ways Forward",
      "text": "Explore MagnetiX",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "raw": "/magnetix-guided-surgery/",
+     "abs": "http://localhost:8080/magnetix-guided-surgery/",
      "visible": false,
      "anchorOk": null,
      "target": "_self"
@@ -49148,8 +48821,8 @@
      "zone": "main",
      "where": "One workflow. Many Ways Forward",
      "text": "Explore Digital Design Solutions",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "raw": "/digital-design-services/",
+     "abs": "http://localhost:8080/digital-design-services/",
      "visible": false,
      "anchorOk": null,
      "target": "_self"
@@ -49159,8 +48832,8 @@
      "zone": "main",
      "where": "One workflow. Many Ways Forward",
      "text": "Explore 3DDX AI",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "raw": "/3ddx-ai-planning/",
+     "abs": "http://localhost:8080/3ddx-ai-planning/",
      "visible": false,
      "anchorOk": null,
      "target": "_self"
@@ -49170,8 +48843,8 @@
      "zone": "main",
      "where": "One workflow. Many Ways Forward",
      "text": "Explore All-On-X",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "raw": "/all-on-x/",
+     "abs": "http://localhost:8080/all-on-x/",
      "visible": false,
      "anchorOk": null,
      "target": "_self"
@@ -49181,8 +48854,8 @@
      "zone": "main",
      "where": "One workflow. Many Ways Forward",
      "text": "Explore iSmile",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "raw": "/ismile-clear-aligners/",
+     "abs": "http://localhost:8080/ismile-clear-aligners/",
      "visible": false,
      "anchorOk": null,
      "target": "_self"
@@ -49290,9 +48963,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -49453,20 +49126,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -51275,9 +50939,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/home-v2-concept/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -51438,15 +51102,6 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "form",
      "zone": "footer",
      "where": "Your Smile MattersConnect With Us Today",
      "text": "Subscribe",
@@ -51455,12 +51110,12 @@
      "visible": false
     },
     {
-     "kind": "button-no-action?",
+     "kind": "form",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -52818,9 +52473,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/all-on-x/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -52981,20 +52636,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -54352,9 +53998,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/chairside-assistance/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -54515,20 +54161,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -55886,9 +55523,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/final-restorations/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -56049,20 +55686,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -57431,9 +57059,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/temporary-restorations-immediate-transitional/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -57594,20 +57222,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -58976,9 +58595,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/photogrammetry/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -59139,20 +58758,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -60609,9 +60219,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/magnetix-guided-surgery/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -60772,20 +60382,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -62253,9 +61854,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/privacy-policy/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -62416,20 +62017,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -63721,9 +63313,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/sample-page/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -63884,20 +63476,11 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "button-no-action?",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -65277,9 +64860,9 @@
      "kind": "a",
      "zone": "footer",
      "where": "Your Trust Matters Connect With Us Today",
-     "text": "Services",
-     "raw": "#",
-     "abs": "http://localhost:8080/hello-world/#",
+     "text": "Promotions",
+     "raw": "http://localhost:8080/promotions/",
+     "abs": "http://localhost:8080/promotions/",
      "visible": true,
      "anchorOk": null,
      "target": ""
@@ -65440,15 +65023,6 @@
     },
     {
      "kind": "form",
-     "zone": "header",
-     "where": "masthead",
-     "text": "(form)",
-     "raw": "http://localhost:8080/",
-     "abs": "http://localhost:8080/",
-     "visible": false
-    },
-    {
-     "kind": "form",
      "zone": "main",
      "where": "commentform",
      "text": "(form)",
@@ -65457,12 +65031,12 @@
      "visible": true
     },
     {
-     "kind": "button-no-action?",
+     "kind": "form",
      "zone": "footer",
-     "where": "Your Trust Matters Connect With Us Today",
+     "where": "footer-newsletter",
      "text": "Subscribe",
-     "raw": null,
-     "abs": null,
+     "raw": "http://localhost:8080/wp-admin/admin-post.php",
+     "abs": {},
      "visible": true
     }
    ]
@@ -65475,16 +65049,16 @@
   "https://www.instagram.com/3ddx_3ddx": {
    "code": 200
   },
-  "https://x.com/3ddx_3ddx": {
+  "http://localhost:8080/digital-solutions/": {
    "code": 200
   },
   "http://localhost:8080/all-on-x/": {
    "code": 200
   },
-  "http://localhost:8080/digital-solutions/": {
+  "http://localhost:8080/guided-surgery-solutions/": {
    "code": 200
   },
-  "http://localhost:8080/guided-surgery-solutions/": {
+  "https://x.com/3ddx_3ddx": {
    "code": 200
   },
   "http://localhost:8080/": {
@@ -65493,22 +65067,16 @@
   "https://calendly.com/3ddx-ft": {
    "code": 200
   },
-  "https://shop.3ddx.com/": {
-   "code": 200
-  },
   "http://localhost:8080/equipment-solutions/": {
    "code": 200
   },
   "http://localhost:8080/restorative-solutions/": {
    "code": 200
   },
-  "http://localhost:8080/chairside-assistance/": {
+  "http://localhost:8080/final-restorations/": {
    "code": 200
   },
   "http://localhost:8080/temporary-restorations-immediate-transitional/": {
-   "code": 200
-  },
-  "http://localhost:8080/final-restorations/": {
    "code": 200
   },
   "http://localhost:8080/photogrammetry/": {
@@ -65517,13 +65085,19 @@
   "http://localhost:8080/magnetix-guided-surgery/": {
    "code": 200
   },
-  "http://localhost:8080/guided-surgery-kits/": {
+  "http://localhost:8080/chairside-assistance/": {
+   "code": 200
+  },
+  "https://shop.3ddx.com/": {
+   "code": 200
+  },
+  "http://localhost:8080/scanning-solutions/": {
    "code": 200
   },
   "http://localhost:8080/night-guards-splints/": {
    "code": 200
   },
-  "http://localhost:8080/scanning-solutions/": {
+  "http://localhost:8080/guided-surgery-kits/": {
    "code": 200
   },
   "http://localhost:8080/removable-restorations/": {
@@ -65541,16 +65115,16 @@
   "http://localhost:8080/3d-printing-solutions/": {
    "code": 200
   },
-  "http://localhost:8080/education-hub/": {
+  "http://localhost:8080/mobile-lab-support/": {
+   "code": 200
+  },
+  "http://localhost:8080/cbct-scan-analysis/": {
    "code": 200
   },
   "http://localhost:8080/3ddx-ai-planning/": {
    "code": 200
   },
-  "http://localhost:8080/mobile-lab-support/": {
-   "code": 200
-  },
-  "http://localhost:8080/cbct-scan-analysis/": {
+  "http://localhost:8080/education-hub/": {
    "code": 200
   },
   "http://localhost:8080/digital-design-services/": {
@@ -65565,13 +65139,13 @@
   "http://localhost:8080/promotions/": {
    "code": 200
   },
-  "http://localhost:8080/contact-us/": {
-   "code": 200
-  },
   "http://localhost:8080/privacy-policy/": {
    "code": 200
   },
   "http://localhost:8080/terms-and-conditions/": {
+   "code": 200
+  },
+  "http://localhost:8080/contact-us/": {
    "code": 200
   },
   "http://localhost:8080/workflow-hub/": {
@@ -65609,13 +65183,13 @@
   "https://www.3ddx.com/": {
    "code": 200
   },
-  "https://www.implantseminars.com/": {
-   "code": 200
-  },
   "https://maps.google.com/?q=24+Denby+Rd,+Boston,+MA+02134": {
    "code": 200,
    "via": 2,
    "final": "https://www.google.com/maps?q=24+Denby+Rd,+Boston,+MA+02134"
+  },
+  "https://www.implantseminars.com/": {
+   "code": 200
   },
   "https://www.rasnerinstitute.com/": {
    "code": 200
@@ -65633,10 +65207,8 @@
    "via": 1,
    "final": "https://www.stanleyinstitute.com/"
   },
-  "https://chicagoimplantinstitute.com/": {
-   "code": 200,
-   "via": 1,
-   "final": "https://sisterspicekitchen.com/compound-butter-recipes/"
+  "https://www.biomodel.com/": {
+   "code": 200
   },
   "https://www.biohorizons.com/": {
    "code": 200
@@ -65649,48 +65221,53 @@
   "https://www.implantedco.com/": {
    "code": "timeout"
   },
-  "https://dentalwings.com/": {
-   "code": 200
-  },
-  "https://www.biomodel.com/": {
-   "code": 200
-  },
   "https://www.straumann.com/": {
    "code": 403
   },
-  "https://www.planmeca.com/": {
+  "https://dentalwings.com/": {
    "code": 200
-  },
-  "https://www.dentsplysirona.com/": {
-   "code": 200,
-   "via": 2,
-   "final": "https://www.dentsplysirona.com/en"
-  },
-  "https://www.kerrdental.com/": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.kerrdental.com/en-ae"
   },
   "https://www.nobelbiocare.com/": {
    "code": 200,
    "via": 1,
    "final": "https://www.nobelbiocare.com/en-int"
   },
+  "https://www.kerrdental.com/": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.kerrdental.com/en-ae"
+  },
+  "https://www.planmeca.com/": {
+   "code": 200
+  },
   "https://www.carestreamdental.com/": {
    "code": 200,
    "via": 1,
    "final": "https://www.carestreamdental.com/en-us"
   },
-  "https://www.3shape.com/": {
-   "code": 200
-  },
-  "https://sprintray.com/": {
-   "code": 200
+  "https://www.dentsplysirona.com/": {
+   "code": 200,
+   "via": 2,
+   "final": "https://www.dentsplysirona.com/en"
   },
   "https://www.vatechamerica.com/": {
    "code": 200,
    "via": 1,
    "final": "https://vatechamerica.com/"
+  },
+  "https://www.3shape.com/": {
+   "code": 200
+  },
+  "https://www.carestreamdental.com/en-us": {
+   "code": 200
+  },
+  "https://sprintray.com/": {
+   "code": 200
+  },
+  "https://www.zimmerbiomet.com/": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.zimmerbiomet.com/en"
   },
   "https://www.3ddx.com/prexion": {
    "code": 200,
@@ -65702,34 +65279,29 @@
    "via": 1,
    "final": "https://www.3ddx.com/vatech/"
   },
-  "https://www.3ddx.com/planmeca": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.3ddx.com/planmeca/"
-  },
-  "https://www.zimmerbiomet.com/": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.zimmerbiomet.com/en"
-  },
   "https://www.3ddx.com/j-morita": {
    "code": 200,
    "via": 1,
    "final": "https://www.3ddx.com/j-morita/"
   },
-  "https://vatechezscan.com/": {
-   "code": "ENOTFOUND"
+  "https://www.3ddx.com/planmeca": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.3ddx.com/planmeca/"
   },
   "https://www.medit.com/": {
    "code": 403
   },
-  "https://www.carestreamdental.com/en-us": {
+  "https://vatech.uk.com/ezscan-air/": {
    "code": 200
   },
-  "https://www.shining3d.com/": {
+  "http://localhost:8080/all-on-x-guide/": {
    "code": 200
   },
   "http://localhost:8080/all-on-x-guide-long-form/": {
+   "code": 200
+  },
+  "https://www.shining3d.com/": {
    "code": 200
   },
   "https://x.com/intent/post?url=http%3A%2F%2Flocalhost%3A8080%2Fall-on-x-guide-long-form%2F&text=All-on-X%3A%20A%20Complete%20Guide%20to%20Full%20Arch%20Guided%20Surgery%20%28Long-form%29": {
@@ -65745,22 +65317,22 @@
   "https://itero.com/": {
    "code": 200
   },
-  "http://localhost:8080/all-on-x-guide/": {
+  "https://www.youtube.com/watch?v=kGu9_i4M5do": {
    "code": 200
   },
   "https://www.youtube.com/watch?v=x_CmUlV7mOY": {
    "code": 200
   },
-  "https://www.youtube.com/watch?v=ptrREBunB18": {
-   "code": 200
-  },
-  "https://www.youtube.com/watch?v=kGu9_i4M5do": {
-   "code": 200
-  },
   "https://www.youtube.com/watch?v=2x5G6Z8uHnQ": {
    "code": 200
   },
+  "https://www.youtube.com/watch?v=ptrREBunB18": {
+   "code": 200
+  },
   "https://www.youtube.com/watch?v=u5BbBWXGZUk": {
+   "code": 200
+  },
+  "https://www.youtube.com/watch?v=6oxFG3FE1qA": {
    "code": 200
   },
   "https://x.com/intent/post?url=http%3A%2F%2Flocalhost%3A8080%2Fall-on-x-guide%2F&text=All-on-X%3A%20A%20Complete%20Guide%20to%20Full%20Arch%20Guided%20Surgery": {
@@ -65776,16 +65348,6 @@
   "https://www.youtube.com/watch?v=sb3MDcycmCE": {
    "code": 200
   },
-  "https://youtu.be/ptrREBunB18": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.youtube.com/watch?v=ptrREBunB18&feature=youtu.be"
-  },
-  "https://youtu.be/teFwA2WYmiM": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.youtube.com/watch?v=teFwA2WYmiM&feature=youtu.be"
-  },
   "https://youtu.be/lgNsYmKIYXE": {
    "code": 200,
    "via": 1,
@@ -65796,29 +65358,47 @@
    "via": 1,
    "final": "https://www.youtube.com/watch?v=zr6TX9EcINg&feature=youtu.be"
   },
+  "https://youtu.be/teFwA2WYmiM": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.youtube.com/watch?v=teFwA2WYmiM&feature=youtu.be"
+  },
+  "https://youtu.be/BuSQ2FZU7Sk": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.youtube.com/watch?v=BuSQ2FZU7Sk&feature=youtu.be"
+  },
   "https://youtu.be/wcBaLkRhegU": {
    "code": 200,
    "via": 1,
    "final": "https://www.youtube.com/watch?v=wcBaLkRhegU&feature=youtu.be"
+  },
+  "https://youtu.be/ptrREBunB18": {
+   "code": 200,
+   "via": 1,
+   "final": "https://www.youtube.com/watch?v=ptrREBunB18&feature=youtu.be"
   },
   "https://youtu.be/fR-ICZ-JwJw": {
    "code": 200,
    "via": 1,
    "final": "https://www.youtube.com/watch?v=fR-ICZ-JwJw&feature=youtu.be"
   },
-  "https://www.youtube.com/watch?v=6oxFG3FE1qA": {
+  "http://localhost:8080/home-v2-concept/": {
    "code": 200
   },
-  "http://localhost:8080/home-v2-concept/": {
+  "https://www.youtube.com/watch?v=hge5fRmISY8&list=PLpa-dOlGPgjUi08c-gR493_iWWIbO_3Kb&index=6": {
    "code": 200
   },
   "https://www.youtube.com/watch?v=F2R20m9WN9Q": {
    "code": 200
   },
-  "https://www.3ddx.com/finetune/": {
+  "https://www.youtube.com/watch?v=g5YlqmP0ogA": {
    "code": 200
   },
-  "https://www.youtube.com/watch?v=hge5fRmISY8&list=PLpa-dOlGPgjUi08c-gR493_iWWIbO_3Kb&index=6": {
+  "https://www.youtube.com/watch?v=wcBaLkRhegU": {
+   "code": 200
+  },
+  "https://www.3ddx.com/finetune/": {
    "code": 200
   },
   "https://youtu.be/zr6TX9EcINg?si=EFLISXBn8_YNHnTf": {
@@ -65826,29 +65406,12 @@
    "via": 1,
    "final": "https://www.youtube.com/watch?si=EFLISXBn8_YNHnTf&v=zr6TX9EcINg&feature=youtu.be"
   },
-  "https://youtu.be/BuSQ2FZU7Sk": {
-   "code": 200,
-   "via": 1,
-   "final": "https://www.youtube.com/watch?v=BuSQ2FZU7Sk&feature=youtu.be"
-  },
-  "https://www.youtube.com/watch?v=wcBaLkRhegU": {
-   "code": 200
-  },
   "https://wa.me/16178205279": {
    "code": 200,
    "via": 1,
    "final": "https://api.whatsapp.com/send/?phone=16178205279&text&type=phone_number&app_absent=0"
   },
-  "https://www.youtube.com/watch?v=BuSQ2FZU7Sk": {
-   "code": 200
-  },
-  "https://www.youtube.com/watch?v=fR-ICZ-JwJw": {
-   "code": 200
-  },
-  "https://www.youtube.com/watch?v=zr6TX9EcINg": {
-   "code": 200
-  },
-  "https://www.youtube.com/watch?v=hge5fRmISY8": {
+  "http://localhost:8080/hello-world/": {
    "code": 200
   },
   "http://localhost:8080/author/nardine/": {
@@ -65857,10 +65420,19 @@
   "http://localhost:8080/category/uncategorized/": {
    "code": 200
   },
-  "http://localhost:8080/hello-world/": {
+  "http://localhost:8080/sample-page/": {
    "code": 200
   },
-  "http://localhost:8080/sample-page/": {
+  "https://www.youtube.com/watch?v=zr6TX9EcINg": {
+   "code": 200
+  },
+  "https://www.youtube.com/watch?v=fR-ICZ-JwJw": {
+   "code": 200
+  },
+  "https://www.youtube.com/watch?v=BuSQ2FZU7Sk": {
+   "code": 200
+  },
+  "https://www.youtube.com/watch?v=hge5fRmISY8": {
    "code": 200
   },
   "http://localhost:8080/wp-comments-post.php": {
