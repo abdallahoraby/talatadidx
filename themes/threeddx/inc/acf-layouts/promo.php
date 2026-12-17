@@ -79,7 +79,7 @@ return array(
 			$head( 'offers' ),
 			array(
 				$bg( 'offers' ),
-				$f( 'offers', 'variant', 'Layout', 'button_group', array( 'choices' => array( 'cards' => 'Cards', 'wide' => 'Wide card (price right)', 'feature' => 'Feature + photo + quote' ), 'default_value' => 'cards' ) ),
+				$f( 'offers', 'variant', 'Layout', 'button_group', array( 'choices' => array( 'cards' => 'Cards', 'wide' => 'Wide card (price right)', 'feature' => 'Feature + photo + quote', 'split' => 'Split: copy + photo' ), 'default_value' => 'cards' ) ),
 				$f( 'offers', 'card_style', 'Card Look', 'button_group', array( 'choices' => array( 'offer' => 'Offer (24px title, button)', 'package' => 'Package (price at foot)', 'value' => 'Value (cyan value at foot)' ), 'default_value' => 'offer' ) ),
 				$f( 'offers', 'columns', 'Columns', 'number', array( 'default_value' => 2, 'min' => 1, 'max' => 4 ) ),
 				$f( 'offers', 'row_heights', 'Card Heights at 1440 (px, per row)', 'text', array( 'instructions' => 'Comma list, one per card row (e.g. "258, 248"). Empty: as tall as the content.' ) ),
@@ -106,6 +106,16 @@ return array(
 				$f( 'offers', 'quote', 'Quote (feature)', 'textarea', array( 'rows' => 3 ) ),
 				$f( 'offers', 'quote_credit', 'Quote Credit (feature)' ),
 				$f( 'offers', 'after_button', 'Button Under the Cards', 'link' ),
+				// Split (Pterygoid 10423:15108, Digital Zirconia 10423:15188, Single-unit 10423:15228): the first card's tag, title, text, price, price note (the pill), button, link (outlined button) and photo.
+				$f( 'offers', 'split_side', 'Split: Photo Side', 'button_group', array( 'choices' => array( 'right' => 'Right', 'left' => 'Left' ), 'default_value' => 'right' ) ),
+				$f( 'offers', 'split_checks', 'Split: Check List (one per line)', 'textarea' ),
+				$f( 'offers', 'split_steps', 'Split: Numbered Steps (one per line)', 'textarea' ),
+				$f( 'offers', 'split_options', 'Split: Option Cards', 'textarea', array( 'instructions' => '"title | line" per line; the icons are layers, then cube.' ) ),
+				$f( 'offers', 'split_meta', 'Split: Small Checks Row (one per line)', 'textarea', array( 'rows' => 2 ) ),
+				$f( 'offers', 'split_badge', 'Split: Photo Badge' ),
+				$f( 'offers', 'split_badge_icon', 'Split: Badge Icon', 'button_group', array( 'choices' => array( 'target' => 'Target', 'shield' => 'Shield' ), 'default_value' => 'target' ) ),
+				$f( 'offers', 'split_badge_pos', 'Split: Badge Corner', 'button_group', array( 'choices' => array( 'tl' => 'Top left', 'tr' => 'Top right' ), 'default_value' => 'tr' ) ),
+				$f( 'offers', 'split_price_card', 'Split: Price Card on the Photo (instead of the price line)', 'true_false', array( 'ui' => 1 ) ),
 			)
 		)
 	),

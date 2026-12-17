@@ -18,7 +18,6 @@
   "ai-planning": "9123:47154",
   "digital-design": "9123:47470",
   "home-final": "7974:42661",
-  "equipment-hub": "9276:10399",
   "scanning": "9123:50130",
   "guided-surgery-kits": "9123:50280",
   "aox-kit": "9123:50435",
@@ -26,15 +25,14 @@
   "education-hub": "9123:51141",
   "webinars-articles": "9123:51871",
   "workflow-hub": "9123:52110",
-  "article-v2": "9848:69363",
-  "article-v3": "9848:69683",
   "company": "9123:52720",
   "contact": "11277:56326",
   "faq": "10452:13728",
   "b2b": "10082:13780",
   "promotions": "10422:14972",
-  "privacy": "10350:14442",
-  "terms": "10350:14754",
+  "privacy": "11148:15737",
+  "terms": "11148:15457",
   "license": "10350:15001",
-  "digital-hub": "10347:14277"
+  "digital-hub": "10347:14277",
+  "article": "11105:15161"
 }

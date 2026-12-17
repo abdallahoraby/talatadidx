@@ -59,6 +59,9 @@ function threeddx_promo_button( $link, $style = 'primary', $extra = '' ) {
 		'primary' => 'h-[46px] bg-secondary-500 px-5 text-white hover:bg-secondary-600',
 		'white'   => 'h-[46px] bg-white px-6 text-[#188DBA] hover:bg-primary-50',
 		'full'    => 'h-[52px] w-full bg-secondary-500 px-5 text-white hover:bg-secondary-600',
+		// Figma "Button / Link" (2277:30904): 1px cyan outline, 24x12 padding, soft cyan glow.
+		'outline' => 'h-[46px] border border-primary-500 px-6 text-primary-500 shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-primary-50',
+		'outline-white' => 'h-[46px] border border-white px-6 text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] hover:bg-white/10',
 	);
 	printf(
 		'<a href="%1$s" class="%2$s"%3$s>%4$s%5$s</a>',

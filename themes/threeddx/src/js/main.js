@@ -30,6 +30,7 @@ import initWebinarLibrary from './components/webinar-library';
 import initArticleBody from './components/article-body';
 import initFaqHub from './components/faq-hub';
 import initPromoFilters from './components/promo-filters';
+import initPartnershipTabs from './components/partnership-tabs';
 import initDemoBooking from './components/demo-booking';
 import initRouteDraw from './components/route-draw';
 
@@ -58,6 +59,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initArticleBody();
 	initFaqHub();
 	initPromoFilters();
+	initPartnershipTabs();
 	initDemoBooking();
 	initRouteDraw();
 	initScrollReveal();
