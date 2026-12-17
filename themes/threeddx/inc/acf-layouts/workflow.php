@@ -1073,18 +1073,6 @@ array(
             'instructions'  => 'Photogrammetry-style hero: the header\'s top bar turns into a transparent glass strip over the image, the image keeps its natural crop (no lingering zoom), and a soft cyan glow sits behind the text.',
         ),
         array(
-            'key'           => 'field_sh_photo_tone',
-            'label'         => 'Photo Tone',
-            'name'          => 'photo_tone',
-            'type'          => 'select',
-            'choices'       => array(
-                ''       => 'Navy fade and cyan glow (default)',
-                'darken' => 'Darken only, no glow (Promotions 11018:14371)',
-            ),
-            'default_value' => '',
-            'instructions'  => 'The layers over the hero photo, as the page\'s Figma header shows them.',
-        ),
-        array(
             'key'               => 'field_sh_photo_crop',
             'label'             => 'Photo Crop',
             'name'              => 'photo_crop',

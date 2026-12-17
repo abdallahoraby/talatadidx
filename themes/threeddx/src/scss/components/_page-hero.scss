@@ -82,15 +82,15 @@
 	}
 }
 
-// Promotions (Figma 11018:14371): the photo under one "Tone · Darken" layer (#051A24 at 35%,
-// multiply), no glow. Under 1024 the copy covers the photo, so the navy fade stays there.
-.page-hero--darken {
-	.page-hero__glow { display: none; }
+// Final Screens of 17 Dec 2026: every page header (Promotions 11018:14371, Contact
+// 11277:56352, Crowns 7518:40431 ...) shows the plain photo under one "Tone · Darken"
+// layer (#051A24 at 35%, multiply); the teal colour, light, navy fade and glow layers are
+// all switched off. Under 1024 the copy covers the photo, so the navy fade stays there.
+.page-hero__glow { display: none; }
 
-	@media (min-width: 1024px) {
-		.page-hero__media::after {
-			background: rgba(5, 26, 36, 0.35);
-			mix-blend-mode: multiply;
-		}
+@media (min-width: 1024px) {
+	.page-hero__media::after {
+		background: rgba(5, 26, 36, 0.35);
+		mix-blend-mode: multiply;
 	}
 }
