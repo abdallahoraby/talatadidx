@@ -83,3 +83,42 @@
 		}
 	}
 }
+
+// The list is the reference every offset is measured from (route-draw.js).
+[data-route-draw].route-draw-ready {
+	position: relative;
+}
+
+// Pinned (from 1024px, when a pair fits on the screen): the steps sit in a
+// window that pins to the screen and shows one pair at a time; the script
+// sizes the track (window + the scroll the pairs take) and the window, and
+// sets --pin-y to slide the pair on show into it.
+.route-steps.is-pinned {
+	// overflow: hidden (the mist background) would stop the window pinning;
+	// clip cuts the same overhang without making a scroll box.
+	overflow: clip;
+
+	.route-pin-window {
+		position: sticky;
+		// Keep the list's top margin inside the window (route-draw.js counts it).
+		display: flow-root;
+		// Cut off the pairs above and below, but not the cards' shadows at the
+		// sides.
+		clip-path: inset(0 -100vw);
+	}
+
+	[data-route-draw] {
+		transform: translateY(var(--pin-y, 0));
+		transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+	}
+
+	// Route pieces draw one after another (delays set by the script) rather
+	// than following the scroll.
+	.route-line {
+		transition: clip-path 0.45s cubic-bezier(0.45, 0, 0.55, 1);
+	}
+
+	.route-dot {
+		transition-delay: 0.25s;
+	}
+}
