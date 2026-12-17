@@ -9,7 +9,7 @@ const { PAGES } = require('./export-static.js');
 
 const IN = path.resolve(process.argv[2] || 'exports/all-batches-static');
 const OUT = path.resolve(process.argv[3] || 'exports/all-batches-standalone');
-const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf' };
 
 const dataUri = (rel) => {
 	const file = path.join(IN, rel);

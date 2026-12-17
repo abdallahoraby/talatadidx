@@ -40,7 +40,7 @@ if ( ! $pager ) {
 }
 
 $slug  = fn( $s ) => sanitize_title( $s );
-$play  = '<svg class="h-7 w-7" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M25.667 14c0 6.443-5.224 11.667-11.667 11.667S2.333 20.443 2.333 14 7.557 2.333 14 2.333 25.667 7.557 25.667 14Zm-13.146 4.326 5.508-3.541c.406-.261.61-.392.68-.558a.583.583 0 0 0 0-.454c-.07-.166-.274-.297-.68-.558l-5.508-3.541c-.468-.301-.702-.452-.896-.438a.583.583 0 0 0-.426.232c-.116.155-.116.434-.116.99v7.082c0 .557 0 .835.116.99.102.136.257.221.426.233.194.014.428-.137.896-.438Z" stroke="#00A1D5" stroke-width="2.333" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$play  = '<svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11.231 30.513 27.005 19.997c1.001-.668 1.502-1.002 1.676-1.423a1.5 1.5 0 0 0 0-1.149c-.174-.42-.675-.754-1.676-1.422L11.231 5.488c-1.212-.808-1.818-1.212-2.32-1.182a1.5 1.5 0 0 0-1.107.592C7.5 5.3 7.5 6.028 7.5 7.484v21.032c0 1.456 0 2.185.304 2.586a1.5 1.5 0 0 0 1.107.592c.502.03 1.108-.374 2.32-1.181Z" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'; // Figma "play" (2774:59181): a cyan outlined triangle, in a white disc with a white 30% frosted ring 11px wider on each side.
 $arrow = '<svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.333 10h13.334m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $tab   = 'rounded-full px-6 py-3 text-base font-bold leading-[1.4] tracking-[-0.16px] transition-colors duration-300 aria-[pressed=true]:bg-primary-950 aria-[pressed=true]:text-white aria-[pressed=false]:border aria-[pressed=false]:border-[#BCE7FE] aria-[pressed=false]:bg-[#F0F9FF] aria-[pressed=false]:text-primary-950 aria-[pressed=false]:hover:bg-white';
 $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font-bold leading-[1.4] tracking-[-0.16px] transition-colors duration-300 aria-[current=page]:bg-primary-950 aria-[current=page]:text-white [&:not([aria-current=page])]:border [&:not([aria-current=page])]:border-[#BCE7FE] [&:not([aria-current=page])]:bg-white [&:not([aria-current=page])]:text-primary-950 disabled:opacity-40 enabled:hover:bg-[#F0F9FF] aria-[current=page]:hover:bg-primary-950';
@@ -68,7 +68,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 			<<?php echo $f_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[4/3] overflow-hidden rounded-[28px] bg-[#032B3D] md:aspect-[1280/544]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img src="<?php echo esc_url( $feature['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $feature['image'], $feature['title'] ?? '' ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
 				<span class="vg-play pointer-events-none absolute left-1/2 top-[42%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:top-1/2 md:h-[120px] md:w-[120px]" aria-hidden="true">
-					<span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
+					<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
 					<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-10 [&_svg]:w-10 md:[&_svg]:h-[60px] md:[&_svg]:w-[60px]"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</span>
 				<span class="absolute bottom-5 left-5 right-5 text-[0px] leading-none text-white md:bottom-7 md:left-7 md:right-auto md:w-[572px]">
@@ -101,7 +101,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
 							<?php endif; ?>
 							<span class="vg-play pointer-events-none absolute left-1/2 top-[31.8%] flex h-14 w-14 -translate-x-1/2 items-center justify-center" aria-hidden="true">
-								<span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
+								<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
 								<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							</span>
 							<?php if ( ! empty( $w['presenter'] ) ) : ?>

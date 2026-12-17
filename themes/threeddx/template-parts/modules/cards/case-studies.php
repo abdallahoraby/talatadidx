@@ -97,7 +97,8 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 				<?php endif; ?>
 
 				<?php if ( ! empty( $case_studies ) && is_array( $case_studies ) ) : ?>
-					<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-3 lg:gap-[30px]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php // Two case studies sit side by side at half width each from 1024 up; three or more keep three columns (Aia, 17 Dec 2026: MagnetiX shows two). ?>
+					<div class="grid gap-6 md:grid-cols-2 <?php echo count( $case_studies ) === 2 ? '' : 'min-[1024px]:grid-cols-3'; ?> lg:gap-[30px]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 						<?php foreach ( $case_studies as $case_study ) : ?>
 							<article class="flex flex-col gap-6 rounded-3xl border border-neutral-100 bg-white p-6 text-left"<?php echo threeddx_card_outline( '#F2701D', '#CE5B17' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -161,6 +162,11 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 									<a
 										href="<?php echo esc_url( $case_study['button']['url'] ); ?>"
 										target="<?php echo esc_attr( $case_study['button']['target'] ?: '_self' ); ?>"
+										<?php
+										// A PDF button saves the file under its own name (also from the standalone export, where the link is a data: URI).
+										$cs_path = (string) wp_parse_url( $case_study['button']['url'], PHP_URL_PATH );
+										echo preg_match( '/\.pdf$/i', $cs_path ) ? ' download="' . esc_attr( wp_basename( $cs_path ) ) . '"' : '';
+										?>
 										class="flex h-[46px] items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors duration-300 hover:bg-secondary-600"
 									>
 										<?php echo esc_html( $case_study['button']['title'] ?: 'Download' ); ?>

@@ -13,6 +13,15 @@
 
 	// Figma fills a 1440x705 frame with the photo and shows its top 600px.
 	.page-hero__media img { height: 117.5%; object-position: center top; }
+
+	// Figma's article title block ends 172px above the photo's foot (y 535 of 707) instead
+	// of sitting in the middle like the other page headers.
+	@media (min-width: 1280px) {
+		.page-hero__body {
+			justify-content: flex-end;
+			padding-bottom: 172px;
+		}
+	}
 }
 
 .av4 {

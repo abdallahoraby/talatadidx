@@ -39,6 +39,44 @@ if ( 'latest' === get_sub_field( 'source' ) ) {
 		);
 	}
 }
+// Hand-picked cards on an article page (the Article Template's "Continue
+// exploring", Figma 11105:15161): a card for the article being read gives way
+// to the newest other article, so the row always shows three different ones.
+if ( 'latest' !== get_sub_field( 'source' ) && is_singular( 'post' ) && $articles ) {
+	$current  = untrailingslashit( get_permalink( get_queried_object_id() ) );
+	$shown    = array();
+	$articles = array_values(
+		array_filter(
+			$articles,
+			function ( $card ) use ( $current, &$shown ) {
+				$url = untrailingslashit( (string) ( $card['link']['url'] ?? '' ) );
+				if ( $url === $current ) {
+					return false;
+				}
+				$shown[] = $url;
+				return true;
+			}
+		)
+	);
+	$wanted = max( 1, (int) get_sub_field( 'count' ) ?: 3 );
+	if ( count( $articles ) < $wanted ) {
+		foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 12, 'exclude' => array( get_queried_object_id() ), 'suppress_filters' => false ) ) as $p ) {
+			if ( count( $articles ) >= $wanted ) {
+				break;
+			}
+			if ( in_array( untrailingslashit( get_permalink( $p ) ), $shown, true ) ) {
+				continue;
+			}
+			$thumb      = get_post_thumbnail_id( $p );
+			$articles[] = array(
+				'image' => $thumb ? array( 'url' => wp_get_attachment_image_url( $thumb, 'large' ), 'alt' => get_post_meta( $thumb, '_wp_attachment_image_alt', true ) ) : array(),
+				'badge' => '',
+				'title' => get_the_title( $p ),
+				'link'  => array( 'url' => get_permalink( $p ), 'title' => '', 'target' => '' ),
+			);
+		}
+	}
+}
 $band     = threeddx_band();
 // Article page "Continue exploring" (Figma 9848:69433): #F0F9FF band, a 48/1.2
 // heading over a 20/1.4 medium #4D4D4D line, a "View all" link at the right

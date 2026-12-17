@@ -142,7 +142,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 	</div>
 </div>
 
-<?php // Figma "Frame 21": a 75px row from tablet up, 24px side padding (_header-overlay.scss pulls the first section up by the same 75px). ?>
+<?php // Figma "Frame 21": a 75px row from tablet up, 24px side padding (40px from 1280, _site-branding.scss) (_header-overlay.scss pulls the first section up by the same 75px). ?>
 <header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent px-6 py-4 transition-colors duration-300 md:min-h-[75px] md:gap-6 md:py-0"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="site-branding shrink-0">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
@@ -152,7 +152,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 
 	<?php // The desktop menu needs ~1000px; below 1100px the hamburger + mobile-menu.php panel take over. ?>
 	<?php // At 1440 the tabs start where Figma has them (x 396.75: logo 24 + 215, the 24px gap, then 133.75). ?>
-	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[166.75px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
+	<nav id="site-navigation" class="main-navigation hidden [font-optical-sizing:none] min-[1100px]:block xl:ml-[183px] xl:mr-auto" aria-label="<?php esc_attr_e( 'Primary', 'threeddx' ); ?>">
 		<?php get_template_part( 'template-parts/header/mega-menu', null, array( 'tree' => $mega_menu_tree ) ); ?>
 	</nav>
 

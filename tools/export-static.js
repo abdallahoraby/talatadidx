@@ -49,7 +49,6 @@ const PAGES = [
 	['b2b-solutions', 'B2B Solutions', 'Batch 5'],
 	['privacy-policy', 'Privacy Policy', 'Legal'],
 	['terms-and-conditions', 'Terms and Conditions', 'Legal'],
-	['license', 'License', 'Legal'],
 	['all-on-x-a-complete-guide-to-full-arch-guided-surgery', 'Article: All-on-X guide', 'Articles'],
 ];
 module.exports = { PAGES };

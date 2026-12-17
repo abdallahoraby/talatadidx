@@ -73,6 +73,15 @@ if ( null === $current_tab ) {
 		}
 	}
 }
+// Articles (posts) belong to Learning Center (Figma Article V4 11105:15161 shows that tab on).
+if ( null === $current_tab && is_singular( 'post' ) ) {
+	foreach ( $tree as $ti => $top ) {
+		if ( ! empty( $top['children'] ) && 0 === strcasecmp( trim( wp_strip_all_tags( $top['title'] ?? '' ) ), 'Learning Center' ) ) {
+			$current_tab = $ti;
+			break;
+		}
+	}
+}
 ?>
 <ul class="mega-tabs">
 	<?php foreach ( $tree as $mi => $item ) : ?>

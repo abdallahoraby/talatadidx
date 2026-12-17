@@ -76,8 +76,12 @@
 		padding: 56px 40px;
 	}
 
+	// Every Final Screens header (all 41 frames) starts the breadcrumb and title 80px from
+	// the left edge of the 1440 frame, so from 1280 up the copy sits in a 1440 column with
+	// 80px sides, the same as the page sections below it.
 	@media (min-width: 1280px) {
 		min-height: 600px;
+		max-width: 90rem;
 		padding: 40px 80px;
 	}
 }

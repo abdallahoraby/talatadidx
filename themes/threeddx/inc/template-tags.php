@@ -452,11 +452,13 @@ if ( ! function_exists( 'threeddx_has_full_bleed_hero' ) ) :
 			$result = false;
 
 			if ( is_singular() ) {
-				$layouts = get_post_meta( get_queried_object_id(), 'page_builder', true );
+				// Posts are drawn by the Article Template page (single.php), so its hero decides.
+				$source  = is_singular( 'post' ) && function_exists( 'threeddx_article_template_id' ) && threeddx_article_template_id() ? threeddx_article_template_id() : get_queried_object_id();
+				$layouts = get_post_meta( $source, 'page_builder', true );
 				$first   = is_array( $layouts ) && ! empty( $layouts[0] ) ? $layouts[0] : '';
 
 				$result = in_array( $first, array( 'workflow_solution-hero', 'workflow_hero-banner' ), true )
-					&& (bool) get_post_meta( get_queried_object_id(), 'page_builder_0_full_bleed', true );
+					&& (bool) get_post_meta( $source, 'page_builder_0_full_bleed', true );
 			}
 		}
 

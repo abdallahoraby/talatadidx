@@ -43,6 +43,19 @@
 	}
 }
 
+// Final Screens of 17 Dec 2026 ("Header - Option 2" on all 41 frames): from 1280 up the
+// row has 40px sides, the first tab starts at x=462 and "My account" is 129px wide with
+// 20px sides, ending 40px from the right edge.
+@media (min-width: 1280px) {
+	header.site-header {
+		padding-inline: 40px;
+	}
+
+	.site-header__account a {
+		padding-inline: 20px;
+	}
+}
+
 // Phones: logo, search, account button and hamburger need about 470px at the
 // sizes above, so a 390px row overflowed sideways. Below 480 the row and its
 // actions tighten up, and below 400 the logo shrinks a little more.

@@ -335,6 +335,10 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
  * @return array { intro: string (lead paragraphs), photo: string, sections: string, cta: string }
  */
 function threeddx_article_v4( $html, $use_lead = true ) {
+	// Posts imported from the old site still hold WPBakery tags ([vc_row] …), which
+	// WordPress prints as text when that plugin is not installed.
+	$html   = preg_replace( '/\[\/?vc_[^\]]*\]/', '', (string) $html );
+	$html   = preg_replace( '#<p>\s*</p>#', '', $html );
 	$tokens = threeddx_av4_tokens( $html );
 
 	// Closing call to action: the last paragraph, when it asks the reader to act.
