@@ -18,7 +18,7 @@
  *    then the groups: a 40px semibold navy title 20px over a 768px 16/1.4
  *    medium #525252 text, three cards 24px apart and a cyan outline pill at the
  *    right; the first group's header can carry an orange pill.
- *  - "shine" (Band 2, 9123:50766): a white band, 64px under, 40px apart: the
+ *  - "shine" (Band 2, 9123:50766): a #F0F9FF band ("Band 2 - Tint"), 64px under, 40px apart: the
  *    video first, then brand row and header, then the groups (a 488px copy
  *    column: 32/1.1 bold navy title, 441px 16/1.4 medium #737373 text and a
  *    cyan outline pill, 24px from two cards 20px apart), then an orange
@@ -123,7 +123,7 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 };
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $sprint ? 'bg-[#F0F9FF]' : 'bg-white'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.05 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="<?php echo esc_attr( $band['class'] ); ?> bg-[#F0F9FF] font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.05 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex flex-col gap-10">
 		<?php if ( ! $sprint ) : ?>
 			<?php $video_block(); ?>

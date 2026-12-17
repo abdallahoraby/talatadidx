@@ -77,11 +77,16 @@
 	}
 
 	// Every Final Screens header (all 41 frames) starts the breadcrumb and title 80px from
-	// the left edge of the 1440 frame, so from 1280 up the copy sits in a 1440 column with
-	// 80px sides, the same as the page sections below it.
+	// the left edge of the 1440 frame. From 1280 up the copy uses the same column as the page
+	// sections (max-w-7xl, 80px sides), so it lines up with them on wider screens too.
 	@media (min-width: 1280px) {
 		min-height: 600px;
-		max-width: 90rem;
+		max-width: theme("maxWidth.7xl");
+		padding: 40px;
+	}
+
+	// The sections switch to 80px sides at the xl breakpoint (1440), so the header does too.
+	@media (min-width: 1440px) {
 		padding: 40px 80px;
 	}
 }
