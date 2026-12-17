@@ -9,8 +9,14 @@
 	.page-hero__media {
 		isolation: isolate;
 
-	// Figma fills a 1440x705 frame with the photo and shows its top 600px.
-	.page-hero__media img { height: 117.5%; object-position: center top; }
+		// Figma fills a 1440x705 frame with the photo and shows its top 600px.
+		img { height: 117.5%; object-position: center top; }
+
+		&::after {
+			background: #051a2459;
+			mix-blend-mode: multiply;
+		}
+	}
 
 	// Figma's article title block ends 172px above the photo's foot (y 535 of 707) instead
 	// of sitting in the middle like the other page headers.

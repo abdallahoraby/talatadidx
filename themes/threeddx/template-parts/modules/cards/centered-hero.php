@@ -40,7 +40,7 @@ $image   = get_sub_field( 'background_image' );
 
 	<div class="page-hero__body">
 		<div class="max-w-[760px]">
-			<nav class="mb-4 flex flex-wrap items-center gap-1 text-sm font-light leading-[1.4] text-white" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<nav class="mb-4 xl:mb-[17px] flex flex-wrap items-center gap-1 text-sm font-light leading-[1.4] text-white" aria-label="Breadcrumb"<?php echo threeddx_motion( array( 'y' => 16, 'delay' => 250, 'duration' => 450 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex min-h-[24px] items-center md:min-h-0"><?php esc_html_e( 'Home', 'threeddx' ); ?></a>
 				<span aria-hidden="true">›</span>
 				<span aria-current="page"><?php echo esc_html( $label ? $label : get_the_title() ); ?></span>
