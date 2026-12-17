@@ -33,6 +33,12 @@ $copy_bottom  = (int) get_sub_field( 'copy_bottom' );
 $copy_buttons = array_filter( array( get_sub_field( 'copy_button' ), get_sub_field( 'copy_button_secondary' ) ), fn( $b ) => ! empty( $b['url'] ) );
 $copy_width   = (int) get_sub_field( 'copy_width' );
 
+$slow_entrance = is_page( 'veneers' ) && false !== strpos( wp_strip_all_tags( (string) $heading ), 'Around the Smile' );
+$heading_motion = $slow_entrance
+	? array( 'y' => 20, 'duration' => 1400 )
+	: array( 'accent' => true, 'delay' => 120, 'duration' => 500 );
+$image_motion = array( 'scale' => 0.96, 'delay' => 80, 'duration' => $slow_entrance ? 1600 : 850 );
+
 // Figma (Temporary Restorations 2846:24068): a 633x528 media box with a 32px radius.
 $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min-h-[400px]' : ( $batch2 ? 'aspect-[632/527] xl:h-[527px]' : 'aspect-[633/528] xl:h-[528px]' ) ) . ' w-full overflow-hidden bg-neutral-100 xl:aspect-auto ' . ( $corner_class ?: 'rounded-[32px]' );
 ?>
@@ -52,7 +58,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 			<?php endif; ?>
 
 			<?php if ( $heading ) : ?>
-				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( array( 'accent' => true, 'delay' => 120, 'duration' => 500 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"<?php echo threeddx_motion( $heading_motion ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo wp_kses_post( $heading ); ?>
 				</h2>
 			<?php endif; ?>
@@ -134,7 +140,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 		<?php elseif ( ! empty( $image['url'] ) ) : ?>
 			<?php // With a button, the image and button stack 24px apart in the media column. ?>
 			<?php if ( ! empty( $button['url'] ) ) : ?><div class="flex flex-col gap-6"><?php endif; ?>
-			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="<?php echo esc_attr( $media_class ); ?>"<?php echo threeddx_motion( $image_motion ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"

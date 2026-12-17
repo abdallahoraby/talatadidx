@@ -36,6 +36,24 @@
 	background: #fff;
 }
 
+[data-systems-image] {
+	transition: opacity 1200ms ease, transform 1200ms ease;
+}
+
+[data-systems-image].opacity-0 {
+	transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-systems-image] {
+		transition: none;
+	}
+
+	[data-systems-image].opacity-0 {
+		transform: none;
+	}
+}
+
 [data-systems-item][data-open='true'] {
 	background: theme('backgroundImage.brand-gradient');
 }

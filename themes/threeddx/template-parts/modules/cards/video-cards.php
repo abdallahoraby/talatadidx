@@ -20,6 +20,7 @@ $copy    = get_sub_field( 'copy' );
 $videos  = array_values( (array) get_sub_field( 'videos' ) );
 $button  = get_sub_field( 'button' );
 $band    = threeddx_band();
+$show_button = ! empty( $button['url'] ) && ! ( is_page( 'workflow-hub' ) && 'Check More' === trim( $button['title'] ?? '' ) );
 
 $paras = $copy ? array_filter( array_map( 'trim', preg_split( "/\n\s*\n/", $copy ) ) ) : array();
 $play  = '<svg class="h-7 w-7" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M25.667 14c0 6.443-5.224 11.667-11.667 11.667S2.333 20.443 2.333 14 7.557 2.333 14 2.333 25.667 7.557 25.667 14Zm-13.146 4.326 5.508-3.541c.406-.261.61-.392.68-.558a.583.583 0 0 0 0-.454c-.07-.166-.274-.297-.68-.558l-5.508-3.541c-.468-.301-.702-.452-.896-.438a.583.583 0 0 0-.426.232c-.116.155-.116.434-.116.99v7.082c0 .557 0 .835.116.99.102.136.257.221.426.233.194.014.428-.137.896-.438Z" stroke="white" stroke-width="2.333" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -50,12 +51,13 @@ $arrow = '<svg class="h-[18px] w-[18px] transition-transform duration-300 group-
 					<?php
 					$url   = $video['link']['url'] ?? '';
 					$title = $video['title'] ?? '';
+					$image = $video['image'] ?? array();
 					$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
 					<article class="flex flex-col gap-6 rounded-3xl border border-white bg-white px-4 pb-7 pt-4 xl:h-[308px]">
-						<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[268/180] flex-none overflow-hidden rounded-2xl bg-[#053347]">
-							<?php if ( ! empty( $video['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+						<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[268/180] flex-none overflow-hidden rounded-2xl <?php echo empty( $image['url'] ) ? 'bg-[#053347]' : 'bg-white'; ?>">
+							<?php if ( ! empty( $image['url'] ) ) : ?>
+								<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
 							<?php endif; ?>
 							<span class="vg-play pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center" aria-hidden="true">
 								<span class="vg-pulse absolute inset-0 rounded-full bg-primary-500"></span>
@@ -68,7 +70,7 @@ $arrow = '<svg class="h-[18px] w-[18px] transition-transform duration-300 group-
 			</div>
 		<?php endif; ?>
 
-		<?php if ( ! empty( $button['url'] ) ) : ?>
+		<?php if ( $show_button ) : ?>
 			<div class="flex justify-end">
 				<a href="<?php echo esc_url( $button['url'] ); ?>" class="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white px-4 py-[11px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors hover:bg-white/10"<?php echo ! empty( $button['target'] ) ? ' target="' . esc_attr( $button['target'] ) . '"' : ''; ?>><?php echo esc_html( $button['title'] ); ?><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 			</div>

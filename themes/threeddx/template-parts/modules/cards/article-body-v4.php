@@ -16,10 +16,29 @@
  */
 
 $v4_html  = is_singular( 'post' ) ? apply_filters( 'the_content', get_post_field( 'post_content', get_queried_object_id() ) ) : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+if ( is_single( 'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained' ) ) {
+	$heading = __( 'All-on-X vs All-on-4: Understanding the Key Differences in Full-Arch Implantology', 'threeddx' );
+	$v4_html = preg_replace( '#<p>\s*\[vc_row\]\s*\[vc_column\]\s*\[vc_column_text(?:\s+[^\]]*)?\]\s*</p>#', '<h2>' . esc_html( $heading ) . '</h2>', $v4_html, 1 );
+	$v4_html = preg_replace( '#<p>\s*\[/vc_column_text\]\s*\[/vc_column\]\s*\[/vc_row\]\s*</p>#', '', $v4_html, 1 );
+}
 $parts    = threeddx_article_v4( $v4_html, ! $lead );
+$body_title = '';
+if ( threeddx_av4_restore_article_formatting() && ! is_single( 'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained' ) ) {
+	$title = get_the_title( get_queried_object_id() );
+	$first_content = ltrim( $parts['intro'] . $parts['photo'] . $parts['sections'] );
+	$existing_title = preg_match( '#^(?:<section[^>]*>)?\s*<h[23][^>]*>(.*?)</h[23]>#is', $first_content, $match )
+		? html_entity_decode( wp_strip_all_tags( $match[1] ), ENT_QUOTES, 'UTF-8' )
+		: '';
+	if ( trim( $existing_title ) !== html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ) ) {
+		$body_title = $title;
+	}
+}
 // The post's own closing call to action, else Figma's line without the All-on-X case.
 $cta_head = $parts['cta'] ? $parts['cta'] : __( 'Submit your next case to 3DDX and experience the precision of guided full-arch rehabilitation.', 'threeddx' );
 $cta_btn  = $cta['button'] ?? array();
+if ( is_singular( 'post' ) ) {
+	$cta_btn['target'] = '_blank';
+}
 $asset    = get_template_directory_uri() . '/assets/figma-2026-12/article/';
 ?>
 
@@ -42,6 +61,13 @@ $asset    = get_template_directory_uri() . '/assets/figma-2026-12/article/';
 						<span class="text-sm font-light leading-[1.4] text-[#737373]"><?php echo esc_html( $read ); ?></span>
 					<?php endif; ?>
 				</div>
+				<?php if ( $body_title ) : ?>
+					<h2 class="av4-h2"><?php echo esc_html( $body_title ); ?></h2>
+				<?php elseif ( is_single( 'how-photogrammetry-is-transforming-full-arch-implant-workflows-with-3ddx' ) ) : ?>
+					<h2 class="av4-h2"><?php esc_html_e( 'How Photogrammetry Is Transforming Full-Arch Implant Workflows with 3DDX', 'threeddx' ); ?></h2>
+				<?php elseif ( is_single( 'top-5-freehand-implant-mistakes-and-how-to-avoid-them-with-guided-surgery' ) ) : ?>
+					<h2 class="av4-h2"><?php esc_html_e( 'Top 5 Freehand Implant Mistakes and How to Avoid Them with Guided Surgery', 'threeddx' ); ?></h2>
+				<?php endif; ?>
 				<?php if ( $lead ) : ?>
 					<p class="av4-p av4-lead"><?php echo esc_html( $lead ); ?></p>
 				<?php endif; ?>

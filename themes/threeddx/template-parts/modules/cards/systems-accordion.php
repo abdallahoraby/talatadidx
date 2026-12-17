@@ -147,7 +147,7 @@ $bottom_bg_url = ! empty( $bottom_background['url'] ) ? $bottom_background['url'
 						<img
 							src="<?php echo esc_url( $item['image']['url'] ); ?>"
 							alt="<?php echo esc_attr( threeddx_image_alt( $item['image'], $item['title'] ?? '' ) ); ?>"
-							class="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 <?php echo $is_open ? 'opacity-100' : 'opacity-0'; ?>"
+							class="absolute inset-0 h-full w-full object-cover <?php echo $is_open ? 'opacity-100' : 'opacity-0'; ?>"
 							data-systems-image
 							data-image-index="<?php echo esc_attr( $index ); ?>"
 							loading="lazy"

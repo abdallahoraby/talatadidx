@@ -36,24 +36,24 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 28 28" fill="none" aria-hidden="
 			<div class="relative [container-type:inline-size]">
 				<?php // The navy half: from 70.37% of the thumbnail height down (247 of 351px), full bleed. ?>
 				<span class="pointer-events-none absolute -bottom-[200px] -left-[50vw] -right-[50vw] top-[calc(100cqw*0.39583)] bg-primary-950 lg:top-[calc((100cqw-32px)*0.19792)]" aria-hidden="true"></span>
-				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
+				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8" style="--r-s: 1"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
 					<?php foreach ( $videos as $i => $video ) : ?>
 						<?php
 						$url   = $video['link']['url'] ?? '';
 						$title = $video['title'] ?? '';
+						$image = $video['image'] ?? array();
 						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 						?>
 						<article class="flex flex-col gap-6">
-							<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[624/351] overflow-hidden rounded-3xl bg-primary-950">
-								<?php if ( ! empty( $video['image']['url'] ) ) : ?>
-									<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+							<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="relative block aspect-[624/351] overflow-hidden rounded-3xl<?php echo empty( $image['url'] ) ? ' bg-primary-950' : ''; ?>">
+								<?php if ( ! empty( $image['url'] ) ) : ?>
+									<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover no-hover-zoom" loading="lazy">
 								<?php endif; ?>
 								<?php if ( ! empty( $video['cover_text'] ) ) : ?>
 									<span class="pointer-events-none absolute left-[5.13%] top-[22.2%] w-[44%] text-[clamp(16px,2.6cqw,32px)] font-bold leading-[1.1] text-primary-950 lg:text-[clamp(16px,2.5cqw,32px)]"><?php echo esc_html( $video['cover_text'] ); ?></span>
 								<?php endif; ?>
 								<span class="vg-play pointer-events-none absolute top-[6.54%] flex h-12 w-12 items-center justify-center md:h-[72px] md:w-[72px] <?php echo 0 === $i % 2 ? 'right-[6.73%]' : 'right-[2.4%]'; ?>" aria-hidden="true">
-									<span class="vg-pulse absolute inset-0 rounded-full bg-[#F0F9FF]"></span>
-									<span class="relative flex h-full w-full items-center justify-center rounded-full bg-[#F0F9FF] transition-transform duration-300 group-hover:scale-110 [&_svg]:h-6 [&_svg]:w-6 md:[&_svg]:h-9 md:[&_svg]:w-9"><?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<span class="relative flex h-full w-full items-center justify-center rounded-full bg-[#F0F9FF] [&_svg]:h-6 [&_svg]:w-6 md:[&_svg]:h-9 md:[&_svg]:w-9"><?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</span>
 							</<?php echo $url ? 'a' : 'div'; ?>>
 							<div class="flex flex-col gap-3 text-white">
