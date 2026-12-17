@@ -126,70 +126,87 @@ threeddx_promo_section_open();
 			</div>
 		<?php endif; ?>
 
-		<?php foreach ( $products as $p ) : ?>
-			<?php
-			$image  = $p['image'] ?? null;
-			$img_h  = (int) ( $p['image_height'] ?? 0 ) ?: 380;
-			$models = threeddx_promo_pairs( $p['models'] ?? '' );
-			$extras = threeddx_promo_pairs( $p['extras'] ?? '' );
-			$incl   = threeddx_promo_lines( $p['included'] ?? '' );
-			?>
-			<div class="flex flex-col gap-8 overflow-hidden rounded-[32px] border border-[#E9EAEA] bg-white p-6 md:p-10 min-[1024px]:flex-row min-[1024px]:items-center xl:gap-12"<?php echo threeddx_motion( array( 'y' => 32, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<?php if ( ! empty( $image['url'] ) ) : ?>
-					<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $p['title'] ) ); ?>" class="aspect-[460/var(--img-h)] w-full rounded-3xl object-cover min-[1024px]:w-[40%] min-[1024px]:flex-none xl:h-[var(--img-h-px)] xl:w-[460px]" style="--img-h:<?php echo (int) $img_h; ?>;--img-h-px:<?php echo (int) $img_h; ?>px" loading="lazy">
-				<?php endif; ?>
-				<div class="flex min-w-0 flex-1 flex-col items-start gap-4">
-					<?php threeddx_promo_tag( $p['tag'] ?? '', 'orange' ); ?>
-					<h3 class="text-2xl font-bold !leading-[1.2] text-primary-950"><?php echo esc_html( $p['title'] ); ?></h3>
-					<?php if ( ! empty( $p['text'] ) ) : ?>
-						<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $p['text'] ); ?></p>
-					<?php endif; ?>
-					<?php if ( $models ) : ?>
-						<div class="grid w-full gap-4 md:grid-cols-2">
-							<?php foreach ( $models as $m ) : ?>
-								<div class="flex flex-col gap-1 rounded-2xl bg-[rgba(0,161,213,0.06)] p-5">
-									<p class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $m[0] ); ?></p>
-									<p class="text-[28px] font-bold !leading-[1.2] tracking-[-0.84px] text-primary-950 md:text-[32px] md:tracking-[-0.96px]"><?php echo esc_html( $m[1] ); ?></p>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-					<?php if ( $extras ) : ?>
-						<div class="grid w-full gap-4 md:grid-cols-2">
-							<?php foreach ( $extras as $ei => $x ) : ?>
-								<div class="flex flex-col gap-0.5 rounded-2xl p-5 text-white <?php echo 0 === $ei ? 'bg-[#F2701C]' : 'bg-primary-950'; ?>">
-									<p class="text-2xl font-bold !leading-[1.2]"><?php echo esc_html( $x[0] ); ?></p>
-									<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white/85"><?php echo esc_html( $x[1] ); ?></p>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-					<?php if ( $incl ) : ?>
-						<div class="flex flex-wrap items-center gap-2.5">
-							<span class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><?php echo esc_html( $p['included_label'] ?? '' ); ?></span>
-							<?php foreach ( $incl as $chip ) : ?>
-								<span class="rounded-full bg-[rgba(0,161,213,0.08)] px-3.5 py-1.5 text-sm font-medium leading-[1.4] tracking-[-0.14px] text-primary-950"><?php echo esc_html( $chip ); ?></span>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $p['addon'] ) ) : ?>
-						<div class="flex flex-wrap items-center gap-2.5">
-							<span class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><?php echo esc_html( $p['addon_label'] ?? '' ); ?></span>
-							<span class="rounded-full border border-[#E9EAEA] px-[13px] py-[5px] text-sm font-medium leading-[1.4] tracking-[-0.14px] text-primary-950"><?php echo esc_html( $p['addon'] ); ?></span>
-							<?php if ( ! empty( $p['addon_text'] ) ) : ?>
-								<span class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $p['addon_text'] ); ?></span>
+		<?php if ( $products ) : ?>
+			<?php $asset = get_template_directory_uri() . '/assets/figma-2026-12/promo/'; ?>
+			<div class="grid gap-6 min-[1024px]:grid-cols-2"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php foreach ( $products as $pi => $p ) : ?>
+					<?php
+					$image  = $p['image'] ?? null;
+					$img_h  = (int) ( $p['image_height'] ?? 0 ) ?: 340;
+					$models = threeddx_promo_pairs( $p['models'] ?? '' );
+					$extras = threeddx_promo_pairs( $p['extras'] ?? '' );
+					$incl   = threeddx_promo_lines( $p['included'] ?? '' );
+					$label  = rtrim( (string) ( $p['included_label'] ?? '' ), ': ' );
+					$addon  = ltrim( (string) ( $p['addon'] ?? '' ), '+ ' );
+					?>
+					<article class="flex flex-col overflow-hidden rounded-[28px] border border-[#E9EAEA] bg-white shadow-[0_16px_40px_rgba(5,41,61,0.06)] xl:h-[905px]">
+						<div class="relative h-[260px] w-full flex-none p-5 md:h-[var(--img-h)]" style="--img-h:<?php echo (int) $img_h; ?>px">
+							<?php if ( ! empty( $image['url'] ) ) : ?>
+								<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, $p['title'] ) ); ?>" class="absolute inset-0 h-full w-full <?php echo $pi ? 'object-contain' : 'object-cover'; ?>" loading="lazy">
+							<?php endif; ?>
+							<?php if ( ! empty( $p['tag'] ) ) : ?>
+								<span class="relative inline-flex rounded-full bg-white px-3 py-[7px] text-xs font-bold uppercase leading-[1.4] text-secondary-500"><?php echo esc_html( $p['tag'] ); ?></span>
 							<?php endif; ?>
 						</div>
-					<?php endif; ?>
-					<div class="flex flex-wrap items-center gap-6">
-						<?php if ( ! empty( $p['price'] ) ) : ?>
-							<span class="text-[32px] font-bold !leading-[1.2] tracking-[-0.96px] text-primary-950 md:text-[36px] md:tracking-[-1.08px]"><?php echo esc_html( $p['price'] ); ?></span>
-						<?php endif; ?>
-						<?php threeddx_promo_button( $p['button'] ?? null ); ?>
-						<?php threeddx_promo_link( $p['link'] ?? null ); ?>
-					</div>
-				</div>
+						<div class="flex flex-1 flex-col items-start gap-[18px] p-6 md:p-8">
+							<h3 class="text-2xl font-bold !leading-[1.2] text-primary-950"><?php echo esc_html( $p['title'] ); ?></h3>
+							<?php if ( ! empty( $p['text'] ) ) : ?>
+								<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $p['text'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( $models ) : ?>
+								<div class="grid w-full gap-3 min-[560px]:grid-cols-2">
+									<?php foreach ( $models as $m ) : ?>
+										<p class="flex flex-col gap-1 rounded-2xl bg-[rgba(0,161,213,0.06)] px-[18px] py-4">
+											<span class="text-sm font-light leading-[1.4] text-[#525252]"><?php echo esc_html( $m[0] ); ?></span>
+											<span class="text-2xl font-bold !leading-[1.2] text-primary-950"><?php echo esc_html( $m[1] ); ?></span>
+										</p>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<?php if ( $extras ) : ?>
+								<div class="flex w-full flex-col gap-2.5">
+									<?php if ( $label ) : ?>
+										<p class="text-sm font-bold leading-[1.4] text-primary-950"><?php echo esc_html( $label ); ?></p>
+									<?php endif; ?>
+									<?php foreach ( $extras as $x ) : ?>
+										<p class="flex items-center gap-2.5 text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><img src="<?php echo esc_url( $asset . 'check-orange-18.svg' ); ?>" width="18" height="18" alt="" class="flex-none"><?php echo esc_html( trim( $x[0] . ' ' . $x[1] ) ); ?></p>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<?php if ( $incl ) : ?>
+								<div class="flex w-full flex-col gap-2.5">
+									<?php if ( $label ) : ?>
+										<p class="text-sm font-bold leading-[1.4] text-primary-950"><?php echo esc_html( $label ); ?></p>
+									<?php endif; ?>
+									<div class="grid gap-2.5 min-[560px]:grid-cols-2">
+										<?php foreach ( $incl as $chip ) : ?>
+											<p class="flex items-center gap-2.5 rounded-[14px] bg-[rgba(0,161,213,0.06)] px-4 py-3.5 text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><img src="<?php echo esc_url( $asset . 'check-cyan-18b.svg' ); ?>" width="18" height="18" alt="" class="flex-none"><?php echo esc_html( $chip ); ?></p>
+										<?php endforeach; ?>
+									</div>
+								</div>
+							<?php endif; ?>
+							<?php if ( $addon ) : ?>
+								<div class="flex w-full items-center gap-3.5 rounded-2xl border border-[rgba(242,112,28,0.3)] bg-[rgba(242,112,28,0.07)] px-[18px] py-4">
+									<span class="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-secondary-500 text-xl font-bold leading-none text-white" aria-hidden="true">+</span>
+									<span class="flex min-w-0 flex-col gap-0.5 leading-[1.4]">
+										<span class="text-base font-bold tracking-[-0.16px] text-primary-950"><?php echo esc_html( trim( rtrim( (string) ( $p['addon_label'] ?? '' ), ': ' ) . ': ' . $addon, ': ' ) ); ?></span>
+										<?php if ( ! empty( $p['addon_text'] ) ) : ?>
+											<span class="text-sm font-light text-[#525252]"><?php echo esc_html( $p['addon_text'] ); ?></span>
+										<?php endif; ?>
+									</span>
+								</div>
+							<?php endif; ?>
+							<span class="flex-1" aria-hidden="true"></span>
+							<div class="flex w-full flex-wrap items-center gap-6 border-t border-[#E9EAEA] pt-6">
+								<?php if ( ! empty( $p['price'] ) ) : ?>
+									<span class="text-[32px] font-bold !leading-[1.2] tracking-[-0.96px] text-primary-950"><?php echo esc_html( $p['price'] ); ?></span>
+								<?php endif; ?>
+								<?php threeddx_promo_button( $p['button'] ?? null ); ?>
+							</div>
+						</div>
+					</article>
+				<?php endforeach; ?>
 			</div>
-		<?php endforeach; ?>
+		<?php endif; ?>
 	</div>
 </section>

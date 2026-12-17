@@ -26,6 +26,16 @@
  *    in a top corner, or a 540x520 contained photo on the left with a white
  *    price card in its lower left (Pterygoid 10423:15108, Digital Zirconia
  *    10423:15188, Single-unit 10423:15228);
+ *  - "bento" (More ways to save 10424:15266): the header beside the orange
+ *    button (bottom aligned, 40px apart), then a 315px row of a navy-to-teal
+ *    feature card (40px padding, 28px corners, two rings, a white-at-14% tag,
+ *    40/1.1 white title, light line, beside a glass value box with two
+ *    avatar dots over the 40/1.1 value) and a 420px orange highlight card
+ *    (36px padding: an icon tile and tag at the top, the value at 40/1.1,
+ *    the title at 20/1.4 bold and a light 14px line at the foot), then rows
+ *    of three white cards (28px padding, 24px corners, 12px between parts:
+ *    a 48px icon tile, a 10px cyan tag at the right, the 32/1.1 value, the
+ *    16px bold title and a light 14px line), 20px apart;
  *  - "feature": a 32px-cornered card (40px padding) with the copy (tag, title,
  *    line, a 40/1.2 bold cyan offer over a light line, a button beside a text
  *    link, a second link) 48px from a 560x360 photo, then a navy quote card
@@ -75,7 +85,7 @@ threeddx_promo_section_open( $tint ? 'bg-[rgba(0,161,213,0.04)]' : 'bg-white' );
 ?>
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-10 md:px-10 xl:px-20">
 		<?php
-		if ( 'split' !== $variant ) :
+		if ( ! in_array( $variant, array( 'split', 'bento' ), true ) ) :
 		threeddx_promo_head(
 			array(
 				'eyebrow' => get_sub_field( 'eyebrow' ),
@@ -248,6 +258,80 @@ threeddx_promo_section_open( $tint ? 'bg-[rgba(0,161,213,0.04)]' : 'bg-white' );
 				<?php endif; ?>
 			</div>
 
+		<?php elseif ( 'bento' === $variant && count( $cards ) >= 2 ) : ?>
+			<?php
+			$asset = get_template_directory_uri() . '/assets/figma-2026-12/promo/';
+			$order = array_values( array_filter( array_map( fn( $n ) => (int) trim( $n ) - 1, explode( ',', (string) get_sub_field( 'bento_order' ) ) ), fn( $n ) => $n >= 2 && isset( $cards[ $n ] ) ) );
+			$order = $order ?: range( 2, count( $cards ) - 1 );
+			$icons = array( 'bento-radiology.svg', 'bento-group.svg', 'bento-wallet.svg', 'bento-grad.svg', 'bento-ce.svg', 'bento-review.svg' );
+			$copy  = fn( $c ) => trim( rtrim( (string) ( $c['text'] ?? '' ), '. ' ) . ( ! empty( $c['price_note'] ) ? '. ' . $c['price_note'] : '' ) . '.' );
+			$feat  = $cards[0];
+			$hi    = $cards[1];
+			?>
+			<div class="flex flex-col items-start gap-6 min-[1024px]:flex-row min-[1024px]:items-end min-[1024px]:gap-10">
+				<div class="flex min-w-0 flex-1 flex-col gap-3">
+					<?php if ( get_sub_field( 'eyebrow' ) ) : ?>
+						<p class="text-sm font-bold uppercase leading-[1.4] text-primary-500"><?php echo esc_html( get_sub_field( 'eyebrow' ) ); ?></p>
+					<?php endif; ?>
+					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo esc_html( get_sub_field( 'heading' ) ); ?></h2>
+				</div>
+				<?php threeddx_promo_button( $after ); ?>
+			</div>
+			<div class="flex flex-col gap-5"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="flex flex-col gap-5 min-[1024px]:flex-row">
+					<div class="relative flex min-w-0 flex-1 flex-col gap-8 overflow-hidden rounded-[28px] bg-[linear-gradient(-63.43deg,#032B3C_-12.316%,#3D7E96_155.51%)] p-6 text-white md:flex-row md:items-center md:p-10 xl:h-[315px]">
+						<img src="<?php echo esc_url( $asset . 'bento-ring-1.svg' ); ?>" width="360" height="360" alt="" class="pointer-events-none absolute right-[-80px] top-[-120px]" aria-hidden="true">
+						<img src="<?php echo esc_url( $asset . 'bento-ring-2.svg' ); ?>" width="240" height="240" alt="" class="pointer-events-none absolute right-[-40px] top-[-40px]" aria-hidden="true">
+						<div class="relative flex min-w-0 flex-1 flex-col items-start gap-3.5">
+							<?php if ( ! empty( $feat['tag'] ) ) : ?>
+								<span class="rounded-full bg-white/[0.14] px-3 py-1.5 text-xs font-bold uppercase leading-[1.4]"><?php echo esc_html( $feat['tag'] ); ?></span>
+							<?php endif; ?>
+							<h3 class="text-[32px] font-bold !leading-[1.1] text-white xl:text-[40px]"><?php echo esc_html( $feat['title'] ); ?></h3>
+							<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white/80"><?php echo esc_html( $copy( $feat ) ); ?></p>
+						</div>
+						<?php if ( ! empty( $feat['price'] ) ) : ?>
+							<div class="relative flex flex-none flex-col items-center gap-3 self-start rounded-3xl border border-white/[0.16] bg-white/[0.08] px-7 py-6 md:self-auto">
+								<span class="flex" aria-hidden="true">
+									<span class="-mr-2.5 flex h-[52px] w-[52px] items-center justify-center rounded-full border-[3px] border-[#116F94] bg-primary-500"><img src="<?php echo esc_url( $asset . 'bento-person.svg' ); ?>" width="24" height="24" alt=""></span>
+									<span class="flex h-[52px] w-[52px] items-center justify-center rounded-full border-[3px] border-[#FB894B] bg-[#F2701C]"><img src="<?php echo esc_url( $asset . 'bento-person.svg' ); ?>" width="24" height="24" alt=""></span>
+								</span>
+								<span class="whitespace-nowrap text-[32px] font-bold !leading-[1.1] xl:text-[40px]"><?php echo esc_html( $feat['price'] ); ?></span>
+							</div>
+						<?php endif; ?>
+					</div>
+					<div class="relative flex flex-col items-start gap-3.5 overflow-hidden rounded-[28px] bg-secondary-500 p-6 text-white md:p-9 min-[1024px]:w-[33%] min-[1024px]:flex-none xl:h-[315px] xl:w-[420px]">
+						<img src="<?php echo esc_url( $asset . 'bento-ring-3.svg' ); ?>" width="260" height="260" alt="" class="pointer-events-none absolute right-[-80px] top-[-110px]" aria-hidden="true">
+						<div class="relative flex items-center gap-3">
+							<span class="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white/[0.18]"><img src="<?php echo esc_url( $asset . 'bento-switch.svg' ); ?>" width="24" height="24" alt=""></span>
+							<?php if ( ! empty( $hi['tag'] ) ) : ?>
+								<span class="rounded-full bg-white/[0.18] px-3 py-1.5 text-xs font-bold uppercase leading-[1.4]"><?php echo esc_html( $hi['tag'] ); ?></span>
+							<?php endif; ?>
+						</div>
+						<span class="flex-1" aria-hidden="true"></span>
+						<p class="relative text-[32px] font-bold !leading-[1.1] xl:text-[40px]"><?php echo esc_html( $hi['price'] ?? '' ); ?></p>
+						<h3 class="relative text-xl font-bold leading-[1.4] text-white"><?php echo esc_html( $hi['title'] ); ?></h3>
+						<p class="relative text-sm font-light leading-[1.4] text-white/90"><?php echo esc_html( $copy( $hi ) ); ?></p>
+					</div>
+				</div>
+				<div class="grid gap-5 md:grid-cols-2 min-[1024px]:grid-cols-3">
+					<?php foreach ( $order as $oi => $n ) : ?>
+						<?php $c = $cards[ $n ]; ?>
+						<div class="flex flex-col items-start gap-3 rounded-3xl border border-[#E9EAEA] bg-white p-7 shadow-[0_12px_30px_rgba(5,41,61,0.05)] <?php echo $oi < 3 ? 'xl:h-[264px]' : 'xl:h-[244px]'; ?>">
+							<div class="flex w-full items-center gap-3">
+								<span class="flex h-12 w-12 flex-none items-center justify-center rounded-[14px] bg-[rgba(0,161,213,0.1)]"><img src="<?php echo esc_url( $asset . $icons[ $oi % 6 ] ); ?>" width="24" height="24" alt=""></span>
+								<span class="flex-1" aria-hidden="true"></span>
+								<?php if ( ! empty( $c['tag'] ) ) : ?>
+									<span class="whitespace-nowrap rounded-full bg-[rgba(0,161,213,0.08)] px-2.5 py-[5px] text-[10px] font-bold uppercase leading-[1.4] text-primary-500"><?php echo esc_html( $c['tag'] ); ?></span>
+								<?php endif; ?>
+							</div>
+							<p class="text-[28px] font-bold !leading-[1.1] text-primary-950 xl:text-[32px]"><?php echo esc_html( $c['price'] ?? '' ); ?></p>
+							<h3 class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><?php echo esc_html( $c['title'] ); ?></h3>
+							<p class="text-sm font-light leading-[1.4] text-[#525252]"><?php echo esc_html( $copy( $c ) ); ?></p>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</div>
+
 		<?php elseif ( 'feature' === $variant && $cards ) : ?>
 			<?php
 			$card  = $cards[0];
@@ -288,7 +372,7 @@ threeddx_promo_section_open( $tint ? 'bg-[rgba(0,161,213,0.04)]' : 'bg-white' );
 			<?php endif; ?>
 		<?php endif; ?>
 
-		<?php if ( ! empty( $after['url'] ) ) : ?>
+		<?php if ( ! empty( $after['url'] ) && 'bento' !== $variant ) : ?>
 			<div><?php threeddx_promo_button( $after ); ?></div>
 		<?php endif; ?>
 	</div>

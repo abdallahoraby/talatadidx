@@ -1,12 +1,14 @@
 <?php
 /**
  * Promo: Real Case (promo_real-case). Promotions "From scan to smile" (Figma
- * 10423:15207): the header 40px over two 400x460 photos (24px corners) with
- * a 16/1.4 medium #525252 caption 12px under each, and a 502px story card
- * (cyan at 6%, 24px corners, 32px padding, 20px between parts): a cyan caps
- * label, a white message bubble (1px #E9EAEA, 20px corners, 20x16 padding,
- * 20/1.4 medium navy), a light 80% grey line, a light navy quote, and the
- * bold navy name at the foot; 24px between the three columns.
+ * 10423:15207, 68px top and bottom): the header 40px over one 502px row on
+ * cyan at 6% (24px corners): a before/after slider (24px corners; each photo
+ * fills its side of a 3px white divider with a 44px white drag handle, and
+ * frosted "Before" / "After" pills in the top corners) beside a 432px story
+ * column (32px padding, 20px between parts): a cyan caps label, a white
+ * message bubble (1px #E9EAEA, 20px corners, 20x16 padding, 20/1.4 medium
+ * navy), a light 80% grey line, a light navy quote, and the bold navy name
+ * at the foot.
  *
  * @package threeddx
  */
@@ -30,18 +32,20 @@ threeddx_promo_section_open();
 			)
 		);
 		?>
-		<div class="grid gap-6 md:grid-cols-2 min-[1024px]:grid-cols-[1fr_1fr_minmax(0,1fr)] xl:grid-cols-[400px_400px_1fr]"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-			<?php foreach ( $photos as $photo ) : ?>
-				<?php if ( ! empty( $photo[0]['url'] ) ) : ?>
-					<figure class="flex flex-col gap-3">
-						<img src="<?php echo esc_url( $photo[0]['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $photo[0], $photo[1] ) ); ?>" class="aspect-[400/460] w-full rounded-3xl object-cover" loading="lazy">
-						<figcaption class="text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#525252]"><?php echo esc_html( $photo[1] ); ?></figcaption>
-					</figure>
-				<?php endif; ?>
-			<?php endforeach; ?>
-			<div class="flex flex-col gap-5 rounded-3xl bg-[rgba(0,161,213,0.06)] p-6 md:col-span-2 md:p-8 min-[1024px]:col-span-1 xl:h-[502px]">
+		<div class="flex flex-col overflow-hidden rounded-3xl bg-[rgba(0,161,213,0.06)] min-[1024px]:flex-row xl:h-[502px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php if ( ! empty( $before['url'] ) && ! empty( $after['url'] ) ) : ?>
+				<div class="relative flex aspect-[848/502] w-full touch-pan-y select-none overflow-hidden rounded-3xl bg-white min-[1024px]:aspect-auto min-[1024px]:min-w-0 min-[1024px]:flex-1 [--split:50%]" data-compare-slider>
+					<img src="<?php echo esc_url( $before['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $before, $photos[0][1] ) ); ?>" class="h-full w-[var(--split)] flex-none object-cover" draggable="false" loading="lazy">
+					<img src="<?php echo esc_url( $after['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $after, $photos[1][1] ) ); ?>" class="h-full min-w-0 flex-1 object-cover" draggable="false" loading="lazy">
+					<span class="absolute inset-y-0 left-[var(--split)] w-[3px] -translate-x-1/2 bg-white" aria-hidden="true"></span>
+					<button type="button" class="absolute left-[var(--split)] top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.25)]" role="slider" aria-label="<?php esc_attr_e( 'Compare before and after', 'threeddx' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-compare-handle><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/figma-2026-12/before-after/arrows.svg' ); ?>" width="18" height="12" alt="" class="no-hover-zoom" draggable="false"></button>
+					<span class="absolute left-4 top-4 rounded-full border border-white/40 bg-white/20 px-3.5 py-1.5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-[6px]"><?php echo esc_html( $photos[0][1] ); ?></span>
+					<span class="absolute right-4 top-4 rounded-full border border-white/40 bg-white/20 px-3.5 py-1.5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-[6px]"><?php echo esc_html( $photos[1][1] ); ?></span>
+				</div>
+			<?php endif; ?>
+			<div class="flex flex-col gap-5 p-6 md:p-8 min-[1024px]:w-[36%] min-[1024px]:flex-none xl:w-[432px]">
 				<?php if ( get_sub_field( 'story_label' ) ) : ?>
-					<p class="text-[13px] font-bold uppercase leading-[1.4] tracking-[1.04px] text-primary-500"><?php echo esc_html( get_sub_field( 'story_label' ) ); ?></p>
+					<p class="text-sm font-bold uppercase leading-[1.4] text-primary-500"><?php echo esc_html( get_sub_field( 'story_label' ) ); ?></p>
 				<?php endif; ?>
 				<?php if ( get_sub_field( 'message' ) ) : ?>
 					<p class="rounded-[20px] border border-[#E9EAEA] bg-white px-5 py-4 text-[18px] font-medium !leading-[1.4] text-primary-950 md:text-xl"><?php echo esc_html( get_sub_field( 'message' ) ); ?></p>

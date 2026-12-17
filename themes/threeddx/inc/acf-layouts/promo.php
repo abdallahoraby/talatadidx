@@ -79,7 +79,7 @@ return array(
 			$head( 'offers' ),
 			array(
 				$bg( 'offers' ),
-				$f( 'offers', 'variant', 'Layout', 'button_group', array( 'choices' => array( 'cards' => 'Cards', 'wide' => 'Wide card (price right)', 'feature' => 'Feature + photo + quote', 'split' => 'Split: copy + photo' ), 'default_value' => 'cards' ) ),
+				$f( 'offers', 'variant', 'Layout', 'button_group', array( 'choices' => array( 'cards' => 'Cards', 'wide' => 'Wide card (price right)', 'feature' => 'Feature + photo + quote', 'split' => 'Split: copy + photo', 'bento' => 'Bento (feature + highlight + 6 value cards)' ), 'default_value' => 'cards' ) ),
 				$f( 'offers', 'card_style', 'Card Look', 'button_group', array( 'choices' => array( 'offer' => 'Offer (24px title, button)', 'package' => 'Package (price at foot)', 'value' => 'Value (cyan value at foot)' ), 'default_value' => 'offer' ) ),
 				$f( 'offers', 'columns', 'Columns', 'number', array( 'default_value' => 2, 'min' => 1, 'max' => 4 ) ),
 				$f( 'offers', 'row_heights', 'Card Heights at 1440 (px, per row)', 'text', array( 'instructions' => 'Comma list, one per card row (e.g. "258, 248"). Empty: as tall as the content.' ) ),
@@ -107,6 +107,7 @@ return array(
 				$f( 'offers', 'quote_credit', 'Quote Credit (feature)' ),
 				$f( 'offers', 'after_button', 'Button Under the Cards', 'link' ),
 				// Split (Pterygoid 10423:15108, Digital Zirconia 10423:15188, Single-unit 10423:15228): the first card's tag, title, text, price, price note (the pill), button, link (outlined button) and photo.
+				$f( 'offers', 'bento_order', 'Bento: Order of the Small Cards', 'text', array( 'instructions' => 'Card numbers from 1, comma separated, after the first two (e.g. 3,7,4,5,6,8). Icons follow this order: radiology, group, wallet, graduate, CE, review.' ) ),
 				$f( 'offers', 'split_side', 'Split: Photo Side', 'button_group', array( 'choices' => array( 'right' => 'Right', 'left' => 'Left' ), 'default_value' => 'right' ) ),
 				$f( 'offers', 'split_checks', 'Split: Check List (one per line)', 'textarea' ),
 				$f( 'offers', 'split_steps', 'Split: Numbered Steps (one per line)', 'textarea' ),
