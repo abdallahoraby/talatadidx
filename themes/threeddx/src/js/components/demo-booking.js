@@ -5,7 +5,7 @@
  * slot column's date; picking a slot marks it and fills the hidden day/time
  * fields, the summary line and enables Submit. The form posts to the contact
  * handler; with a Calendly link set, Submit opens Calendly for that day instead
- * (?month=YYYY-MM&date=YYYY-MM-DD).
+ * (?month=YYYY-MM&date=YYYY-MM-DD, plus the name and email typed here).
  */
 const pad = ( n ) => String( n ).padStart( 2, '0' );
 const iso = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }`;
@@ -66,6 +66,13 @@ export default function initDemoBooking() {
 				const url = new URL( base );
 				url.searchParams.set( 'month', iso( selected ).slice( 0, 7 ) );
 				url.searchParams.set( 'date', iso( selected ) );
+				// Calendly fills its own form from these, so the visitor types them once.
+				[ 'name', 'email' ].forEach( ( key ) => {
+					const field = root.elements.namedItem( key );
+					if ( field && field.value ) {
+						url.searchParams.set( key, field.value.trim() );
+					}
+				} );
 				window.open( url.toString(), '_blank', 'noopener' );
 			}
 		} );
