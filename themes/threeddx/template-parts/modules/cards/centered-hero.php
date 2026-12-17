@@ -10,6 +10,10 @@
  * 52/56 bold heading and, 20px under that, the 16/1.4 medium text in a 130px
  * box. The old "Height" field no longer applies.
  *
+ * Without a photo (Legal pages, Figma of 17 Dec 2026: License 11294:14724) the
+ * header is compact: 370px in all, a navy-to-teal gradient under the darken
+ * tone, the copy 64px from the top and bottom and the text box not reserved.
+ *
  * @package threeddx
  */
 
@@ -19,7 +23,7 @@ $text    = get_sub_field( 'text' );
 $image   = get_sub_field( 'background_image' );
 ?>
 
-<section class="page-hero text-left font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="page-hero<?php echo empty( $image['url'] ) ? ' page-hero--compact' : ''; ?> text-left font-sans [font-optical-sizing:none]"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="page-hero__media" aria-hidden="true">
 		<?php if ( ! empty( $image['url'] ) ) : ?>
@@ -45,7 +49,7 @@ $image   = get_sub_field( 'background_image' );
 				<h1 class="text-[36px] font-bold leading-[1.1] tracking-[-2px] text-white md:text-[52px] md:!leading-[56px]"<?php echo threeddx_motion( array( 'clip' => true, 'y' => 32, 'delay' => 350, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $heading ); ?></h1>
 			<?php endif; ?>
 			<?php if ( $text ) : ?>
-				<p class="mt-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white xl:min-h-[130px]"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $text ); ?></p>
+				<p class="mt-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white<?php echo empty( $image['url'] ) ? '' : ' xl:min-h-[130px]'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $text ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>

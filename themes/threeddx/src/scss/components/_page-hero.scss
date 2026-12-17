@@ -94,3 +94,20 @@
 		mix-blend-mode: multiply;
 	}
 }
+
+// Legal pages (License 11294:14724): no photo, a 263px band under the header bar with the
+// header's gradient (#032B3C to #3D7E96) and the copy 64px from the top and bottom.
+.page-hero--compact {
+	.page-hero__media {
+		background: linear-gradient(255deg, #032b3c 0%, #3d7e96 160%);
+	}
+
+	.page-hero__body {
+		min-height: 0;
+		padding-block: 48px;
+
+		@media (min-width: 1280px) {
+			padding-block: 64px;
+		}
+	}
+}
