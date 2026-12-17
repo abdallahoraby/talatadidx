@@ -285,6 +285,38 @@
 	}
 }
 
+// Photo row: product shots side by side, each whole (contain) in an equal white card
+// with the step cards' 20px corners and #DBEBF5 line; stacks under 768.
+.av4-gallery {
+	display: grid;
+	gap: 16px;
+
+	@media (min-width: 768px) {
+		&--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		&--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 24px;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border: 1px solid #dbebf5;
+		border-radius: 20px;
+		background: #fff;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+}
+
 // Step grid.
 .av4-stepgrid {
 	display: grid;

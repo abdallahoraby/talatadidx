@@ -311,6 +311,21 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 		}
 
 		if ( 'img' === $t['t'] ) {
+			// Two or more photos in a row with no words between them (product shots, as on the
+			// photogrammetry article): one row of equal cards, each photo whole inside its card.
+			$run = 1;
+			while ( ! $intro && $i + $run < $k && 'img' === $tok[ $i + $run ]['t'] && ! $tok[ $i + $run ]['text'] && ! $t['text'] ) {
+				$run++;
+			}
+			if ( $run > 1 ) {
+				$out .= '<div class="av4-gallery av4-gallery--' . min( $run, 3 ) . '">';
+				for ( $g = 0; $g < $run; $g++ ) {
+					$out .= '<figure class="av4-gallery__item">' . threeddx_av4_img( $tok[ $i + $g ], '', '(min-width: 1280px) 416px, (min-width: 768px) 33vw, 100vw' ) . '</figure>';
+				}
+				$out .= '</div>';
+				$i  += $run - 1;
+				continue;
+			}
 			$out .= '<div class="av4-figure">' . threeddx_av4_img( $t, $intro ? 'is-panoramic' : '' ) . '</div>';
 			continue;
 		}
