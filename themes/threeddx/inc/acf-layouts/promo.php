@@ -300,6 +300,7 @@ return array(
 			$f( 'faq', 'head_width', 'Header Column Width at 1440 (px)', 'number', array( 'instructions' => 'Empty: 440 with a 369px heading (Promotions). iSmile uses 471.' ) ),
 			$f( 'faq', 'eyebrow', 'Eyebrow' ),
 			$f( 'faq', 'heading', 'Heading' ),
+			$f( 'faq', 'link', 'View All Link (outlined button under the heading)', 'link' ),
 			array(
 				'key'          => 'field_promo_faq_questions',
 				'label'        => 'Questions',

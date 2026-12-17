@@ -13,6 +13,11 @@
 $all_label = get_sub_field( 'all_label' ) ?: __( 'All offers', 'threeddx' );
 $groups    = array_values( array_filter( (array) get_sub_field( 'groups' ) ) );
 $labels    = threeddx_promo_groups();
+
+if ( ! $groups ) {
+	echo '<div id="offers" class="scroll-mt-28" aria-hidden="true"></div>';
+	return;
+}
 $pill      = 'flex-none whitespace-nowrap rounded-full px-[18px] py-2.5 text-sm font-medium leading-[1.4] tracking-[-0.14px] transition-colors aria-[pressed=true]:bg-primary-950 aria-[pressed=true]:text-white aria-[pressed=false]:border aria-[pressed=false]:border-[#E9EAEA] aria-[pressed=false]:bg-white aria-[pressed=false]:px-[17px] aria-[pressed=false]:py-[9px] aria-[pressed=false]:text-primary-950 aria-[pressed=false]:hover:border-primary-300';
 
 threeddx_promo_section_open( 'bg-white' );

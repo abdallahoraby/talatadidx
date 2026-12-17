@@ -23,7 +23,7 @@ threeddx_promo_section_open();
 	<div class="mx-auto max-w-7xl px-4 md:px-10 xl:px-20">
 		<div class="flex flex-col gap-8 overflow-hidden rounded-[32px] border border-[#E9EAEA] bg-white p-5 md:p-8 min-[1024px]:flex-row min-[1024px]:items-start xl:gap-12"<?php echo threeddx_motion( array( 'y' => 32, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( ! empty( $image['url'] ) ) : ?>
-				<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, get_sub_field( 'title' ) ) ); ?>" class="aspect-[460/420] w-full rounded-3xl object-cover min-[1024px]:w-[40%] min-[1024px]:flex-none xl:h-[420px] xl:w-[460px]" loading="lazy">
+				<img src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $image, get_sub_field( 'title' ) ) ); ?>" class="aspect-[460/420] w-full rounded-3xl <?php echo ( ! empty( $image['height'] ) && $image['height'] > $image['width'] ) ? 'bg-[#0A0909] object-contain' : 'object-cover'; ?> min-[1024px]:w-[40%] min-[1024px]:flex-none xl:h-[420px] xl:w-[460px]" loading="lazy">
 			<?php endif; ?>
 			<div class="flex min-w-0 flex-1 flex-col items-start gap-4">
 				<div class="flex flex-wrap items-center gap-3">

@@ -8,6 +8,7 @@
  * (369px wide: a 13px caps cyan eyebrow 12px over a 48/1.2 bold navy
  * heading), 120px from the questions, 16px apart (the shared FAQ question,
  * template-parts/components/faq-item.php). The first question starts open.
+ * An optional outlined "View all FAQs" button sits 24px under the heading.
  *
  * Questions: one per row of the repeater (answer: one paragraph per line).
  *
@@ -31,6 +32,9 @@ threeddx_promo_section_open( 'relative overflow-hidden bg-[#F0F9FF]' );
 					<p class="text-[13px] font-bold uppercase leading-[1.4] tracking-[1.04px] text-primary-500"><?php echo esc_html( get_sub_field( 'eyebrow' ) ); ?></p>
 				<?php endif; ?>
 				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo esc_html( get_sub_field( 'heading' ) ); ?></h2>
+				<?php if ( ! empty( get_sub_field( 'link' )['url'] ) ) : ?>
+					<div class="pt-3"><?php threeddx_promo_button( get_sub_field( 'link' ), 'outline' ); ?></div>
+				<?php endif; ?>
 			</div>
 			<div class="flex min-w-0 flex-1 flex-col gap-4">
 				<?php foreach ( $items as $qi => $q ) : ?>

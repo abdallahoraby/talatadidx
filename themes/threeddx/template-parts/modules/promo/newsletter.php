@@ -29,9 +29,9 @@ threeddx_promo_section_open();
 				<img src="<?php echo esc_url( $icons . 'promo-bell.svg' ); ?>" alt="" class="h-[34px] w-[34px]" aria-hidden="true">
 			</span>
 			<div class="relative flex min-w-0 flex-1 flex-col gap-2.5">
-				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.96px] text-white md:text-[40px] md:tracking-[-1.2px]"><?php echo esc_html( get_sub_field( 'heading' ) ); ?></h2>
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.96px] text-white md:text-[40px] md:tracking-[-1.2px] xl:max-w-[400px]"><?php echo esc_html( get_sub_field( 'heading' ) ); ?></h2>
 				<?php if ( get_sub_field( 'text' ) ) : ?>
-					<p class="text-base font-light !leading-[1.4] tracking-[-0.18px] text-white/85 md:text-[18px]"><?php echo esc_html( get_sub_field( 'text' ) ); ?></p>
+					<p class="text-sm font-light !leading-[1.4] text-white/85 xl:max-w-[460px]"><?php echo esc_html( get_sub_field( 'text' ) ); ?></p>
 				<?php endif; ?>
 			</div>
 			<form class="relative flex w-full items-center gap-2 rounded-full bg-white py-2 pl-6 pr-2 shadow-[0_12px_32px_rgba(0,0,0,0.18)] min-[1024px]:w-[500px] min-[1024px]:flex-none" id="promo-newsletter" action="<?php echo esc_url( $action ?: admin_url( 'admin-post.php' ) ); ?>" method="post">

@@ -140,7 +140,7 @@ function threeddx_promo_head( $args ) {
 		<?php if ( $a['intro'] ) : ?>
 			<p class="font-light !leading-[1.4] <?php echo '18' === $a['intro_size'] ? 'text-base tracking-[-0.18px] md:text-[18px]' : 'text-base tracking-[-0.16px]'; ?> <?php echo $dark ? 'text-white/85' : 'text-[#525252]'; ?>"><?php echo esc_html( $a['intro'] ); ?></p>
 		<?php endif; ?>
-		<?php threeddx_promo_link( $a['link'], $dark ); ?>
+		<?php $dark ? threeddx_promo_link( $a['link'], true ) : threeddx_promo_button( $a['link'], 'outline' ); ?>
 	</div>
 	<?php
 }
