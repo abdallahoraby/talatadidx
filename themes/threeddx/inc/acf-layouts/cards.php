@@ -6068,8 +6068,14 @@ return array(
                     'label'         => 'Layout',
                     'name'          => 'layout',
                     'type'          => 'button_group',
-                    'choices'       => array( 'side' => 'Form beside the contact cards', 'stacked' => 'Full-width form, contact cards in a row below (tinted band)' ),
+                    'choices'       => array( 'side' => 'Form beside the contact cards', 'stacked' => 'Full-width form, contact cards in a row below (tinted band)', 'dark' => 'Dark band: contact cards and socials beside a white form card' ),
                     'default_value' => 'side',
+                ),
+                array(
+                    'key'   => 'field_contact_form_eyebrow',
+                    'label' => 'Eyebrow (dark layout)',
+                    'name'  => 'eyebrow',
+                    'type'  => 'text',
                 ),
                 array(
                     'key'   => 'field_contact_form_title',

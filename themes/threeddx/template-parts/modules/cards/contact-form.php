@@ -44,6 +44,117 @@ $fields  = array(
 	array( 'practice', __( 'Practice Name', 'threeddx' ), 'text', 'Your practice or lab', 'organization', false ),
 );
 
+// "Dark" (Contact Us, Figma of 17 Dec 2026, Band · Contact form 11277:56365): a
+// navy-to-teal gradient band, 60px tall padding; a 480px column (24px apart: a
+// 14px bold #66D1ED eyebrow, the 48/1.2 bold white title, a light white line,
+// four glass contact cards 12px apart and "Follow us" with the social icons)
+// 80px from a 720px white form card (44px padding, 28px corners, 20px apart:
+// two rows of two fields, the message box, a consent line and a full-width
+// orange button).
+if ( 'dark' === get_sub_field( 'layout' ) ) :
+	$eyebrow = get_sub_field( 'eyebrow' );
+	$socials = array();
+	if ( have_rows( 'utility_socials', 'option' ) ) {
+		while ( have_rows( 'utility_socials', 'option' ) ) {
+			the_row();
+			if ( get_sub_field( 'url' ) && get_sub_field( 'platform' ) ) {
+				$socials[] = array( 'platform' => get_sub_field( 'platform' ), 'url' => get_sub_field( 'url' ) );
+			}
+		}
+	}
+	if ( ! $socials ) {
+		foreach ( array( 'linkedin', 'x', 'youtube', 'instagram' ) as $p ) {
+			$socials[] = array( 'platform' => $p, 'url' => '#' );
+		}
+	}
+	$d_label = 'text-sm font-medium leading-[1.4] text-primary-950';
+	$d_input = 'w-full rounded-xl border border-[#DBE3EB] bg-[#F5F7FA] px-4 text-[15px] font-normal text-primary-950 placeholder:text-[#8C99A6] transition-colors focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20';
+	$d_order = array( $fields[0], $fields[3], $fields[1], $fields[2] );
+	?>
+	<section class="<?php echo esc_attr( $band['class'] ); ?> bg-[linear-gradient(160deg,#032B3C_0%,#3D7E96_150%)] font-sans [font-optical-sizing:none] min-[1024px]:bg-[linear-gradient(-70.5deg,#032B3C_-12.3%,#3D7E96_155.5%)]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-12 xl:gap-20 xl:px-20">
+			<div class="flex flex-col gap-6 min-[1024px]:w-[400px] min-[1024px]:flex-none xl:w-[480px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php if ( $eyebrow ) : ?>
+					<p class="text-sm font-bold uppercase leading-[1.4] text-[#66D1ED]"><?php echo esc_html( $eyebrow ); ?></p>
+				<?php endif; ?>
+				<?php if ( $title ) : ?>
+					<h2 class="text-[36px] font-bold !leading-[1.2] tracking-[-1.08px] text-white md:text-[48px] md:tracking-[-1.44px]"><?php echo esc_html( $title ); ?></h2>
+				<?php endif; ?>
+				<?php if ( $intro ) : ?>
+					<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white"><?php echo esc_html( $intro ); ?></p>
+				<?php endif; ?>
+				<?php if ( $items ) : ?>
+					<ul class="flex flex-col gap-3">
+						<?php foreach ( $items as $item ) : ?>
+							<?php
+							$line = trim( strtok( (string) ( $item['value'] ?? '' ), "\n" ) );
+							$href = $item['link'] ?? '';
+							$tag  = $href ? 'a' : 'div';
+							?>
+							<li>
+								<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $href ? ' href="' . esc_url( $href ) . '"' : ''; ?> class="flex items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] px-5 py-4 text-white transition-colors<?php echo $href ? ' hover:bg-white/[0.1]' : ''; ?>">
+									<span class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.18)]">
+										<svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="<?php echo esc_attr( $icons[ $item['icon'] ?? 'phone' ] ?? $icons['phone'] ); ?>" stroke="#66D1ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+									</span>
+									<span class="flex min-w-0 flex-col gap-0.5 leading-[1.4]">
+										<span class="text-xs font-light"><?php echo esc_html( $item['label'] ); ?></span>
+										<span class="text-lg font-bold md:text-xl"><?php echo esc_html( $line ); ?></span>
+									</span>
+								</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+				<div class="flex flex-col gap-3">
+					<p class="text-sm font-semibold text-white/75"><?php esc_html_e( 'Follow us', 'threeddx' ); ?></p>
+					<div class="flex items-center gap-3">
+						<?php foreach ( $socials as $social ) : ?>
+							<a href="<?php echo esc_url( $social['url'] ); ?>" class="flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
+								<span class="h-3.5 w-3.5"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</div>
+			<form id="<?php echo esc_attr( $form_id ); ?>" class="flex min-w-0 flex-1 flex-col gap-5 rounded-[28px] bg-white px-5 py-8 shadow-[0_24px_60px_rgba(0,13,26,0.25)] md:p-11 xl:max-w-[720px]" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 120, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<input type="hidden" name="action" value="threeddx_contact">
+				<input type="hidden" name="return" value="<?php echo esc_url( get_permalink() ); ?>">
+				<?php wp_nonce_field( 'threeddx_contact', 'threeddx_contact_nonce' ); ?>
+				<div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+				<?php if ( 'sent' === $status ) : ?>
+					<p class="rounded-xl bg-[#F0F9FF] px-4 py-3 text-base font-medium leading-[1.4] text-primary-950" role="status"><?php esc_html_e( 'Thank you, your message has been sent. Our team will get back to you within one business day.', 'threeddx' ); ?></p>
+				<?php elseif ( 'error' === $status ) : ?>
+					<p class="rounded-xl bg-[#FFF1EA] px-4 py-3 text-base font-medium leading-[1.4] text-[#9A3A0B]" role="alert"><?php esc_html_e( 'Sorry, the message could not be sent. Please check the required fields or email us directly.', 'threeddx' ); ?></p>
+				<?php endif; ?>
+				<?php foreach ( array_chunk( $d_order, 2 ) as $row ) : ?>
+					<div class="grid gap-5 md:grid-cols-2 md:gap-4">
+						<?php foreach ( $row as $f ) : ?>
+							<label class="flex flex-col gap-2" for="<?php echo esc_attr( $form_id . '-' . $f[0] ); ?>">
+								<span class="<?php echo esc_attr( $d_label ); ?>"><?php echo esc_html( $f[1] ); ?></span>
+								<input id="<?php echo esc_attr( $form_id . '-' . $f[0] ); ?>" class="<?php echo esc_attr( $d_input ); ?> h-[52px]" type="<?php echo esc_attr( $f[2] ); ?>" name="<?php echo esc_attr( $f[0] ); ?>" placeholder="<?php echo esc_attr( $f[3] ); ?>" autocomplete="<?php echo esc_attr( $f[4] ); ?>"<?php echo $f[5] ? ' required' : ''; ?>>
+							</label>
+						<?php endforeach; ?>
+					</div>
+				<?php endforeach; ?>
+				<label class="flex flex-col gap-2" for="<?php echo esc_attr( $form_id . '-message' ); ?>">
+					<span class="<?php echo esc_attr( $d_label ); ?>"><?php esc_html_e( 'Message', 'threeddx' ); ?></span>
+					<textarea id="<?php echo esc_attr( $form_id . '-message' ); ?>" class="<?php echo esc_attr( $d_input ); ?> h-28 resize-y pt-3.5" name="message" placeholder="<?php esc_attr_e( 'Tell us about your case or question…', 'threeddx' ); ?>" required></textarea>
+				</label>
+				<label class="flex cursor-pointer items-start gap-3 text-sm font-light leading-[1.4] text-[#525252]" for="<?php echo esc_attr( $form_id . '-consent' ); ?>">
+					<input id="<?php echo esc_attr( $form_id . '-consent' ); ?>" type="checkbox" name="consent" value="1" class="mt-px h-5 w-5 flex-none cursor-pointer appearance-none rounded-md border-[1.5px] border-primary-500 bg-white bg-center bg-no-repeat checked:bg-primary-500 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20d=%22M3.5%208.5l3%203%206-7%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E')] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/30" required>
+					<span><?php esc_html_e( 'I agree to be contacted by 3DDX by phone, email or text about my request.', 'threeddx' ); ?> <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" class="underline-offset-2 hover:text-primary-500 hover:underline"><?php esc_html_e( 'See our privacy policy.', 'threeddx' ); ?></a></span>
+				</label>
+				<button type="submit" class="group inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors hover:bg-secondary-600">
+					<?php echo esc_html( $button ); ?>
+					<svg class="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12m0 0-4.5-4.5M15 9l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+			</form>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
+
 // "Stacked" (Contact Us final frame 9931:11393): a #F0F9FF band; the form card
 // across the full width (48px padding, 64px apart: a 360px intro with a
 // 32/1.1 bold title over a light line, beside the fields, 24px apart), then,
