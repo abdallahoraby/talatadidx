@@ -5,7 +5,10 @@
  * The Legal pages' text (Figma section 10350:14441), 96px over and under, in
  * two designs:
  *
- *  - "sidebar" (Privacy Policy 10350:14669, License 10350:15008): a 320px
+ *  - "divided" (License 10350:15008, and Terms / Privacy V2 11148:15457,
+ *    11148:15737 of 17 Dec 2026): the text column first, the cyan-tint
+ *    "On this page" card 32px to its right, headings numbered;
+ *  - "sidebar" (Privacy Policy 10350:14669): a 320px
  *    "On this page" card (1px #E9EAEA, 20px corners, 24px padding; a 20/1.4
  *    medium navy title, then 8px-padded light 16/1.4 #525252 links, the
  *    current one cyan) 64px from the text: sections 40px apart, each a
@@ -35,6 +38,10 @@ $band     = threeddx_band();
 $uid      = wp_unique_id( 'legal-' );
 
 foreach ( $sections as $i => &$s ) {
+	// The License layout numbers its headings ("1. Overview"); add the number where the text has none.
+	if ( $divided && ! preg_match( '/^\d/', $s['heading'] ) ) {
+		$s['heading'] = ( $i + 1 ) . '. ' . $s['heading'];
+	}
 	$s['id'] = $uid . '-' . sanitize_title( $s['toc_label'] ?: $s['heading'] );
 }
 unset( $s );
@@ -88,8 +95,8 @@ $body = function ( $text ) {
 			</div>
 		</div>
 	<?php else : ?>
-		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-start min-[1024px]:gap-16 xl:px-20">
-			<nav class="flex flex-col gap-1 rounded-[20px] <?php echo $divided ? 'bg-[rgba(0,161,213,0.06)]' : 'border border-[#E9EAEA]'; ?> p-6 min-[1024px]:sticky min-[1024px]:top-28 min-[1024px]:w-[300px] min-[1024px]:flex-none xl:w-[320px]" aria-label="<?php echo esc_attr( $toc ); ?>">
+		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-start <?php echo $divided ? 'min-[1024px]:gap-8' : 'min-[1024px]:gap-16'; ?> xl:px-20">
+			<nav class="flex flex-col gap-1 rounded-[20px]<?php echo $divided ? ' min-[1024px]:order-2' : ''; ?> <?php echo $divided ? 'bg-[rgba(0,161,213,0.06)]' : 'border border-[#E9EAEA]'; ?> p-6 min-[1024px]:sticky min-[1024px]:top-28 min-[1024px]:w-[300px] min-[1024px]:flex-none xl:w-[320px]" aria-label="<?php echo esc_attr( $toc ); ?>">
 				<p class="pb-3 text-xl font-medium leading-[1.4] text-primary-950"><?php echo esc_html( $toc ); ?></p>
 				<?php foreach ( $sections as $s ) : ?>
 					<a href="#<?php echo esc_attr( $s['id'] ); ?>" class="py-2 text-base font-light leading-[1.4] tracking-[-0.16px] text-[#525252] transition-colors hover:text-primary-500 aria-[current=true]:text-primary-500" data-ab-toc><?php echo esc_html( $s['toc_label'] ?: $s['heading'] ); ?></a>

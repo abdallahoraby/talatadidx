@@ -5310,6 +5310,10 @@ video {
     gap: 1.5rem;
   }
 
+  .min-\[1024px\]\:gap-8 {
+    gap: 2rem;
+  }
+
   .min-\[1024px\]\:gap-x-5 {
     -moz-column-gap: 1.25rem;
          column-gap: 1.25rem;
