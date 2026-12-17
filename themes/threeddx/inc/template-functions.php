@@ -66,6 +66,36 @@ function threeddx_pingback_header() {
 add_action( 'wp_head', 'threeddx_pingback_header' );
 
 /**
+ * Open NewConnect sign-in links in a new tab across front-end templates.
+ */
+function threeddx_open_sign_in_links_in_new_tab( $html ) {
+	$sign_in_url = 'https://3ddiagnostix.com/newconnect-ui/auth/sign-in';
+	$tags        = new WP_HTML_Tag_Processor( $html );
+
+	while ( $tags->next_tag( 'A' ) ) {
+		if ( $sign_in_url !== $tags->get_attribute( 'href' ) ) {
+			continue;
+		}
+
+		$tags->set_attribute( 'target', '_blank' );
+		$rel = trim( (string) $tags->get_attribute( 'rel' ) );
+		if ( ! preg_match( '/(?:^|\s)noopener(?:\s|$)/i', $rel ) ) {
+			$tags->set_attribute( 'rel', trim( $rel . ' noopener' ) );
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+
+add_filter( 'template_include', function ( $template ) {
+	if ( $template && class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		ob_start( 'threeddx_open_sign_in_links_in_new_tab' );
+	}
+
+	return $template;
+}, PHP_INT_MAX );
+
+/**
  * Length of a YouTube video as the Figma "3 Min" pill text ("4 MIN", or
  * "50 SEC" under a minute), read from the video's watch page and cached for
  * a week. Empty for non-YouTube links or when YouTube can't be reached.
