@@ -50,6 +50,7 @@ const PAGES = [
 	['privacy-policy', 'Privacy Policy', 'Legal'],
 	['terms-and-conditions', 'Terms and Conditions', 'Legal'],
 	['license', 'License', 'Legal'],
+	['all-on-x-a-complete-guide-to-full-arch-guided-surgery', 'Article: All-on-X guide', 'Articles'],
 ];
 module.exports = { PAGES };
 const slugs = new Set(PAGES.map(([s]) => s));
