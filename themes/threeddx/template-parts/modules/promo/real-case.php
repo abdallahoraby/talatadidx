@@ -2,7 +2,7 @@
 /**
  * Promo: Real Case (promo_real-case). Promotions "From scan to smile" (Figma
  * 10423:15207, 68px top and bottom): the header 40px over one 502px row on
- * cyan at 6% (24px corners): a before/after slider (24px corners; each photo
+ * cyan at 6% (square from 1024 up, as in Figma; 24px corners on phones): a before/after slider (24px corners; each photo
  * fills its side of a 3px white divider with a 44px white drag handle, and
  * frosted "Before" / "After" pills in the top corners) beside a 432px story
  * column (32px padding, 20px between parts): a cyan caps label, a white
@@ -32,7 +32,7 @@ threeddx_promo_section_open();
 			)
 		);
 		?>
-		<div class="flex flex-col overflow-hidden rounded-3xl bg-[rgba(0,161,213,0.06)] min-[1024px]:flex-row xl:h-[502px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="flex flex-col overflow-hidden rounded-3xl bg-[rgba(0,161,213,0.06)] min-[1024px]:flex-row min-[1024px]:rounded-none xl:h-[502px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( ! empty( $before['url'] ) && ! empty( $after['url'] ) ) : ?>
 				<div class="relative flex aspect-[848/502] w-full touch-pan-y select-none overflow-hidden rounded-3xl bg-white min-[1024px]:aspect-auto min-[1024px]:min-w-0 min-[1024px]:flex-1 [--split:50%]" data-compare-slider>
 					<img src="<?php echo esc_url( $before['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $before, $photos[0][1] ) ); ?>" class="h-full w-[var(--split)] flex-none object-cover" draggable="false" loading="lazy">

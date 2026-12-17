@@ -5335,6 +5335,10 @@ video {
     overflow: visible;
   }
 
+  .min-\[1024px\]\:rounded-none {
+    border-radius: 0px;
+  }
+
   .min-\[1024px\]\:bg-\[linear-gradient\(-70\.5deg\2c \#032B3C_-12\.3\%\2c \#3D7E96_155\.5\%\)\] {
     background-image: linear-gradient(-70.5deg,#032B3C -12.3%,#3D7E96 155.5%);
   }
