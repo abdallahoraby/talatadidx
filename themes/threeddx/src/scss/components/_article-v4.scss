@@ -2,14 +2,12 @@
 // markup from inc/article-v4.php). Sizes are Figma's at 1440 (1280px column); photos
 // keep Figma's proportions at other widths and the side-by-side rows stack under 1024.
 
-// Article posts: the hero photo as it is (Figma hides every tone layer on this page).
-// Under 1024 the title sits over the bright laptop, so phones and tablets keep the navy fade.
-.page-hero--plain {
+// Article hero with the "Tone · Darken" layer from Figma (11106:15196).
+.page-hero--article {
 	.page-hero__glow { display: none; }
 
-	@media (min-width: 1024px) {
-		.page-hero__media::after { display: none; }
-	}
+	.page-hero__media {
+		isolation: isolate;
 
 	// Figma fills a 1440x705 frame with the photo and shows its top 600px.
 	.page-hero__media img { height: 117.5%; object-position: center top; }
@@ -48,6 +46,22 @@
 	font-weight: 700;
 	line-height: 1.1;
 	@media (min-width: 768px) { font-size: 30px; }
+}
+
+.av4-h2.av4-key-differences-heading {
+	color: #032b3d;
+}
+
+.av4 .av4-key-differences-list {
+	list-style: decimal outside;
+	padding-inline-start: 1.25em;
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.av4 .av4-key-differences-list ul {
+	list-style: disc outside;
+	padding-inline-start: 1.25em;
 }
 
 .av4-h3 {
@@ -95,6 +109,25 @@
 	}
 }
 
+.av4-image-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+
+	@media (min-width: 768px) {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: contain;
+	}
+}
+
 // Text + photo rows.
 .av4-media {
 	display: flex;
@@ -131,6 +164,27 @@
 		.av4-media__img {
 			@media (min-width: 1024px) { width: 40.625%; } // 520 / 1280
 			img { aspect-ratio: 520 / 287; }
+		}
+	}
+
+	&--angulation {
+		gap: 16px;
+
+		@media (min-width: 768px) {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 24px;
+		}
+
+		.av4-media__img {
+			width: min(100%, 300px);
+
+			img {
+				max-height: 260px;
+				aspect-ratio: auto;
+				object-fit: contain;
+				@media (min-width: 768px) { object-position: right top; }
+			}
 		}
 	}
 

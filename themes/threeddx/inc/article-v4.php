@@ -28,7 +28,23 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Text of an element with the editor's blanket bold removed.
+ * Imported posts whose original title and emphasis belong in the article body.
+ *
+ * @return bool
+ */
+function threeddx_av4_restore_article_formatting() {
+	return is_singular( 'post' ) && is_single( array(
+		'what-is-a-stackable-surgical-guide-and-when-do-you-need-one',
+		'planning-implants-digitally-why-its-a-must-for-modern-dentistry',
+		'all-on-x-a-complete-guide-to-full-arch-guided-surgery',
+		'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained',
+		'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know',
+		'surgical-guides-the-key-to-predictable-implant-success',
+	) );
+}
+
+/**
+ * Extract inline markup from an article element.
  *
  * @param DOMNode $node Element.
  * @return string Inline HTML.
@@ -42,7 +58,16 @@ function threeddx_av4_inline( DOMNode $node ) {
 		$html .= $node->ownerDocument->saveHTML( $c );
 	}
 	$html = preg_replace( '#<img[^>]*>#i', '', $html );
-	$html = preg_replace( '#</?(b|strong|span|p|figure|div)(\s[^>]*)?>#i', '', $html );
+	$html = preg_replace( '#</?(span|p|figure|div)(\s[^>]*)?>#i', '', $html );
+	if ( threeddx_av4_restore_article_formatting() || ( is_singular( 'post' ) && is_single( array(
+		'why-full-arch-zirconia-restorations-are-the-gold-standard-in-dentistry',
+		'top-5-freehand-implant-mistakes-and-how-to-avoid-them-with-guided-surgery',
+	) ) ) ) {
+		$html = preg_replace( '#<b(?:\s[^>]*)?>#i', '<strong>', $html );
+		$html = preg_replace( '#</b>#i', '</strong>', $html );
+	} else {
+		$html = preg_replace( '#</?(b|strong)(\s[^>]*)?>#i', '', $html );
+	}
 	$html = preg_replace( '#<br\s*/?>#i', ' ', $html );
 	$html = str_replace( array( '&nbsp;', "\xC2\xA0" ), ' ', $html );
 	return trim( preg_replace( '/\s+/u', ' ', $html ) );
@@ -58,6 +83,16 @@ function threeddx_av4_term( $html ) {
 	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
 	if ( preg_match( '/^(.{2,60}?)\s*[–—]\s+(.+)$/us', $text, $m ) || preg_match( '/^([^:.]{2,60}):\s+(.+)$/us', $text, $m ) ) {
 		if ( str_word_count( $m[1] ) <= 7 ) {
+			if ( threeddx_av4_restore_article_formatting() ) {
+				// Keep the card layout when the markup can be split at the label.
+				$whole_bold = preg_match( '#^<strong>([^<]+)</strong>$#i', $html, $bold );
+				$content    = $whole_bold ? $bold[1] : $html;
+				if ( ! preg_match( '#^(?:[^<]+?|<strong>[^<]+?</strong>)(?:\s*[–—-]\s+|:\s+)(.+)$#us', $content, $parts )
+					&& ! preg_match( '#^<strong>[^<]+?:</strong>\s+(.+)$#us', $content, $parts ) ) {
+					return null;
+				}
+				return array( trim( $m[1] ), $whole_bold ? '<strong>' . trim( $parts[1] ) . '</strong>' : trim( $parts[1] ) );
+			}
 			return array( trim( $m[1] ), trim( $m[2] ) );
 		}
 	}
@@ -76,6 +111,16 @@ function threeddx_av4_tokens( $html ) {
 	$doc->loadHTML( '<?xml encoding="utf-8"?><div id="av4">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
 	libxml_clear_errors();
 	$root   = $doc->getElementById( 'av4' );
+	foreach ( $root->getElementsByTagName( 'a' ) as $link ) {
+		$href = trim( $link->getAttribute( 'href' ) );
+		if ( '' === $href || '#' === $href[0] || preg_match( '#^(?!https?://)[a-z][a-z0-9+.-]*:#i', $href ) ) {
+			continue;
+		}
+		$rel = preg_split( '/\s+/', strtolower( $link->getAttribute( 'rel' ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$rel = array_diff( $rel, array( 'opener' ) );
+		$link->setAttribute( 'target', '_blank' );
+		$link->setAttribute( 'rel', implode( ' ', array_unique( array_merge( $rel, array( 'noopener' ) ) ) ) );
+	}
 	$tokens = array();
 	$imgs   = function ( DOMNode $n, $with_text ) use ( &$tokens ) {
 		foreach ( ( $n instanceof DOMElement ? $n->getElementsByTagName( 'img' ) : array() ) as $img ) {
@@ -93,6 +138,15 @@ function threeddx_av4_tokens( $html ) {
 			continue;
 		}
 		$tag = strtolower( $n->nodeName );
+		if ( 'ol' === $tag && is_single( 'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained' ) ) {
+			$previous = end( $tokens );
+			if ( 'h' === ( $previous['t'] ?? '' ) && false !== strpos( $previous['text'], 'Key Differences: All-on-X vs All-on-4' ) ) {
+				$tokens[ count( $tokens ) - 1 ]['class'] = 'av4-key-differences-heading';
+				$n->setAttribute( 'class', 'av4-key-differences-list' );
+				$tokens[] = array( 't' => 'key-differences-list', 'html' => $doc->saveHTML( $n ) );
+				continue;
+			}
+		}
 		if ( preg_match( '/^h([1-6])$/', $tag, $hm ) ) {
 			$text = trim( html_entity_decode( wp_strip_all_tags( $n->textContent ), ENT_QUOTES, 'UTF-8' ) );
 			if ( '' !== $text ) {
@@ -121,6 +175,21 @@ function threeddx_av4_tokens( $html ) {
 			$tokens[] = array( 't' => 'raw', 'html' => $doc->saveHTML( $n ) );
 		}
 	}
+	if ( is_single( 'how-photogrammetry-is-transforming-full-arch-implant-workflows-with-3ddx' ) ) {
+		$grouped = array();
+		for ( $i = 0, $count = count( $tokens ); $i < $count; $i++ ) {
+			if ( 'img' !== $tokens[ $i ]['t'] || 'img' !== ( $tokens[ $i + 1 ]['t'] ?? '' ) ) {
+				$grouped[] = $tokens[ $i ];
+				continue;
+			}
+			$images = array( $tokens[ $i ] );
+			while ( 'img' === ( $tokens[ $i + 1 ]['t'] ?? '' ) ) {
+				$images[] = $tokens[ ++$i ];
+			}
+			$grouped[] = array( 't' => 'image-row', 'images' => $images );
+		}
+		$tokens = $grouped;
+	}
 	// Editors use any heading level: the highest one used marks sections, the rest subheads.
 	$levels = array_column( array_filter( $tokens, fn( $t ) => 'h' === $t['t'] ), 'lvl' );
 	// A level used only once (a stray h1 title) does not split the article.
@@ -129,7 +198,7 @@ function threeddx_av4_tokens( $html ) {
 	$top    = $multi ? min( $multi ) : ( $levels ? min( $levels ) : 2 );
 	foreach ( $tokens as &$t ) {
 		if ( 'h' === $t['t'] ) {
-			$t['t'] = $t['lvl'] <= $top ? 'h2' : 'h3';
+			$t['t'] = isset( $t['class'] ) || $t['lvl'] <= $top ? 'h2' : 'h3';
 		}
 	}
 	unset( $t );
@@ -142,11 +211,12 @@ function threeddx_av4_tokens( $html ) {
  * @param array  $img   Token.
  * @param string $class Classes.
  * @param string $sizes Sizes attribute.
+ * @param string $size  WordPress attachment size.
  * @return string
  */
-function threeddx_av4_img( $img, $class, $sizes = '(min-width: 1280px) 960px, 100vw' ) {
+function threeddx_av4_img( $img, $class, $sizes = '(min-width: 1280px) 960px, 100vw', $size = 'large' ) {
 	if ( $img['id'] && wp_attachment_is_image( $img['id'] ) ) {
-		return wp_get_attachment_image( $img['id'], 'large', false, array( 'class' => $class, 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $img['alt'] ) );
+		return wp_get_attachment_image( $img['id'], $size, false, array( 'class' => $class, 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $img['alt'] ) );
 	}
 	return '<img src="' . esc_url( $img['src'] ) . '" alt="' . esc_attr( $img['alt'] ) . '" class="' . esc_attr( $class ) . '" loading="lazy">';
 }
@@ -158,6 +228,9 @@ function threeddx_av4_img( $img, $class, $sizes = '(min-width: 1280px) 960px, 10
  * @return string
  */
 function threeddx_av4_li_text( $html ) {
+	if ( threeddx_av4_restore_article_formatting() && $html !== wp_strip_all_tags( $html ) ) {
+		return wp_kses_post( $html );
+	}
 	$term = threeddx_av4_term( $html );
 	if ( $term ) {
 		return '<strong>' . esc_html( $term[0] ) . '</strong> – ' . esc_html( $term[1] );
@@ -183,7 +256,7 @@ function threeddx_av4_list( $items, $heading, $beside ) {
 	if ( $all_term && preg_match( '/workflow|process|step|protocol|how it works/i', $heading ) ) {
 		$out = '<ol class="av4-steps">';
 		foreach ( $terms as $i => $t ) {
-			$out .= '<li><span class="av4-steps__index' . ( $i === $n - 1 && $n > 2 ? ' is-last' : '' ) . '">' . ( $i + 1 ) . '</span><p><strong>' . esc_html( $t[0] ) . '</strong> – ' . esc_html( $t[1] ) . '</p></li>';
+			$out .= '<li><span class="av4-steps__index' . ( $i === $n - 1 && $n > 2 ? ' is-last' : '' ) . '">' . ( $i + 1 ) . '</span><p>' . threeddx_av4_li_text( $items[ $i ] ) . '</p></li>';
 		}
 		return $out . '</ol>';
 	}
@@ -194,7 +267,8 @@ function threeddx_av4_list( $items, $heading, $beside ) {
 			$numbered = $n > 2;
 			$out      = '<div class="av4-cards' . ( $numbered ? ' av4-cards--numbered' : '' ) . '">';
 			foreach ( $terms as $i => $t ) {
-				$out .= '<div class="av4-card">' . ( $numbered ? '<p class="av4-card__num">' . esc_html( sprintf( '%02d', $i + 1 ) ) . '</p>' : '' ) . '<p class="av4-card__title">' . esc_html( $t[0] ) . '</p><p class="av4-card__text">' . esc_html( $t[1] ) . '</p></div>';
+				$description = threeddx_av4_restore_article_formatting() ? wp_kses_post( $t[1] ) : esc_html( $t[1] );
+				$out .= '<div class="av4-card">' . ( $numbered ? '<p class="av4-card__num">' . esc_html( sprintf( '%02d', $i + 1 ) ) . '</p>' : '' ) . '<p class="av4-card__title">' . esc_html( $t[0] ) . '</p><p class="av4-card__text">' . $description . '</p></div>';
 			}
 			return $out . '</div>';
 		}
@@ -202,8 +276,8 @@ function threeddx_av4_list( $items, $heading, $beside ) {
 		$short = $n >= 3 && count( array_filter( $plain, fn( $s ) => mb_strlen( trim( $s ) ) <= 40 && ! preg_match( '/[.!?]\s*$/', trim( $s ) ) ) ) === $n;
 		if ( $short ) {
 			$out = '<ul class="av4-chips">';
-			foreach ( $plain as $s ) {
-				$out .= '<li>' . esc_html( trim( $s ) ) . '</li>';
+			foreach ( $plain as $i => $s ) {
+				$out .= '<li>' . ( threeddx_av4_restore_article_formatting() ? wp_kses_post( $items[ $i ] ) : esc_html( trim( $s ) ) ) . '</li>';
 			}
 			return $out . '</ul>';
 		}
@@ -250,9 +324,12 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 				$j    += 2;
 			}
 			if ( count( $run ) >= 3 ) {
-				$out .= '<div class="av4-stepgrid">';
+				$in_row = is_single( 'all-on-x-a-complete-guide-to-full-arch-guided-surgery' )
+					&& 'Guided Surgical Workflow' === $sub;
+				$sizes  = $in_row ? '(min-width: 768px) 25vw, 50vw' : '(min-width: 1280px) 632px, 100vw';
+				$out   .= '<div class="' . ( $in_row ? 'av4-image-row' : 'av4-stepgrid' ) . '">';
 				foreach ( $run as $n => $pr ) {
-					$out .= '<figure class="av4-stepcard">' . threeddx_av4_img( $pr[1], 'av4-stepcard__img', '(min-width: 1280px) 632px, 100vw' ) . '<figcaption><span class="av4-stepcard__label">' . esc_html( sprintf( __( 'Step %d', 'threeddx' ), $n + 1 ) ) . '</span><span class="av4-stepcard__text">' . wp_kses_post( $pr[0]['html'] ) . '</span></figcaption></figure>';
+					$out .= '<figure class="av4-stepcard">' . threeddx_av4_img( $pr[1], 'av4-stepcard__img', $sizes ) . '<figcaption><span class="av4-stepcard__label">' . esc_html( sprintf( __( 'Step %d', 'threeddx' ), $n + 1 ) ) . '</span><span class="av4-stepcard__text">' . wp_kses_post( $pr[0]['html'] ) . '</span></figcaption></figure>';
 				}
 				$out .= '</div>';
 				$i    = $j - 1;
@@ -285,7 +362,12 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 			if ( $img ) {
 				$terms    = array_map( 'threeddx_av4_term', $items );
 				$numbered = count( $items ) > 1 && ! in_array( null, $terms, true ) && preg_match( '/workflow|process|step|protocol|how it works/i', $heading );
-				$out     .= '<div class="av4-media' . ( $numbered ? ' av4-media--steps' : '' ) . '"><div class="av4-media__text">' . threeddx_av4_list( $items, $heading, true ) . '</div><div class="av4-media__img">' . threeddx_av4_img( $img, '', '(min-width: 1280px) 560px, 100vw' ) . '</div></div>';
+				$angulation = is_single( 'top-5-freehand-implant-mistakes-and-how-to-avoid-them-with-guided-surgery' ) && false !== stripos( $heading, 'Improper Implant Angulation' );
+				$modifier   = $angulation ? ' av4-media--angulation' : ( $numbered ? ' av4-media--steps' : '' );
+				$image      = $angulation
+					? threeddx_av4_img( $img, '', '(min-width: 360px) 300px, 100vw', 'full' )
+					: threeddx_av4_img( $img, '', '(min-width: 1280px) 560px, 100vw' );
+				$out       .= '<div class="av4-media' . $modifier . '"><div class="av4-media__text">' . threeddx_av4_list( $items, $heading, true ) . '</div><div class="av4-media__img">' . $image . '</div></div>';
 			} else {
 				$out .= threeddx_av4_list( $items, $heading, false );
 			}
@@ -330,8 +412,29 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 			continue;
 		}
 
+		if ( 'image-row' === $t['t'] ) {
+			$out  .= '<div class="av4-image-row">';
+			$sizes = count( $t['images'] ) > 2 ? '(min-width: 768px) 25vw, 50vw' : '50vw';
+			foreach ( $t['images'] as $image ) {
+				$out .= threeddx_av4_img( $image, '', $sizes );
+			}
+			$out .= '</div>';
+			continue;
+		}
+
 		if ( 'h3' === $t['t'] ) {
 			$out .= '<h3 class="av4-h3">' . wp_kses_post( $t['html'] ) . '</h3>';
+			continue;
+		}
+
+		if ( 'key-differences-list' === $t['t'] ) {
+			$list = wp_kses_post( $t['html'] );
+			if ( 'img' === ( $tok[ $i + 1 ]['t'] ?? '' ) ) {
+				$i++;
+				$out .= '<div class="av4-media"><div class="av4-media__text">' . $list . '</div><div class="av4-media__img">' . threeddx_av4_img( $tok[ $i ], '', '(min-width: 1280px) 560px, 100vw' ) . '</div></div>';
+			} else {
+				$out .= $list;
+			}
 			continue;
 		}
 
@@ -401,9 +504,12 @@ function threeddx_article_v4( $html, $use_lead = true ) {
 	$before = array();
 	$after  = array();
 	$photo  = '';
+	$side_photo = is_single( 'all-on-x-a-complete-guide-to-full-arch-guided-surgery' );
 	foreach ( $intro as $t ) {
 		if ( 'img' === $t['t'] && ! $photo ) {
-			$photo = '<div class="av4-figure av4-figure--panoramic">' . threeddx_av4_img( $t, 'is-panoramic' ) . '</div>';
+			$photo = $side_photo
+				? '<div class="av4-media__img">' . threeddx_av4_img( $t, '', '(min-width: 1280px) 490px, (min-width: 1024px) 44vw, 100vw' ) . '</div>'
+				: '<div class="av4-figure av4-figure--panoramic">' . threeddx_av4_img( $t, 'is-panoramic' ) . '</div>';
 			continue;
 		}
 		if ( $photo ) {
@@ -413,17 +519,44 @@ function threeddx_article_v4( $html, $use_lead = true ) {
 		}
 	}
 	$intro_html = threeddx_av4_run( $before, '', '', true );
+	if ( $side_photo && $photo ) {
+		$intro_html = '<div class="av4-media"><div class="av4-media__text av4-intro">' . $intro_html . '</div>' . $photo . '</div>';
+		$photo = '';
+	}
 	$GLOBALS['threeddx_av4_intro_lead'] = false;
 	$after_html = $after ? threeddx_av4_run( $after, '', '', false ) : '';
 
 	$body = '';
 	foreach ( $sections as $s ) {
 		$id    = 'av4-' . sanitize_title( $s['h']['text'] );
-		$body .= '<section class="av4-section" id="' . esc_attr( $id ) . '"><h2 class="av4-h2">' . wp_kses_post( $s['h']['html'] ) . '</h2>';
+		$class = trim( 'av4-h2 ' . ( $s['h']['class'] ?? '' ) );
+		$body .= '<section class="av4-section" id="' . esc_attr( $id ) . '"><h2 class="' . esc_attr( $class ) . '">' . wp_kses_post( $s['h']['html'] ) . '</h2>';
 		foreach ( $s['runs'] as $r ) {
 			$sub = $r['sub'] ? $r['sub']['text'] : '';
 			if ( $r['sub'] ) {
 				$body .= '<h3 class="av4-h3">' . wp_kses_post( $r['sub']['html'] ) . '</h3>';
+			}
+			if ( in_array( $id, array( 'av4-zirconia-vs-acrylic-full-arch-the-basics', 'av4-esthetics-translucency', 'av4-patient-centered-factors' ), true )
+				&& is_single( 'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know' )
+				&& count( $r['tok'] ) > 1
+				&& 'img' === end( $r['tok'] )['t'] ) {
+				$images = array();
+				while ( 'img' === ( end( $r['tok'] )['t'] ?? '' ) ) {
+					$images[] = array_pop( $r['tok'] );
+				}
+				$image_row = count( $images ) > 1;
+				$photos    = '';
+				foreach ( array_reverse( $images ) as $image ) {
+					$photos .= threeddx_av4_img( $image, '', $image_row
+						? '(min-width: 1280px) 235px, (min-width: 1024px) 22vw, 50vw'
+						: '(min-width: 1280px) 490px, (min-width: 1024px) 44vw, 100vw' );
+				}
+				$body .= '<div class="av4-media"><div class="av4-media__text av4-intro">'
+					. threeddx_av4_run( $r['tok'], $s['h']['text'] . ' ' . $sub, $sub, false )
+					. '</div><div class="av4-media__img">'
+					. ( $image_row ? '<div class="av4-image-row">' . $photos . '</div>' : $photos )
+					. '</div></div>';
+				continue;
 			}
 			$body .= threeddx_av4_run( $r['tok'], $s['h']['text'] . ' ' . $sub, $sub, false );
 		}

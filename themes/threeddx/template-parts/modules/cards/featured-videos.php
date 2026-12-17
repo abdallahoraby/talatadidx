@@ -37,11 +37,12 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="
 			<div class="relative [container-type:inline-size]">
 				<?php // The navy half: from 70.37% of the thumbnail height down (247 of 351px), full bleed. ?>
 				<span class="pointer-events-none absolute -bottom-[200px] -left-[50vw] -right-[50vw] top-[calc(100cqw*0.39583)] bg-primary-950 lg:top-[calc((100cqw-32px)*0.19792)]" aria-hidden="true"></span>
-				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
+				<div class="relative grid gap-12 lg:grid-cols-2 lg:gap-8" style="--r-s: 1"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring (Aia, 2026-11-17). ?>>
 					<?php foreach ( $videos as $i => $video ) : ?>
 						<?php
 						$url   = $video['link']['url'] ?? '';
 						$title = $video['title'] ?? '';
+						$image = $video['image'] ?? array();
 						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 						?>
 						<article class="flex flex-col gap-6">
