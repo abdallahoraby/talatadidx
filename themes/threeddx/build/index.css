@@ -6404,3 +6404,4 @@ video {
     width: 60px;
   }
 }
+.mega-panel__inner:has(.mega-category--link:is(:hover,:focus-visible)) .mega-links{visibility:hidden}
