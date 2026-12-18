@@ -7,13 +7,9 @@
  * (580px title, 120px gap, 580px description), then two 628 x 420 before/after
  * sliders with 24px corners, 24px apart, each with a bold caption 16px below.
  *
- * Figma draws the two photos side by side: "Before" fills the
- * left half and "After" fills the right half, each cropped to its own half
- * (object-fit: cover), so the whole subject shows on both sides. Dragging the
- * handle (or arrow keys) moves the split: the left half grows to the handle and
- * the right half takes the rest, so the split always sits under the handle and
- * neither photo is ever stretched; src/js/components/compare-slider.js drives every
- * [data-compare-slider] on the page, so no extra script is needed.
+ * Both photos cover the full slider. Moving the handle clips the Before
+ * layer at the divider to reveal the After layer underneath. The shared
+ * compare-slider.js updates the divider for pointer and keyboard input.
  *
  * Styles live in this file so the module carries no build dependency.
  *
@@ -140,20 +136,12 @@ if ( ! $lines && ! $cases ) {
 	.bac__slider.is-dragging {
 		user-select: none;
 	}
-	/* Figma 9923:11044: two halves side by side, each photo cropped to its own
-	   half. The halves follow the handle, so the split is always under it. */
 	.bac__layer {
 		position: absolute;
-		inset-block: 0;
-		overflow: hidden;
+		inset: 0;
 	}
 	.bac__layer--before {
-		left: 0;
-		width: var(--split);
-	}
-	.bac__layer--after {
-		right: 0;
-		width: calc(100% - var(--split));
+		clip-path: inset(0 calc(100% - var(--split)) 0 0);
 	}
 	.bac__img {
 		position: absolute;
