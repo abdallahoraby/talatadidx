@@ -14,9 +14,9 @@
  */
 function threeddx_webinars_2026_12_18_list() {
 	return array(
-		array( 'Fully Guided Digital Surgical & Restorative Full-Arch Reconstruction', 'Dr. Michael Pikos', 'Fully Guided full-arch reconstruction, including digital planning principles, guided surgical workflows, and restorative coordination to support predictable and efficient full-arch implant outcomes.', 'https://www.youtube.com/watch?v=mzBwlgvVpvY', array( 'Full-Arch & All-on-X', 'Guided Surgery' ) ),
-		array( 'Beyond the PROS Concepts: Achieving Optimal Tissue Stability with Socket Shielding and Surgical Guides', 'Dr. Jonathan Misch, DDS, MS', 'Combining implant design principles with advanced surgical techniques for long-term esthetic success.', 'https://www.youtube.com/watch?v=mzBwlgvVpvY', array( 'Guided Surgery' ) ),
-		array( 'Understanding the MagnetiX™ Design Technology', 'Dr. Ahmed Safwat, BDS', 'Join Dr. Hisham Barakat & Dr. Ahmed Safwat in this recorded session introducing the MagnetiX™ design technology and benefits, the clinical procedure steps with/without GFMR and getting familiar with the different case scenarios and accordingly the case requirements, treatment pan, and guide components.', 'https://www.youtube.com/watch?v=2x5G6Z8uHnQ', array( 'Full-Arch & All-on-X', 'Digital Dentistry' ) ),
+		array( 'Fully Guided Digital Surgical & Restorative Full-Arch Reconstruction', 'Dr. Michael Pikos', 'Fully Guided full-arch reconstruction, including digital planning principles, guided surgical workflows, and restorative coordination to support predictable and efficient full-arch implant outcomes.', 'https://www.youtube.com/watch?v=x_CmUlV7mOY', array( 'Full-Arch & All-on-X', 'Guided Surgery' ) ),
+		array( 'Beyond the PROS Concepts: Achieving Optimal Tissue Stability with Socket Shielding and Surgical Guides', 'Dr. Jonathan Misch, DDS, MS', 'Combining implant design principles with advanced surgical techniques for long-term esthetic success.', 'https://www.youtube.com/watch?v=u5BbBWXGZUk', array( 'Guided Surgery' ) ),
+		array( 'Understanding the MagnetiX™ Design Technology', 'Dr. Ahmed Safwat, BDS', 'Join Dr. Hisham Barakat & Dr. Ahmed Safwat in this recorded session introducing the MagnetiX™ design technology and benefits, the clinical procedure steps with/without GFMR and getting familiar with the different case scenarios and accordingly the case requirements, treatment pan, and guide components.', 'https://www.youtube.com/watch?v=v7jfN0VQX8g', array( 'Full-Arch & All-on-X', 'Digital Dentistry' ) ),
 		array( 'Full-Arch Computer Guided Implant Planning', 'Dr. Ahmed Safwat, BDS', 'Join Dr. Ahmed Safwat in this Intermediate-level session as he explains the process of treatment planning for edentulous cases using computer- guided implant planning software.', 'https://www.youtube.com/watch?v=2x5G6Z8uHnQ', array( 'Full-Arch & All-on-X', 'CBCT Treatment Planning' ) ),
 		array( 'Introduction to Surgical Guides and Implant Case Planning', 'Dr. Hisham Barakat, DDS, MAGD, DABOI, FAAID & Dr. Shadi Hassan, BDS', 'In this beginner level webinar, Dr Barakat introduces us to the basics of computer-guided surgery and surgical guide design and explains the principles of successful implant planning.', 'https://www.youtube.com/watch?v=6oxFG3FE1qA', array( 'Guided Surgery', 'CBCT Treatment Planning' ) ),
 		array( 'Computer Guided Implant Treatment Planning', 'Dr. Shadi Hassan, BDS', 'Get a complete tour of the digital planning tools in 3DDX implant planning software and step-by-step walk through of how to plan a first case.', 'https://www.youtube.com/watch?v=sb3MDcycmCE', array( 'CBCT Treatment Planning', 'Digital Dentistry' ) ),
@@ -39,7 +39,8 @@ function threeddx_webinars_2026_12_18_list() {
  * Set the 18 webinars.
  *
  * Rows that already exist keep their cover and topics; their title,
- * presenter, text and video link follow the list (Aia: her list, not the old site). Missing rows are
+ * presenter, text and video link follow the list (Aia: her list, not the old
+ * site; webinars 1-3 use the videos that match their titles, Aia 2026-12-18). Missing rows are
  * added with no cover, so the card shows the YouTube thumbnail.
  *
  * @return array|WP_Error Log lines, or an error (nothing changed).
