@@ -7,7 +7,12 @@
  * either side of a floating product video (Figma "Implant Bars + Model",
  * 735 x 1021 at left 399 / top -241, clipped at the panel's top edge), then
  * the text + button beside two counting stats, and a full-width product
- * line-up faded in from white. Styles: src/scss/components/_home-final.scss;
+ * line-up faded in from white.
+ *
+ * Compact layout (Figma 7974:42681, updated Dec 2026): with no video, poster
+ * or scroll frames and no second word, there is no model stage. The single
+ * word becomes a 112px gradient heading above the text, the panel is 630 tall
+ * and the line-up is a 1440 x 703 crop. Styles: src/scss/components/_home-final.scss;
  * the count-up is in src/js/components/home-final.js.
  *
  * @package threeddx
@@ -33,9 +38,11 @@ $frames_base  = get_template_directory_uri() . "/assets/home-final/frames/$frame
 $frames_label = 'magnetix' === $frames_name
 	? __( 'MagnetiX™ stackable guide system: prosthesis and guide layers stacking onto implants in the jaw', 'threeddx' )
 	: trim( wp_strip_all_tags( "$word_1 $word_2" ) );
+$compact = ! $video && ! $poster_url && ! $frames_count && '' === trim( (string) $word_2 );
 ?>
-<section class="hf-section hf-about">
+<section class="hf-section hf-about<?php echo $compact ? ' hf-about--compact' : ''; ?>">
 	<div class="hf-about__panel">
+		<?php if ( ! $compact ) : ?>
 		<div class="hf-about__stage">
 			<?php if ( $video || $poster_url || $frames_count ) : ?>
 				<?php // The scroll-frame canvas carries the product picture, so it is labelled; a poster/video on its own is decorative. ?>
@@ -60,9 +67,13 @@ $frames_label = 'magnetix' === $frames_name
 				</h2>
 			<?php endif; ?>
 		</div>
+		<?php endif; ?>
 
 		<div class="hf-about__body">
 			<div class="hf-about__copy" data-hf-reveal>
+				<?php if ( $compact && $word_1 ) : ?>
+					<h2 class="hf-about__heading"><?php echo esc_html( $word_1 ); ?></h2>
+				<?php endif; ?>
 				<?php if ( $text ) : ?>
 					<div class="hf-about__text"><?php echo wp_kses_post( $text ); ?></div>
 				<?php endif; ?>

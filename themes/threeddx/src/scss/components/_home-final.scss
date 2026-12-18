@@ -570,6 +570,57 @@ $hf-dur: 800ms;
 	}
 }
 
+// Compact About (Figma 7974:42681, Dec 2026 update): no model stage. A 630px
+// panel on #0B5775: the row starts 110 down, "3DDX" 112px gradient heading,
+// 28px to the 20px text, the stats column at x 978 (364 wide) centred on the
+// row, 100 under it; the line-up is a 1440 x 703 crop of the photo, 60 up.
+.hf-about--compact {
+	background: #0b5775;
+
+	.hf-about__panel {
+		padding: 56px 0 48px;
+
+		@include md {
+			padding: calc(110 * var(--u)) 0 calc(100 * var(--u));
+		}
+	}
+
+	.hf-about__copy {
+		gap: 28px;
+	}
+
+	.hf-about__body {
+		@include md {
+			padding-right: calc(98 * var(--u));
+		}
+	}
+
+	.hf-about__stats {
+		@include md {
+			flex-basis: calc(364 * var(--u));
+		}
+	}
+
+	.hf-about__lineup img {
+		@include md {
+			height: calc(703 * var(--u));
+			object-fit: cover;
+		}
+	}
+}
+
+.hf-about .hf-about__heading {
+	margin: 0;
+	background: linear-gradient(-73.84deg, #032b3c 12.316%, #3d7e96 155.51%);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	font-size: fl(64, 112);
+	font-weight: 700;
+	line-height: 1 !important; // .hf-section h2 sets 1.2 !important
+	letter-spacing: -0.059em;
+}
+
 // ------------------------------------------------------------ what we do ---
 // Figma 7974:42702 (967 tall): heading + intro, cards 44px below (598 tall,
 // 2px apart; active 652 / #00A1D5, others 448 / #0A2532) running off the
