@@ -623,6 +623,47 @@ $hf-dur: 800ms;
 	letter-spacing: -0.059em;
 }
 
+.hf-about--home {
+	.hf-about__panel {
+		padding-bottom: 60px;
+	}
+
+	.hf-about__copy {
+		gap: 24px;
+	}
+
+	.hf-about__heading {
+		background-image: linear-gradient(-63.7897deg, #032b3c -12.316%, #3d7e96 155.51%);
+		font-size: 64px;
+	}
+
+	.hf-about__text strong {
+		font-weight: 600;
+	}
+
+	@include md {
+		.hf-about__panel {
+			padding-bottom: calc(100 * var(--u));
+		}
+
+		.hf-about__body {
+			gap: calc(48 * var(--u));
+			max-width: 1440px;
+			margin-inline: auto;
+			padding-left: calc(60 * var(--u));
+		}
+
+		.hf-about__copy {
+			gap: calc(28 * var(--u));
+		}
+
+		.hf-about__heading,
+		.hf-about__stat-value {
+			font-size: calc(112 * var(--u));
+		}
+	}
+}
+
 // ------------------------------------------------------------ what we do ---
 // Figma 7974:42702 (967 tall): heading + intro, cards 44px below (598 tall,
 // 2px apart; active 652 / #00A1D5, others 448 / #0A2532) running off the

@@ -26,6 +26,22 @@ $text         = get_sub_field( 'text' );
 $button       = get_sub_field( 'button' );
 $stats        = is_array( get_sub_field( 'stats' ) ) ? get_sub_field( 'stats' ) : array();
 $bottom_image = get_sub_field( 'bottom_image' );
+$is_home_about = is_front_page();
+
+if ( $is_home_about ) {
+	$stats = array(
+		array(
+			'number' => 20,
+			'suffix' => '+',
+			'label'  => esc_html__( 'years in', 'threeddx' ) . '<br>' . esc_html__( 'Digital Dentistry', 'threeddx' ),
+		),
+		array(
+			'number' => 600,
+			'suffix' => 'k+',
+			'label'  => esc_html__( 'Services fulfilled', 'threeddx' ),
+		),
+	);
+}
 
 $poster_url = ! empty( $poster['url'] ) ? $poster['url'] : '';
 
@@ -33,14 +49,14 @@ $poster_url = ! empty( $poster['url'] ) ? $poster['url'] : '';
 // (assets/home-final/frames/<name>/f000.webp ...), drawn on a canvas by
 // home-final.js as the section scrolls. It replaces the looping video.
 $frames_name  = sanitize_key( (string) get_sub_field( 'scroll_frames' ) );
-$frames_count = $frames_name ? count( (array) glob( get_template_directory() . "/assets/home-final/frames/$frames_name/f*.webp" ) ) : 0;
+$frames_count = ! $is_home_about && $frames_name ? count( (array) glob( get_template_directory() . "/assets/home-final/frames/$frames_name/f*.webp" ) ) : 0;
 $frames_base  = get_template_directory_uri() . "/assets/home-final/frames/$frames_name/";
 $frames_label = 'magnetix' === $frames_name
 	? __( 'MagnetiX™ stackable guide system: prosthesis and guide layers stacking onto implants in the jaw', 'threeddx' )
 	: trim( wp_strip_all_tags( "$word_1 $word_2" ) );
-$compact = ! $video && ! $poster_url && ! $frames_count && '' === trim( (string) $word_2 );
+$compact = $is_home_about || ( ! $video && ! $poster_url && ! $frames_count && '' === trim( (string) $word_2 ) );
 ?>
-<section class="hf-section hf-about<?php echo $compact ? ' hf-about--compact' : ''; ?>">
+<section class="hf-section hf-about<?php echo $compact ? ' hf-about--compact' : ''; ?><?php echo $is_home_about ? ' hf-about--home' : ''; ?>">
 	<div class="hf-about__panel">
 		<?php if ( ! $compact ) : ?>
 		<div class="hf-about__stage">
@@ -71,13 +87,22 @@ $compact = ! $video && ! $poster_url && ! $frames_count && '' === trim( (string)
 
 		<div class="hf-about__body">
 			<div class="hf-about__copy" data-hf-reveal>
-				<?php if ( $compact && $word_1 ) : ?>
-					<h2 class="hf-about__heading"><?php echo esc_html( $word_1 ); ?></h2>
+				<?php if ( $is_home_about ) : ?>
+					<h2 class="hf-about__heading"><?php esc_html_e( '3DDX', 'threeddx' ); ?></h2>
+					<div class="hf-about__text">
+						<p><?php echo wp_kses( __( 'With more than <strong>20+</strong> years of experience and more than <b>600000</b> services fulfilled, 3DDX has been a market leader in digital dentistry and restorative solutions.', 'threeddx' ), array( 'strong' => array(), 'b' => array() ) ); ?></p>
+						<p><?php esc_html_e( 'Our in-house teams of dentists, prosthodontists, and technicians have been committed to high-quality, customer-focused support, helping dental professionals worldwide achieve efficiency, accuracy, and better patient outcomes.', 'threeddx' ); ?></p>
+						<p><?php esc_html_e( 'We always strive to innovate and adapt to advanced technologies in order to provide our clients with the most accurate and reliable digital dental solutions.', 'threeddx' ); ?></p>
+					</div>
+				<?php else : ?>
+					<?php if ( $compact && $word_1 ) : ?>
+						<h2 class="hf-about__heading"><?php echo esc_html( $word_1 ); ?></h2>
+					<?php endif; ?>
+					<?php if ( $text ) : ?>
+						<div class="hf-about__text"><?php echo wp_kses_post( $text ); ?></div>
+					<?php endif; ?>
+					<?php threeddx_pill( $button['link'] ?? null, 'orange' ); ?>
 				<?php endif; ?>
-				<?php if ( $text ) : ?>
-					<div class="hf-about__text"><?php echo wp_kses_post( $text ); ?></div>
-				<?php endif; ?>
-				<?php threeddx_pill( $button['link'] ?? null, 'orange' ); ?>
 			</div>
 
 			<?php if ( $stats ) : ?>

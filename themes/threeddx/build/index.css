@@ -6404,4 +6404,4 @@ video {
     width: 60px;
   }
 }
-.mega-panel__inner:has(.mega-category--link:is(:hover,:focus-visible)) .mega-links{visibility:hidden}
+.mega-panel__inner:has(.mega-category--link:is(:hover,:focus-visible)) .mega-links{visibility:hidden}.hf-about--home .hf-about__panel{padding-bottom:60px}.hf-about--home .hf-about__copy{gap:24px}.hf-about--home .hf-about__heading{background-image:linear-gradient(-63.7897deg,#032b3c -12.316%,#3d7e96 155.51%);font-size:64px}.hf-about--home .hf-about__text strong{font-weight:600}@media(min-width:768px){.hf-about--home .hf-about__panel{padding-bottom:calc(100*var(--u))}.hf-about--home .hf-about__body{gap:calc(48*var(--u));max-width:1440px;margin-inline:auto;padding-left:calc(60*var(--u))}.hf-about--home .hf-about__copy{gap:calc(28*var(--u))}.hf-about--home .hf-about__heading,.hf-about--home .hf-about__stat-value{font-size:calc(112*var(--u))}}
