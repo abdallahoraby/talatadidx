@@ -1587,6 +1587,25 @@ a.hf-logos__item:hover {
 	}
 }
 
+.hf-testi--company {
+	.hf-testi__quote {
+		min-height: 0;
+		max-height: 10em;
+		overflow-y: auto;
+		overflow-wrap: anywhere;
+	}
+
+	@include md {
+		.hf-testi__card {
+			height: 100%;
+		}
+
+		.hf-testi__who {
+			flex-shrink: 0;
+		}
+	}
+}
+
 // ---------------------------------------------------------------- panels ---
 // Resources (Figma 7974:42919): 566 tall, 12px gaps, 8px corners, the open
 // card 683 of 1320 (flex-grow 3.409 against 1 for the others).
