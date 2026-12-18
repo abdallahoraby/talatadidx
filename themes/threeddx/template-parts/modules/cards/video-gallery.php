@@ -59,7 +59,7 @@ $tile = function ( $video, $classes, $o ) {
 	$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video' : 'div';
 	$end   = $url ? 'a' : 'div';
 	$label = $url ? ' aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : '';
-	return '<' . $tag . $label . ' class="group relative block overflow-hidden bg-primary-950 ' . $classes . '">' . $img . $shade . $play . ( $o['caption'] ?? '' ) . '</' . $end . '>';
+	return '<' . $tag . $label . ( $o['attr'] ?? '' ) . ' class="group relative block overflow-hidden bg-primary-950 ' . $classes . '">' . $img . $shade . $play . ( $o['caption'] ?? '' ) . '</' . $end . '>';
 };
 ?>
 
@@ -124,7 +124,7 @@ $tile = function ( $video, $classes, $o ) {
 
 		<?php elseif ( 'reels' === $layout && $videos ) : ?>
 			<?php $feature = array_shift( $videos ); ?>
-			<div class="grid gap-6 lg:grid-cols-[792fr_464fr]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-6 lg:grid-cols-[792fr_464fr]"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the hover outline goes on each video, not on the side list as a whole (Aia, 2026-12-18). ?>>
 				<?php
 				echo $tile( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					$feature,
@@ -133,6 +133,7 @@ $tile = function ( $video, $classes, $o ) {
 						'play'    => 72,
 						'icon'    => 'text-primary-500',
 						'shade'   => true,
+						'attr'    => threeddx_card_outline(),
 						'at'      => 'left-1/2 top-[41.5%] -translate-x-1/2 -translate-y-1/2',
 						'caption' => '<span class="absolute inset-x-0 bottom-0 flex flex-col gap-2 px-6 pb-6 md:px-10"><span class="text-xl font-bold !leading-[1.2] text-white md:text-2xl">' . esc_html( $feature['title'] ?? '' ) . '</span>' . ( ! empty( $feature['meta'] ) ? '<span class="text-sm font-medium leading-[1.4] text-white/85">' . esc_html( $feature['meta'] ) . '</span>' : '' ) . '</span>',
 					)
@@ -140,7 +141,7 @@ $tile = function ( $video, $classes, $o ) {
 				?>
 				<div class="flex flex-col gap-4">
 					<?php foreach ( $videos as $video ) : ?>
-						<div class="flex flex-1 items-center gap-5 rounded-3xl border border-[#F2F2F2] bg-white p-3">
+						<div class="flex flex-1 items-center gap-5 rounded-3xl border border-[#F2F2F2] bg-white p-3"<?php echo threeddx_card_outline(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 							<?php echo $tile( $video, 'h-[86px] w-[120px] flex-none rounded-2xl md:h-[120px] md:w-[168px]', array( 'play' => 31, 'icon' => 'text-primary-500', 'shade' => true, 'at' => 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<div class="flex flex-col gap-1.5">
 								<h3 class="text-base font-bold leading-[1.4] tracking-[-0.16px] text-primary-950"><?php echo esc_html( $video['title'] ?? '' ); ?></h3>
