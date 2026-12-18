@@ -22,7 +22,10 @@ services:
       start_period: 300s
 
   wordpress:
-    image: wordpress:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: threeddx_wordpress:latest
     container_name: threeddx_app
     restart: unless-stopped
     depends_on:
