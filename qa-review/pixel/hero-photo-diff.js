@@ -1,0 +1,7 @@
+// share of differing pixels, yesterday's vs today's Figma, in the header photo's right half (x 820-1440, y 107-707)
+const puppeteer=require('C:/Users/aia.mahmoud/Desktop/3DDX/talatadidx/themes/threeddx/node_modules/puppeteer-core');const fs=require('fs'),path=require('path');const O=path.join(__dirname,'out');
+(async()=>{const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new'});const p=await b.newPage();await p.goto('about:blank');
+for(const f of fs.readdirSync(path.join(O,'figma-1218')).filter(f=>/^[a-z0-9-]+\.png$/.test(f))){const old=[path.join(O,'figma-1216b',f),path.join(O,'figma-1216',f)].find(fs.existsSync);if(!old)continue;
+const r=await p.evaluate(async(A,B)=>{const load=s=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=s;});const a=await load(A),bb=await load(B);const g=I=>{const c=document.createElement('canvas');c.width=620;c.height=600;const x=c.getContext('2d');x.drawImage(I,820*I.width/1440,107*I.width/1440,620*I.width/1440,600*I.width/1440,0,0,620,600);return x.getImageData(0,0,620,600).data;};const da=g(a),db=g(bb);let n=0,t=0;for(let i=0;i<da.length;i+=8){t++;if(Math.abs(da[i]-db[i])>30||Math.abs(da[i+1]-db[i+1])>30||Math.abs(da[i+2]-db[i+2])>30)n++;}return Math.round(n/t*1000)/10;},'data:image/png;base64,'+fs.readFileSync(old).toString('base64'),'data:image/png;base64,'+fs.readFileSync(path.join(O,'figma-1218',f)).toString('base64'));
+if(r>0.5)console.log(f,r+'%');}
+await b.close();})();

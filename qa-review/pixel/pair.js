@@ -1,0 +1,9 @@
+// node pair.js key y0 y1 [y0b y1b] : stacks yesterday's Figma (top) and today's (bottom) for rows y0-y1
+// (today's rows y0b-y1b if given) into out/figma-1218/pair-<key>-<y0>.png at half scale.
+const puppeteer=require('C:/Users/aia.mahmoud/Desktop/3DDX/talatadidx/themes/threeddx/node_modules/puppeteer-core');const fs=require('fs'),path=require('path');
+const O=path.join(__dirname,'out');const [,,k,a0,a1,b0,b1]=process.argv;const old=[path.join(O,'figma-1216b',k+'.png'),path.join(O,'figma-1216',k+'.png')].find(fs.existsSync)||path.join(O,'figma-1216b','home-final.png');
+(async()=>{const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new'});const p=await b.newPage();await p.goto('about:blank');
+const url=await p.evaluate(async(A,B,y0,y1,z0,z1)=>{const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});const a=await load(A),bb=await load(B);const h1=y1-y0,h2=z1-z0;const c=document.createElement('canvas');c.width=1440;c.height=h1+h2+60;const x=c.getContext('2d');x.fillStyle='#f0f';x.fillRect(0,0,1440,c.height);
+x.drawImage(a,0,y0,a.width,h1*a.width/1440,0,24,1440,h1);x.drawImage(bb,0,z0,bb.width,h2*bb.width/1440,0,h1+54,1440,h2);x.fillStyle='#000';x.font='bold 18px sans-serif';x.fillText('FIGMA YESTERDAY y'+y0+'-'+y1,8,18);x.fillText('FIGMA TODAY y'+z0+'-'+z1,8,h1+48);
+const s=document.createElement('canvas');s.width=720;s.height=Math.round(c.height/2);s.getContext('2d').drawImage(c,0,0,720,s.height);return s.toDataURL('image/png');},'data:image/png;base64,'+fs.readFileSync(old).toString('base64'),'data:image/png;base64,'+fs.readFileSync(path.join(O,'figma-1218',k+'.png')).toString('base64'),+a0,+a1,+(b0||a0),+(b1||a1));
+const out=path.join(O,'figma-1218','pair-'+k+'-'+a0+'.png');fs.writeFileSync(out,Buffer.from(url.split(',')[1],'base64'));console.log(out);await b.close();})();
