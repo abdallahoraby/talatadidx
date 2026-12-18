@@ -1,0 +1,494 @@
+// Article page V5 "Magazine bands", Figma 11106:15191
+// (template-parts/modules/cards/article-body-v5.php, markup from inc/article-v5.php).
+// Sizes are Figma's at 1440: bands 80px in from the sides (a 1280px column), 96px over
+// and under; side-by-side rows stack under 1024 and photos keep Figma's proportions.
+
+.av5 {
+	--av5-tint: #f0f7fc;
+	--av5-line: #dbebf5;
+	--av5-navy: #032b3d;
+	--av5-cyan: #0099d9;
+	--av5-orange: #f27321;
+	color: #3b3b3b;
+
+	strong { font-weight: 600; }
+	a:not(.av5-ctabox__button) { color: theme('colors.primary.500'); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+	img { display: block; }
+}
+
+// Bands ------------------------------------------------------------------
+
+.av5-band {
+	padding: 64px 16px;
+
+	@media (min-width: 768px) { padding: 80px 40px; }
+
+	@media (min-width: 1280px) { padding: 96px 80px; }
+
+	> * { max-width: 1280px; margin-inline: auto; }
+
+	&--intro {
+		@media (min-width: 1280px) { padding-top: 64px; padding-bottom: 80px; }
+	}
+
+	&--tint { background: var(--av5-tint); }
+
+	&--navy {
+		background: linear-gradient(90deg, #032b3d 0%, #08455e 100%);
+		color: #ccdee5;
+	}
+
+	// Results card band (96px over, 48px under), then Key Considerations (48px over).
+	&--results {
+		@media (min-width: 1280px) { padding-bottom: 48px; }
+	}
+
+	&--results + &--after-results {
+		@media (min-width: 1280px) { padding-top: 48px; }
+	}
+
+	&--after-results > .av5-h2 { margin-bottom: 40px; }
+
+	&--case,
+	&--navy:has(.av5-steps) {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+
+		> * { width: 100%; }
+	}
+
+	&--case { gap: 48px; }
+}
+
+.av5-split {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+
+	@media (min-width: 1024px) {
+		flex-direction: row;
+		gap: 72px;
+	}
+
+	&--center { @media (min-width: 1024px) { align-items: center; } }
+	&--top { align-items: stretch; @media (min-width: 1024px) { align-items: flex-start; } }
+}
+
+.av5-col {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+
+	&--narrow { @media (min-width: 1024px) { flex: 0 0 380px; } }
+}
+
+// Type -------------------------------------------------------------------
+
+.av5-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.av5-lead {
+	font-size: 20px;
+	font-weight: 300;
+	line-height: 1.5;
+	letter-spacing: -0.01em;
+	color: #032b3d;
+
+	@media (min-width: 1280px) { font-size: 22px; }
+}
+
+.av5-p {
+	font-size: 17px;
+	font-weight: 300;
+	line-height: 1.6;
+	letter-spacing: -0.01em;
+	color: #3b3b3b;
+
+	@media (min-width: 1280px) { font-size: 18px; }
+
+	&--sm { font-size: 16px; @media (min-width: 1280px) { font-size: 16px; } }
+	&--lead { font-size: 18px; color: var(--av5-navy); @media (min-width: 1280px) { font-size: 20px; } }
+	&--on-navy { color: #ccdee5; }
+}
+
+.av5-eyebrow {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--av5-cyan);
+
+	.av5-band--navy &,
+	&--on-navy { color: #73ccf2; }
+}
+
+.av5-h2 {
+	font-weight: 700;
+	line-height: 1.1;
+	color: #000;
+	scroll-margin-top: 120px;
+	font-size: 30px;
+
+	&--md { @media (min-width: 1280px) { font-size: 36px; } }
+	&--lg { @media (min-width: 768px) { font-size: 36px; } @media (min-width: 1280px) { font-size: 40px; } }
+
+	.av5-band--navy & { color: #fff; }
+}
+
+.av5-h3 {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: normal;
+	color: var(--av5-navy);
+
+	@media (min-width: 1280px) { font-size: 22px; }
+}
+
+// Check bullets ----------------------------------------------------------
+
+.av5-chk {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	margin-block: 4px;
+	border-radius: 10px;
+	background: rgba(0, 161, 213, 0.18);
+}
+
+.av5-checks {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		color: #3b3b3b;
+	}
+
+	&--sm li { font-size: 16px; }
+	&--lg li { font-size: 17px; @media (min-width: 1280px) { font-size: 18px; } }
+}
+
+// Photos -----------------------------------------------------------------
+
+.av5-intro-img,
+.av5-media-img,
+.av5-steps-img {
+	flex: none;
+	overflow: hidden;
+	border-radius: 24px;
+
+	img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.av5-intro-img { aspect-ratio: 560 / 309; @media (min-width: 1024px) { width: 43.75%; } }
+.av5-media-img { aspect-ratio: 560 / 363; @media (min-width: 1024px) { width: 43.75%; } }
+
+.av5-steps-img {
+	aspect-ratio: 697 / 385;
+	border-radius: 32px;
+
+	@media (min-width: 1024px) { width: 54.45%; }
+}
+
+// Options (stacked cards with an accent) ---------------------------------
+
+.av5-options { gap: 16px; }
+
+.av5-option {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 28px;
+	border: 1px solid var(--av5-line);
+	border-radius: 24px;
+	background: #fff;
+
+	&__accent {
+		width: 48px;
+		height: 4px;
+		border-radius: 2px;
+		background: var(--av5-cyan);
+
+		&.is-orange { background: var(--av5-orange); }
+	}
+
+	&__title { font-size: 22px; font-weight: 700; line-height: normal; color: var(--av5-navy); @media (min-width: 1280px) { font-size: 24px; } }
+	&__text { font-size: 17px; font-weight: 300; line-height: 1.6; letter-spacing: -0.01em; color: #3b3b3b; }
+}
+
+// Workflow steps ---------------------------------------------------------
+
+.av5-steps {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+
+	@media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@media (min-width: 1024px) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.av5-step {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 24px 24px 40px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.06);
+
+	&__index {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 20px;
+		background: var(--av5-cyan);
+		font-size: 16px;
+		font-weight: 700;
+		color: #fff;
+
+		&.is-last { background: var(--av5-orange); }
+	}
+
+	p {
+		font-size: 15px;
+		font-weight: 300;
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+		color: #ccdee5;
+	}
+
+	strong { font-size: 17px; font-weight: 700; color: #fff; }
+}
+
+// Tiles ------------------------------------------------------------------
+
+.av5-tiles {
+	display: grid;
+	flex: 1 1 0;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	align-content: start;
+
+	@media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 352px)); }
+}
+
+.av5-tile {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 24px;
+	border: 1px solid var(--av5-line);
+	border-radius: 20px;
+	background: #fff;
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+
+	&.is-tint { background: var(--av5-tint); }
+}
+
+// Case study -------------------------------------------------------------
+
+.av5-case-head { gap: 20px; }
+
+.av5-case-split {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+
+	@media (min-width: 1024px) {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 48px;
+	}
+}
+
+.av5-casecard {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+	padding: 24px;
+	border: 1px solid var(--av5-line);
+	border-radius: 24px;
+	background: #fff;
+
+	img { width: 100%; aspect-ratio: 591 / 287; border-radius: 16px; object-fit: cover; }
+}
+
+.av5-case-col { gap: 20px; }
+
+.av5-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+
+	li {
+		padding: 8px 15px;
+		border: 1px solid var(--av5-line);
+		border-radius: 999px;
+		background: #fff;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: normal;
+		color: var(--av5-navy);
+	}
+}
+
+.av5-stepgrid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+
+	@media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.av5-stepcard {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--av5-line);
+	border-radius: 20px;
+	background: #fff;
+
+	&__img { width: 100%; aspect-ratio: 630 / 360; object-fit: cover; }
+
+	figcaption {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 16px 20px 20px;
+	}
+
+	&__label { flex: none; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--av5-orange); }
+	&__text { font-size: 15px; font-weight: 300; line-height: 1.5; letter-spacing: -0.01em; color: #3b3b3b; }
+}
+
+// Results ----------------------------------------------------------------
+
+.av5-results {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 32px 24px;
+	border-radius: 32px;
+	background: linear-gradient(90deg, #032b3d 0%, #08455e 100%);
+
+	@media (min-width: 768px) { padding: 56px; }
+
+	&__big {
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.35;
+		color: #fff;
+
+		@media (min-width: 1280px) { font-size: 30px; }
+
+		mark { background: none; color: var(--av5-orange); }
+	}
+}
+
+// Key considerations -----------------------------------------------------
+
+.av5-columns {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+
+	@media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@media (min-width: 1024px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.av5-column {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-top: 20px;
+	border-top: 3px solid var(--av5-line);
+
+	&:first-child { border-top-color: var(--av5-cyan); }
+
+	&__title { font-size: 20px; font-weight: 700; line-height: normal; color: var(--av5-navy); }
+	&__text { font-size: 16px; font-weight: 300; line-height: 1.6; letter-spacing: -0.01em; color: #3b3b3b; }
+}
+
+// Checklist card ---------------------------------------------------------
+
+.av5-checklist {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 32px;
+	border: 1px solid var(--av5-line);
+	border-radius: 24px;
+	background: #fff;
+}
+
+// Conclusion CTA box -----------------------------------------------------
+
+.av5-ctabox {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	padding: 36px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.08);
+
+	@media (min-width: 1024px) { width: 440px; }
+
+	&__title { font-size: 22px; font-weight: 700; line-height: 1.35; color: #fff; @media (min-width: 1280px) { font-size: 24px; } }
+
+	&__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 46px;
+		padding: 0 20px;
+		border-radius: 999px;
+		background: #f2701d;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		color: #fff;
+		transition: background-color 0.2s;
+
+		&:hover { background: #d95f12; }
+	}
+}
+
+// Photos inside a column
+
+.av5-figure img { width: 100%; height: auto; border-radius: 16px; }
+
+// Fallback band ----------------------------------------------------------
+
+.av5-plain {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}

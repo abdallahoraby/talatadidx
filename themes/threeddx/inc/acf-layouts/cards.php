@@ -5444,7 +5444,7 @@ return array(
                     'label' => 'Design',
                     'name'  => 'design',
                     'type'  => 'button_group',
-                    'choices' => array( 'steps' => 'With steps (16px section spacing)', 'long' => 'Long-form (20px section spacing)', 'v4' => 'V4: one column, integrated photos, CTA banner (articles, Figma 11105:15161)' ),
+                    'choices' => array( 'steps' => 'With steps (16px section spacing)', 'long' => 'Long-form (20px section spacing)', 'v4' => 'V4: one column, integrated photos, CTA banner (articles, Figma 11105:15161)', 'v5' => 'V5: magazine bands from the page text (articles, Figma 11106:15191)' ),
                     'default_value' => 'steps',
                 ),
                 array(

@@ -83,7 +83,7 @@ $button_class = function ( $style ) {
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
 <?php // Figma page hero of 24 Nov 2026 (_page-hero.scss): black header band, a 600px photo with 32px bottom corners, the copy left-aligned at x80 and centred in the photo. ?>
-<section class="page-hero text-left<?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?><?php echo is_singular( 'post' ) ? ' page-hero--article' : ''; ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="page-hero text-left<?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?><?php echo threeddx_is_article_view() ? ' page-hero--article' : ''; ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="page-hero__media" aria-hidden="true">
 		<?php if ( $bg_image ) : ?>

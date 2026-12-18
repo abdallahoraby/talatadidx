@@ -133,6 +133,12 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 $pill  = 'inline-flex items-center justify-center rounded-[40px] border border-[rgba(0,161,213,0.3)] px-[11px] py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500';
 $quote = '<span class="font-display text-[80px] leading-[48px] text-secondary-500">&ldquo;</span>';
 
+// V5 (Figma 11106:15191): full-width magazine bands built from the editor text.
+if ( 'v5' === $design ) {
+	include locate_template( 'template-parts/modules/cards/article-body-v5.php' );
+	return;
+}
+
 // V4 (Figma 11105:15161): one column, the post text laid out with integrated photos and a CTA banner.
 if ( 'v4' === $design ) {
 	include locate_template( 'template-parts/modules/cards/article-body-v4.php' );
