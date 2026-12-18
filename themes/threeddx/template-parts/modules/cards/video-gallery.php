@@ -113,7 +113,7 @@ $tile = function ( $video, $classes, $o ) {
 			</div>
 
 		<?php elseif ( 'cinematic' === $layout && $videos ) : ?>
-			<div class="grid gap-8 md:grid-cols-2"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-8 md:grid-cols-2"<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- outline off: no hover border on these video cards. ?>>
 				<?php foreach ( $videos as $video ) : ?>
 					<div class="flex flex-col gap-7">
 						<?php echo $tile( $video, 'aspect-[624/351] rounded-3xl', array( 'play' => 72, 'icon' => 'text-secondary-500', 'shade' => false, 'at' => 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
