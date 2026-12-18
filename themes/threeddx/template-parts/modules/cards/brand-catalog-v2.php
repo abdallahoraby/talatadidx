@@ -112,12 +112,13 @@ $media_block = function () use ( $video, $poster, $icons, $heading, $sprint, $us
 // (none, prev, next or both), which sit on the first and last photos (Figma
 // puts SprintRay's 39px in from the photo edge and 158px down the card,
 // Shining's 24px in and 13px under the photo's middle); $name_gap: 16 or 20.
-$track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arrow ) {
+$track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arrow, $sprint, $use_cover_image ) {
+	$image_background = $use_cover_image && ! $sprint ? 'bg-white' : 'bg-neutral-100';
 	$cards = '';
 	// Figma (2026-12): a row of more than 3 shows 355px cards (321px photos in 16px padding + 1px border); photos are 16px round unless the group is set to round images (24px, the SprintRay resins row) running past the edge, with a prev/next pair over its top right.
 	$many = count( $products ) > 3;
 	foreach ( $products as $product ) {
-		$img   = ! empty( $product['image']['url'] ) ? '<div class="relative h-[260px] overflow-hidden md:h-[316px] ' . $radius . ' bg-neutral-100"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy"></div>' : '';
+		$img   = ! empty( $product['image']['url'] ) ? '<div class="relative h-[260px] overflow-hidden md:h-[316px] ' . $radius . ' ' . $image_background . '"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy"></div>' : '';
 		$name  = ! empty( $product['name'] ) ? '<p class="text-xl font-bold leading-[1.4] text-primary-950">' . esc_html( $product['name'] ) . '</p>' : '';
 		$tag   = ! empty( $product['link']['url'] ) ? 'a href="' . esc_url( $product['link']['url'] ) . '"' : 'article';
 		$close = ! empty( $product['link']['url'] ) ? 'a' : 'article';
