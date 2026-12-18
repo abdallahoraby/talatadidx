@@ -201,7 +201,7 @@ function threeddx_article_v5_admin_page() {
 		),
 		'threeddx_ceo_run' => array(
 			'title' => 'Education Hub: CEO Videos covers from YouTube',
-			'text'  => 'Sets each CEO video\'s own YouTube thumbnail (saved in the theme, full size) as its cover. The 4th card has no video link and keeps its picture.',
+			'text'  => 'Sets each CEO video\'s own YouTube thumbnail (saved in the theme, full size) as its cover. The 4th card gets the YouTube Short link and its thumbnail.',
 			'run'   => 'threeddx_education_hub_ceo_2026_12_18',
 			'done'  => 'threeddx_education_hub_ceo_2026_12_18_done',
 		),

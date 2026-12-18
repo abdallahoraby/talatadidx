@@ -35,10 +35,15 @@ function threeddx_education_hub_ceo_2026_12_18() {
 	$base  = "page_builder_{$row}_videos";
 	$count = (int) get_post_meta( $page->ID, $base, true );
 	$log   = array();
+	// The 4th card had no video: Aia's link (2026-12-18).
+	if ( $count >= 4 && ! get_post_meta( $page->ID, "{$base}_3_link", true ) ) {
+		update_post_meta( $page->ID, "{$base}_3_link", 'https://youtube.com/shorts/poRiPk9VoSM' );
+		$log[] = 'Video 4: link set to https://youtube.com/shorts/poRiPk9VoSM';
+	}
 	for ( $i = 0; $i < $count; $i++ ) {
 		$link = get_post_meta( $page->ID, "{$base}_{$i}_link", true );
 		$url  = is_array( $link ) ? ( $link['url'] ?? '' ) : (string) $link;
-		if ( ! preg_match( '~(?:youtu\.be/|[?&]v=)([\w-]{11})~', $url, $m ) || ! isset( $covers[ $m[1] ] ) ) {
+		if ( ! preg_match( '~(?:youtu\.be/|[?&]v=|/shorts/)([\w-]{11})~', $url, $m ) || ! isset( $covers[ $m[1] ] ) ) {
 			$log[] = sprintf( 'Video %d: no YouTube link with a saved thumbnail, cover left as it is.', $i + 1 );
 			continue;
 		}
