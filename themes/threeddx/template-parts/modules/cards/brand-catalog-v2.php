@@ -77,7 +77,7 @@ $media_block = function () use ( $video, $poster, $icons, $heading, $sprint, $us
 				'full',
 				false,
 				array(
-					'class' => 'block h-auto w-full',
+					'class' => 'block h-auto w-full no-hover-zoom',
 					'alt'   => threeddx_image_alt( $poster, $brand ),
 				)
 			);
