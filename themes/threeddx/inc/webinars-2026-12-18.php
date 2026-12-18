@@ -38,9 +38,8 @@ function threeddx_webinars_2026_12_18_list() {
 /**
  * Set the 18 webinars.
  *
- * Rows that already exist keep their cover, and rows 1-3 keep their video
- * link (the list repeats one video for webinars 1, 2 and 7, and one for 3
- * and 4); their title, presenter and text follow the list. Missing rows are
+ * Rows that already exist keep their cover and topics; their title,
+ * presenter, text and video link follow the list (Aia: her list, not the old site). Missing rows are
  * added with no cover, so the card shows the YouTube thumbnail.
  *
  * @return array|WP_Error Log lines, or an error (nothing changed).
@@ -87,9 +86,7 @@ function threeddx_webinars_2026_12_18() {
 			$values['image']  = '';
 			$values['topics'] = $topics;
 		}
-		if ( $i >= 3 || $i >= $count ) {
-			$values['link'] = array( 'title' => $title, 'url' => $url, 'target' => '' );
-		}
+		$values['link'] = array( 'title' => $title, 'url' => $url, 'target' => '' );
 		foreach ( $values as $name => $value ) {
 			update_post_meta( $page->ID, "{$base}_{$i}_{$name}", $value );
 			update_post_meta( $page->ID, "_{$base}_{$i}_{$name}", $keys[ $name ] );
