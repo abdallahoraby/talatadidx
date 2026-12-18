@@ -67,7 +67,7 @@ $back     = add_query_arg( 'via', 'demo', get_permalink() ) . '#schedule-demo';
 			<?php endif; ?>
 		</div>
 
-		<form class="flex w-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_32px_64px_rgba(3,20,31,0.35)] min-[1024px]:w-auto min-[1024px]:flex-none" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" data-demo-booking data-calendly="<?php echo esc_url( $calendly ); ?>"<?php echo threeddx_motion( array( 'y' => 32, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<form class="flex w-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_32px_64px_rgba(3,20,31,0.35)] min-[1024px]:w-auto min-[1024px]:flex-none" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" data-demo-booking data-calendly="<?php echo esc_url( $calendly ); ?>" data-slots-api="<?php echo esc_url( rest_url( 'threeddx/v1/calendly-slots' ) ); ?>"<?php echo threeddx_motion( array( 'y' => 32, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<input type="hidden" name="action" value="threeddx_contact">
 			<input type="hidden" name="return" value="<?php echo esc_url( $back ); ?>">
 			<input type="hidden" name="demo_date" value="" data-db-date-input>

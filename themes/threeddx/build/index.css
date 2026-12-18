@@ -1127,6 +1127,8 @@ video {
   height: 100%;
 }.h-px {
   height: 1px;
+}.max-h-\[284px\] {
+  max-height: 284px;
 }.max-h-\[602px\] {
   max-height: 602px;
 }.max-h-\[calc\(100dvh-8rem\)\] {
@@ -2513,6 +2515,8 @@ video {
   padding-left: 1.5rem;
 }.pl-7 {
   padding-left: 1.75rem;
+}.pr-1 {
+  padding-right: 0.25rem;
 }.pr-10 {
   padding-right: 2.5rem;
 }.pr-2 {

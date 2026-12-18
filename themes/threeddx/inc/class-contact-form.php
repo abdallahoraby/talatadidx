@@ -207,3 +207,75 @@ function threeddx_booking_success_modal() {
 	<?php
 }
 add_action( 'wp_footer', 'threeddx_booking_success_modal', 30 );
+
+/**
+ * Real Calendly times for the iSmile "Schedule a Demo" card (Aia, 18 Dec): GET
+ * /wp-json/threeddx/v1/calendly-slots?url=<calendly event link>&start=YYYY-MM-DD&end=YYYY-MM-DD.
+ * Reads the event's open times from Calendly's public booking endpoints (the
+ * same ones its own booking page uses; there is no CORS, so the server asks),
+ * in Eastern Time, cached for 5 minutes. Returns { "days": { "YYYY-MM-DD": [ ISO start, ... ] } }.
+ * The card then opens Calendly straight on the chosen slot's details step. If
+ * Calendly changes or is down, the card falls back to its own time list.
+ */
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'threeddx/v1',
+			'/calendly-slots',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => 'threeddx_calendly_slots',
+			)
+		);
+	}
+);
+
+/**
+ * REST callback for threeddx/v1/calendly-slots.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function threeddx_calendly_slots( $request ) {
+	$parts = wp_parse_url( (string) $request->get_param( 'url' ) );
+	$path  = array_values( array_filter( explode( '/', $parts['path'] ?? '' ) ) );
+	$day   = '/^\d{4}-\d{2}-\d{2}$/';
+	$start = (string) $request->get_param( 'start' );
+	$end   = (string) $request->get_param( 'end' );
+	if ( 'calendly.com' !== ( $parts['host'] ?? '' ) || count( $path ) < 2 || ! preg_match( $day, $start ) || ! preg_match( $day, $end ) ) {
+		return new WP_Error( 'bad_request', 'Bad request', array( 'status' => 400 ) );
+	}
+	$profile = sanitize_title( $path[0] );
+	$event   = sanitize_title( $path[1] );
+	$key     = 'threeddx_cal_' . md5( $profile . $event . $start . $end );
+	$out     = get_transient( $key );
+	if ( false === $out ) {
+		$api  = 'https://calendly.com/api/booking/event_types/';
+		$res  = wp_remote_get( $api . 'lookup?' . http_build_query( array( 'event_type_slug' => $event, 'profile_slug' => $profile ) ), array( 'timeout' => 8 ) );
+		$uuid = json_decode( wp_remote_retrieve_body( $res ), true )['uuid'] ?? '';
+		if ( ! $uuid ) {
+			return new WP_Error( 'unavailable', 'Calendly unavailable', array( 'status' => 502 ) );
+		}
+		$res  = wp_remote_get( $api . rawurlencode( $uuid ) . '/calendar/range?' . http_build_query( array( 'timezone' => 'America/New_York', 'diagnostics' => 'false', 'range_start' => $start, 'range_end' => $end ) ), array( 'timeout' => 8 ) );
+		$data = json_decode( wp_remote_retrieve_body( $res ), true );
+		if ( ! isset( $data['days'] ) ) {
+			return new WP_Error( 'unavailable', 'Calendly unavailable', array( 'status' => 502 ) );
+		}
+		$out = array( 'days' => array() );
+		foreach ( $data['days'] as $d ) {
+			$spots = array();
+			foreach ( (array) ( $d['spots'] ?? array() ) as $s ) {
+				if ( 'available' === ( $s['status'] ?? '' ) && ! empty( $s['start_time'] ) ) {
+					$spots[] = $s['start_time'];
+				}
+			}
+			if ( $spots ) {
+				$out['days'][ $d['date'] ] = $spots;
+			}
+		}
+		set_transient( $key, $out, 5 * MINUTE_IN_SECONDS );
+	}
+	return rest_ensure_response( $out );
+}
