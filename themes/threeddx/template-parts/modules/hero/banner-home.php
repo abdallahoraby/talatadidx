@@ -4,13 +4,15 @@
  *
  * 2026 home page hero (Figma 7974:42662, 1440 x 933): a muted, looping
  * background video runs underneath the header and content. A teal fade carries the heading,
- * lead paragraphs and two pill buttons. Included from banner.php, which has
+ * lead paragraph and two pill buttons. Included from banner.php, which has
  * already read the shared fields. Styles: src/scss/components/_home-final.scss.
  *
  * @package threeddx
  */
 
 $secondary_button = get_sub_field( 'secondary_button' );
+// Older homepage content includes a second paragraph from the previous design.
+$intro = preg_split( '/\n\s*\n/', trim( str_replace( "\r", '', (string) $description ) ), 2 )[0];
 // The Home hero always has its header video: if the field is ever emptied (a script that
 // re-saves the whole Page Builder drops file fields), fall back to the theme's copy.
 if ( empty( $bg_video ) && 'image' !== $bg_type ) {
@@ -37,7 +39,7 @@ $poster_url       = ! empty( $bg_video_poster['url'] ) ? $bg_video_poster['url']
 					<?php echo esc_html( trim( $heading_line_1 . ' ' . $heading_line_2 ) ); ?>
 				</<?php echo esc_html( $heading_tag ); ?>>
 			<?php endif; ?>
-			<?php echo threeddx_paragraphs( $description, 'hf-hero__lead' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo threeddx_paragraphs( $intro, 'hf-hero__lead' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>
 
 		<?php if ( ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) ) : ?>
