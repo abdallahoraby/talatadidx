@@ -50,7 +50,11 @@ $card_h  = (int) get_sub_field( 'card_height' );
 $paras     = array_values( array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) $intro ) ) ) ) );
 $cards     = is_array( $cards ) ? $cards : array();
 $has_image = $stacked && ! empty( $image['url'] );
-$img_html  = $has_image ? '<div class="min-h-[320px] overflow-hidden rounded-3xl bg-neutral-100"' . threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ) . '><img src="' . esc_url( $image['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $image, '' ) ) . '" class="h-full w-full object-cover" loading="lazy"></div>' : '';
+// "Stacked": Figma's photo is a 440x603 portrait (9123:50399) that fills the
+// cards' height from 1024 up; stacked under the cards it keeps that shape,
+// 440px wide and centred, so a portrait file is never cut or blown up.
+$img_box   = $options ? 'min-h-[320px] bg-neutral-100' : 'mx-auto aspect-[440/603] w-full max-w-[440px] bg-white min-[1024px]:aspect-auto min-[1024px]:max-w-none';
+$img_html  = $has_image ? '<div class="' . $img_box . ' overflow-hidden rounded-3xl"' . threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ) . '><img src="' . esc_url( $image['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $image, '' ) ) . '" class="h-full w-full object-cover" loading="lazy"></div>' : '';
 $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 
