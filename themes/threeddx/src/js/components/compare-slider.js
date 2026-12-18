@@ -16,15 +16,13 @@ export default function initCompareSlider() {
 			const clamped = Math.min( 100, Math.max( 0, percent ) );
 			slider.style.setProperty( '--split', clamped + '%' );
 			handle.setAttribute( 'aria-valuenow', Math.round( clamped ) );
-			return clamped;
 		};
 
 		const currentSplit = () => {
 			const value = parseFloat( slider.style.getPropertyValue( '--split' ) || getComputedStyle( slider ).getPropertyValue( '--split' ) );
 			return Number.isFinite( value ) ? value : 50;
 		};
-		const initialSplit = setSplit( currentSplit() );
-		const resetOnRelease = slider.hasAttribute( 'data-compare-reset-on-release' );
+		setSplit( currentSplit() );
 
 		const percentFromPointer = ( clientX ) => {
 			const rect = slider.getBoundingClientRect();
@@ -53,9 +51,6 @@ export default function initCompareSlider() {
 			isDragging = false;
 			slider.classList.remove( 'is-dragging' );
 			handle.releasePointerCapture( event.pointerId );
-			if ( resetOnRelease ) {
-				setSplit( initialSplit );
-			}
 		};
 
 		handle.addEventListener( 'pointerup', stopDragging );

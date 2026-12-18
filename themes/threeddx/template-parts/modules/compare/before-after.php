@@ -52,7 +52,7 @@ if ( ! $lines && ! $cases ) {
 				}
 				?>
     <figure class="bac__card">
-      <div class="bac__slider" data-compare-slider data-compare-reset-on-release>
+					<div class="bac__slider" data-compare-slider>
         <div class="bac__layer bac__layer--after">
           <img src="<?php echo esc_url( $after['url'] ); ?>"
             alt="<?php echo esc_attr( threeddx_image_alt( $after, $caption . ': after' ) ); ?>"
