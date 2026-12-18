@@ -199,6 +199,12 @@ function threeddx_article_v5_admin_page() {
 			'run'   => 'threeddx_article_v5_migrate',
 			'done'  => 'threeddx_article_v5_done',
 		),
+		'threeddx_media_run' => array(
+			'title' => 'Restore missing images from the theme',
+			'text'  => 'Finds images the Media Library lists but whose file is missing (broken pictures, e.g. the Education Hub CEO Videos), copies them back from the theme and rebuilds their sizes. Works 40 at a time: click again until it says Done.',
+			'run'   => 'threeddx_restore_missing_media',
+			'done'  => 'threeddx_restore_missing_media_done',
+		),
 		'threeddx_webinars_run' => array(
 			'title' => 'Webinars & Articles: all 18 previous webinars',
 			'text'  => 'Sets "Previous Webinars" to the 18 webinars of the 3ddx.com list: updates the wording of the 6 already there (their covers stay) and adds the other 12.',
