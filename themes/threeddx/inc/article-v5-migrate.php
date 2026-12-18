@@ -199,6 +199,12 @@ function threeddx_article_v5_admin_page() {
 			'run'   => 'threeddx_article_v5_migrate',
 			'done'  => 'threeddx_article_v5_done',
 		),
+		'threeddx_ceo_run' => array(
+			'title' => 'Education Hub: CEO Videos covers from YouTube',
+			'text'  => 'Sets each CEO video\'s own YouTube thumbnail (saved in the theme, full size) as its cover. The 4th card has no video link and keeps its picture.',
+			'run'   => 'threeddx_education_hub_ceo_2026_12_18',
+			'done'  => 'threeddx_education_hub_ceo_2026_12_18_done',
+		),
 		'threeddx_media_run' => array(
 			'title' => 'Restore missing images from the theme',
 			'text'  => 'Finds images the Media Library lists but whose file is missing (broken pictures, e.g. the Education Hub CEO Videos), copies them back from the theme and rebuilds their sizes. Works 40 at a time: click again until it says Done.',
