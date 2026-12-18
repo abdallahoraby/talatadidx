@@ -2,23 +2,9 @@
 /**
  * Cards: Component Explorer layout (cards_component-explorer).
  *
- * "3DDX AOX Kit Components & Digital Capture System" (AOX Kit, Figma
- * 9123:50459 / component set 9123:50881): a heading beside an intro, then a
- * light-blue frame holding a list of tabs and a photo panel; each tab shows its
- * own photo with a glass card (step dashes, title, text) in the lower left.
+ * The AOX Kit component explorer (Figma 9123:50465) pairs a vertical tab list
+ * with a feathered product image and a full-width translucent detail area.
  * Script: src/js/components/component-explorer.js.
- *
- * At 1440: white band (64px top, none below), two soft #00A1D5 glows; header
- * columns 600px, 80px apart (48/1.2 -3% heading, 20/1.4 light #3B3B3B intro),
- * 40px to the frame: #F0F9FF, 1px #BCE7FE at 60%, 32px corners, 16px padding,
- * a 420px tab column (6px gaps, tabs share the height) 16px from the 810x566
- * panel (24px corners). Active tab: white, 1px #BCE7FE, 16px corners, a 0 8px
- * 24px #032B3C 7% shadow, a 4x28 cyan bar on its left edge, 17/1.3 bold navy
- * text and a chevron; others #525252. Card: 540px wide, 32px from the panel's
- * left and bottom, 28px padding, white at 20% over a 20px blur, 1px white at
- * 40%, 20px corners, 0 16px 40px #001A26 18%; 4px dashes (24px cyan for this
- * tab, 12px #DDF3FE for the rest, 6px apart), 14px to a 26/1.25 bold title and
- * 16/1.6 light text, both navy.
  *
  * @package threeddx
  */
@@ -52,13 +38,13 @@ $count = count( $tabs );
 		<?php endif; ?>
 
 		<?php if ( $tabs ) : ?>
-			<div class="flex flex-col gap-4 rounded-[32px] border border-[#BCE7FE]/60 bg-[#F0F9FF] p-4 min-[1024px]:flex-row" data-explorer<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<div class="flex flex-col gap-1.5 min-[1024px]:w-[420px] min-[1024px]:flex-none" role="tablist" aria-orientation="vertical">
+			<div class="cx-explorer flex flex-col gap-4 rounded-[32px] border border-[#BCE7FE]/60 bg-[#F0F9FF] p-4" data-explorer<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="cx-tabs flex flex-col gap-1.5" role="tablist" aria-orientation="vertical">
 					<?php foreach ( $tabs as $i => $tab ) : ?>
 						<button
 							type="button"
 							id="<?php echo esc_attr( "{$uid}-tab-{$i}" ); ?>"
-							class="cx-tab group relative flex min-h-[64px] flex-1 items-center gap-4 rounded-2xl border border-transparent px-5 py-3 text-left text-[17px] font-bold leading-[1.3] text-[#525252] transition-colors data-[active=true]:border-[#BCE7FE] data-[active=true]:bg-white data-[active=true]:text-primary-950 data-[active=true]:shadow-[0_8px_24px_rgba(3,43,60,0.07)] hover:text-primary-950"
+							class="cx-tab group relative flex flex-1 items-center gap-4 rounded-2xl border border-transparent px-5 py-3 text-left text-[17px] font-bold leading-[1.3] text-[#525252] transition-colors data-[active=true]:border-[#BCE7FE] data-[active=true]:bg-white data-[active=true]:text-primary-950 data-[active=true]:shadow-[0_8px_24px_rgba(3,43,60,0.07)] hover:text-primary-950"
 							role="tab"
 							aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>"
 							aria-controls="<?php echo esc_attr( "{$uid}-panel-{$i}" ); ?>"
@@ -66,18 +52,18 @@ $count = count( $tabs );
 							data-explorer-tab
 							data-active="<?php echo 0 === $i ? 'true' : 'false'; ?>"
 						>
-							<span class="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-sm bg-primary-500 opacity-0 transition-opacity group-data-[active=true]:opacity-100" aria-hidden="true"></span>
+							<span class="cx-indicator absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-sm bg-primary-500 opacity-0 transition-opacity group-data-[active=true]:opacity-100" aria-hidden="true"></span>
 							<span class="flex-1"><?php echo esc_html( $tab['label'] ); ?></span>
-							<svg class="h-5 w-5 flex-none text-primary-500 opacity-0 transition-opacity group-data-[active=true]:opacity-100" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							<svg class="cx-chevron h-5 w-5 flex-none text-primary-500" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 15 5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</button>
 					<?php endforeach; ?>
 				</div>
 
-				<div class="relative min-h-[420px] flex-1 overflow-hidden rounded-3xl bg-neutral-100 lg:min-h-[566px]">
+				<div class="cx-panels grid min-w-0 flex-1 overflow-hidden rounded-3xl bg-white">
 					<?php foreach ( $tabs as $i => $tab ) : ?>
 						<div
 							id="<?php echo esc_attr( "{$uid}-panel-{$i}" ); ?>"
-							class="cx-panel absolute inset-0 flex items-end p-4 opacity-0 transition-opacity duration-500 data-[active=true]:opacity-100 md:p-8"
+							class="cx-panel relative flex min-w-0 flex-col opacity-0 transition-opacity duration-500 data-[active=true]:opacity-100"
 							role="tabpanel"
 							aria-labelledby="<?php echo esc_attr( "{$uid}-tab-{$i}" ); ?>"
 							aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"
@@ -85,9 +71,10 @@ $count = count( $tabs );
 							data-active="<?php echo 0 === $i ? 'true' : 'false'; ?>"
 						>
 							<?php if ( ! empty( $tab['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $tab['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $tab['image'], $tab['label'] ) ); ?>" class="absolute inset-0 h-full w-full object-cover" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>">
+								<div class="cx-media" aria-hidden="true"></div>
+								<img src="<?php echo esc_url( $tab['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $tab['image'], $tab['label'] ) ); ?>" class="cx-image absolute w-full object-cover" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>">
 							<?php endif; ?>
-							<div class="relative flex w-full max-w-[540px] flex-col gap-3.5 rounded-[20px] border border-white/40 bg-white/20 p-5 shadow-[0_16px_40px_rgba(0,26,38,0.18)] backdrop-blur-[20px] md:p-7">
+							<div class="cx-detail relative flex w-full flex-col">
 								<span class="flex gap-1.5" aria-hidden="true">
 									<?php for ( $d = 0; $d < $count; $d++ ) : ?>
 										<span class="h-1 rounded-sm <?php echo $d === $i ? 'w-6 bg-primary-500' : 'w-3 bg-[#DDF3FE]'; ?>"></span>
@@ -105,3 +92,62 @@ $count = count( $tabs );
 		<?php endif; ?>
 	</div>
 </section>
+
+<?php if ( $tabs ) : ?>
+<style>
+	.cx-explorer .cx-tab {
+		min-height: 48px;
+		overflow: hidden;
+	}
+
+	.cx-explorer .cx-indicator { left: -1px; }
+	.cx-explorer .cx-chevron { display: none; }
+	.cx-explorer .cx-tab[data-active="true"] .cx-chevron { display: block; }
+
+	.cx-explorer .cx-panel {
+		grid-area: 1 / 1;
+		pointer-events: none;
+	}
+
+	.cx-explorer .cx-panel[data-active="true"] {
+		z-index: 1;
+		pointer-events: auto;
+	}
+
+	.cx-explorer .cx-media { aspect-ratio: 100 / 43; }
+
+	.cx-explorer .cx-image {
+		inset: 0 0 auto;
+		aspect-ratio: 810 / 440;
+		mask-image: linear-gradient(#000 80%, transparent);
+	}
+
+	.cx-explorer .cx-detail {
+		margin-top: auto;
+		gap: 10px;
+		padding: 24px 20px 28px;
+		overflow-wrap: anywhere;
+		background-color: rgba(255, 255, 255, .55);
+		backdrop-filter: blur(10.5px);
+	}
+
+	@media (min-width: 768px) {
+		.cx-explorer { flex-direction: row; }
+
+		.cx-explorer .cx-tabs {
+			flex: 0 0 34%;
+			max-width: 420px;
+		}
+
+		.cx-explorer .cx-detail { padding-inline: 40px; }
+	}
+
+	@media (min-width: 1440px) {
+		.cx-explorer .cx-panels { min-height: 566px; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cx-explorer .cx-panel { transition: none; }
+	}
+</style>
+<?php endif; ?>
