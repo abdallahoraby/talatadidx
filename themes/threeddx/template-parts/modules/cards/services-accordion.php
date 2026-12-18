@@ -91,7 +91,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 							</ul>
 						<?php endif; ?>
 						<?php if ( ! empty( $item['note'] ) ) : ?>
-							<p class="text-sm font-light leading-[1.4] text-[#3B3B3B]"><?php echo esc_html( $item['note'] ); ?></p>
+							<p class="svc-acc__note text-sm font-light leading-[1.4] text-[#3B3B3B]"><?php echo esc_html( $item['note'] ); ?></p>
 						<?php endif; ?>
 					</div>
 				</div>

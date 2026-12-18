@@ -90,3 +90,8 @@
 		}
 	}
 }
+
+/* Line breaks typed in the WordPress note field show on the page. */
+.svc-acc__note {
+	white-space: pre-line;
+}
