@@ -83,8 +83,14 @@ function threeddx_webinars_2026_12_18() {
 			'text'      => $text,
 		);
 		if ( $i >= $count ) {
-			$values['image']  = '';
 			$values['topics'] = $topics;
+		}
+		// Webinars 7-18: their YouTube thumbnail, saved in the theme, unless a cover is already picked.
+		if ( $i >= 6 && ! get_post_meta( $page->ID, "{$base}_{$i}_image", true ) ) {
+			$cover = threeddx_av5_import_media( 'figma-2026-12/photos/webinars-articles-webinar-' . ( $i + 1 ) . '.jpg', $title . ' webinar cover', $log );
+			if ( $cover ) {
+				$values['image'] = $cover;
+			}
 		}
 		$values['link'] = array( 'title' => $title, 'url' => $url, 'target' => '' );
 		foreach ( $values as $name => $value ) {
