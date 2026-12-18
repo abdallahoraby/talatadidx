@@ -212,17 +212,21 @@ $hf-dur: 800ms;
 
 	@include md {
 		min-height: max(640px, calc(933 * var(--u)));
-		background: #b8d4df;
+		background: #0b5978;
 	}
 }
 
 .hf-hero__media {
 	position: absolute;
 	inset: 0;
+}
 
-	@include md {
-		bottom: calc(123 * var(--u));
-	}
+.hf-hero__fade {
+	position: absolute;
+	inset-inline: 0;
+	top: 33.86%;
+	height: 34.3%;
+	background: linear-gradient(180deg, #051a2400, #051a2433);
 }
 
 .hf-hero__video {
@@ -239,7 +243,7 @@ $hf-dur: 800ms;
 	gap: 28px;
 	width: 100%;
 	padding: 140px 16px 56px;
-	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #116f94 52.885%, #b8d4df 100%);
+	background: linear-gradient(180deg, #051a2433, #0b5978);
 
 	@include md {
 		z-index: 0;
@@ -258,10 +262,8 @@ $hf-dur: 800ms;
 			bottom: 0;
 			left: 0;
 			z-index: -1;
-			// 259px at 1440; taller as the copy wraps on narrower screens so
-			// the lead stays on the fade, not on the bright video.
-			height: min(100%, calc(259 * var(--u) + (1440px - min(100vw, 1440px)) * 0.35));
-			background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #116f94 52.885%, #b8d4df 100%);
+			height: min(100%, calc(297 * var(--u) + (1440px - min(100vw, 1440px)) * 0.35));
+			background: linear-gradient(180deg, #051a2433, #0b5978);
 		}
 	}
 }

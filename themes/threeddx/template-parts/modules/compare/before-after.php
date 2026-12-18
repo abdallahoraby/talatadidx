@@ -7,7 +7,7 @@
  * (580px title, 120px gap, 580px description), then two 628 x 420 before/after
  * sliders with 24px corners, 24px apart, each with a bold caption 16px below.
  *
- * Figma draws the two photos side by side: "Before" (in greyscale) fills the
+ * Figma draws the two photos side by side: "Before" fills the
  * left half and "After" fills the right half, each cropped to its own half
  * (object-fit: cover), so the whole subject shows on both sides. Dragging the
  * handle (or arrow keys) moves the split: the left half grows to the handle and
@@ -56,7 +56,7 @@ if ( ! $lines && ! $cases ) {
 				}
 				?>
 				<figure class="bac__card">
-					<div class="bac__slider" data-compare-slider>
+					<div class="bac__slider" data-compare-slider data-compare-reset-on-release>
 						<div class="bac__layer bac__layer--after">
 							<img src="<?php echo esc_url( $after['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $after, $caption . ': after' ) ); ?>" width="<?php echo esc_attr( $after['width'] ?? '' ); ?>" height="<?php echo esc_attr( $after['height'] ?? '' ); ?>" class="bac__img bac__img--after no-hover-zoom" draggable="false" loading="lazy">
 						</div>
@@ -154,9 +154,6 @@ if ( ! $lines && ! $cases ) {
 	.bac__layer--after {
 		right: 0;
 		width: calc(100% - var(--split));
-	}
-	.bac__img--before {
-		filter: grayscale(1);
 	}
 	.bac__img {
 		position: absolute;

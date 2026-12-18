@@ -19,8 +19,12 @@ export default function initCompareSlider() {
 			return clamped;
 		};
 
-		const currentSplit = () =>
-			parseFloat( slider.style.getPropertyValue( '--split' ) || getComputedStyle( slider ).getPropertyValue( '--split' ) ) || 50;
+		const currentSplit = () => {
+			const value = parseFloat( slider.style.getPropertyValue( '--split' ) || getComputedStyle( slider ).getPropertyValue( '--split' ) );
+			return Number.isFinite( value ) ? value : 50;
+		};
+		const initialSplit = setSplit( currentSplit() );
+		const resetOnRelease = slider.hasAttribute( 'data-compare-reset-on-release' );
 
 		const percentFromPointer = ( clientX ) => {
 			const rect = slider.getBoundingClientRect();
@@ -43,9 +47,15 @@ export default function initCompareSlider() {
 		} );
 
 		const stopDragging = ( event ) => {
+			if ( ! isDragging ) {
+				return;
+			}
 			isDragging = false;
 			slider.classList.remove( 'is-dragging' );
 			handle.releasePointerCapture( event.pointerId );
+			if ( resetOnRelease ) {
+				setSplit( initialSplit );
+			}
 		};
 
 		handle.addEventListener( 'pointerup', stopDragging );
@@ -61,12 +71,12 @@ export default function initCompareSlider() {
 
 		handle.addEventListener( 'keydown', ( event ) => {
 			if ( 'ArrowLeft' === event.key ) {
+				event.preventDefault();
 				setSplit( currentSplit() - 5 );
 			} else if ( 'ArrowRight' === event.key ) {
+				event.preventDefault();
 				setSplit( currentSplit() + 5 );
 			}
 		} );
-
-		setSplit( currentSplit() );
 	} );
 }

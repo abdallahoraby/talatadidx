@@ -2,9 +2,8 @@
 /**
  * Hero: Banner, "Home" layout (hero_banner, layout_style = home).
  *
- * 2026 home page hero (Figma 7974:42662, 1440 x 890): a muted, looping
- * background video runs up under the header, darkened at the top, and a
- * 347px fade at the bottom (clear -> #116F94 -> #B8D4DF) carries the heading,
+ * 2026 home page hero (Figma 7974:42662, 1440 x 933): a muted, looping
+ * background video runs underneath the header and content. A teal fade carries the heading,
  * lead paragraphs and two pill buttons. Included from banner.php, which has
  * already read the shared fields. Styles: src/scss/components/_home-final.scss.
  *
