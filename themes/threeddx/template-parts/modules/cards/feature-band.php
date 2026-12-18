@@ -42,11 +42,27 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 <section class="<?php echo esc_attr( $band['class'] ); ?> relative isolate overflow-hidden bg-primary-950 font-sans text-white [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php // Figma 2026-12: the picture is the band's visible crop, exported as is (Scanning 764x713 at x 651, y 10, lightened; Kits 689x389 at x 736, y 6). ?>
 	<?php if ( ! empty( $image['url'] ) ) : ?>
-		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] md:right-auto <?php echo $choice ? 'md:left-[51.11%] md:top-[6px] md:w-[47.85%] md:aspect-[689/389]' : 'md:left-[45.21%] md:top-[10px] md:w-[53.06%] md:aspect-[764/713] mix-blend-lighten'; ?> object-cover" loading="lazy" aria-hidden="true">
+		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] md:right-auto <?php echo $choice ? 'md:hidden' : 'md:left-[45.21%] md:top-[10px] md:w-[53.06%] md:aspect-[764/713] mix-blend-lighten'; ?> object-cover" loading="lazy" aria-hidden="true">
 	<?php endif; ?>
 
 	<?php // Figma 2026-12: copy 600px wide; the kit columns start 113px under the subtitle (Kits 9123:50280). ?>
 	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-5 md:gap-[68px]' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
+		<?php if ( $choice ) : ?>
+		<?php
+		// Kits picture (Figma 9123:50332): 688x387 at x 736, 6px under the band's
+		// top, ending 12px over the kit titles. It hangs off the copy block, not
+		// the band: from 6px under the band's top (its padding is capped under
+		// 1440) to 12px over the titles (the 68px gap less 56). Its width stops at
+		// 688px, so on wide screens it never grows down into the titles; where the
+		// space is shorter than the picture it trims top and bottom instead.
+		?>
+		<div class="relative">
+			<?php if ( ! empty( $image['url'] ) ) : ?>
+				<div class="pointer-events-none absolute -z-10 hidden md:block left-[calc(50%+16px)] w-[min(47.85vw,688px)] -bottom-14 top-[calc(6px-min(var(--band-pt,0px),64px))] min-[1440px]:top-[calc(6px-var(--band-pt,0px))]" aria-hidden="true">
+					<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="absolute bottom-0 left-0 aspect-[689/389] max-h-full w-full object-cover" loading="lazy">
+				</div>
+			<?php endif; ?>
+		<?php endif; ?>
 		<div class="flex max-w-[600px] flex-col items-start gap-4<?php echo $choice ? ' md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#BCE7FE] backdrop-blur-[2px]"><?php echo esc_html( $badge ); ?></span>
@@ -70,6 +86,9 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 				><?php echo esc_html( $button['title'] ); ?></a>
 			<?php endif; ?>
 		</div>
+		<?php if ( $choice ) : ?>
+		</div>
+		<?php endif; ?>
 
 		<?php if ( $capabilities ) : ?>
 			<div class="flex flex-col gap-6">
