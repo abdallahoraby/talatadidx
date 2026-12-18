@@ -83,7 +83,7 @@ $price = function ( $amount, $note, $size ) {
 
 threeddx_promo_section_open( $tint ? 'bg-[rgba(0,161,213,0.04)]' : 'bg-white' );
 ?>
-	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-10 md:px-10 xl:px-20">
+	<div <?php if ( 'package' === $style ) : ?>id="bundle-packages"<?php endif; ?> class="mx-auto flex max-w-7xl scroll-mt-28 flex-col gap-8 px-4 md:gap-10 md:px-10 xl:px-20">
 		<?php
 		if ( ! in_array( $variant, array( 'split', 'bento' ), true ) ) :
 		threeddx_promo_head(

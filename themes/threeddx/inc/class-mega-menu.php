@@ -59,6 +59,38 @@ class Threeddx_Mega_Menu {
 		}
 		unset( $item );
 
+		if ( 'primary' === $location ) {
+			self::link_company_offers( $tree );
+		}
+
 		return $tree;
+	}
+
+	private static function link_company_offers( &$tree ) {
+		$fragments = array(
+			'lease to own'    => 'lease-to-own',
+			'bundle packages' => 'bundle-packages',
+			'monthly offers'  => 'offers',
+		);
+
+		foreach ( $tree as &$tab ) {
+			if ( 0 !== strcasecmp( $tab['title'], 'Company' ) ) {
+				continue;
+			}
+			foreach ( $tab['children'] as &$category ) {
+				if ( 0 !== strcasecmp( $category['title'], 'Promotions' ) ) {
+					continue;
+				}
+				foreach ( $category['children'] as &$offer ) {
+					$label = strtolower( trim( $offer['title'] ) );
+					if ( isset( $fragments[ $label ] ) ) {
+						$offer['url'] = home_url( '/promotions/#' . $fragments[ $label ] );
+					}
+				}
+				unset( $offer );
+			}
+			unset( $category );
+		}
+		unset( $tab );
 	}
 }

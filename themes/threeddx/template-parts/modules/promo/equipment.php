@@ -46,7 +46,7 @@ threeddx_promo_section_open();
 		?>
 
 		<?php if ( get_sub_field( 'lease_heading' ) ) : ?>
-			<div class="flex flex-col items-start gap-8 overflow-hidden rounded-[32px] bg-[linear-gradient(-76.67deg,#032B3C_12.316%,#3D7E96_155.51%)] p-6 text-white md:p-12"<?php echo threeddx_motion( array( 'y' => 32, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div id="lease-to-own" class="scroll-mt-28 flex flex-col items-start gap-8 overflow-hidden rounded-[32px] bg-[linear-gradient(-76.67deg,#032B3C_12.316%,#3D7E96_155.51%)] p-6 text-white md:p-12"<?php echo threeddx_motion( array( 'y' => 32, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<div class="flex flex-col gap-3">
 					<?php if ( get_sub_field( 'lease_eyebrow' ) ) : ?>
 						<p class="text-[13px] font-bold uppercase leading-[1.4] tracking-[1.04px] text-[#66D1ED]"><?php echo esc_html( get_sub_field( 'lease_eyebrow' ) ); ?></p>
