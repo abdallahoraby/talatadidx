@@ -2,9 +2,10 @@
 /**
  * Contact form handler (Cards: Contact Form, template-parts/modules/cards/contact-form.php).
  *
- * The form posts to admin-post.php with action "threeddx_contact". The message
- * is emailed to the address in the "Contact Form Recipient" option (Settings >
- * General: threeddx_contact_recipient), falling back to the site admin email,
+ * The Contact Us, Promotions "Claim an Offer" and iSmile "Schedule a Demo" forms
+ * all post to admin-post.php with action "threeddx_contact". The message is
+ * emailed to every address in the "Form Recipients" option (Settings > General:
+ * threeddx_contact_recipient, comma-separated), falling back to the site admin email,
  * with Reply-To set to the sender. A hidden "website" field catches bots. The
  * visitor returns to the page with ?contact=sent or ?contact=error.
  *
@@ -44,7 +45,7 @@ function threeddx_handle_contact_form() {
 		exit;
 	}
 
-	$to      = get_option( 'threeddx_contact_recipient' ) ?: get_option( 'admin_email' );
+	$to      = threeddx_form_recipients();
 	$subject = $demo
 		/* translators: %s: sender name. */
 		? sprintf( __( 'New demo request from %s', 'threeddx' ), $name )
@@ -74,17 +75,39 @@ add_action( 'admin_post_threeddx_contact', 'threeddx_handle_contact_form' );
 add_action( 'admin_post_nopriv_threeddx_contact', 'threeddx_handle_contact_form' );
 
 /**
- * "Contact Form Recipient" on Settings > General.
+ * The addresses every form submission goes to: the "Form Recipients" option,
+ * or the administration email when it is empty.
+ *
+ * @return string[]
+ */
+function threeddx_form_recipients() {
+	$list = array_filter( array_map( 'trim', explode( ',', (string) get_option( 'threeddx_contact_recipient' ) ) ), 'is_email' );
+	return $list ? array_values( $list ) : array( get_option( 'admin_email' ) );
+}
+
+/**
+ * Keeps only valid addresses, comma-separated.
+ *
+ * @param string $value Raw option value.
+ * @return string
+ */
+function threeddx_sanitize_recipients( $value ) {
+	$list = array_filter( array_map( 'sanitize_email', explode( ',', (string) $value ) ), 'is_email' );
+	return implode( ', ', array_unique( $list ) );
+}
+
+/**
+ * "Form Recipients" on Settings > General.
  */
 add_action(
 	'admin_init',
 	function () {
-		register_setting( 'general', 'threeddx_contact_recipient', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email' ) );
+		register_setting( 'general', 'threeddx_contact_recipient', array( 'type' => 'string', 'sanitize_callback' => 'threeddx_sanitize_recipients' ) );
 		add_settings_field(
 			'threeddx_contact_recipient',
-			__( 'Contact Form Recipient', 'threeddx' ),
+			__( 'Form Recipients', 'threeddx' ),
 			function () {
-				printf( '<input type="email" class="regular-text" name="threeddx_contact_recipient" value="%s" placeholder="%s"><p class="description">%s</p>', esc_attr( get_option( 'threeddx_contact_recipient' ) ), esc_attr( get_option( 'admin_email' ) ), esc_html__( 'Where the Contact Us form sends messages. Empty: the administration email address.', 'threeddx' ) );
+				printf( '<input type="text" class="large-text" name="threeddx_contact_recipient" value="%s" placeholder="%s"><p class="description">%s</p>', esc_attr( get_option( 'threeddx_contact_recipient' ) ), esc_attr( get_option( 'admin_email' ) ), esc_html__( 'Who receives the Contact Us, Promotions "Claim an Offer" and iSmile demo request forms. Separate addresses with commas. Empty: the administration email address.', 'threeddx' ) );
 			},
 			'general'
 		);

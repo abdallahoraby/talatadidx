@@ -4,8 +4,9 @@
  * past days are grey, the chosen day is a cyan circle. Picking a day updates the
  * slot column's date; picking a slot marks it and fills the hidden day/time
  * fields, the summary line and enables Submit. The form posts to the contact
- * handler; with a Calendly link set, Submit opens Calendly for that day instead
- * (?month=YYYY-MM&date=YYYY-MM-DD, plus the name and email typed here).
+ * handler; with a Calendly link set, Submit opens Calendly for that day
+ * (?month=YYYY-MM&date=YYYY-MM-DD, plus the name and email typed here) and
+ * still sends the request to the form recipients in the background.
  */
 const pad = ( n ) => String( n ).padStart( 2, '0' );
 const iso = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }`;
@@ -74,6 +75,8 @@ export default function initDemoBooking() {
 					}
 				} );
 				window.open( url.toString(), '_blank', 'noopener' );
+				// The team still gets the request by email (the same handler as the other forms).
+				fetch( root.getAttribute( 'action' ), { method: 'POST', body: new FormData( root ), credentials: 'same-origin', keepalive: true } ).catch( () => {} );
 			}
 		} );
 
