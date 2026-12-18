@@ -141,7 +141,7 @@ $image_after  = get_sub_field('image_after');
 
         <!-- Divider Handle -->
         <div
-          class="compare-handle absolute inset-y-0 z-20"
+          class="compare-handle absolute inset-y-0 z-20<?php if ( is_page( 'magnetix-guided-surgery' ) ) : ?> compare-handle--single<?php endif; ?>"
           data-compare-handle
           role="slider"
           tabindex="0"
@@ -198,18 +198,22 @@ $image_after  = get_sub_field('image_after');
     transform: translateX(-50%);
     cursor: ew-resize;
   }
+  .compare-handle--single {
+    width: 3px;
+    background: linear-gradient(180deg, #00b4d8 0%, #0077b6 100%);
+  }
   /* Figma (8630:9712) at 1440: the split starts 450px into the 1152px slider, and the
      divider is two 3px #00B4D8 -> #0077B6 lines, 4px apart. */
   @media (min-width: 1440px) {
     .compare-slider {
       --split: 39.0625%;
     }
-    .compare-handle {
+    .compare-handle:not(.compare-handle--single) {
       width: 7px;
       background: none;
     }
-    .compare-handle::before,
-    .compare-handle::after {
+    .compare-handle:not(.compare-handle--single)::before,
+    .compare-handle:not(.compare-handle--single)::after {
       content: '';
       position: absolute;
       inset-block: 0;

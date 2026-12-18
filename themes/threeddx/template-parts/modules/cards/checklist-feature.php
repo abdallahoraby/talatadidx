@@ -12,6 +12,7 @@
 $heading      = get_sub_field( 'heading' );
 $subheading   = get_sub_field( 'subheading' );
 $intro        = get_sub_field( 'intro' );
+$intro_weight = is_page( 'digital-design-services' ) ? 'font-medium' : 'font-light';
 // Blank rows are dropped, so a section without a checklist (Implant-Supported intro) shows no stray tick.
 $items        = array_filter( (array) get_sub_field( 'items' ), fn( $item ) => ! empty( $item['text'] ) );
 $closing_text = get_sub_field( 'closing_text' );
@@ -73,7 +74,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 			<div class="<?php echo $batch2 ? 'mt-4 text-[#4D4D4D] [&_strong]:font-medium [&_strong]:text-[#333333]' : 'mt-6 text-[#666666]'; ?> flex flex-col gap-6 xl:pb-[var(--copy-pb,0px)]">
 
 				<?php if ( $intro ) : ?>
-					<p class="text-[18px] font-light leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<p class="text-[18px] <?php echo esc_attr( $intro_weight ); ?> leading-[1.4] md:text-xl"<?php echo threeddx_motion( array( 'y' => 20, 'delay' => 180, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 						<?php echo nl2br( wp_kses( $intro, array( 'strong' => array() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</p>
 				<?php endif; ?>
