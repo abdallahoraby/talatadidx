@@ -40,6 +40,13 @@ class Threeddx_Assets {
 			$asset['version']
 		);
 
+		if ( is_page( 'aox-kit' ) ) {
+			wp_add_inline_style(
+				'threeddx-style',
+				'.site-main :is(h1, h2, h3) :is(.text-primary-400, .text-primary-500), .site-main [data-explorer-tab][aria-selected=true] { font-weight: 700; }'
+			);
+		}
+
 		wp_enqueue_script(
 			'threeddx-script',
 			get_template_directory_uri() . '/build/index.js',
