@@ -40,6 +40,8 @@ function threeddx_av4_restore_article_formatting() {
 		'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained',
 		'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know',
 		'surgical-guides-the-key-to-predictable-implant-success',
+		'how-photogrammetry-is-transforming-full-arch-implant-workflows-with-3ddx',
+		'how-radiology-reports-enhance-diagnostic-accuracy',
 	) );
 }
 

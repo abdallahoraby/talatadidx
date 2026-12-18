@@ -149,8 +149,9 @@ foreach ( $old as $a ) {
 
 	$cats = array();
 	foreach ( $a['categories'] as $name ) {
+		// "Planning Implants Digitally" was the old site's only Uncategorized article: it joins the others (QA 2026-12-19).
 		if ( 'Uncategorized' === $name ) {
-			continue;
+			$name = 'Learning and Education';
 		}
 		$term   = term_exists( $name, 'category' ) ?: wp_insert_term( $name, 'category' );
 		$cats[] = (int) ( is_array( $term ) ? $term['term_id'] : $term );

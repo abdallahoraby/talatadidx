@@ -265,7 +265,8 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 
 		case 'conclusion':
 			$btn = $ctx['button'];
-			return '<section class="av5-band av5-band--navy"><div class="av5-split av5-split--center"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_paras( $tok, 'av5-p av5-p--on-navy' ) . '</div>'
+			// Lists stay in the text, in reading order ("You need a stackable system when:" + its items).
+			return '<section class="av5-band av5-band--navy"><div class="av5-split av5-split--center"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_flow( $tok, $h['text'], 'av5-p av5-p--on-navy' ) . '</div>'
 				. '<div class="av5-ctabox"><p class="av5-ctabox__title">' . esc_html( $ctx['cta'] ) . '</p>'
 				. ( ! empty( $btn['url'] ) ? '<a class="av5-ctabox__button" href="' . esc_url( $btn['url'] ) . '"' . ( ! empty( $btn['target'] ) ? ' target="' . esc_attr( $btn['target'] ) . '" rel="noopener"' : '' ) . '>' . esc_html( $btn['title'] ?: __( 'Start a Case', 'threeddx' ) ) . '</a>' : '' )
 				. '</div></div></section>';
@@ -445,15 +446,28 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 		$sections[] = $cur;
 	}
 
+	// Intro: the first photo beside the text, the first paragraph as the lead. A subhead
+	// or list before the first h2 stays too ("What is Freehand Implant Placement?").
 	$photo = '';
 	$text  = '';
 	$first = ! $lead;
-	foreach ( $intro as $t ) {
-		if ( 'img' === $t['t'] && ! $photo ) {
-			$photo = threeddx_av4_img( $t, '', '(min-width: 1280px) 560px, 100vw' );
+	$list  = array();
+	foreach ( $intro as $i => $t ) {
+		if ( 'img' === $t['t'] ) {
+			if ( ! $photo ) {
+				$photo = threeddx_av4_img( $t, '', '(min-width: 1280px) 560px, 100vw' );
+			}
 		} elseif ( 'p' === $t['t'] ) {
 			$text .= '<p class="' . ( $first ? 'av5-lead' : 'av5-p' ) . '">' . wp_kses_post( $t['html'] ) . '</p>';
 			$first = false;
+		} elseif ( 'h3' === $t['t'] ) {
+			$text .= '<h3 class="av5-h3">' . wp_kses_post( $t['html'] ) . '</h3>';
+		} elseif ( 'li' === $t['t'] ) {
+			$list[] = $t;
+			if ( 'li' !== ( $intro[ $i + 1 ]['t'] ?? '' ) ) {
+				$text .= threeddx_av5_flow( $list, '' );
+				$list  = array();
+			}
 		}
 	}
 

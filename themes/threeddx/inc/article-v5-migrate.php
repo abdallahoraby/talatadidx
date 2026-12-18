@@ -193,6 +193,12 @@ function threeddx_article_v5_admin_page() {
 		return;
 	}
 	$jobs = array(
+		'threeddx_articles_1219_run' => array(
+			'title' => 'Articles: Planning Implants Digitally on Webinars & Articles',
+			'text'  => 'Puts "Planning Implants Digitally: Why It\'s a Must for Modern Dentistry" in the Learning and Education category (its label on the article) and adds its card to the Articles list on Webinars & Articles, in date order.',
+			'run'   => 'threeddx_articles_2026_12_19',
+			'done'  => 'threeddx_articles_2026_12_19_done',
+		),
 		'threeddx_av5_run' => array(
 			'title' => 'Articles: Figma V5 design',
 			'text'  => 'Switches the All-on-X Guide page, the Article Template (all blog posts) and the All-on-X post to the Figma V5 article design, and imports its 9 photos. Old values are saved first.',
