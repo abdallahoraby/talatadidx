@@ -23,7 +23,7 @@ $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 ?>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
+<section<?php if ( is_page( 'magnetix-guided-surgery' ) ) : ?> id="case-studies"<?php endif; ?> class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans">
 	<div
 		class="flex flex-col gap-10 rounded-[32px] border border-primary-200 bg-primary-50 bg-cover bg-top bg-no-repeat p-6 md:p-16 <?php echo esc_attr( $corner_class ); ?>"
 		<?php if ( $bg_url ) : ?>

@@ -19,6 +19,15 @@ $title       = get_sub_field( 'title' );
 $description = get_sub_field( 'description' );
 $items       = is_array( get_sub_field( 'items' ) ) ? array_values( get_sub_field( 'items' ) ) : array();
 $theme       = 'orange' === get_sub_field( 'theme' ) ? 'orange' : 'blue';
+$resource_links = array();
+if ( is_front_page() && 'blue' === $theme && '3ddx-resources' === sanitize_title( $badge ) ) {
+	$resource_links = array(
+		'blogs-articles' => '/webinars-articles/#articles',
+		'webinars'       => '/webinars-articles/#webinars',
+		'videos'         => '/education-hub/',
+		'case-studies'   => '/magnetix-guided-surgery/#case-studies',
+	);
+}
 ?>
 <section class="hf-section hf-panels hf-panels--<?php echo esc_attr( $theme ); ?>" data-hf-panels style="--hf-shade: url('<?php echo esc_url( get_template_directory_uri() . ( 'orange' === $theme ? '/assets/home-final/icons/card-shade-he.svg' : '/assets/home-final/icons/card-shade.svg' ) ); ?>');">
 	<div class="hf-split-head hf-panels__head">
@@ -40,6 +49,13 @@ $theme       = 'orange' === get_sub_field( 'theme' ) ? 'orange' : 'blue';
 			<?php
 			$label = ! empty( $item['full_title'] ) ? $item['full_title'] : ( $item['short_title'] ?? '' );
 			$link  = $item['link'] ?? null;
+			$destination = $resource_links[ sanitize_title( $label ) ] ?? '';
+			if ( $destination ) {
+				$link = array(
+					'title' => $link['title'] ?? __( 'Learn More', 'threeddx' ),
+					'url'   => home_url( $destination ),
+				);
+			}
 			?>
 			<article class="hf-panels__card<?php echo 0 === $i ? ' is-active' : ''; ?>" data-hf-item tabindex="0" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>">
 				<?php if ( ! empty( $item['image']['url'] ) ) : ?>

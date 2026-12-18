@@ -53,7 +53,7 @@ $tab   = 'rounded-full px-6 py-3 text-base font-bold leading-[1.4] tracking-[-0.
 $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font-bold leading-[1.4] tracking-[-0.16px] transition-colors duration-300 aria-[current=page]:bg-primary-950 aria-[current=page]:text-white [&:not([aria-current=page])]:border [&:not([aria-current=page])]:border-[#BCE7FE] [&:not([aria-current=page])]:bg-white [&:not([aria-current=page])]:text-primary-950 disabled:opacity-40 enabled:hover:bg-[#F0F9FF] aria-[current=page]:hover:bg-primary-950';
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $white ? 'bg-white' : 'bg-[#F0F9FF]'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-webinar-library data-per-page="<?php echo esc_attr( $per_page ); ?>">
+<section<?php if ( is_page( 'webinars-articles' ) ) : ?> id="webinars"<?php endif; ?> class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $white ? 'bg-white' : 'bg-[#F0F9FF]'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-webinar-library data-per-page="<?php echo esc_attr( $per_page ); ?>">
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-12 md:px-10 xl:px-20">
 
 		<?php if ( $heading || $intro ) : ?>

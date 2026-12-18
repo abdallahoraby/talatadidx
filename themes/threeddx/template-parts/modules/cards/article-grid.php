@@ -87,7 +87,7 @@ $tint     = (bool) get_sub_field( 'tint_band' );
 $arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
 
-<section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $tint ? 'bg-[#F0F9FF]' : 'bg-white'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section<?php if ( is_page( 'webinars-articles' ) ) : ?> id="articles"<?php endif; ?> class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $tint ? 'bg-[#F0F9FF]' : 'bg-white'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:px-10 xl:px-20 <?php echo ! empty( $all_link['url'] ) ? 'md:gap-12' : 'md:gap-16'; ?>">
 
 		<?php if ( ! empty( $all_link['url'] ) ) : ?>

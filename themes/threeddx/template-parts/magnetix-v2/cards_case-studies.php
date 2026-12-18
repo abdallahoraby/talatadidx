@@ -18,7 +18,7 @@ $pdf_label        = get_sub_field( 'pdf_label' );
 $case_studies     = get_sub_field( 'case_studies' );
 ?>
 
-<section class="mx-section mx-dark mx-cases">
+<section<?php if ( is_page( 'magnetix-guided-surgery' ) ) : ?> id="case-studies"<?php endif; ?> class="mx-section mx-dark mx-cases">
 	<span class="mx-aurora mx-aurora--d" aria-hidden="true"></span>
 	<div class="mx-shell">
 		<header class="mx-head mx-head--split">
