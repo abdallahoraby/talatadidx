@@ -97,15 +97,23 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 			<div class="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3" data-wl-grid<?php echo threeddx_reveal_group( 'card', '', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- no hover ring on the webinar cards (Aia, 2026-11-17). ?>>
 				<?php foreach ( $webinars as $i => $w ) : ?>
 					<?php
-					$url    = $w['link']['url'] ?? '';
+					$url    = is_array( $w['link'] ?? null ) ? ( $w['link']['url'] ?? '' ) : (string) ( $w['link'] ?? '' );
 					$title  = $w['title'] ?? '';
+					// No cover picked: the video's own YouTube thumbnail (its 4:3 black bars fall outside the 16:9 crop).
+					if ( empty( $w['image']['url'] ) && preg_match( '~(?:youtu\.be/|[?&]v=|/embed/)([\w-]{11})~', $url, $yt ) ) {
+						$w['image'] = array(
+							'url' => 'https://i.ytimg.com/vi/' . $yt[1] . '/hqdefault.jpg',
+							'alt' => '',
+							'yt'  => true,
+						);
+					}
 					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', ( is_array( $w['topics'] ?? null ) ? $w['topics'] : explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) ) );
 					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
 					<article class="flex flex-col gap-4 [&[hidden]]:hidden<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
 						<<?php echo $cover; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[411/231] flex-none overflow-hidden rounded-[20px] bg-[#032B3D]">
 							<?php if ( ! empty( $w['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy"<?php echo empty( $w['image']['yt'] ) ? '' : ' onerror="this.remove()"'; // A blocked YouTube thumbnail leaves the plain navy cover. ?>>
 							<?php endif; ?>
 							<span class="vg-play pointer-events-none absolute left-1/2 top-[31.8%] flex h-14 w-14 -translate-x-1/2 items-center justify-center" aria-hidden="true">
 								<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>

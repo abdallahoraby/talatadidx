@@ -181,7 +181,7 @@ function threeddx_article_v5_migrate() {
 add_action(
 	'admin_menu',
 	function () {
-		add_management_page( 'Article V5 update', 'Article V5 update', 'manage_options', 'threeddx-article-v5', 'threeddx_article_v5_admin_page' );
+		add_management_page( '3DDX content updates', '3DDX content updates', 'manage_options', 'threeddx-article-v5', 'threeddx_article_v5_admin_page' );
 	}
 );
 
@@ -192,25 +192,43 @@ function threeddx_article_v5_admin_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	echo '<div class="wrap"><h1>Article V5 update</h1>';
-	if ( isset( $_POST['threeddx_av5_run'] ) && check_admin_referer( 'threeddx_av5_run' ) ) {
-		$result = threeddx_article_v5_migrate();
-		if ( is_wp_error( $result ) ) {
-			echo '<div class="notice notice-error"><p>' . esc_html( $result->get_error_message() ) . '</p></div>';
-		} else {
-			echo '<div class="notice notice-success"><p>Done.</p></div><ul>';
-			foreach ( $result as $line ) {
-				echo '<li>' . esc_html( $line ) . '</li>';
+	$jobs = array(
+		'threeddx_av5_run' => array(
+			'title' => 'Articles: Figma V5 design',
+			'text'  => 'Switches the All-on-X Guide page, the Article Template (all blog posts) and the All-on-X post to the Figma V5 article design, and imports its 9 photos. Old values are saved first.',
+			'run'   => 'threeddx_article_v5_migrate',
+			'done'  => 'threeddx_article_v5_done',
+		),
+		'threeddx_webinars_run' => array(
+			'title' => 'Webinars & Articles: all 18 previous webinars',
+			'text'  => 'Adds the 12 older webinars from 3ddx.com/company/webinars to "Previous Webinars", after the 6 already there. Webinars already in the list are skipped.',
+			'run'   => 'threeddx_webinars_2026_12_18',
+			'done'  => 'threeddx_webinars_2026_12_18_done',
+		),
+	);
+	echo '<div class="wrap"><h1>3DDX content updates</h1><p>One-off content updates. Each one is safe to run twice.</p>';
+	foreach ( $jobs as $action => $job ) {
+		echo '<div class="card" style="max-width:720px"><h2>' . esc_html( $job['title'] ) . '</h2>';
+		if ( isset( $_POST[ $action ] ) && check_admin_referer( $action ) ) {
+			$result = call_user_func( $job['run'] );
+			if ( is_wp_error( $result ) ) {
+				echo '<div class="notice notice-error inline"><p>' . esc_html( $result->get_error_message() ) . '</p></div>';
+			} else {
+				echo '<div class="notice notice-success inline"><p>Done.</p></div><ul>';
+				foreach ( $result as $line ) {
+					echo '<li>' . esc_html( $line ) . '</li>';
+				}
+				echo '</ul>';
 			}
-			echo '</ul>';
 		}
+		echo '<p>' . esc_html( $job['text'] ) . '</p>';
+		$done = get_option( $job['done'] );
+		if ( $done ) {
+			echo '<p><strong>Last run:</strong> ' . esc_html( wp_date( 'j M Y, H:i', (int) $done ) ) . '</p>';
+		}
+		echo '<form method="post">';
+		wp_nonce_field( $action );
+		echo '<p><button class="button button-primary" name="' . esc_attr( $action ) . '" value="1">Run</button></p></form></div>';
 	}
-	$done = get_option( 'threeddx_article_v5_done' );
-	echo '<p>Switches the All-on-X Guide page, the Article Template (all blog posts) and the All-on-X post to the Figma V5 article design, and imports its 9 photos. Old values are saved first. Safe to run twice.</p>';
-	if ( $done ) {
-		echo '<p><strong>Last run:</strong> ' . esc_html( wp_date( 'j M Y, H:i', (int) $done ) ) . '</p>';
-	}
-	echo '<form method="post">';
-	wp_nonce_field( 'threeddx_av5_run' );
-	echo '<p><button class="button button-primary" name="threeddx_av5_run" value="1">Run the update</button></p></form></div>';
+	echo '</div>';
 }
