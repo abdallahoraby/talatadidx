@@ -265,9 +265,11 @@
 		font-size: 16px;
 		font-weight: 700;
 		color: #fff;
-
-		&.is-last { background: var(--av5-orange); }
+		transition: background-color 0.25s ease;
 	}
+
+	// The orange number starts on the first card and moves to the card under the pointer.
+	&:first-child &__index { background: var(--av5-orange); }
 
 	p {
 		font-size: 15px;
@@ -412,6 +414,9 @@
 
 // Key considerations -----------------------------------------------------
 
+.av5-steps:has(.av5-step:hover) .av5-step__index { background: var(--av5-cyan); }
+.av5-steps:has(.av5-step:hover) .av5-step:hover .av5-step__index { background: var(--av5-orange); }
+
 .av5-columns {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -427,12 +432,18 @@
 	gap: 12px;
 	padding-top: 20px;
 	border-top: 3px solid var(--av5-line);
+	transition: border-color 0.25s ease;
 
+	// The highlighted top line starts on the first column and moves to the column under the pointer.
 	&:first-child { border-top-color: var(--av5-cyan); }
 
 	&__title { font-size: 20px; font-weight: 700; line-height: normal; color: var(--av5-navy); }
 	&__text { font-size: 16px; font-weight: 300; line-height: 1.6; letter-spacing: -0.01em; color: #3b3b3b; }
 }
+
+// (hover)
+.av5-columns:has(.av5-column:hover) .av5-column { border-top-color: var(--av5-line); }
+.av5-columns:has(.av5-column:hover) .av5-column:hover { border-top-color: var(--av5-cyan); }
 
 // Checklist card ---------------------------------------------------------
 

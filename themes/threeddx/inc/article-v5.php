@@ -238,7 +238,7 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 			$n     = count( $items );
 			foreach ( $items as $i => $it ) {
 				$t      = threeddx_av4_term( $it );
-				$cards .= '<li class="av5-step"><span class="av5-step__index' . ( $i === $n - 1 && $n > 2 ? ' is-last' : '' ) . '">' . ( $i + 1 ) . '</span><p><strong>' . esc_html( $t[0] ) . '</strong> – ' . wp_kses_post( $t[1] ) . '</p></li>';
+				$cards .= '<li class="av5-step"><span class="av5-step__index">' . ( $i + 1 ) . '</span><p><strong>' . esc_html( $t[0] ) . '</strong> – ' . wp_kses_post( $t[1] ) . '</p></li>';
 			}
 			return '<section class="av5-band av5-band--navy"><div class="av5-split av5-split--top"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_paras( $tok, 'av5-p av5-p--on-navy' ) . '</div>'
 				. ( $imgs ? '<div class="av5-steps-img">' . threeddx_av4_img( $imgs[0], '', '(min-width: 1280px) 697px, 100vw' ) . '</div>' : '' ) . '</div><ol class="av5-steps">' . $cards . '</ol></section>';
