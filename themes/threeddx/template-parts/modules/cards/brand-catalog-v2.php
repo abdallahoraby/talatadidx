@@ -67,26 +67,29 @@ $brand_head = function () use ( $logo, $accent, $heading, $paras, $sprint ) {
 	<?php
 };
 
-$video_block = function () use ( $video, $poster, $icons, $heading ) {
+$show_video_controls = ! is_page( '3d-printing-solutions' );
+$video_block = function () use ( $video, $poster, $icons, $heading, $show_video_controls ) {
 	if ( ! $video ) {
 		return;
 	}
 	?>
-	<div class="relative h-[320px] w-full overflow-hidden bg-black md:h-[480px] xl:h-[720px]" data-brand-video>
+	<div class="relative h-[320px] w-full overflow-hidden bg-black md:h-[480px] xl:h-[720px]"<?php if ( $show_video_controls ) : ?> data-brand-video<?php endif; ?>>
 		<video class="h-full w-full object-cover" autoplay muted loop playsinline<?php echo ! empty( $poster['url'] ) ? ' poster="' . esc_url( $poster['url'] ) . '"' : ''; ?> <?php echo threeddx_video_label( wp_strip_all_tags( (string) $heading ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<source src="<?php echo esc_url( $video ); ?>" type="video/mp4">
 		</video>
-		<div class="absolute inset-x-4 bottom-4 flex h-12 items-center gap-4 md:inset-x-12 md:bottom-10">
-			<button type="button" class="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-[8px] transition-colors hover:bg-white/30" data-bv-play aria-label="<?php esc_attr_e( 'Pause video', 'threeddx' ); ?>">
-				<img src="<?php echo esc_url( $icons . 'bv-pause.svg' ); ?>" alt="" class="h-[22px] w-[22px]" data-bv-icon-pause>
-				<img src="<?php echo esc_url( $icons . 'bv-play.svg' ); ?>" alt="" class="hidden h-[22px] w-[22px]" data-bv-icon-play>
-			</button>
-			<span class="relative h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-white/30" aria-hidden="true"><span class="absolute inset-y-0 left-0 w-0 rounded-full bg-white" data-bv-progress></span></span>
-			<button type="button" class="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-[8px] transition-colors hover:bg-white/30" data-bv-mute aria-label="<?php esc_attr_e( 'Turn sound on', 'threeddx' ); ?>">
-				<img src="<?php echo esc_url( $icons . 'bv-muted.svg' ); ?>" alt="" class="h-[22px] w-[22px]" data-bv-icon-muted>
-				<img src="<?php echo esc_url( $icons . 'bv-sound.svg' ); ?>" alt="" class="hidden h-[22px] w-[22px]" data-bv-icon-sound>
-			</button>
-		</div>
+		<?php if ( $show_video_controls ) : ?>
+			<div class="absolute inset-x-4 bottom-4 flex h-12 items-center gap-4 md:inset-x-12 md:bottom-10">
+				<button type="button" class="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-[8px] transition-colors hover:bg-white/30" data-bv-play aria-label="<?php esc_attr_e( 'Pause video', 'threeddx' ); ?>">
+					<img src="<?php echo esc_url( $icons . 'bv-pause.svg' ); ?>" alt="" class="h-[22px] w-[22px]" data-bv-icon-pause>
+					<img src="<?php echo esc_url( $icons . 'bv-play.svg' ); ?>" alt="" class="hidden h-[22px] w-[22px]" data-bv-icon-play>
+				</button>
+				<span class="relative h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-white/30" aria-hidden="true"><span class="absolute inset-y-0 left-0 w-0 rounded-full bg-white" data-bv-progress></span></span>
+				<button type="button" class="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-[8px] transition-colors hover:bg-white/30" data-bv-mute aria-label="<?php esc_attr_e( 'Turn sound on', 'threeddx' ); ?>">
+					<img src="<?php echo esc_url( $icons . 'bv-muted.svg' ); ?>" alt="" class="h-[22px] w-[22px]" data-bv-icon-muted>
+					<img src="<?php echo esc_url( $icons . 'bv-sound.svg' ); ?>" alt="" class="hidden h-[22px] w-[22px]" data-bv-icon-sound>
+				</button>
+			</div>
+		<?php endif; ?>
 	</div>
 	<?php
 };
