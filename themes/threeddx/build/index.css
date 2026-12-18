@@ -6403,4 +6403,4 @@ video {
   .md\:\[\&_svg\]\:w-\[60px\] svg {
     width: 60px;
   }
-}
+}.hf-about--home{background:#0b5775;}.hf-about--home .hf-about__panel{padding:56px 0 60px;}.hf-about--home .hf-about__copy{gap:24px;}.hf-about--home .hf-about__heading{background:linear-gradient(-63.7897deg, #032b3c -12.316%, #3d7e96 155.51%);background-clip:text;color:transparent;font-size:64px;font-weight:700;line-height:1 !important;letter-spacing:-0.059em;}.hf-about--home .hf-about__text strong{font-weight:600;}@media (min-width:768px){.hf-about--home .hf-about__panel{padding:calc(110 * var(--u)) 0 calc(100 * var(--u));}.hf-about--home .hf-about__body{gap:calc(48 * var(--u));max-width:1440px;margin-inline:auto;padding:0 calc(98 * var(--u)) 0 calc(60 * var(--u));}.hf-about--home .hf-about__copy{gap:calc(28 * var(--u));}.hf-about--home .hf-about__heading, .hf-about--home .hf-about__stat-value{font-size:calc(112 * var(--u));}.hf-about--home .hf-about__stats{flex-basis:calc(364 * var(--u));}}
