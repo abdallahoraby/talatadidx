@@ -2,17 +2,22 @@
  * Route Steps (template-parts/modules/workflow/route-steps.php): the route
  * draws itself as the page scrolls, and the steps come in two at a time.
  *
- * Pinned (from 1024px, when a pair of steps fits on the screen): the section
- * no longer runs down the page step after step. Its heading scrolls up as
- * usual, then a window holding the steps pins to the screen and shows one pair
- * at a time (Nardine: "2 steps per scroll inside the section"). Every
- * PER_PAIR of a screen scrolled slides the next pair into the window, fades the
- * last pair out and draws the route on through the new dots; a finale shares
- * the window with a last step left on its own (Guided Surgery: 5 + finale).
- * After the last pair the window scrolls away and the page
- * carries on to the buttons. Scrolling back up plays it in reverse.
+ * Pinned (from 1024px, when a step fits on the screen): the section no longer
+ * runs down the page step after step. Its heading scrolls up as usual, then a
+ * window holding the steps pins to the screen and shows one group at a time:
+ * - pairs when the tallest pair fits (Nardine: "2 steps per scroll inside the
+ *   section"); a finale shares the window with a last step left on its own
+ *   (Guided Surgery: 5 + finale);
+ * - one step at a time, still full size, when a pair is too tall for the
+ *   screen but a step is not (Nardine: "if the card height too much the
+ *   scroll be one by one"). The whole section switches, so the rhythm stays
+ *   even.
+ * Every PER_PAIR (PER_SINGLE) of a screen scrolled slides the next group into
+ * the window, fades the last one out and draws the route on through the new
+ * dots. After the last group the window scrolls away and the page carries on
+ * to the buttons. Scrolling back up plays it in reverse.
  *
- * Unpinned (phones, tablets, and screens too short for the tallest pair): the
+ * Unpinned (phones, tablets, and screens too short for even one step): the
  * steps stay one under another. The route's tip follows a line 60% down the
  * screen; every piece of the route (each row holds the half curve into its dot
  * and the half curve out of it, the finale its own connector) is uncovered
@@ -42,27 +47,34 @@ const DARK = [ 10, 111, 148 ]; // #0A6F94
 // Pinning.
 const PIN_MIN = 1024; // px wide
 const PER_PAIR = 0.4; // of the screen's height scrolled per pair
+const PER_SINGLE = 0.28; // ...and per step, when they come one at a time
 // Room in the window above and below a pair (the bottom for the cards'
 // 24px-offset shadows); kept small so the tallest pairs (Veneers, 825px) still
 // pin on a 900px-tall screen.
 const PAD_TOP = 20;
 const PAD_BOTTOM = 44;
 const DRAW_STEP = 0.3; // s between route pieces drawn one after another
+// A group a little taller than the screen is shrunk to fit, down to this
+// scale; anything taller tries the next way (pairs, then single steps, then
+// the stacked list), so text is never visibly smaller.
+const MIN_SCALE = 0.95;
+const FIT_MARGIN = 16; // px kept free above and below a shrunk window
 
 const mix = ( t ) => `rgb(${ LIGHT.map( ( c, i ) => Math.round( c + ( DARK[ i ] - c ) * t ) ).join( ',' ) })`;
 const clamp = ( v ) => Math.min( 1, Math.max( 0, v ) );
 
 const stepRows = ( list ) => Array.from( list.children ).filter( ( el ) => el.classList.contains( 'route-step' ) );
 
-// Pairs of rows. Scrolling down the page a finale always starts a group of its
-// own; pinned (joinFinale) it shares the window with a last step left on its
-// own, so every turn of the window still shows two.
-function groupRows( rows, joinFinale = false ) {
+// Groups of rows: pairs, or single steps with size 1. Scrolling down the page
+// a finale always starts a group of its own; pinned (joinFinale) it shares the
+// window with a last step left on its own, so every turn of the window still
+// shows two.
+function groupRows( rows, joinFinale = false, size = 2 ) {
 	const groups = [];
 	rows.forEach( ( row ) => {
 		const last = groups[ groups.length - 1 ];
 		const finale = row.classList.contains( 'route-step--finale' );
-		if ( ! last || last.length === 2 || ( finale && ! joinFinale ) || last[ 0 ].classList.contains( 'route-step--finale' ) ) {
+		if ( ! last || last.length >= size || ( finale && ! joinFinale ) || last[ 0 ].classList.contains( 'route-step--finale' ) ) {
 			groups.push( [ row ] );
 		} else {
 			last.push( row );
@@ -122,27 +134,40 @@ function setup( list ) {
 	}
 	const section = list.closest( '.route-steps' );
 	const flowGroups = groupRows( rows );
-	const groups = groupRows( rows, true ); // pinned
-	const groupOf = new Map();
-	groups.forEach( ( group, g ) => group.forEach( ( row ) => groupOf.set( row, g ) ) );
+	// Pinned: pairs when they fit, else one step at a time.
+	const pairGroups = groupRows( rows, true );
+	const singleGroups = groupRows( rows, true, 1 );
+	let groups = pairGroups;
 
 	// Every piece of the route, in drawing order, with the row it belongs to.
-	const lines = Array.from( list.querySelectorAll( '.route-line' ) ).map( ( line ) => {
-		const row = line.closest( '.route-step' );
-		const g = groupOf.get( row );
-		const d = line.getAttribute( 'd' ) || '';
-		return {
-			el: line,
-			g,
-			// A row's half curve out of its dot (d starts at the dot, y = 200).
-			out: /^M\s*640\s+200/.test( d ),
-			lastInGroup: groups[ g ][ groups[ g ].length - 1 ] === row,
-		};
-	} );
-	const dots = rows.map( ( row ) => ( { el: row.querySelector( '.route-dot' ), g: groupOf.get( row ) } ) ).filter( ( d ) => d.el );
+	const lines = Array.from( list.querySelectorAll( '.route-line' ) ).map( ( line ) => ( {
+		el: line,
+		row: line.closest( '.route-step' ),
+		// A row's half curve out of its dot (d starts at the dot, y = 200).
+		out: /^M\s*640\s+200/.test( line.getAttribute( 'd' ) || '' ),
+		g: 0,
+		lastInGroup: false,
+	} ) );
+	const dots = rows.map( ( row ) => ( { el: row.querySelector( '.route-dot' ), row, g: 0 } ) ).filter( ( d ) => d.el );
 
-	// The second of a pair comes in a beat after the first (either grouping).
-	[ ...flowGroups, ...groups ].forEach( ( group ) => group[ 1 ] && group[ 1 ].classList.add( 'route-step--pair-second' ) );
+	// Points the route pieces and dots at the groups in use, and marks the
+	// second step of each pair to come in a beat after the first.
+	const useGroups = ( next ) => {
+		groups = next;
+		const groupOf = new Map();
+		groups.forEach( ( group, g ) => group.forEach( ( row ) => groupOf.set( row, g ) ) );
+		lines.forEach( ( line ) => {
+			const group = groups[ groupOf.get( line.row ) ] || [];
+			line.g = groupOf.get( line.row );
+			line.lastInGroup = group[ group.length - 1 ] === line.row;
+		} );
+		dots.forEach( ( dot ) => {
+			dot.g = groupOf.get( dot.row );
+		} );
+		rows.forEach( ( row ) => row.classList.remove( 'route-step--pair-second' ) );
+		groups.forEach( ( group ) => group[ 1 ] && group[ 1 ].classList.add( 'route-step--pair-second' ) );
+	};
+	useGroups( flowGroups );
 	list.classList.add( 'route-draw-ready' );
 
 	const pin = { ...buildPin( list ), on: false, offsets: [], per: 0, top: 0, k: -1 };
@@ -229,19 +254,37 @@ function setup( list ) {
 		} );
 	};
 
+	// How a set of groups would sit in the window on this screen.
+	const fit = ( set, vh ) => {
+		const ext = set.map( ( group ) => extentOf( group, list ) );
+		const tallest = Math.max( ...ext.map( ( [ a, b ] ) => b - a ) );
+		const fullH = Math.ceil( tallest + PAD_TOP + PAD_BOTTOM );
+		// Full size when the group fits the screen, else shrunk a little.
+		const scale = fullH <= vh ? 1 : ( vh - ( 2 * FIT_MARGIN ) ) / fullH;
+		const ok = set.length > 1 && Number.isFinite( tallest ) && scale >= MIN_SCALE;
+		return { set, ext, tallest, scale, winH: Math.ceil( fullH * scale ), ok };
+	};
+
 	/**
-	 * Decides whether to pin and sizes the window: tall enough for the tallest
-	 * pair, centred under the site header when there is room for both. Run after
-	 * the rows are tightened. Returns whether the section is pinned.
+	 * Decides whether to pin, two steps or one at a time, and sizes the
+	 * window: tall enough for the tallest group, centred under the site header
+	 * when there is room for both. Run after the rows are tightened. Returns
+	 * whether the section is pinned.
 	 */
 	const layout = () => {
 		const vh = window.innerHeight;
-		const ext = groups.map( ( group ) => extentOf( group, list ) );
-		const tallest = Math.max( ...ext.map( ( [ a, b ] ) => b - a ) );
-		const winH = Math.ceil( tallest + PAD_TOP + PAD_BOTTOM );
-		const on = window.innerWidth >= PIN_MIN && groups.length > 1 && Number.isFinite( tallest ) && winH <= vh;
+		let mode = null;
+		if ( window.innerWidth >= PIN_MIN ) {
+			// Measure at full size (the list may still be scaled from before).
+			list.style.removeProperty( '--pin-scale' );
+			mode = [ fit( pairGroups, vh ), fit( singleGroups, vh ) ].find( ( m ) => m.ok ) || null;
+		}
+		const on = !! mode;
+		const single = on && mode.set === singleGroups;
 
 		section.classList.toggle( 'is-pinned', on );
+		section.classList.toggle( 'is-pinned-single', single );
+		useGroups( on ? mode.set : flowGroups );
 		pin.k = -1;
 		if ( ! on ) {
 			pin.on = false;
@@ -249,20 +292,24 @@ function setup( list ) {
 			pin.win.style.top = '';
 			pin.win.style.height = '';
 			list.style.removeProperty( '--pin-y' );
+			list.style.removeProperty( '--pin-scale' );
 			return false;
 		}
 
+		const { ext, tallest, scale, winH } = mode;
 		const bar = document.querySelector( '.site-header-wrapper' );
 		const barH = bar ? bar.offsetHeight : 0;
 		pin.top = Math.round( winH + barH <= vh ? barH + ( ( vh - barH - winH ) / 2 ) : ( vh - winH ) / 2 );
-		pin.per = Math.round( vh * PER_PAIR );
+		pin.per = Math.round( vh * ( single ? PER_SINGLE : PER_PAIR ) );
 		pin.on = true;
 
-		// The list keeps its own top margin inside the window; each pair is
-		// slid up to sit centred between the window's paddings.
+		// The list keeps its own top margin inside the window and is scaled from
+		// its top edge; each group is slid up to sit centred between the
+		// window's (scaled) paddings.
 		const mt = parseFloat( getComputedStyle( list ).marginTop ) || 0;
-		const room = winH - PAD_TOP - PAD_BOTTOM;
-		pin.offsets = ext.map( ( [ a, b ] ) => Math.round( PAD_TOP + ( ( room - ( b - a ) ) / 2 ) - a - mt ) );
+		const room = tallest;
+		pin.offsets = ext.map( ( [ a, b ] ) => Math.round( ( scale * ( PAD_TOP + ( ( room - ( b - a ) ) / 2 ) - a ) ) - mt ) );
+		list.style.setProperty( '--pin-scale', scale.toFixed( 4 ) );
 
 		pin.track.style.height = ( winH + ( pin.per * ( groups.length - 1 ) ) ) + 'px';
 		pin.win.style.top = pin.top + 'px';
