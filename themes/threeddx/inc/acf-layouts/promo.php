@@ -297,6 +297,21 @@ return array(
 		'FAQ (photo + questions)',
 		array(
 			$f( 'faq', 'image', 'Background Photo (660x1287, faded)', 'image' ),
+			$f(
+				'faq',
+				'image_place',
+				'Photo Placement',
+				'button_group',
+				array(
+					'choices'       => array(
+						''           => 'Auto',
+						'background' => 'Background from the top (iSmile)',
+						'bottom'     => 'Bottom left (Promotions)',
+					),
+					'default_value' => '',
+					'instructions'  => 'Auto: a wide photo is a background from the top, behind the heading, so a long list of questions leaves no gap under it; a tall photo sits at the bottom left.',
+				)
+			),
 			$f( 'faq', 'head_width', 'Header Column Width at 1440 (px)', 'number', array( 'instructions' => 'Empty: 440 with a 369px heading (Promotions). iSmile uses 471.' ) ),
 			$f( 'faq', 'eyebrow', 'Eyebrow' ),
 			$f( 'faq', 'heading', 'Heading' ),
