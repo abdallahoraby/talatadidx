@@ -22,7 +22,8 @@ $rows = array(
 	),
 	array(
 		'acf_fc_layout' => 'cards_contact-form',
-		'layout'        => 'stacked', // Figma 9931:11393 (updated 25 Nov): full-width form, cards in a row below.
+		'layout'        => 'dark',
+		'eyebrow'       => 'Contact Us',
 		'title'         => 'Send Us a Message',
 		'intro'         => 'Fill out the form and our team will get back to you within one business day.',
 		'button_label'  => 'Send Message',
@@ -33,7 +34,7 @@ $rows = array(
 			array( 'icon' => 'pin', 'label' => 'Visit Us', 'value' => '24 Denby Rd, Boston, MA 02134', 'link' => 'https://maps.google.com/?q=24+Denby+Rd,+Boston,+MA+02134' ),
 			array( 'icon' => 'printer', 'label' => 'Fax', 'value' => '617-904-1853', 'link' => '' ),
 		),
-	) + $band( 96, 96 ),
+	) + $band( 64, 0 ),
 	array(
 		'acf_fc_layout'    => 'cards_cta-container',
 		'layout_style'     => 'default',
@@ -49,9 +50,9 @@ $rows = array(
 		'button'           => array( 'link' => seed_link( 'Go to 3DDX Connect', '#' ), 'style' => 'primary', 'icon' => 'none' ),
 		'secondary_button' => array( 'link' => '', 'style' => 'outline', 'icon' => 'none' ),
 		'tertiary_button'  => array( 'link' => '', 'style' => 'outline', 'icon' => 'none' ),
-		'bg_image'         => seed_media( $f . 'cta-bg.jpg' ),
+		'bg_image'         => seed_media( 'figma-2026-12/cta/contact-us.png' ),
 		'corner_rounding'  => 'none',
-	) + $band( 0, 96 ),
+	) + $band( 64, 96 ),
 );
 
 seed_page(

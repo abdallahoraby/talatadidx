@@ -45,13 +45,18 @@ $fields  = array(
 );
 
 // "Dark" (Contact Us, Figma of 17 Dec 2026, Band · Contact form 11277:56365): a
-// navy-to-teal gradient band, 60px tall padding; a 480px column (24px apart: a
+// navy-to-teal gradient card with a 480px column (24px apart: a
 // 14px bold #66D1ED eyebrow, the 48/1.2 bold white title, a light white line,
 // four glass contact cards 12px apart and "Follow us" with the social icons)
 // 80px from a 720px white form card (44px padding, 28px corners, 20px apart:
 // two rows of two fields, the message box, a consent line and a full-width
 // orange button).
 if ( 'dark' === get_sub_field( 'layout' ) ) :
+	$is_contact_page = is_page( 'contact-us' );
+	if ( $is_contact_page ) {
+		$band = array( 'class' => 'band', 'style' => '--band-pt:64px;--band-pb:0px;' );
+	}
+	$gradient = 'bg-[linear-gradient(160deg,#032B3C_0%,#3D7E96_150%)] min-[1024px]:bg-[linear-gradient(-70.5deg,#032B3C_-12.3%,#3D7E96_155.5%)]';
 	$eyebrow = get_sub_field( 'eyebrow' );
 	$socials = array();
 	if ( have_rows( 'utility_socials', 'option' ) ) {
@@ -71,8 +76,8 @@ if ( 'dark' === get_sub_field( 'layout' ) ) :
 	$d_input = 'w-full rounded-xl border border-[#DBE3EB] bg-[#F5F7FA] px-4 text-[15px] font-normal text-primary-950 placeholder:text-[#8C99A6] transition-colors focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20';
 	$d_order = array( $fields[0], $fields[3], $fields[1], $fields[2] );
 	?>
-	<section class="<?php echo esc_attr( $band['class'] ); ?> bg-[linear-gradient(160deg,#032B3C_0%,#3D7E96_150%)] font-sans [font-optical-sizing:none] min-[1024px]:bg-[linear-gradient(-70.5deg,#032B3C_-12.3%,#3D7E96_155.5%)]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-12 xl:gap-20 xl:px-20">
+	<section class="<?php echo esc_attr( $band['class'] . ( $is_contact_page ? '' : ' ' . $gradient ) ); ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-12 xl:gap-20 xl:px-20<?php echo $is_contact_page ? esc_attr( ' overflow-hidden rounded-[32px] py-10 md:py-14 xl:py-20 ' . $gradient ) : ''; ?>">
 			<div class="flex flex-col gap-6 min-[1024px]:w-[400px] min-[1024px]:flex-none xl:w-[480px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $eyebrow ) : ?>
 					<p class="text-sm font-bold uppercase leading-[1.4] text-[#66D1ED]"><?php echo esc_html( $eyebrow ); ?></p>
