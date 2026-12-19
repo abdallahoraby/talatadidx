@@ -6,24 +6,14 @@
 .page-hero--article {
 	.page-hero__glow { display: none; }
 
+	// Figma of 19 Dec: the photo fills the 600px header under the black nav, and the
+	// title sits centred in it like every other page header.
 	.page-hero__media {
 		isolation: isolate;
-
-		// Figma fills a 1440x705 frame with the photo and shows its top 600px.
-		img { height: 117.5%; object-position: center top; }
 
 		&::after {
 			background: #051a2459;
 			mix-blend-mode: multiply;
-		}
-	}
-
-	// Figma's article title block ends 172px above the photo's foot (y 535 of 707) instead
-	// of sitting in the middle like the other page headers.
-	@media (min-width: 1280px) {
-		.page-hero__body {
-			justify-content: flex-end;
-			padding-bottom: 172px;
 		}
 	}
 }

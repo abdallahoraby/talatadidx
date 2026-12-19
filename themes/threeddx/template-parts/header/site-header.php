@@ -111,7 +111,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 <div class="site-header-wrapper"<?php echo $header_section; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 <?php // Figma "Frame 8": 32px tall from tablet up, 40px side padding; 30px social frames 6px apart around 12-14px glyphs; Inter 500 14px white links, 16px icons 8px from their label, 12px each side of an 18px white rule. ?>
-<div class="site-header-bar bg-neutral-950 px-6 py-[3px] text-caption text-white [font-optical-sizing:none] md:px-10 md:py-px"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div class="site-header-bar bg-black px-6 py-[3px] text-caption text-white [font-optical-sizing:none] md:px-10 md:py-px"<?php echo $header_bar_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="flex items-center justify-between gap-4">
 		<div class="flex items-center gap-1.5">
 			<?php foreach ( $utility_socials as $social ) : ?>
@@ -142,8 +142,8 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 	</div>
 </div>
 
-<?php // Figma "Frame 21": a 75px row from tablet up, 24px side padding (40px from 1280, _site-branding.scss) (_header-overlay.scss pulls the first section up by the same 75px). ?>
-<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-transparent px-6 py-4 transition-colors duration-300 md:min-h-[75px] md:gap-6 md:py-0"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<?php // Figma "Frame 21": a 75px row from tablet up, 24px side padding (40px from 1280, _site-branding.scss). Solid black on every page; the hero starts below it (_header-overlay.scss). ?>
+<header id="masthead" class="site-header relative z-30 flex items-center justify-between gap-3 bg-black px-6 py-4 transition-colors duration-300 md:min-h-[75px] md:gap-6 md:py-0"<?php echo $header_row_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="site-branding shrink-0">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>" width="<?php echo esc_attr( $logo_width ); ?>" height="<?php echo esc_attr( $logo_height ); ?>" class="site-logo">

@@ -360,7 +360,7 @@ body.page-template-template-magnetix-v2 { background-color: #f5f8fa; }
 	isolation: isolate;
 	display: flex;
 	flex-direction: column;
-	min-height: max(100svh, 720px);
+	min-height: max(calc(100svh - var(--header-height, 107px)), 600px);
 	overflow: hidden;
 	border-radius: 0 0 var(--mx-radius) var(--mx-radius);
 	background: var(--mx-deep);
@@ -406,7 +406,7 @@ body.page-template-template-magnetix-v2 { background-color: #f5f8fa; }
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-end;
-	padding-top: calc(5rem + 36px + 56px);
+	padding-top: 56px; /* the black site header sits above the hero, not over it */
 	padding-bottom: clamp(104px, 11vw, 150px);
 }
 

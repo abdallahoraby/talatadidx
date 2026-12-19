@@ -7,20 +7,19 @@
 // left-aligned at x80, 760px wide, centred top to bottom in the 600px photo.
 //
 // Used by the solution hero, the hub hero banner and the centred hero (Legal, Contact).
-// The page's first section is pulled up behind the header bar and row
-// (_header-overlay.scss, .has-full-bleed-hero), so the hero pads itself back down.
+// The black header sits in the page flow (_header-overlay.scss), so the hero is just the
+// 600px photo, starting right under it.
 
 .page-hero {
 	position: relative;
 	overflow: hidden;
 	border-radius: 0 0 32px 32px;
 	background-color: #000;
-	padding-top: calc(var(--header-row) + var(--header-bar));
 }
 
 .page-hero__media {
 	position: absolute;
-	inset: calc(var(--header-row) + var(--header-bar)) 0 0;
+	inset: 0;
 	overflow: hidden;
 	border-radius: 0 0 32px 32px;
 	background-color: #051a24;
