@@ -268,7 +268,7 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 			// Lists stay in the text, in reading order ("You need a stackable system when:" + its items).
 			return '<section class="av5-band av5-band--navy"><div class="av5-split av5-split--center"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_flow( $tok, $h['text'], 'av5-p av5-p--on-navy' ) . '</div>'
 				. '<div class="av5-ctabox"><p class="av5-ctabox__title">' . esc_html( $ctx['cta'] ) . '</p>'
-				. ( ! empty( $btn['url'] ) ? '<a class="av5-ctabox__button" href="' . esc_url( $btn['url'] ) . '"' . ( ! empty( $btn['target'] ) ? ' target="' . esc_attr( $btn['target'] ) . '" rel="noopener"' : '' ) . '>' . esc_html( $btn['title'] ?: __( 'Start a Case', 'threeddx' ) ) . '</a>' : '' )
+				. ( ! empty( $btn['url'] ) ? '<a class="av5-ctabox__button" href="' . esc_url( $btn['url'] ) . '"' . ( ( ! empty( $btn['target'] ) || ( wp_parse_url( $btn['url'], PHP_URL_HOST ) && wp_parse_url( $btn['url'], PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) ) ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . esc_html( $btn['title'] ?: __( 'Start a Case', 'threeddx' ) ) . '</a>' : '' )
 				. '</div></div></section>';
 	}
 
