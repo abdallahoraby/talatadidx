@@ -36,6 +36,15 @@ $min_height       = (int) get_sub_field( 'min_height' );
 $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ), fn( $t ) => ! empty( $t['text'] ) ) );
 $band             = threeddx_band();
 
+$heading_width = 0;
+if ( is_page( 'removable-restorations' ) && 0 === strpos( wp_strip_all_tags( (string) $title ), 'Support Every Stage of Treatment' ) ) {
+	// Removable Restorations closing CTA, Figma 7518:41476.
+	$badge_text = 'Ready when you are';
+	$title = 'Support Every Stage of Treatment<br><span class="text-primary-500">With 3DDX Removable Restorations</span>';
+	$heading_width = 759;
+	$copy_width = 870;
+}
+
 $bg_url      = ! empty( $bg_image['url'] ) ? $bg_image['url'] : null;
 if ( is_page( 'contact-us' ) ) {
 	// The Contact page ends with a single CTA and a 64px gap above it.
@@ -104,7 +113,7 @@ $arrows = array(
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>
-				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] [text-wrap:balance] md:text-[40px] xl:text-[48px] xl:[text-wrap:wrap] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>">
+				<h2 class="text-3xl font-bold !leading-[1.2] tracking-[-0.03em] [text-wrap:balance] md:text-[40px] xl:text-[48px] xl:[text-wrap:wrap] <?php echo $is_light ? 'text-white' : 'text-primary-950'; ?>"<?php echo $heading_width ? ' style="max-width:' . esc_attr( $heading_width ) . 'px"' : ''; ?>>
 					<?php echo nl2br( $title );?>
 				</h2>
 			<?php endif; ?>
