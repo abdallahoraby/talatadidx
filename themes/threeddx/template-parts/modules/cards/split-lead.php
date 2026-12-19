@@ -19,6 +19,11 @@
  * badge, heading and light #4D4D4D body sit 16px apart, then a cyan outline
  * button 24px under them.
  *
+ * "Video link" (any variant): the photo becomes the poster, under the shared
+ * thumbnail overlay and a #BCE7FE play button (as Video with Title, Figma
+ * 4877:12502). It plays in place via src/js/components/video-showcase.js,
+ * which handles every [data-video-inline] stage (YouTube, Vimeo or a file).
+ *
  * @package threeddx
  */
 
@@ -27,6 +32,12 @@ $heading = get_sub_field( 'heading' );
 $lead    = get_sub_field( 'lead' );
 $body    = get_sub_field( 'body' );
 $image   = get_sub_field( 'image' );
+// Optional video (a link, or else an uploaded file): the photo becomes its poster.
+$video = trim( (string) get_sub_field( 'video_url' ) );
+if ( ! $video ) {
+	$video_file = get_sub_field( 'video_file' );
+	$video      = trim( (string) ( is_array( $video_file ) ? ( $video_file['url'] ?? '' ) : $video_file ) );
+}
 $tint    = 'tint' === get_sub_field( 'variant' );
 $aside   = 'aside' === get_sub_field( 'variant' );
 $button  = get_sub_field( 'button' );
@@ -71,14 +82,42 @@ $band    = threeddx_band();
 			<?php endif; ?>
 		</div>
 
-		<?php if ( ! empty( $image['url'] ) ) : ?>
-			<div class="overflow-hidden bg-neutral-100 <?php echo $tint ? 'aspect-[632/527] rounded-[32px]' : ( $aside ? 'aspect-[632/478] rounded-[32px]' : 'aspect-[600/616] rounded-3xl' ); ?>"<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<img
-					src="<?php echo esc_url( $image['url'] ); ?>"
-					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
-					class="h-full w-full object-cover"
-					loading="lazy"
-				>
+		<?php if ( ! empty( $image['url'] ) || $video ) : ?>
+			<?php
+			$media_shape = $tint ? 'aspect-[632/527] rounded-[32px]' : ( $aside ? 'aspect-[632/478] rounded-[32px]' : 'aspect-[600/616] rounded-3xl' );
+			$video_title = wp_strip_all_tags( str_replace( array( '<br>', '<br/>', '<br />' ), ' ', (string) $heading ) );
+			?>
+			<div
+				class="group relative isolate overflow-hidden <?php echo $video ? 'bg-neutral-900' : 'bg-neutral-100'; ?> <?php echo esc_attr( $media_shape ); ?>"
+				<?php if ( $video ) : ?>
+					data-video-stage data-video-inline data-video-title="<?php echo esc_attr( $video_title ); ?>"
+				<?php endif; ?>
+				<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			>
+				<?php if ( ! empty( $image['url'] ) ) : ?>
+					<img
+						src="<?php echo esc_url( $image['url'] ); ?>"
+						alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
+						class="<?php echo $video ? 'absolute inset-0' : ''; ?> h-full w-full object-cover"
+						loading="lazy"
+					>
+				<?php endif; ?>
+				<?php if ( $video ) : ?>
+					<span class="video-thumbnail-overlay" aria-hidden="true"></span>
+					<?php // Plays in place (src/js/components/video-showcase.js); without JavaScript, or for a link that can't be embedded, it opens in a new tab. ?>
+					<a
+						data-video-play
+						href="<?php echo esc_url( $video ); ?>"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: video title */ __( 'Play video: %s', 'threeddx' ), $video_title ? $video_title : __( 'video', 'threeddx' ) ) ); ?>"
+						class="absolute inset-0 z-10 flex items-center justify-center"
+					>
+						<span class="flex h-[68.37px] w-[70px] items-center justify-center rounded-[20px] bg-[#BCE7FE] transition-transform duration-300 group-hover:scale-105">
+							<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.99c0-.97 0-1.46.2-1.72a1 1 0 0 1 .74-.4c.34-.02.74.25 1.55.79l10.51 7.01c.67.45 1 .67 1.12.95a1 1 0 0 1 0 .76c-.12.28-.45.5-1.12.95L7.49 20.34c-.81.54-1.21.81-1.55.79a1 1 0 0 1-.74-.4C5 20.47 5 19.98 5 19.01V4.99Z" stroke="#188DBA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</span>
+					</a>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 
