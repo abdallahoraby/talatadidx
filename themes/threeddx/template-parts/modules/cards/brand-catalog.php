@@ -36,11 +36,20 @@ $band       = threeddx_band();
 
 $groups = is_array( $groups ) ? array_values( $groups ) : array();
 $paras  = array_values( array_filter( array_map( 'trim', preg_split( '/\R\s*\R/', trim( (string) $intro ) ) ) ) );
-$link   = function ( $l, $class ) {
+// Links to another site (e.g. shop.3ddx.com) always open in a new tab, whatever the ACF "open in new tab" box says.
+$link_target = function ( $l ) {
+	$url  = (string) ( $l['url'] ?? '' );
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( '_blank' === ( $l['target'] ?? '' ) || ( $host && strtolower( $host ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) ) {
+		return ' target="_blank" rel="noopener noreferrer"';
+	}
+	return ' target="' . esc_attr( ! empty( $l['target'] ) ? $l['target'] : '_self' ) . '"';
+};
+$link   = function ( $l, $class ) use ( $link_target ) {
 	if ( empty( $l['url'] ) ) {
 		return '';
 	}
-	return '<a href="' . esc_url( $l['url'] ) . '" target="' . esc_attr( ! empty( $l['target'] ) ? $l['target'] : '_self' ) . '"' . ( '_blank' === ( $l['target'] ?? '' ) ? ' rel="noopener noreferrer"' : '' ) . ' class="' . esc_attr( $class ) . '">' . esc_html( $l['title'] ) . '</a>';
+	return '<a href="' . esc_url( $l['url'] ) . '"' . $link_target( $l ) . ' class="' . esc_attr( $class ) . '">' . esc_html( $l['title'] ) . '</a>';
 };
 
 // The 2026 designs (logo, video, light cards) live in brand-catalog-v2.php.
@@ -98,7 +107,7 @@ $bg = $dark
 			foreach ( $products as $pi => $product ) {
 				$img   = ! empty( $product['image']['url'] ) ? '<div class="relative overflow-hidden ' . ( $dark ? 'aspect-[377/316]' : 'aspect-[307/316]' ) . ' ' . $radius . ' ' . ( $dark ? 'bg-[#26272A]' : 'bg-neutral-100' ) . '"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy"></div>' : '';
 				$name  = ! empty( $product['name'] ) ? '<p class="text-xl font-bold leading-[1.4] ' . ( $dark ? 'text-white' : 'text-[#121620]' ) . '">' . esc_html( $product['name'] ) . '</p>' : '';
-				$tag   = ! empty( $product['link']['url'] ) ? 'a href="' . esc_url( $product['link']['url'] ) . '"' : 'article';
+				$tag   = ! empty( $product['link']['url'] ) ? 'a href="' . esc_url( $product['link']['url'] ) . '"' . $link_target( $product['link'] ) : 'article';
 				$close = ! empty( $product['link']['url'] ) ? 'a' : 'article';
 				$cards .= '<' . $tag . ' class="group flex flex-none snap-start flex-col ' . ( $dark ? 'gap-4 border-[#CC0033]/45 bg-[#1A1B1D] shadow-[0_12px_32px_rgba(204,0,51,0.12)] w-[300px] md:w-[calc((100%-48px)/3)]' : 'gap-4 border-[#0173FF]/30 bg-white shadow-[0_10px_28px_rgba(1,115,255,0.1)] w-[280px] md:w-[calc((100%-20px)/2)]' ) . ' rounded-3xl border px-4 pb-6 pt-4">' . $img . $name . '</' . $close . '>';
 			}
