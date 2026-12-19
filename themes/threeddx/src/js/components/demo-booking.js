@@ -34,7 +34,17 @@ export default function initDemoBooking() {
 		const timeInput = root.querySelector( '[data-db-time-input]' );
 		const summary = root.querySelector( '[data-db-summary]' );
 		const submit = root.querySelector( '[data-db-submit]' );
+		const nextStep = root.querySelector( '[data-db-next-step]' );
+		const prompt = summary?.textContent;
+		const defaultSlots = slots;
+		const clearStep = () => {
+			if ( nextStep ) {
+				nextStep.hidden = true;
+			}
+		};
+		root.addEventListener( 'input', clearStep );
 		let time = '';
+		let lastRequest = '';
 		const today = new Date();
 		today.setHours( 0, 0, 0, 0 );
 		const bookable = ( d ) => {
@@ -42,7 +52,7 @@ export default function initDemoBooking() {
 				return false;
 			}
 			if ( live && loaded.has( iso( d ).slice( 0, 7 ) ) ) {
-				return !! live[ iso( d ) ];
+				return !! live[ iso( d ) ]?.length;
 			}
 			return d.getDay() !== 0 && d.getDay() !== 6;
 		};
@@ -86,15 +96,23 @@ export default function initDemoBooking() {
 
 		const updateSlots = () => {
 			if ( live && loaded.has( iso( selected ).slice( 0, 7 ) ) ) {
-				drawLiveSlots();
+				if ( ! slotIso || ! live[ iso( selected ) ]?.includes( slotIso ) ) {
+					drawLiveSlots();
+				}
+			} else if ( slots !== defaultSlots ) {
+				slots = defaultSlots;
+				slotBox.replaceChildren( ...slots );
 			}
+			clearStep();
 			dayLabel.textContent = selected.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric' } );
 			slots.forEach( ( slot ) => slot.setAttribute( 'aria-pressed', slot.dataset.dbSlot === time ? 'true' : 'false' ) );
 			if ( dateInput ) {
 				dateInput.value = longDay( selected );
 				timeInput.value = time;
 			}
-			if ( summary && time ) {
+			if ( summary && ! time ) {
+				summary.textContent = slots.length ? prompt : summary.dataset.empty;
+			} else if ( summary ) {
 				summary.textContent = `${ longDay( selected ) } at ${ time }`;
 			}
 			if ( submit ) {
@@ -123,9 +141,22 @@ export default function initDemoBooking() {
 						url.searchParams.set( param, field.value.trim() );
 					}
 				} );
+				if ( nextStep ) {
+					nextStep.hidden = false;
+				}
 				window.open( url.toString(), '_blank', 'noopener' );
-				// The team still gets the request by email (the same handler as the other forms).
-				fetch( root.getAttribute( 'action' ), { method: 'POST', body: new FormData( root ), credentials: 'same-origin', keepalive: true } ).catch( () => {} );
+				// Reopening Calendly for the same request must not send another email.
+				if ( lastRequest === url.toString() + time ) {
+					return;
+				}
+				lastRequest = url.toString() + time;
+				fetch( root.getAttribute( 'action' ), { method: 'POST', body: new FormData( root ), credentials: 'same-origin', keepalive: true } )
+					.then( ( response ) => {
+						if ( ! response.ok || new URL( response.url ).searchParams.get( 'contact' ) === 'error' ) {
+							lastRequest = '';
+						}
+					} )
+					.catch( () => { lastRequest = ''; } );
 			}
 		} );
 
@@ -169,6 +200,8 @@ export default function initDemoBooking() {
 						btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
 						btn.setAttribute( 'aria-label', date.toLocaleDateString( 'en-US', { weekday: 'long', month: 'long', day: 'numeric' } ) );
 						btn.addEventListener( 'click', () => {
+							time = '';
+							slotIso = '';
 							selected = date;
 							render();
 							updateSlots();
@@ -200,8 +233,14 @@ export default function initDemoBooking() {
 					loaded.add( month );
 					slotBox.classList.add( 'max-h-[284px]', 'overflow-y-auto', 'pr-1' );
 					// Move the chosen day onto the first day Calendly has open, if it is not.
-					if ( ! bookable( selected ) ) {
-						const open = Object.keys( live ).filter( ( d ) => d.startsWith( month ) ).sort()[ 0 ];
+					if ( month !== iso( view ).slice( 0, 7 ) ) {
+						if ( month === iso( selected ).slice( 0, 7 ) ) {
+							updateSlots();
+						}
+						return;
+					}
+					if ( month === iso( selected ).slice( 0, 7 ) && ! bookable( selected ) ) {
+						const open = Object.keys( live ).filter( ( d ) => d.startsWith( month ) && live[ d ]?.length ).sort()[ 0 ];
 						if ( open ) {
 							const [ y, m, dd ] = open.split( '-' ).map( Number );
 							selected = new Date( y, m - 1, dd );

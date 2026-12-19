@@ -75,7 +75,8 @@ $back     = add_query_arg( 'via', 'demo', get_permalink() ) . '#schedule-demo';
 			<input type="hidden" name="demo_zone" value="<?php echo esc_attr( $zone ); ?>">
 			<input type="hidden" name="message" value="<?php echo esc_attr( wp_strip_all_tags( get_sub_field( 'heading' ) ) . ' (' . get_the_title() . ')' ); ?>">
 			<input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
-			<?php wp_nonce_field( 'threeddx_contact', 'threeddx_contact_nonce' ); ?>
+			<input type="hidden" name="contact_type" value="demo">
+			<?php wp_nonce_field( 'threeddx_contact_demo', 'threeddx_contact_nonce' ); ?>
 			<div class="flex flex-col md:flex-row">
 			<div class="flex flex-col gap-5 p-6 md:w-[420px] md:p-8">
 				<div class="flex flex-col gap-1.5">
@@ -101,14 +102,19 @@ $back     = add_query_arg( 'via', 'demo', get_permalink() ) . '#schedule-demo';
 			</div>
 			</div>
 			<div class="flex flex-col gap-3 border-t border-[#E9EAEA] p-6 md:px-8">
-				<p class="text-sm font-medium leading-[1.4] tracking-[-0.14px] text-primary-950" data-db-summary aria-live="polite"><?php esc_html_e( 'Pick a day and a time above.', 'threeddx' ); ?></p>
-				<div class="flex flex-col gap-3 md:flex-row">
+				<p class="text-sm font-medium leading-[1.4] tracking-[-0.14px] text-primary-950" data-db-summary data-empty="<?php esc_attr_e( 'No available times for this date. Choose another day or month.', 'threeddx' ); ?>" aria-live="polite"><?php esc_html_e( 'Pick a day and a time above.', 'threeddx' ); ?></p>
+				<div class="flex flex-col gap-3 md:flex-row md:items-center">
 					<label class="sr-only" for="db-name"><?php esc_html_e( 'Name', 'threeddx' ); ?></label>
 					<input id="db-name" type="text" name="name" required autocomplete="name" placeholder="<?php esc_attr_e( 'Your name', 'threeddx' ); ?>" class="min-w-0 flex-1 rounded-full border border-[#E9EAEA] px-5 py-3 text-sm font-light leading-[1.4] text-primary-950 placeholder:text-[#525252] focus:border-primary-500 focus:outline-none focus:ring-0">
 					<label class="sr-only" for="db-email"><?php esc_html_e( 'Email', 'threeddx' ); ?></label>
 					<input id="db-email" type="email" name="email" required autocomplete="email" placeholder="<?php esc_attr_e( 'Your email', 'threeddx' ); ?>" class="min-w-0 flex-1 rounded-full border border-[#E9EAEA] px-5 py-3 text-sm font-light leading-[1.4] text-primary-950 placeholder:text-[#525252] focus:border-primary-500 focus:outline-none focus:ring-0">
-					<button type="submit" class="inline-flex flex-none items-center justify-center rounded-full bg-secondary-500 px-6 py-3 text-sm font-bold leading-[1.4] tracking-[-0.14px] text-white transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-50" data-db-submit disabled><?php esc_html_e( 'Submit', 'threeddx' ); ?></button>
+					<button type="submit" class="inline-flex flex-none items-center justify-center rounded-full bg-secondary-500 px-6 py-3 text-sm font-bold leading-[1.4] tracking-[-0.14px] text-white transition-colors hover:bg-secondary-600 disabled:cursor-not-allowed disabled:opacity-50" data-db-submit disabled><?php echo $calendly ? esc_html__( 'Continue to Calendly', 'threeddx' ) : esc_html__( 'Submit', 'threeddx' ); ?></button>
 				</div>
+				<?php if ( $calendly ) : ?>
+					<p data-db-next-step hidden role="status" class="text-sm text-primary-950">
+						<?php esc_html_e( 'Finish booking in Calendly. Your time is only reserved after Calendly confirms it.', 'threeddx' ); ?>
+					</p>
+				<?php endif; ?>
 				<?php if ( 'sent' === $status ) : ?>
 					<p class="text-sm font-medium leading-[1.4] text-[#16A34A]" role="status"><?php esc_html_e( 'Thanks! Your demo request was sent. We will confirm the time by email.', 'threeddx' ); ?></p>
 				<?php elseif ( 'error' === $status ) : ?>

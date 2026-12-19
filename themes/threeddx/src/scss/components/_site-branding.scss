@@ -32,6 +32,10 @@
 	}
 }
 
+.site-header__account a {
+	border-radius: 9999px;
+}
+
 // Figma "My account" (1075:4940): 46px tall, Inter 500 16px / 22.4px,
 // -0.16px tracking.
 @media (min-width: 768px) {

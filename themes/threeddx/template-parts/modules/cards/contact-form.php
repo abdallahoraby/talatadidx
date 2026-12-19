@@ -124,7 +124,8 @@ if ( 'dark' === get_sub_field( 'layout' ) ) :
 			<form id="<?php echo esc_attr( $form_id ); ?>" class="flex min-w-0 flex-1 flex-col gap-5 rounded-[28px] bg-white px-5 py-8 shadow-[0_24px_60px_rgba(0,13,26,0.25)] md:p-11 xl:max-w-[720px]" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 120, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<input type="hidden" name="action" value="threeddx_contact">
 				<input type="hidden" name="return" value="<?php echo esc_url( get_permalink() ); ?>">
-				<?php wp_nonce_field( 'threeddx_contact', 'threeddx_contact_nonce' ); ?>
+				<input type="hidden" name="contact_type" value="message">
+				<?php wp_nonce_field( 'threeddx_contact_message', 'threeddx_contact_nonce' ); ?>
 				<div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 				<?php if ( 'sent' === $status ) : ?>
 					<p class="rounded-xl bg-[#F0F9FF] px-4 py-3 text-base font-medium leading-[1.4] text-primary-950" role="status"><?php esc_html_e( 'Thank you, your message has been sent. Our team will get back to you within one business day.', 'threeddx' ); ?></p>

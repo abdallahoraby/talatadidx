@@ -38,7 +38,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 				</span>
 			<?php endif; ?>
 			<?php if ( $heading ) : ?>
-				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-neutral-900 md:text-[40px] xl:text-[48px]">
+				<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]">
 					<?php echo wp_kses_post( $heading ); ?>
 				</h2>
 			<?php endif; ?>

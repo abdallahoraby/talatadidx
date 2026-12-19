@@ -118,7 +118,7 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 	// Figma (2026-12): a row of more than 3 shows 355px cards (321px photos in 16px padding + 1px border); photos are 16px round unless the group is set to round images (24px, the SprintRay resins row) running past the edge, with a prev/next pair over its top right.
 	$many = count( $products ) > 3;
 	foreach ( $products as $product ) {
-		$img   = ! empty( $product['image']['url'] ) ? '<div class="relative h-[260px] overflow-hidden md:h-[316px] ' . $radius . ' ' . $image_background . '"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy"></div>' : '';
+		$img   = ! empty( $product['image']['url'] ) ? '<div class="relative h-[260px] overflow-hidden md:h-[316px] ' . $radius . ' ' . $image_background . '"><img src="' . esc_url( $product['image']['url'] ) . '" alt="' . esc_attr( threeddx_image_alt( $product['image'], $product['name'] ?? '' ) ) . '" class="h-full w-full object-contain" loading="lazy"></div>' : '';
 		$name  = ! empty( $product['name'] ) ? '<p class="text-xl font-bold leading-[1.4] text-primary-950">' . esc_html( $product['name'] ) . '</p>' : '';
 		$tag   = ! empty( $product['link']['url'] ) ? 'a href="' . esc_url( $product['link']['url'] ) . '"' . $link_target( $product['link'] ) : 'article';
 		$close = ! empty( $product['link']['url'] ) ? 'a' : 'article';
@@ -127,8 +127,8 @@ $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arr
 	$btn  = 'absolute z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[3px_2px_15px_rgba(0,0,0,0.06)] ' . 'top-[124px] ' . ( $two ? 'md:top-[166px]' : 'md:top-[158px]' );
 	$btns = '';
 	if ( $many ) {
-		$pair = 'flex h-10 w-10 items-center justify-center rounded-full border border-[#00A1D5]/20 bg-white shadow-[3px_2px_15px_rgba(0,0,0,0.06)] transition-colors hover:bg-[#F0F9FF]';
-		$btns = '<div class="mb-4 flex justify-end gap-3 md:absolute md:-top-16 md:right-0 md:z-10 md:mb-0"><button type="button" class="' . $pair . ' [&_svg]:rotate-180" data-catalog-arrow="prev" aria-label="' . esc_attr__( 'Previous products', 'threeddx' ) . '">' . $arrow . '</button><button type="button" class="' . $pair . '" data-catalog-arrow="next" aria-label="' . esc_attr__( 'More products', 'threeddx' ) . '">' . $arrow . '</button></div>';
+		$pair = 'flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-40 disabled:cursor-not-allowed bg-white shadow-[3px_2px_15px_rgba(0,0,0,0.06)] transition-colors hover:bg-[#F0F9FF]';
+		$btns = '<div data-catalog-controls class="mb-4 flex justify-end gap-3 md:absolute md:-top-16 md:right-0 md:z-10 md:mb-0"><button type="button" class="' . $pair . ' [&_svg]:rotate-180" data-catalog-arrow="prev" aria-label="' . esc_attr__( 'Previous products', 'threeddx' ) . '">' . $arrow . '</button><button type="button" class="' . $pair . '" data-catalog-arrow="next" aria-label="' . esc_attr__( 'More products', 'threeddx' ) . '">' . $arrow . '</button></div>';
 		$mode = 'none';
 	}
 	if ( in_array( $mode, array( 'prev', 'both' ), true ) ) {

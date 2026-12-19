@@ -136,7 +136,7 @@ if ( empty( $columns ) ) {
 		</div>
 
 		<?php // Four equal columns, 24px apart (two per row on phones); 16px from each heading to its links, 6px between links. Figma centres the shorter link columns on the contact column. ?>
-		<div class="grid grid-cols-2 gap-6 md:flex md:items-center">
+		<div class="grid grid-cols-2 gap-6 md:flex md:items-start">
 			<?php foreach ( $columns as $column ) : ?>
 				<div class="flex min-w-[96px] flex-col gap-4 md:flex-1">
 					<?php if ( $column['title'] ) : ?>
@@ -159,7 +159,7 @@ if ( empty( $columns ) ) {
 			<?php endforeach; ?>
 
 			<?php // Fourth column: contact + social. ?>
-			<div class="col-span-2 flex min-w-[96px] flex-col gap-4 md:col-span-1 md:flex-1">
+			<div class="col-span-2 flex min-w-[96px] flex-col gap-4 md:col-span-1 md:flex-1 md:self-center">
 				<?php if ( $contact_text ) : ?>
 					<p class="text-sm font-medium leading-[1.4] text-white"><?php echo esc_html( $contact_text ); ?></p>
 				<?php endif; ?>

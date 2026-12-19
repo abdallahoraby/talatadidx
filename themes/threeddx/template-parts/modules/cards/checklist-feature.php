@@ -145,7 +145,7 @@ $media_class = ( $media_fill ? 'aspect-[632/568] lg:aspect-auto lg:h-full lg:min
 				<img
 					src="<?php echo esc_url( $image['url'] ); ?>"
 					alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
-					class="h-full w-full object-cover"
+					class="h-full w-full <?php echo is_page( 'digital-design-services' ) ? 'object-contain' : 'object-cover'; ?>"
 					loading="lazy"
 				>
 			</div>

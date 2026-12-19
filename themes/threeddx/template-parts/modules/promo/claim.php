@@ -66,7 +66,8 @@ threeddx_promo_section_open( 'bg-[linear-gradient(-74.32deg,#032B3C_12.316%,#3D7
 			<form class="flex w-full flex-col gap-5 rounded-[28px] bg-white p-6 shadow-[0_24px_60px_rgba(0,13,26,0.25)] md:p-11 min-[1024px]:w-[56%] min-[1024px]:flex-none xl:w-[720px]" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post"<?php echo threeddx_motion( array( 'y' => 32, 'delay' => 100, 'duration' => 650 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<input type="hidden" name="action" value="threeddx_contact">
 				<input type="hidden" name="return" value="<?php echo esc_url( get_permalink() . '#claim-an-offer' ); ?>">
-				<?php wp_nonce_field( 'threeddx_contact', 'threeddx_contact_nonce' ); ?>
+				<input type="hidden" name="contact_type" value="offer">
+				<?php wp_nonce_field( 'threeddx_contact_offer', 'threeddx_contact_nonce' ); ?>
 				<div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 				<?php if ( 'sent' === $sent ) : ?>
 					<p class="rounded-xl bg-[#E8F7EE] px-4 py-3 text-sm text-[#1F7A43]" role="status"><?php esc_html_e( 'Thanks, your request was sent. A 3DDX team member will contact you within one business day.', 'threeddx' ); ?></p>

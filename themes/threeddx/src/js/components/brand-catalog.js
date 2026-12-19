@@ -17,6 +17,37 @@ export default function initBrandCatalog() {
 		if ( ! track || ! arrows.length ) {
 			return;
 		}
+		// Paired controls navigate a finite list. Single overlay arrows retain carousel behavior.
+		const controls = root.querySelector( '[data-catalog-controls]' );
+		if ( controls ) {
+			const sync = () => {
+				const end = track.scrollWidth - track.clientWidth;
+				controls.style.display = end <= 1 ? 'none' : '';
+				arrows.forEach( ( arrow ) => {
+					arrow.disabled = 'prev' === arrow.dataset.catalogArrow
+						? track.scrollLeft <= 1
+						: track.scrollLeft >= end - 1;
+				} );
+			};
+			arrows.forEach( ( arrow ) => arrow.addEventListener( 'click', () => {
+				const direction = 'prev' === arrow.dataset.catalogArrow ? -1 : 1;
+				const gap = parseFloat( getComputedStyle( track ).columnGap ) || 0;
+				track.scrollBy( {
+					left: direction * ( track.firstElementChild.getBoundingClientRect().width + gap ),
+					behavior: reduce.matches ? 'instant' : 'smooth',
+				} );
+			} ) );
+			track.addEventListener( 'scroll', sync, { passive: true } );
+			window.addEventListener( 'resize', sync );
+			if ( window.ResizeObserver ) {
+				const observer = new ResizeObserver( sync );
+				observer.observe( track );
+				observer.observe( track.firstElementChild );
+			}
+			sync();
+			return;
+		}
+
 		let busy = false;
 
 		const stepSize = () => {

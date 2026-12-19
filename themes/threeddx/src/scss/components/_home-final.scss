@@ -2156,7 +2156,7 @@ a.hf-image-banner__link:hover {
 	}
 
 	.hf-faq__item:not(.is-open) {
-		border-bottom-color: #bce7fe;
+		border-bottom-color: #65bce0;
 	}
 
 	.hf-faq__item.is-open .hf-faq__q span {
@@ -2353,12 +2353,6 @@ a.hf-image-banner__link:hover {
 		-webkit-backdrop-filter: blur(11.45px);
 		backdrop-filter: blur(11.45px);
 	}
-}
-
-// Figma "My account" is a pill on this header; the shared header's button
-// keeps its 8px corners on every other page.
-.has-home-hero #masthead .site-header__account a {
-	border-radius: 9999px;
 }
 
 // At 390 the site header's logo + search + "My account" + menu need 417px,

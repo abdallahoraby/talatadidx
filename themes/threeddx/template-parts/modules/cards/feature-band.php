@@ -47,7 +47,7 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 
 	<?php // Figma 2026-12: copy 600px wide; the kit columns start 113px under the subtitle (Kits 9123:50280). ?>
 	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-5 md:gap-[68px]' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
-		<div class="flex max-w-[600px] flex-col items-start gap-4<?php echo $choice ? ' md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="flex max-w-[600px] flex-col items-start gap-4<?php echo $choice ? ' md:w-[46%] md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#BCE7FE] backdrop-blur-[2px]"><?php echo esc_html( $badge ); ?></span>
 			<?php endif; ?>
@@ -83,7 +83,7 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 						// Below 1024 the three-column version stacks (no rules); the two-column choice keeps its columns from 768.
 						$pad = 0 === $i ? ( $choice ? 'md:pr-12' : 'min-[1024px]:pr-12' ) : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'min-[1024px]:pl-12' : 'min-[1024px]:px-12' ) );
 							// Figma colours the first title #F0F9FF, the others white, and marked ("accent") ones cyan.
-							$title_color = ! empty( $cap['accent'] ) ? 'text-primary-500' : ( 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
+							$title_color = ! $choice && ! empty( $cap['accent'] ) ? 'text-primary-500' : ( 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
 						?>
 						<div class="flex flex-col items-start gap-5 <?php echo esc_attr( $pad ); ?>">
 							<h3 class="text-2xl font-bold leading-[1.1] md:text-[32px] <?php echo esc_attr( $title_color ); ?>"><?php echo nl2br( esc_html( trim( $cap['title'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h3>

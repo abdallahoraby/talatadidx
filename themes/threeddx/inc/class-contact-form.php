@@ -19,7 +19,12 @@ function threeddx_handle_contact_form() {
 	$back = isset( $_POST['return'] ) ? esc_url_raw( wp_unslash( $_POST['return'] ) ) : home_url( '/' );
 	$back = wp_validate_redirect( $back, home_url( '/' ) );
 
-	if ( ! isset( $_POST['threeddx_contact_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['threeddx_contact_nonce'] ) ), 'threeddx_contact' ) ) {
+	// Bind validation to the rendered form. Older message layouts have no consent field.
+	$type = sanitize_key( wp_unslash( $_POST['contact_type'] ?? '' ) );
+	$nonce_action = $type ? 'threeddx_contact_' . $type : 'threeddx_contact';
+	if ( ! in_array( $type, array( '', 'message', 'offer', 'demo' ), true )
+		|| ! isset( $_POST['threeddx_contact_nonce'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['threeddx_contact_nonce'] ) ), $nonce_action ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) . '#contact' );
 		exit;
 	}
@@ -35,12 +40,18 @@ function threeddx_handle_contact_form() {
 	$phone    = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
 	$practice = sanitize_text_field( wp_unslash( $_POST['practice'] ?? '' ) );
 	$message  = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
-	$offer    = sanitize_text_field( wp_unslash( $_POST['offer'] ?? '' ) ); // Promo: Claim an Offer; its message is optional.
+	$offer    = 'offer' === $type ? sanitize_text_field( wp_unslash( $_POST['offer'] ?? '' ) ) : ''; // Promo: Claim an Offer; its message is optional.
 	// Demo Booking (iSmile "Schedule a Demo"): the chosen day and time; its message is optional too.
-	$demo = trim( sanitize_text_field( wp_unslash( $_POST['demo_date'] ?? '' ) ) . ' ' . sanitize_text_field( wp_unslash( $_POST['demo_time'] ?? '' ) ) );
+	$date = sanitize_text_field( wp_unslash( $_POST['demo_date'] ?? '' ) );
+	$time = sanitize_text_field( wp_unslash( $_POST['demo_time'] ?? '' ) );
+	$demo = 'demo' === $type ? trim( $date . ' ' . $time ) : '';
 	$zone = sanitize_text_field( wp_unslash( $_POST['demo_zone'] ?? '' ) );
 
-	if ( '' === $name || ! is_email( $email ) || ( '' === $message && '' === $offer && '' === $demo ) ) {
+	$requires_consent = in_array( $type, array( 'message', 'offer' ), true );
+	if ( '' === $name || ! is_email( $email )
+		|| ( $requires_consent && '1' !== ( $_POST['consent'] ?? '' ) )
+		|| ( 'demo' === $type && ( '' === $date || '' === $time ) )
+		|| ( 'demo' !== $type && 'offer' !== $type && '' === $message ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) );
 		exit;
 	}
@@ -160,10 +171,11 @@ function threeddx_booking_success_modal() {
 		var last = null;
 		var texts = {
 			booked: [ <?php echo wp_json_encode( __( "You're scheduled!", 'threeddx' ) ); ?>, <?php echo wp_json_encode( __( 'Your meeting is booked. A calendar invitation has been sent to your email.', 'threeddx' ) ); ?> ],
+			request: [ <?php echo wp_json_encode( __( 'Demo request sent', 'threeddx' ) ); ?>, <?php echo wp_json_encode( __( 'Your time is pending. We will confirm availability by email.', 'threeddx' ) ); ?> ],
 			message: [ <?php echo wp_json_encode( __( 'Thank you! Your message has been sent.', 'threeddx' ) ); ?>, <?php echo wp_json_encode( __( 'Our team will get back to you as soon as possible.', 'threeddx' ) ); ?> ]
 		};
 		function open( kind ) {
-			var t = texts[ kind ] || texts.booked;
+			var t = texts[ kind ] || texts.message;
 			modal.querySelector( '.tdx-booked__title' ).textContent = t[0];
 			modal.querySelector( '.tdx-booked__text' ).textContent = t[1];
 			last = document.activeElement;
@@ -186,7 +198,7 @@ function threeddx_booking_success_modal() {
 		// overlay once, drop the no-JS thank-you line, then tidy the address.
 		var q = new URLSearchParams( location.search );
 		if ( 'sent' === q.get( 'contact' ) ) {
-			open( 'demo' === q.get( 'via' ) ? 'booked' : 'message' );
+			open( 'demo' === q.get( 'via' ) ? 'request' : 'message' );
 			document.querySelectorAll( 'p[role=status]' ).forEach( function ( line ) {
 				if ( /^\s*Thank/.test( line.textContent ) ) {
 					line.remove();

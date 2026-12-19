@@ -58,9 +58,9 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 	<div class="mx-auto flex max-w-7xl flex-col <?php echo $stacked ? 'gap-8 md:gap-12' : 'gap-8'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
 
 		<?php if ( $heading || $paras ) : ?>
-			<div class="grid gap-4 lg:grid-cols-2 lg:gap-11"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="grid gap-4 lg:gap-11 <?php echo $photo ? 'min-[1024px]:grid-cols-[3fr_2fr]' : 'lg:grid-cols-2'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $heading ) : ?>
-					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
+					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] <?php echo $photo ? 'xl:text-[44px]' : 'xl:text-[48px]'; ?>"><?php echo wp_kses_post( $heading ); ?></h2>
 				<?php endif; ?>
 				<?php if ( $paras ) : ?>
 					<?php // 1px over the column: Chrome sets Figma's 618px lines a fraction wider, so they would wrap one word early. ?>

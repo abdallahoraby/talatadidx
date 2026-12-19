@@ -45,14 +45,15 @@ $check = '<svg class="h-[10px] w-[10px]" viewBox="0 0 10 10" fill="none" aria-hi
 
 		<?php if ( ! empty( $plans ) && is_array( $plans ) ) : ?>
 			<div class="grid gap-5 md:grid-cols-2 md:grid-rows-[auto_1fr_auto_1fr] xl:grid-cols-4 xl:grid-rows-[auto_1fr]"<?php echo threeddx_reveal_group( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<?php $interactive = is_page( 'guided-surgery-solutions' ); ?>
 				<?php foreach ( $plans as $index => $plan ) : ?>
 					<?php
-					$featured = ! empty( $plan['featured'] );
+					$featured = ! $interactive && ! empty( $plan['featured'] );
 					$groups   = array_values( array_filter( (array) ( $plan['groups'] ?? array() ), fn( $g ) => ! empty( $g['label'] ) || ! empty( $g['points'] ) ) );
 					$rule     = $featured ? 'border-primary-500/25' : 'border-[#E5E7EB]';
 					?>
 					<?php // Featured (Figma plan-card-02): a 2px #00A1D5 -> #8BD7FD gradient outline, drawn as a padded gradient behind a white card. ?>
-					<article class="plan-card row-span-2 grid grid-rows-subgrid gap-0 overflow-hidden rounded-[20px] <?php echo $featured ? 'border-2 border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(135deg,#00A1D5,#8BD7FD)_border-box] shadow-[0_8px_24px_rgba(0,161,213,0.13)]' : 'border border-[#E5E7EB] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)]'; ?>">
+					<article <?php if ( $interactive ) : ?>tabindex="0" <?php endif; ?>class="plan-card <?php echo $interactive ? 'transition-colors hover:border-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500' : ''; ?> row-span-2 grid grid-rows-subgrid gap-0 overflow-hidden rounded-[20px] <?php echo $featured ? 'border-2 border-transparent [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(135deg,#00A1D5,#8BD7FD)_border-box] shadow-[0_8px_24px_rgba(0,161,213,0.13)]' : 'border border-[#E5E7EB] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.03)]'; ?>">
 
 						<div class="flex flex-col gap-4 px-7 pb-6 pt-7">
 							<div class="flex flex-col gap-[14px]">
