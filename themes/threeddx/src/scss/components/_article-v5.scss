@@ -510,7 +510,7 @@
 
 	@media (min-width: 1024px) {
 		flex-direction: row;
-		align-items: flex-start;
+		align-items: center;
 		gap: 48px;
 	}
 
@@ -518,10 +518,10 @@
 
 	&__img {
 		width: 100%;
-		max-width: 480px;
+		max-width: 400px;
 		margin: 0;
 
-		@media (min-width: 1024px) { flex: 0 0 38%; }
+		@media (min-width: 1024px) { flex: 0 0 32%; }
 
 		img { display: block; border: 1px solid #E5E7EB; background: #fff; }
 	}
