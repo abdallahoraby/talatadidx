@@ -38,6 +38,7 @@ $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ),
 // post being shown (the Article Template page uses it for every article post).
 // An article post with both heading lines empty shows its title.
 $page_title     = get_the_title( get_queried_object_id() );
+$is_article    = threeddx_is_article_view();
 $heading_line_1 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_1 );
 $heading_line_2 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_2 );
 if ( is_page( 'company' ) && 0 === strpos( $heading_line_1, 'Market leader in ' ) ) {
@@ -45,6 +46,11 @@ if ( is_page( 'company' ) && 0 === strpos( $heading_line_1, 'Market leader in ' 
 }
 if ( ! $heading_line_1 && ! $heading_line_2 && is_singular( 'post' ) ) {
 	$heading_line_1 = esc_html( $page_title );
+}
+if ( $is_article && ( is_single( 'all-on-x-a-complete-guide-to-full-arch-guided-surgery' ) || is_page( 'all-on-x-guide' ) ) ) {
+	$accent = '<span class="text-primary-500">$1</span>';
+	$heading_line_1 = preg_replace( '/(Guided Surgery)(?![^<]*>)/i', $accent, $heading_line_1 );
+	$heading_line_2 = preg_replace( '/(Guided Surgery)(?![^<]*>)/i', $accent, $heading_line_2 );
 }
 if ( is_array( $breadcrumbs ) ) {
 	foreach ( $breadcrumbs as &$crumb_item ) {
@@ -86,7 +92,7 @@ $button_class = function ( $style ) {
 
 <?php // Hero entrance: plays on page load (see the motion spec, section 01). ?>
 <?php // Figma page hero of 24 Nov 2026 (_page-hero.scss): black header band, a 600px photo with 32px bottom corners, the copy left-aligned at x80 and centred in the photo. ?>
-<section class="page-hero text-left<?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?><?php echo threeddx_is_article_view() ? ' page-hero--article' : ''; ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section class="page-hero text-left<?php echo $batch3 ? ' [font-optical-sizing:none]' : ''; ?><?php echo $is_article ? ' page-hero--article' : ''; ?>"<?php echo threeddx_motion_section( 'load' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 	<div class="page-hero__media" aria-hidden="true">
 		<?php if ( $bg_image ) : ?>

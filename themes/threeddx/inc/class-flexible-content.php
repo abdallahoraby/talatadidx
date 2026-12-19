@@ -32,7 +32,12 @@ class Threeddx_Flexible_Content {
 
 			list( $group, $module ) = $parts;
 
-			get_template_part( "template-parts/modules/{$group}/{$module}" );
+			$args = array();
+			if ( 'cards_cta-container' === $layout && threeddx_is_article_view() ) {
+				$rows = (array) get_post_meta( $post_id, self::FIELD_NAME, true );
+				$args['article_closing_cta'] = get_row_index() === count( $rows );
+			}
+			get_template_part( "template-parts/modules/{$group}/{$module}", null, $args );
 		}
 	}
 }

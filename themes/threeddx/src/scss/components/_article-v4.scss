@@ -8,6 +8,10 @@
 
 	// Figma of 19 Dec: the photo fills the 600px header under the black nav, and the
 	// title sits centred in it like every other page header.
+	.page-hero__body {
+		min-height: 600px;
+	}
+
 	.page-hero__media {
 		isolation: isolate;
 

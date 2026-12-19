@@ -41,6 +41,8 @@ if ( is_page( 'contact-us' ) ) {
 	// The Contact page ends with a single CTA and a 64px gap above it.
 	$band = array( 'class' => 'band', 'style' => '--band-pt:64px;--band-pb:96px;' );
 	$bg_url = get_theme_file_uri( 'assets/figma-2026-12/cta/contact-us.png' );
+} elseif ( ! empty( $args['article_closing_cta'] ) ) {
+	$bg_url = get_theme_file_uri( 'assets/figma-2026-12/cta/articles.png' );
 }
 $has_bg      = ! empty( $bg_url );
 $has_buttons = ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) || ! empty( $tertiary_button['link']['url'] );
