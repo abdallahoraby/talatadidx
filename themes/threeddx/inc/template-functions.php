@@ -17,7 +17,8 @@ function threeddx_body_classes( $classes ) {
 		$classes[] = 'hfeed';
 	}
 
-	// Hero with the Figma full-bleed backdrop: the header's utility bar sits over the image (_header-overlay.scss).
+	// Hero markers. Since 19 Dec 2026 the header is solid black and the hero always starts below it
+	// (_header-overlay.scss), so these classes no longer move the hero; they are kept as page markers.
 	// The new home page (template-home-v2.php) opens with the same kind of full-bleed hero (Figma 6824:15715).
 	// Every solution hero gets the same glass header as the home page, with or without the full-bleed backdrop (MagnetiX, Chairside Assistance).
 	if ( threeddx_has_full_bleed_hero() || threeddx_has_motion_hero() || is_page_template( 'template-home-v2.php' ) ) {

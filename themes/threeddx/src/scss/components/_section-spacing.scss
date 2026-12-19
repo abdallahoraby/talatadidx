@@ -13,8 +13,8 @@
 // collide with a self-backgrounded panel's internal padding, and it reads the
 // same 80px regardless of which two module types happen to be neighbours.
 //
-// The very first section has its own placement rule (_header-overlay.scss
-// pulls it up behind the transparent floating header) and is deliberately
+// The very first section (the hero) sits flush under the black header
+// (_header-overlay.scss) and is deliberately
 // left out here via the `~` general-sibling combinator, which matches any
 // section that has an earlier <section> sibling -- i.e. every section except
 // the first one. `~` rather than the stricter `+` (immediately-adjacent)

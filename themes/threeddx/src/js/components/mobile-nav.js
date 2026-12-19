@@ -43,7 +43,7 @@ export default function initMobileNav() {
 
 		if ( header ) {
 			header.classList.toggle( 'bg-primary-950', open );
-			header.classList.toggle( 'bg-transparent', ! open );
+			header.classList.toggle( 'bg-black', ! open );
 		}
 
 		if ( ! open ) {

@@ -29,7 +29,7 @@ export default function initMegaMenu() {
 		}
 		const anyOpen = panels.some( ( panel ) => ! panel.classList.contains( 'hidden' ) );
 		header.classList.toggle( 'bg-primary-950', anyOpen );
-		header.classList.toggle( 'bg-transparent', ! anyOpen );
+		header.classList.toggle( 'bg-black', ! anyOpen );
 		// Figma 9.2 (10346:19255): with a menu open the whole header, utility bar
 		// included, is navy, and only the open tab is highlighted.
 		header.closest( '.site-header-wrapper' )?.classList.toggle( 'is-mega-open', anyOpen );

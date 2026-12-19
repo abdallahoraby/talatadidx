@@ -70,9 +70,6 @@ $hf-dur: 800ms;
 	margin-top: 0;
 }
 
-.has-home-hero .site-main > .hf-hero:first-child {
-	margin-top: calc(-1 * (var(--header-row) + var(--header-bar)));
-}
 
 // ----------------------------------------------------------------- pills ---
 .hf-pill {
@@ -204,13 +201,15 @@ $hf-dur: 800ms;
 .hf-hero {
 	display: flex;
 	align-items: flex-end;
-	min-height: 720px;
+	// The black header now sits above the hero instead of over it, so the hero
+	// gives up the header's height (_header-overlay.scss).
+	min-height: calc(720px - var(--header-height));
 	overflow: hidden;
 	background: #000;
 	color: #fff;
 
 	@include md {
-		min-height: max(640px, calc(933 * var(--u)));
+		min-height: max(560px, calc(933 * var(--u) - var(--header-height)));
 		background: #0b5978;
 	}
 }
@@ -250,7 +249,7 @@ $hf-dur: 800ms;
 	flex-direction: column;
 	gap: 28px;
 	width: 100%;
-	padding: 140px 16px 56px;
+	padding: 40px 16px 56px;
 	background: linear-gradient(180deg, #051a2433, #0b5978);
 
 	@include md {
