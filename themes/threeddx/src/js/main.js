@@ -22,6 +22,7 @@ import initVideoShowcase from './components/video-showcase';
 import initAgencyCardLink from './components/agency-card-link';
 import initHomeV2 from './components/home-v2';
 import initHomeFinal from './components/home-final';
+import initHomeMotion from './components/home-motion';
 import initComponentExplorer from './components/component-explorer';
 import initBrandCatalog from './components/brand-catalog';
 import initBrandVideo from './components/brand-video';
@@ -69,6 +70,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initVideoShowcase();
 	initAgencyCardLink();
 	initHomeV2();
+	// Motion first: it swaps some blocks' plain fade-up for its own entrances.
+	initHomeMotion();
 	initHomeFinal();
 } );
 
