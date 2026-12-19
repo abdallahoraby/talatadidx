@@ -502,6 +502,33 @@
 
 .av5-figure img { width: 100%; height: auto; border-radius: 16px; }
 
+// A sub-section's text beside its photo (case bands, e.g. "Top 5 Freehand Implant Mistakes").
+.av5-mediarow {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	@media (min-width: 1024px) {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 48px;
+	}
+
+	&__text { flex: 1 1 0; gap: 20px; min-width: 0; }
+
+	&__img {
+		width: 100%;
+		max-width: 480px;
+		margin: 0;
+
+		@media (min-width: 1024px) { flex: 0 0 38%; }
+
+		img { display: block; border: 1px solid #E5E7EB; background: #fff; }
+	}
+}
+
+.av5-mediarow + * { margin-top: 20px; } // a little extra air under the photo row
+
 // Fallback band ----------------------------------------------------------
 
 .av5-plain {

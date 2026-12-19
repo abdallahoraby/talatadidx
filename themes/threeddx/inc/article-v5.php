@@ -380,6 +380,15 @@ function threeddx_av5_case( $s ) {
 			continue;
 		}
 
+		// A sub-section with one photo: its text on the left, the photo on the right (stacked on phones).
+		$imgs = array_values( array_filter( $tok, fn( $t ) => 'img' === $t['t'] ) );
+		if ( 1 === count( $imgs ) ) {
+			$text    = array_values( array_filter( $tok, fn( $t ) => 'img' !== $t['t'] ) );
+			$column .= '<div class="av5-mediarow"><div class="av5-col av5-mediarow__text"><h3 class="av5-h3">' . wp_kses_post( $r['sub']['html'] ) . '</h3>' . threeddx_av5_flow( $text, $r['sub']['text'] ) . '</div>'
+				. '<figure class="av5-figure av5-mediarow__img">' . threeddx_av4_img( $imgs[0], '', '(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw' ) . '</figure></div>';
+			continue;
+		}
+
 		$column .= '<h3 class="av5-h3">' . wp_kses_post( $r['sub']['html'] ) . '</h3>';
 		$column .= threeddx_av5_flow( $tok, $r['sub']['text'] );
 	}
