@@ -52,33 +52,19 @@ if ( ! $lines && ! $cases ) {
 				}
 				?>
     <figure class="bac__card">
-					<div class="bac__slider" data-compare-slider>
-        <div class="bac__layer bac__layer--after">
-          <img src="<?php echo esc_url( $after['url'] ); ?>"
-            alt="<?php echo esc_attr( threeddx_image_alt( $after, $caption . ': after' ) ); ?>"
-            width="<?php echo esc_attr( $after['width'] ?? '' ); ?>"
-            height="<?php echo esc_attr( $after['height'] ?? '' ); ?>" class="bac__img bac__img--after no-hover-zoom"
-            draggable="false" loading="lazy">
-        </div>
-        <div class="bac__layer bac__layer--before">
-          <img src="<?php echo esc_url( $before['url'] ); ?>"
-            alt="<?php echo esc_attr( threeddx_image_alt( $before, $caption . ': before' ) ); ?>"
-            width="<?php echo esc_attr( $before['width'] ?? '' ); ?>"
-            height="<?php echo esc_attr( $before['height'] ?? '' ); ?>" class="bac__img bac__img--before no-hover-zoom"
-            draggable="false" loading="lazy">
-        </div>
-        <span class="bac__label bac__label--before" aria-hidden="true">Before</span>
-        <span class="bac__label bac__label--after" aria-hidden="true">After</span>
-        <div class="bac__handle" data-compare-handle role="slider" tabindex="0"
-          aria-label="<?php echo esc_attr( $caption ? $caption . ': before/after position' : 'Before/after position' ); ?>"
-          aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <span class="bac__knob">
-            <img
-              src="<?php echo esc_url( get_template_directory_uri() . '/assets/figma-2026-12/before-after/arrows.svg' ); ?>"
-              width="18" height="12" alt="" class="bac__arrows no-hover-zoom" draggable="false">
-          </span>
-        </div>
-      </div>
+      <?php
+      get_template_part(
+        'template-parts/components/compare-slider',
+        null,
+        array(
+          'before'     => $before,
+          'after'      => $after,
+          'before_alt' => $caption . ': before',
+          'after_alt'  => $caption . ': after',
+          'aria_label' => $caption ? $caption . ': before/after position' : 'Before/after position',
+        )
+      );
+      ?>
       <?php if ( $caption ) : ?>
       <figcaption class="bac__caption"><?php echo esc_html( $caption ); ?></figcaption>
       <?php endif; ?>
@@ -142,109 +128,8 @@ if ( ! $lines && ! $cases ) {
   margin: 0;
 }
 
-.bac__slider {
-  --split: 50%;
-  position: relative;
-  overflow: hidden;
+.bac__card > .bac__slider {
   height: 280px;
-  border-radius: 24px;
-  background: #e8eef1;
-  touch-action: pan-y;
-  cursor: ew-resize;
-  isolation: isolate;
-}
-
-.bac__slider.is-dragging {
-  user-select: none;
-}
-
-.bac__layer {
-  position: absolute;
-  inset: 0;
-}
-
-.bac__layer--before {
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
-}
-
-.bac__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  user-select: none;
-}
-
-.bac__handle {
-  position: absolute;
-  inset-block: 0;
-  left: var(--split);
-  z-index: 2;
-  width: 3px;
-  background: #fff;
-  transform: translateX(-50%);
-  cursor: ew-resize;
-}
-
-.bac__handle:focus-visible {
-  outline: none;
-}
-
-.bac__handle:focus-visible .bac__knob {
-  outline: 2px solid #00a1d5;
-  outline-offset: 2px;
-}
-
-.bac__knob {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  transform: translate(-50%, -50%);
-}
-
-.bac__arrows {
-  display: block;
-  width: 18px;
-  height: 12px;
-  pointer-events: none;
-}
-
-.bac__label {
-  position: absolute;
-  top: 16px;
-  z-index: 1;
-  padding: 6px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 22.4px;
-  letter-spacing: -0.16px;
-  pointer-events: none;
-}
-
-.bac__label--before {
-  left: 16px;
-}
-
-.bac__label--after {
-  right: 16px;
 }
 
 .bac__caption {
@@ -287,7 +172,7 @@ if ( ! $lines && ! $cases ) {
     gap: 24px;
   }
 
-  .bac__slider {
+  .bac__card > .bac__slider {
     height: clamp(300px, calc(400px + 120 * (100vw - 768px) / 672), 420px);
   }
 }

@@ -1,0 +1,103 @@
+.bac__slider {
+  --split: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #e8eef1;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  isolation: isolate;
+}
+
+.bac__slider.is-dragging {
+  user-select: none;
+}
+
+.bac__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bac__layer--before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.bac__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bac__handle {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  z-index: 2;
+  width: 3px;
+  background: #fff;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+.bac__handle:focus-visible {
+  outline: none;
+}
+
+.bac__handle:focus-visible .bac__knob {
+  outline: 2px solid #00a1d5;
+  outline-offset: 2px;
+}
+
+.bac__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.bac__arrows {
+  display: block;
+  width: 18px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.bac__label {
+  position: absolute;
+  top: 16px;
+  z-index: 1;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22.4px;
+  letter-spacing: -0.16px;
+  pointer-events: none;
+}
+
+.bac__label--before {
+  left: 16px;
+}
+
+.bac__label--after {
+  right: 16px;
+}

@@ -48,6 +48,14 @@ class Threeddx_Assets {
 			(string) filemtime( get_template_directory() . $thumbnail_styles )
 		);
 
+		$compare_styles = '/assets/compare-slider.css';
+		wp_enqueue_style(
+			'threeddx-compare-slider',
+			get_template_directory_uri() . $compare_styles,
+			array( 'threeddx-style' ),
+			(string) filemtime( get_template_directory() . $compare_styles )
+		);
+
 		if ( is_page( 'aox-kit' ) ) {
 			wp_add_inline_style(
 				'threeddx-style',
