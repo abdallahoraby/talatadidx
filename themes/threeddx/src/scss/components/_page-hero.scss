@@ -130,3 +130,15 @@
 		}
 	}
 }
+
+/* Guided Surgery, 9123:46128. Keep the photo aligned with the centred intro. */
+.case-tiers__photo {
+  left: calc(50% - min(10.35vw, 149px));
+  top: max(-17.29vw, -249px);
+  width: min(71.67vw, 1032px);
+}
+
+.case-tiers__badge {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
