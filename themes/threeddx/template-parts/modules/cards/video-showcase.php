@@ -71,6 +71,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 					class="absolute inset-0 h-full w-full object-cover"
 					loading="lazy"
 				>
+				<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 				<a
 					data-video-play
 					<?php if ( $featured_link ) : ?>
@@ -121,7 +122,7 @@ $play_button_sm = '<span class="relative flex h-[50px] w-[51px] items-center jus
 						class="absolute inset-0 h-full w-full object-cover"
 						loading="lazy"
 					>
-					<span class="absolute inset-0 bg-[rgba(27,68,165,0.28)]" aria-hidden="true"></span>
+					<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 					<?php echo $play_button_sm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>
 			<?php endif; ?>

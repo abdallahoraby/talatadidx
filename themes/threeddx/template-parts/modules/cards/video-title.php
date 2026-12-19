@@ -167,7 +167,7 @@ if ( 'image' === $media_type ) {
 		$embed_title = wp_strip_all_tags( (string) $title );
 		$stage_class = 'group relative mx-auto h-full min-h-[280px] overflow-hidden bg-neutral-900 ' . ( $corner_class ?: 'rounded-[2rem]' ) . ( $video_beside ? '' : ' aspect-video' );
 		if ( $figma ) {
-			// Figma 4877:12502: a 1280x602 card, 32px radius; the poster is 112.06% tall from the top (cropped at the bottom) under a black 25% veil.
+			// Figma 4877:12502: a 1280x602 card, 32px radius; the poster is 112.06% tall from the top (cropped at the bottom) under the shared thumbnail overlay.
 			$stage_class = 'group relative isolate w-full overflow-hidden rounded-[32px] bg-neutral-900 aspect-[1280/602] min-h-[220px]';
 		}
 
@@ -186,8 +186,8 @@ if ( 'image' === $media_type ) {
 						loading="lazy"
 					>
 				<?php endif; ?>
+				<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 				<?php if ( $figma ) : ?>
-					<span class="pointer-events-none absolute inset-0 bg-black/25" aria-hidden="true"></span>
 					<?php if ( $duration ) : ?>
 						<span class="pointer-events-none absolute left-5 top-[21px] z-10 inline-flex h-[24.4px] items-center rounded-[32px] bg-white/50 px-[15px] py-px font-['Sora',Inter,sans-serif] text-xs font-normal uppercase leading-[23px] tracking-[0.6px] text-[#031B4E]"><?php echo esc_html( $duration ); ?></span>
 					<?php endif; ?>

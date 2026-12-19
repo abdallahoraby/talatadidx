@@ -58,7 +58,7 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 				loading="lazy"
 				data-video-poster
 			>
-			<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black/40 mix-blend-multiply" aria-hidden="true"></div>
+			<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 			<a
 				data-video-play
 				<?php if ( $featured_link ) : ?>
@@ -113,7 +113,7 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 								loading="lazy"
 							>
 						<?php endif; ?>
-						<span class="absolute inset-0 bg-black/25" aria-hidden="true"></span>
+						<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 
 						<?php // The video's real YouTube length; the typed label only when YouTube can't be read. Figma pill: Sora 12 / 23, +0.6px. ?>
 						<?php $duration_label = threeddx_youtube_duration( $video['link'] ?? '' ) ?: ( $video['duration_label'] ?? '' ); ?>

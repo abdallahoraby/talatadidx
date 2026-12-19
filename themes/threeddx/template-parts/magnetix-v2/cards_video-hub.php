@@ -41,6 +41,7 @@ $poster = ! empty( $featured_poster['url'] ) ? $featured_poster : ( ! empty( $vi
 				<?php if ( $poster ) : ?>
 					<?php threeddx_mx_img( $poster, 'mx-cinema__poster' ); ?>
 				<?php endif; ?>
+				<span class="video-thumbnail-overlay video-thumbnail-overlay--scrim" aria-hidden="true"></span>
 				<a
 					class="mx-cinema__play"
 					href="<?php echo esc_url( $first_link ? $first_link : '#' ); ?>"
@@ -77,6 +78,7 @@ $poster = ! empty( $featured_poster['url'] ) ? $featured_poster : ( ! empty( $vi
 									<?php if ( ! empty( $video['thumbnail']['url'] ) ) : ?>
 										<?php threeddx_mx_img( $video['thumbnail'], '' ); ?>
 									<?php endif; ?>
+									<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 									<span class="mx-clip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
 								</span>
 								<span class="mx-clip__meta">

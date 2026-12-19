@@ -50,6 +50,7 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="
 								<?php if ( ! empty( $video['image']['url'] ) ) : ?>
 									<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
 								<?php endif; ?>
+								<span class="video-thumbnail-overlay<?php echo ! empty( $video['cover_text'] ) ? ' video-thumbnail-overlay--scrim' : ''; ?>" aria-hidden="true"></span>
 								<?php if ( ! empty( $video['cover_text'] ) ) : ?>
 									<span class="pointer-events-none absolute left-[5.13%] top-[22.2%] w-[44%] text-[clamp(16px,2.6cqw,32px)] font-bold leading-[1.1] text-primary-950 lg:text-[clamp(16px,2.5cqw,32px)]"><?php echo esc_html( $video['cover_text'] ); ?></span>
 								<?php endif; ?>

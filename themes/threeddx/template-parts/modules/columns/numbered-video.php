@@ -64,7 +64,7 @@ $video_title  = trim( preg_replace( '/[\[\]]/', '', $heading ) );
 				<?php if ( ! empty( $poster['url'] ) ) : ?>
 					<img class="nv__poster no-hover-zoom" src="<?php echo esc_url( $poster['url'] ); ?>" alt="<?php echo esc_attr( $poster['alt'] ?? '' ); ?>" width="<?php echo esc_attr( $poster['width'] ?? 1280 ); ?>" height="<?php echo esc_attr( $poster['height'] ?? 720 ); ?>" loading="lazy">
 				<?php endif; ?>
-				<span class="nv__veil" aria-hidden="true"></span>
+				<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 				<?php if ( $video ) : ?>
 					<a class="nv__play" data-video-play href="<?php echo esc_url( $video ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: video title */ __( 'Play video: %s', 'threeddx' ), $video_title ) ); ?>">
 						<span class="nv__pulse" aria-hidden="true"></span>
@@ -198,12 +198,6 @@ $video_title  = trim( preg_replace( '/[\[\]]/', '', $heading ) );
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-	}
-	.nv__veil {
-		position: absolute;
-		inset: 0;
-		background: rgba(3, 43, 60, 0.25);
-		pointer-events: none;
 	}
 	.nv__play {
 		position: absolute;

@@ -71,6 +71,7 @@ $has_video = ( 'file' === $video_type && $video_file ) || ( 'oembed' === $video_
 										loading="lazy"
 									>
 								<?php endif; ?>
+								<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 								<span class="absolute inset-0 flex items-center justify-center">
 									<span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-primary-500">
 										<svg class="ml-0.5 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>

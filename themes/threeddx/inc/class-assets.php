@@ -40,6 +40,14 @@ class Threeddx_Assets {
 			$asset['version']
 		);
 
+		$thumbnail_styles = '/assets/video-thumbnail.css';
+		wp_enqueue_style(
+			'threeddx-video-thumbnail',
+			get_template_directory_uri() . $thumbnail_styles,
+			array( 'threeddx-style' ),
+			(string) filemtime( get_template_directory() . $thumbnail_styles )
+		);
+
 		if ( is_page( 'aox-kit' ) ) {
 			wp_add_inline_style(
 				'threeddx-style',

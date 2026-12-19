@@ -74,6 +74,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 			?>
 			<<?php echo $f_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[4/3] overflow-hidden rounded-[28px] bg-[#032B3D] md:aspect-[1280/544]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<img src="<?php echo esc_url( $feature_image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $feature_image, $feature['title'] ?? '' ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+				<span class="video-thumbnail-overlay video-thumbnail-overlay--scrim" aria-hidden="true"></span>
 				<span class="vg-play pointer-events-none absolute left-1/2 top-[42%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:top-1/2 md:h-[120px] md:w-[120px]" aria-hidden="true">
 					<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
 					<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-10 [&_svg]:w-10 md:[&_svg]:h-[60px] md:[&_svg]:w-[60px]"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
@@ -115,6 +116,7 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 							<?php if ( ! empty( $w['image']['url'] ) ) : ?>
 								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy"<?php echo empty( $w['image']['yt'] ) ? '' : ' onerror="this.remove()"'; // A blocked YouTube thumbnail leaves the plain navy cover. ?>>
 							<?php endif; ?>
+							<span class="video-thumbnail-overlay" aria-hidden="true"></span>
 							<span class="vg-play pointer-events-none absolute left-1/2 top-[31.8%] flex h-14 w-14 -translate-x-1/2 items-center justify-center" aria-hidden="true">
 								<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
 								<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
