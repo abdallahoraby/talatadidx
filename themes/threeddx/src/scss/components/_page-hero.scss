@@ -61,10 +61,16 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	align-items: flex-start;
+	text-align: left;
 	min-height: 480px;
 	max-width: 80rem;
 	margin-inline: auto;
 	padding: 48px 16px;
+
+	> :where(nav, h1, div) {
+		margin-inline: 0;
+	}
 
 	@media (min-width: 640px) {
 		padding-inline: 24px;
@@ -88,6 +94,11 @@
 	@media (min-width: 1440px) {
 		padding: 40px 80px;
 	}
+}
+
+// Older solution-hero content stores its accent using the darker utility.
+.page-hero__body h1 .text-primary-600 {
+	@apply text-primary-500;
 }
 
 // Final Screens of 17 Dec 2026: every page header (Promotions 11018:14371, Contact

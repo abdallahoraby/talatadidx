@@ -40,6 +40,9 @@ $tags             = array_values( array_filter( (array) get_sub_field( 'tags' ),
 $page_title     = get_the_title( get_queried_object_id() );
 $heading_line_1 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_1 );
 $heading_line_2 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_2 );
+if ( is_page( 'company' ) && 0 === strpos( $heading_line_1, 'Market leader in ' ) ) {
+	$heading_line_1 = '<span class="text-primary-500">Market leader</span>' . substr( $heading_line_1, strlen( 'Market leader' ) );
+}
 if ( ! $heading_line_1 && ! $heading_line_2 && is_singular( 'post' ) ) {
 	$heading_line_1 = esc_html( $page_title );
 }
