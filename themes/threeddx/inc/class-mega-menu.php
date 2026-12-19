@@ -37,7 +37,8 @@ class Threeddx_Mega_Menu {
 			$items_by_id[ $menu_item->ID ] = array(
 				'ID'             => $menu_item->ID,
 				'title'          => $menu_item->title,
-				'url'            => $menu_item->url,
+				// A page that is archived (draft, private, trash) keeps its place in the menu as a plain label: no link to a page visitors can't open.
+				'url'            => ( 'post_type' === $menu_item->type && 'publish' !== get_post_status( (int) $menu_item->object_id ) ) ? '#' : $menu_item->url,
 				'object_id'      => (int) $menu_item->object_id,
 				'target'         => $menu_item->target,
 				'parent'         => (int) $menu_item->menu_item_parent,
