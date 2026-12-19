@@ -97,7 +97,7 @@ if ( 'dark' === get_sub_field( 'layout' ) ) :
 							$tag  = $href ? 'a' : 'div';
 							?>
 							<li>
-								<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $href ? ' href="' . esc_url( $href ) . '"' : ''; ?> class="flex items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] px-5 py-4 text-white transition-colors<?php echo $href ? ' hover:bg-white/[0.1]' : ''; ?>">
+								<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $href ? ' href="' . esc_url( $href ) . '"' . threeddx_link_target( $href ) : ''; ?> class="flex items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] px-5 py-4 text-white transition-colors<?php echo $href ? ' hover:bg-white/[0.1]' : ''; ?>">
 									<span class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.18)]">
 										<svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="<?php echo esc_attr( $icons[ $item['icon'] ?? 'phone' ] ?? $icons['phone'] ); ?>" stroke="#66D1ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 									</span>
@@ -221,7 +221,7 @@ if ( 'stacked' === get_sub_field( 'layout' ) ) :
 							<span class="font-bold text-primary-950"><?php echo esc_html( $item['label'] ); ?></span>
 							<?php foreach ( $lines as $li => $line ) : ?>
 								<?php if ( $href && 0 === $li ) : ?>
-									<a href="<?php echo esc_url( $href ); ?>" class="self-start font-light text-[#525252] transition-colors hover:text-primary-500"><?php echo esc_html( $line ); ?></a>
+									<a href="<?php echo esc_url( $href ); ?>"<?php echo threeddx_link_target( $href ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="self-start font-light text-[#525252] transition-colors hover:text-primary-500"><?php echo esc_html( $line ); ?></a>
 								<?php else : ?>
 									<span class="font-light text-[#525252]"><?php echo esc_html( $line ); ?></span>
 								<?php endif; ?>
@@ -297,7 +297,7 @@ endif;
 						<span class="font-bold text-primary-950"><?php echo esc_html( $item['label'] ); ?></span>
 						<?php foreach ( $lines as $li => $line ) : ?>
 							<?php if ( $href && 0 === $li ) : ?>
-								<a href="<?php echo esc_url( $href ); ?>" class="self-start font-light text-[#525252] transition-colors hover:text-primary-500"><?php echo esc_html( $line ); ?></a>
+								<a href="<?php echo esc_url( $href ); ?>"<?php echo threeddx_link_target( $href ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="self-start font-light text-[#525252] transition-colors hover:text-primary-500"><?php echo esc_html( $line ); ?></a>
 							<?php else : ?>
 								<span class="font-light text-[#525252]"><?php echo esc_html( $line ); ?></span>
 							<?php endif; ?>

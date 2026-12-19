@@ -127,7 +127,7 @@ $header_row_attr = $header_motion ? threeddx_motion( array( 'y' => -12, 'delay' 
 				<?php if ( $i ) : ?>
 					<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/header/menu-line.svg' ) ); ?>" alt="" width="18" height="0.5" class="mx-[-8.75px] block h-[0.5px] w-[18px] max-w-none rotate-90" aria-hidden="true">
 				<?php endif; ?>
-				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>" class="flex items-center gap-2 hover:text-primary-300">
+				<a href="<?php echo esc_url( $link['url'] ? $link['url'] : '#' ); ?>"<?php echo threeddx_link_target( $link['url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="flex items-center gap-2 hover:text-primary-300">
 					<?php if ( ! empty( $link['icon'] ) && 'none' !== $link['icon'] ) : ?>
 						<?php if ( isset( $utility_icon_files[ $link['icon'] ] ) ) : ?>
 							<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/header/' . $utility_icon_files[ $link['icon'] ] ) ); ?>" alt="" width="16" height="16" class="block h-4 w-4 flex-none">

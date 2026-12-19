@@ -138,7 +138,7 @@ $arrows = array(
 						<?php
 						$style = ! empty( $button['style'] ) ? $button['style'] : 'primary';
 						$icon  = ! empty( $button['icon'] ) ? $button['icon'] : 'none';
-						$target = ! empty( $button['link']['target'] ) ? $button['link']['target'] : '_self';
+						$target = threeddx_is_external_url( $button['link']['url'] ?? '' ) ? '_blank' : ( ! empty( $button['link']['target'] ) ? $button['link']['target'] : '_self' );
 						?>
 						<a
 							href="<?php echo esc_url( $button['link']['url'] ); ?>"
@@ -157,7 +157,7 @@ $arrows = array(
 						<?php
 						$style = ! empty( $secondary_button['style'] ) ? $secondary_button['style'] : 'outline';
 						$icon  = ! empty( $secondary_button['icon'] ) ? $secondary_button['icon'] : 'none';
-						$target = ! empty( $secondary_button['link']['target'] ) ? $secondary_button['link']['target'] : '_self';
+						$target = threeddx_is_external_url( $secondary_button['link']['url'] ?? '' ) ? '_blank' : ( ! empty( $secondary_button['link']['target'] ) ? $secondary_button['link']['target'] : '_self' );
 						?>
 						<a
 							href="<?php echo esc_url( $secondary_button['link']['url'] ); ?>"
@@ -176,7 +176,7 @@ $arrows = array(
 						<?php
 						$style = ! empty( $tertiary_button['style'] ) ? $tertiary_button['style'] : 'outline';
 						$icon  = ! empty( $tertiary_button['icon'] ) ? $tertiary_button['icon'] : 'none';
-						$target = ! empty( $tertiary_button['link']['target'] ) ? $tertiary_button['link']['target'] : '_self';
+						$target = threeddx_is_external_url( $tertiary_button['link']['url'] ?? '' ) ? '_blank' : ( ! empty( $tertiary_button['link']['target'] ) ? $tertiary_button['link']['target'] : '_self' );
 						?>
 						<a
 							href="<?php echo esc_url( $tertiary_button['link']['url'] ); ?>"

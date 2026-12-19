@@ -184,7 +184,7 @@ if ( 'v4' === $design ) {
 						<p class="text-base font-light leading-[1.4] tracking-[-0.16px] text-white opacity-80"><?php echo esc_html( $cta['text'] ); ?></p>
 					<?php endif; ?>
 					<?php if ( ! empty( $cta['button']['url'] ) ) : ?>
-						<a href="<?php echo esc_url( $cta['button']['url'] ); ?>" class="inline-flex h-[46px] items-center justify-center rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors hover:bg-secondary-600"<?php echo ! empty( $cta['button']['target'] ) ? ' target="' . esc_attr( $cta['button']['target'] ) . '"' : ''; ?>><?php echo esc_html( $cta['button']['title'] ); ?></a>
+						<a href="<?php echo esc_url( $cta['button']['url'] ); ?>"<?php echo threeddx_link_target( $cta['button']['url'], $cta['button']['target'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="inline-flex h-[46px] items-center justify-center rounded-full bg-secondary-500 px-5 text-base font-medium leading-[1.4] tracking-[-0.16px] text-white transition-colors hover:bg-secondary-600"<?php echo ! empty( $cta['button']['target'] ) ? ' target="' . esc_attr( $cta['button']['target'] ) . '"' : ''; ?>><?php echo esc_html( $cta['button']['title'] ); ?></a>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

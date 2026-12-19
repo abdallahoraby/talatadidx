@@ -48,7 +48,7 @@ threeddx_promo_section_open( 'bg-[linear-gradient(-74.32deg,#032B3C_12.316%,#3D7
 						<?php foreach ( $contacts as $c ) : ?>
 							<?php $tag = ! empty( $c[3] ) ? 'a' : 'div'; ?>
 							<li>
-								<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo 'a' === $tag ? ' href="' . esc_url( $c[3] ) . '"' : ''; ?> class="flex items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] px-5 py-4 transition-colors<?php echo 'a' === $tag ? ' hover:bg-white/[0.12]' : ''; ?>">
+								<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo 'a' === $tag ? ' href="' . esc_url( $c[3] ) . '"' . threeddx_link_target( $c[3] ) : ''; ?> class="flex items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] px-5 py-4 transition-colors<?php echo 'a' === $tag ? ' hover:bg-white/[0.12]' : ''; ?>">
 									<span class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[rgba(0,161,213,0.18)]">
 										<img src="<?php echo esc_url( $icons . ( $icon_map[ $c[0] ] ?? 'claim-web.svg' ) ); ?>" alt="" class="h-[22px] w-[22px]" aria-hidden="true">
 									</span>

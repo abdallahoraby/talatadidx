@@ -7,6 +7,34 @@
  * @package threeddx
  */
 
+if ( ! function_exists( 'threeddx_is_external_url' ) ) :
+	/**
+	 * Whether a URL points to another site (http/https on a host other than this one).
+	 *
+	 * @param string $url URL.
+	 */
+	function threeddx_is_external_url( $url ) {
+		$host = wp_parse_url( (string) $url, PHP_URL_HOST );
+		return $host && strtolower( $host ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
+endif;
+
+if ( ! function_exists( 'threeddx_link_target' ) ) :
+	/**
+	 * target/rel attributes (with a leading space) for a link: links to other
+	 * sites always open in a new tab; others keep the given target, if any.
+	 *
+	 * @param string $url    URL.
+	 * @param string $target Target the editor chose ('' for none).
+	 */
+	function threeddx_link_target( $url, $target = '' ) {
+		if ( '_blank' === $target || threeddx_is_external_url( $url ) ) {
+			return ' target="_blank" rel="noopener noreferrer"';
+		}
+		return $target ? ' target="' . esc_attr( $target ) . '"' : '';
+	}
+endif;
+
 if ( ! function_exists( 'threeddx_posted_on' ) ) :
 	/**
 	 * Prints HTML with meta information for the current post-date/time.
@@ -481,7 +509,7 @@ if ( ! function_exists( 'threeddx_button' ) ) :
 		$link   = $button['link'];
 		$style  = ! empty( $button['style'] ) ? $button['style'] : 'primary';
 		$icon   = ! empty( $button['icon'] ) ? $button['icon'] : 'none';
-		$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
+		$target = threeddx_is_external_url( $link['url'] ) ? '_blank' : ( ! empty( $link['target'] ) ? $link['target'] : '_self' ); // Other sites (e.g. NewConnect) open in a new tab.
 
 		$variants = array(
 			'primary'   => 'bg-secondary-500 text-white hover:bg-secondary-600',
@@ -528,7 +556,7 @@ if ( ! function_exists( 'threeddx_pill' ) ) :
 		if ( empty( $link['url'] ) ) {
 			return;
 		}
-		$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
+		$target = threeddx_is_external_url( $link['url'] ) ? '_blank' : ( ! empty( $link['target'] ) ? $link['target'] : '_self' ); // Other sites (e.g. NewConnect) open in a new tab.
 		printf(
 			'<a class="hf-pill hf-pill--%1$s %2$s" href="%3$s" target="%4$s"%5$s>%6$s</a>',
 			esc_attr( $variant ),
