@@ -82,8 +82,8 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 						// Figma columns: 411 / 459 / 411 — rules between them, 48px inside each rule.
 						// Below 1024 the three-column version stacks (no rules); the two-column choice keeps its columns from 768.
 						$pad = 0 === $i ? ( $choice ? 'md:pr-12' : 'min-[1024px]:pr-12' ) : ( $choice ? 'md:px-12' : ( count( $capabilities ) - 1 === $i ? 'min-[1024px]:pl-12' : 'min-[1024px]:px-12' ) );
-							// Figma colours the first title #F0F9FF, the others white, and marked ("accent") ones cyan.
-							$title_color = ! $choice && ! empty( $cap['accent'] ) ? 'text-primary-500' : ( 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
+							// Both kit titles use the same pale text on navy.
+							$title_color = ! $choice && ! empty( $cap['accent'] ) ? 'text-primary-500' : ( $choice || 0 === $i ? 'text-[#F0F9FF]' : 'text-white' );
 						?>
 						<div class="flex flex-col items-start gap-5 <?php echo esc_attr( $pad ); ?>">
 							<h3 class="text-2xl font-bold leading-[1.1] md:text-[32px] <?php echo esc_attr( $title_color ); ?>"><?php echo nl2br( esc_html( trim( $cap['title'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h3>

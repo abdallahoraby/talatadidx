@@ -53,7 +53,7 @@ $cards       = 'cards' === get_sub_field( 'list_style' );
 			<?php endif; ?>
 
 			<?php if ( ! empty( $image['url'] ) ) : ?>
-				<div class="<?php echo $cards ? 'aspect-[540/410]' : 'aspect-square'; ?> overflow-hidden rounded-3xl bg-neutral-100"<?php echo threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="<?php echo $cards ? 'aspect-[540/410] grow' : 'aspect-square'; ?> overflow-hidden rounded-3xl bg-neutral-100"<?php echo threeddx_motion( array( 'scale' => 0.96, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<img
 						src="<?php echo esc_url( $image['url'] ); ?>"
 						alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
@@ -67,7 +67,7 @@ $cards       = 'cards' === get_sub_field( 'list_style' );
 		<?php if ( ! empty( $items ) && is_array( $items ) ) : ?>
 			<ul class="flex flex-col <?php echo $cards ? 'gap-2' : ''; ?>"<?php echo threeddx_reveal_group( 'point' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $items as $item ) : ?>
-					<li class="flex gap-4 md:gap-6 <?php echo $cards ? 'rounded-2xl bg-white p-6 md:py-8' : 'border-b border-neutral-200 py-6 last:border-b-0'; ?>">
+					<li class="flex gap-4 md:gap-6 <?php echo $cards ? 'grow rounded-2xl bg-white p-6 md:py-8' : 'border-b border-neutral-200 py-6 last:border-b-0'; ?>">
 						<?php if ( ! empty( $item['icon']['url'] ) ) : ?>
 							<span class="flex h-[54px] w-[54px] flex-none items-center justify-center rounded-2xl border border-[#F3F4F6] <?php echo $cards ? 'bg-white' : 'bg-primary-50'; ?>">
 								<img src="<?php echo esc_url( $item['icon']['url'] ); ?>" alt="" class="h-6 w-6" loading="lazy">

@@ -2,7 +2,7 @@
 /**
  * Cards: Case Tiers layout (cards_case-tiers).
  *
- * "Designed to Match Case Complexity" (Guided Surgery, Figma 8202:35351): a
+ * "Designed to Match Case Complexity" (Guided Surgery, Figma 9123:46128): a
  * full-width dark band (#032B3C) with a faded photo in its top-right corner,
  * a badge / heading / lead block over it, then three tier columns (Simple,
  * Moderate, Complex), each a cyan title, a bold label, a checklist and a note
@@ -11,7 +11,7 @@
  * At 1440: 96px band padding (Band Padding fields); the intro block is 600px
  * wide, centred in a 400px-tall area; the columns are 363px with 96px between
  * them, 20px between their parts. The photo is the Figma render of its masked
- * layer, 820x720 flush with the band's top-right corner. Below 768 the photo
+ * layer, 1032px square anchored to the band centre. Below 768 the photo
  * is dropped and the columns stack.
  *
  * @package threeddx
@@ -37,7 +37,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 
 	<?php // Figma 2026-12 (9123:46105): a 1032px square at x 571, 249px above the band, 90% opacity, with a #116F94 colour wash, a light cyan screen and a radial fade mask; the band crops it. ?>
 	<?php if ( ! empty( $image['url'] ) ) : ?>
-		<div class="pointer-events-none absolute left-[39.65%] top-[-17.29vw] isolate hidden aspect-square w-[71.67vw] opacity-90 [mask-image:radial-gradient(50%_50%_at_50%_50%,#000_0%,rgba(0,0,0,0.95)_55%,transparent_100%)] lg:block" aria-hidden="true">
+		<div class="pointer-events-none absolute case-tiers__photo isolate hidden aspect-square opacity-90 [mask-image:radial-gradient(50%_50%_at_50%_50%,#000_0%,rgba(0,0,0,0.95)_55%,transparent_100%)] lg:block" aria-hidden="true">
 			<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
 			<span class="absolute inset-0 bg-[#116f948c] mix-blend-color"></span>
 			<span class="absolute inset-0 bg-[#00a1d51f] mix-blend-screen"></span>
@@ -49,7 +49,7 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 		<?php if ( $badge || $heading || $description ) : ?>
 			<div class="flex flex-col gap-4 lg:min-h-[320px] lg:max-w-[50%] lg:justify-center xl:min-h-[400px] xl:max-w-[600px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $badge ) : ?>
-					<span class="inline-flex self-start rounded-[40px] border border-white px-[11px] py-[7px] md:whitespace-nowrap text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-200">
+					<span class="inline-flex self-start rounded-[40px] border border-white px-[11px] py-[7px] case-tiers__badge text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-200">
 						<?php echo esc_html( $badge ); ?>
 					</span>
 				<?php endif; ?>
