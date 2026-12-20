@@ -1881,8 +1881,12 @@ a.hf-logos__item:hover {
 	visibility: hidden;
 	transition: opacity 0.35s ease, visibility 0s linear 0.35s;
 
+	// Figma: the strip runs the full width of the open card (left 0, right 0).
+	// The open card keeps growing past 1440 while --uc stops at 1px, so the
+	// strip follows the card; the design width stays as its minimum, so the
+	// text doesn't reflow while the card is still opening (overflow clips it).
 	@include md {
-		width: calc(var(--open-w) * var(--uc));
+		min-width: calc(var(--open-w) * var(--uc));
 	}
 
 	.is-active > & {
