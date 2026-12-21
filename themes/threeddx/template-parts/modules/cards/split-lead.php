@@ -19,6 +19,7 @@
  * badge, heading and light #4D4D4D body sit 16px apart, then a cyan outline
  * button 24px under them.
  *
+ * Uploaded videos play directly in the media area with native controls.
  * "Video link" (any variant): the photo becomes the poster, under the shared
  * thumbnail overlay and a #BCE7FE play button (as Video with Title, Figma
  * 4877:12502). It plays in place via src/js/components/video-showcase.js,
@@ -32,11 +33,12 @@ $heading = get_sub_field( 'heading' );
 $lead    = get_sub_field( 'lead' );
 $body    = get_sub_field( 'body' );
 $image   = get_sub_field( 'image' );
-// Optional video (a link, or else an uploaded file): the photo becomes its poster.
+// A video link takes precedence over an uploaded file.
 $video = trim( (string) get_sub_field( 'video_url' ) );
+$video_file = '';
 if ( ! $video ) {
-	$video_file = get_sub_field( 'video_file' );
-	$video      = trim( (string) ( is_array( $video_file ) ? ( $video_file['url'] ?? '' ) : $video_file ) );
+	$file = get_sub_field( 'video_file' );
+	$video_file = trim( (string) ( is_array( $file ) ? ( $file['url'] ?? '' ) : $file ) );
 }
 $tint    = 'tint' === get_sub_field( 'variant' );
 $aside   = 'aside' === get_sub_field( 'variant' );
@@ -82,19 +84,28 @@ $band    = threeddx_band();
 			<?php endif; ?>
 		</div>
 
-		<?php if ( ! empty( $image['url'] ) || $video ) : ?>
+		<?php if ( ! empty( $image['url'] ) || $video || $video_file ) : ?>
 			<?php
 			$media_shape = $tint ? 'aspect-[632/527] rounded-[32px]' : ( $aside ? 'aspect-[632/478] rounded-[32px]' : 'aspect-[600/616] rounded-3xl' );
 			$video_title = wp_strip_all_tags( str_replace( array( '<br>', '<br/>', '<br />' ), ' ', (string) $heading ) );
 			?>
 			<div
-				class="group relative isolate overflow-hidden <?php echo $video ? 'bg-neutral-900' : 'bg-neutral-100'; ?> <?php echo esc_attr( $media_shape ); ?>"
+				class="group relative isolate overflow-hidden <?php echo ( $video || $video_file ) ? 'bg-neutral-900' : 'bg-neutral-100'; ?> <?php echo esc_attr( $media_shape ); ?>"
 				<?php if ( $video ) : ?>
 					data-video-stage data-video-inline data-video-title="<?php echo esc_attr( $video_title ); ?>"
 				<?php endif; ?>
 				<?php echo threeddx_motion( array( 'scale' => 0.96, 'delay' => 80, 'duration' => 850 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			>
-				<?php if ( ! empty( $image['url'] ) ) : ?>
+				<?php if ( $video_file ) : ?>
+					<video
+						src="<?php echo esc_url( $video_file ); ?>"
+						class="h-full w-full object-contain"
+						aria-label="<?php echo esc_attr( $video_title ); ?>"
+						controls
+						playsinline
+						preload="metadata"
+					></video>
+				<?php elseif ( ! empty( $image['url'] ) ) : ?>
 					<img
 						src="<?php echo esc_url( $image['url'] ); ?>"
 						alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"

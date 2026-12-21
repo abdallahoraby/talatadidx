@@ -3830,7 +3830,7 @@ return array(
                     'name'          => 'image',
                     'type'          => 'image',
                     'return_format' => 'array',
-                    'instructions'  => 'With a video link below, this photo is the video\'s poster (placeholder) under the play button.',
+                    'instructions'  => 'Shown when no video is uploaded, or as the poster for a video link.',
                 ),
                 array(
                     'key'          => 'field_split_lead_video_url',
@@ -3847,7 +3847,7 @@ return array(
                     'return_format' => 'url',
                     'library'       => 'all',
                     'mime_types'    => 'mp4, webm, mov, m4v',
-                    'instructions'  => 'Optional: upload a video instead of a link (MP4 is the safest for all browsers). Used when "Video link" is empty.',
+                    'instructions'  => 'Upload a video to replace the photo with an inline player. MP4 is recommended. Leave "Video link" empty to use this file.',
                 ),
             ),
             threeddx_band_fields( 'split_lead' )
