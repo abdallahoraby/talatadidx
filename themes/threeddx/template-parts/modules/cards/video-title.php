@@ -171,7 +171,10 @@ if ( 'image' === $media_type ) {
 			$stage_class = 'group relative isolate w-full overflow-hidden rounded-[32px] bg-neutral-900 aspect-[1280/602] min-h-[220px]';
 		}
 
-		if ( $figma ) {
+		// The temporary restoration order tutorial has no duration badge.
+		if ( is_page( 'implant-supported-restorations' ) && false !== strpos( $video_link, 'g5YlqmP0ogA' ) ) {
+			$duration = '';
+		} elseif ( $figma ) {
 			$duration = threeddx_youtube_duration( $video_link ) ?: $duration;
 		}
 
