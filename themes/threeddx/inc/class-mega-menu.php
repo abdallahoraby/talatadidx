@@ -61,6 +61,18 @@ class Threeddx_Mega_Menu {
 		unset( $item );
 
 		if ( 'primary' === $location ) {
+			foreach ( $tree as &$tab ) {
+				if ( 'Learning Center' !== html_entity_decode( $tab['title'] ) ) {
+					continue;
+				}
+				foreach ( $tab['children'] as &$category ) {
+					if ( 'Webinars & Articles' === html_entity_decode( $category['title'] ) && empty( $category['description'] ) ) {
+						$category['description'] = "Recorded sessions and practical reads from 3DDX experts and partner clinicians.\n\nWatch webinars on guided surgery, full-arch planning, and digital dentistry, and read guides you can bring straight to your next case.";
+					}
+				}
+				unset( $category );
+			}
+			unset( $tab );
 			self::link_company_offers( $tree );
 		}
 

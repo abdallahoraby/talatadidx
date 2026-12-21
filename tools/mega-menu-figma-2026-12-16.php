@@ -76,7 +76,7 @@ $menus = array(
 	),
 	'Learning Center' => array(
 		array( 'Education Hub', 'education-hub', 'education-hub.png', "Clinical insights from 3DDX in-house experts.\n\nExplore short educational videos and real case studies that break down guided surgery, full-arch planning, and digital workflows, so you tackle every case with confidence.", array() ),
-		array( 'Webinars & Articles', 'webinars-articles', 'webinars-articles.jpg', '', array() ),
+		array( 'Webinars & Articles', 'webinars-articles', 'webinars-articles.jpg', "Recorded sessions and practical reads from 3DDX experts and partner clinicians.\n\nWatch webinars on guided surgery, full-arch planning, and digital dentistry, and read guides you can bring straight to your next case.", array() ),
 		array( 'Workflow Hub', 'workflow-hub', 'workflow-hub.png', "Step-by-step guide by 3DDX in-house experts.\n\nDiscover how digital workflows improve precision, efficiency, and patient satisfaction in modern implant dentistry.", array() ),
 		array( 'Articles', 'all-on-x-guide', 'articles.jpg', 'A practical guide to planning, guide design, and predictable full-arch implant treatment.', array() ),
 	),
