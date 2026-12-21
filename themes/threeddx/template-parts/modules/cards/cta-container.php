@@ -53,7 +53,8 @@ if ( is_page( 'contact-us' ) ) {
 } elseif ( ! empty( $args['article_closing_cta'] ) ) {
 	$bg_url = get_theme_file_uri( 'assets/figma-2026-12/cta/articles.png' );
 }
-$has_bg      = ! empty( $bg_url );
+$has_bg = ! empty( $bg_url );
+$native_photo = $has_bg && is_page( array( 'night-guards-splints', 'implant-supported-restorations' ) );
 $has_buttons = ! empty( $button['link']['url'] ) || ! empty( $secondary_button['link']['url'] ) || ! empty( $tertiary_button['link']['url'] );
 
 // Text color is an explicit editorial choice, not inferred from whether a
@@ -95,12 +96,14 @@ $arrows = array(
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> max-w-7xl mx-auto px-4 sm:px-6 md:px-10 xl:px-20 font-sans"<?php echo $band['style'] || $min_height ? ' style="' . esc_attr( $band['style'] . ( $min_height ? '--cta-min-h:' . $min_height . 'px' : '' ) ) . '"' : ''; ?>>
 	<div
-		class="relative overflow-hidden bg-cover bg-center px-6 py-16 text-center [font-optical-sizing:none] <?php echo $min_height ? 'flex flex-col justify-center xl:min-h-[var(--cta-min-h)]' : ''; ?> <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?><?php echo $min_height >= 551 && ! $figma_padding ? ' xl:py-[66px]' : ''; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
-		<?php if ( $has_bg ) : ?>
+		class="relative overflow-hidden <?php echo $native_photo ? 'cta-native-photo' : 'bg-cover bg-center'; ?> px-6 py-16 text-center [font-optical-sizing:none] <?php echo $min_height ? 'flex flex-col justify-center xl:min-h-[var(--cta-min-h)]' : ''; ?> <?php echo $figma_padding ? 'md:px-20 md:py-[74px]' : 'md:p-20'; ?><?php echo $min_height >= 551 && ! $figma_padding ? ' xl:py-[66px]' : ''; ?> <?php echo $has_bg ? '' : 'bg-primary-50 border border-primary-100'; ?> <?php echo esc_attr( $corner_class ?: 'rounded-[32px]' ); ?>"
+		<?php if ( $has_bg && ! $native_photo ) : ?>
 			style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"
 		<?php endif; ?>
 	>
-		<?php if ( $has_bg ) : ?>
+		<?php if ( $native_photo ) : ?>
+			<img class="cta-native-photo__image no-hover-zoom" src="<?php echo esc_url( $bg_url ); ?>" alt="" loading="lazy">
+		<?php elseif ( $has_bg ) : ?>
 			<div class="absolute inset-0 "></div>
 		<?php endif; ?>
 

@@ -47,3 +47,22 @@
 	color: #4d4d4d;
 	font-weight: 300;
 }
+
+/* Keep the photo at or below its natural size, even when the copy wraps. */
+.cta-native-photo {
+	background: linear-gradient(165deg, #142427, #103b46);
+}
+
+.cta-native-photo > .cta-native-photo__image {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: auto;
+	height: auto;
+	max-width: max(100%, 760px);
+	pointer-events: none;
+	mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+		linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+	mask-composite: intersect;
+}
