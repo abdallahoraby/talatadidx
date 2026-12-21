@@ -74,7 +74,7 @@ class Threeddx_ACF_Fields {
 						array(
 							'param'    => 'nav_menu_item',
 							'operator' => '==',
-							'value'    => 'primary',
+							'value'    => 'location/primary',
 						),
 					),
 				),
