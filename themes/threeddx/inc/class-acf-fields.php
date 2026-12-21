@@ -49,6 +49,7 @@ class Threeddx_ACF_Fields {
 						'type'          => 'image',
 						'return_format' => 'array',
 						'preview_size'  => 'medium',
+						'instructions'  => 'Choose the featured image for this second-level menu item.',
 					),
 					array(
 						'key'           => 'field_menu_featured_link',
@@ -60,6 +61,12 @@ class Threeddx_ACF_Fields {
 							'url'    => '#',
 							'target' => '',
 						),
+					),
+					array(
+						'key'   => 'field_menu_featured_caption',
+						'label' => 'Featured Product: Caption',
+						'name'  => 'featured_caption',
+						'type'  => 'text',
 					),
 				),
 				'location' => array(

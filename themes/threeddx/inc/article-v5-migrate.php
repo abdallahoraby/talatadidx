@@ -193,6 +193,12 @@ function threeddx_article_v5_admin_page() {
 		return;
 	}
 	$jobs = array(
+		'threeddx_mega_menu_1221_run' => array(
+			'title' => 'Mega menu: Figma navigation content',
+			'text'  => 'Updates Solutions and Learning Center menu items, descriptions, and featured product images and captions from Figma. Edit individual category images afterwards in Appearance > Menus.',
+			'run'   => 'threeddx_mega_menu_2026_12_21',
+			'done'  => 'threeddx_mega_menu_2026_12_21_done',
+		),
 		'threeddx_articles_1219_run' => array(
 			'title' => 'Articles: Planning Implants Digitally on Webinars & Articles',
 			'text'  => 'Puts "Planning Implants Digitally: Why It\'s a Must for Modern Dentistry" in the Learning and Education category (its label on the article) and adds its card to the Articles list on Webinars & Articles, in date order.',

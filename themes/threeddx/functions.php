@@ -27,6 +27,7 @@ require get_template_directory() . '/inc/promo.php';
 require get_template_directory() . '/inc/article-v4.php';
 require get_template_directory() . '/inc/article-v5.php';
 require get_template_directory() . '/inc/article-v5-migrate.php';
+require get_template_directory() . '/inc/mega-menu-2026-12-21.php';
 require get_template_directory() . '/inc/webinars-2026-12-18.php';
 require get_template_directory() . '/inc/restore-media.php';
 require get_template_directory() . '/inc/education-hub-ceo-2026-12-18.php';

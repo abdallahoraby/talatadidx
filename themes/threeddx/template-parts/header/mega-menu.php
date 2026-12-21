@@ -193,7 +193,7 @@ if ( null === $current_tab && is_singular( 'post' ) ) {
 									$featured_image = ! empty( $category['featured_image'] ) ? $category['featured_image'] : null;
 									$featured_link  = ! empty( $category['featured_link'] ) ? $category['featured_link'] : null;
 									?>
-									<?php if ( $featured_image || ! empty( $featured_link['title'] ) ) : ?>
+									<?php if ( $featured_image || ! empty( $featured_link['title'] ) || ! empty( $category['featured_caption'] ) ) : ?>
 										<div class="mega-featured">
 											<p class="mega-featured__label"><?php esc_html_e( 'Featured Product', 'threeddx' ); ?></p>
 											<?php if ( $featured_image ) : ?>
@@ -210,12 +210,20 @@ if ( null === $current_tab && is_singular( 'post' ) ) {
 													loading="lazy"
 												>
 											<?php endif; ?>
-											<?php if ( ! empty( $featured_link['title'] ) ) : ?>
-												<?php if ( $has_url( $featured_link['url'] ?? '' ) ) : ?>
-													<a class="mega-featured__text" href="<?php echo esc_url( $featured_link['url'] ); ?>"><?php echo esc_html( $featured_link['title'] ); ?></a>
-												<?php else : ?>
-													<p class="mega-featured__text"><?php echo esc_html( $featured_link['title'] ); ?></p>
-												<?php endif; ?>
+											<?php if ( ! empty( $featured_link['title'] ) || ! empty( $category['featured_caption'] ) ) : ?>
+												<div class="mega-featured__text">
+													<?php if ( ! empty( $featured_link['title'] ) ) : ?>
+														<?php $featured_title = ! empty( $category['featured_caption'] ) ? '<strong>' . esc_html( $featured_link['title'] ) . '</strong>' : esc_html( $featured_link['title'] ); ?>
+														<?php if ( $has_url( $featured_link['url'] ?? '' ) ) : ?>
+															<a class="mega-featured__text" href="<?php echo esc_url( $featured_link['url'] ); ?>"><?php echo wp_kses_post( $featured_title ); ?></a>
+														<?php else : ?>
+															<p><?php echo wp_kses_post( $featured_title ); ?></p>
+														<?php endif; ?>
+													<?php endif; ?>
+													<?php if ( ! empty( $category['featured_caption'] ) ) : ?>
+														<p><?php echo esc_html( $category['featured_caption'] ); ?></p>
+													<?php endif; ?>
+												</div>
 											<?php endif; ?>
 										</div>
 									<?php endif; ?>

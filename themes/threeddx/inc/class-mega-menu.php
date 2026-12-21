@@ -45,6 +45,7 @@ class Threeddx_Mega_Menu {
 				'description'    => get_field( 'description', $menu_item->ID ),
 				'featured_image' => get_field( 'featured_image', $menu_item->ID ),
 				'featured_link'  => get_field( 'featured_link', $menu_item->ID ),
+				'featured_caption' => get_field( 'featured_caption', $menu_item->ID ),
 				'children'       => array(),
 			);
 		}
