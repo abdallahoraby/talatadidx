@@ -97,7 +97,7 @@ $cards_scroll   = (bool) get_sub_field( 'cards_scroll' );
 		<?php if ( ! empty( $steps ) ) : ?>
 			<?php // Grows to its own natural height and scrolls with the page, same as the video/copy column beside it. ?>
 			<?php if ( $cards_scroll ) : ?><div class="wf-steps__col"><?php endif; ?>
-			<div class="wf-steps__list space-y-4 lg:space-y-6<?php echo $cards_bottom ? ' lg:self-end' : ''; ?>"<?php echo $cards_scroll ? ' tabindex="0" role="region" aria-label="' . esc_attr( trim( wp_strip_all_tags( $heading_line_1 . ' ' . $heading_line_2 ) ) ) . '"' : ''; ?><?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<div class="wf-steps__list<?php echo is_page( 'magnetix-guided-surgery' ) ? ' wf-steps__list--interactive' : ''; ?> space-y-4 lg:space-y-6<?php echo $cards_bottom ? ' lg:self-end' : ''; ?>"<?php echo $cards_scroll ? ' tabindex="0" role="region" aria-label="' . esc_attr( trim( wp_strip_all_tags( $heading_line_1 . ' ' . $heading_line_2 ) ) ) . '"' : ''; ?><?php echo threeddx_reveal_group( 'step', '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $steps as $index => $step ) : ?>
 					<?php
 					$title = ! empty( $step['title'] ) ? $step['title'] : '';

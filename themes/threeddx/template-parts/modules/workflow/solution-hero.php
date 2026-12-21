@@ -172,7 +172,7 @@ $button_class = function ( $style ) {
 				</ul>
 			<?php endif; ?>
 
-			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
+			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6<?php echo is_page( 'chairside-assistance' ) ? ' chairside-actions' : ''; ?>">
 
 				<?php if ( ! empty( $button['link']['url'] ) ) : ?>
 					<?php

@@ -109,7 +109,7 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 											<img
 												src="<?php echo esc_url( $case_study['icon']['url'] ); ?>"
 												alt="<?php echo esc_attr( $case_study['icon']['alt'] ?? '' ); ?>"
-												class="h-6 w-6 object-contain"
+												class="object-contain <?php echo is_page( 'magnetix-guided-surgery' ) ? 'case-document-icon' : 'h-6 w-6'; ?>"
 												loading="lazy"
 											>
 										</span>

@@ -1,0 +1,49 @@
+/* Extend the band behind the rounded hero corners. */
+.page-hero:has(+ .contact-message) {
+	z-index: 1;
+}
+.site-main > .page-hero + section.band.contact-message {
+	margin-top: -32px;
+	background-image: linear-gradient(110deg, #032b3c, #104d65);
+	padding-top: clamp(72px, 8vw, 96px);
+}
+
+.mega-category-panel:not(:has(.mega-featured)) .mega-links__list {
+	display: flex;
+	flex-wrap: wrap;
+	max-width: none;
+	column-gap: 24px;
+}
+
+.contact-message .contact-social {
+	width: 44px;
+	height: 44px;
+}
+.case-document-icon {
+	width: 36px;
+	height: 36px;
+}
+.route-card .route-list-copy {
+	padding-block: 3px;
+}
+@media (min-width: 1024px) {
+	.page-hero .chairside-actions {
+		margin-top: 48px;
+	}
+}
+
+/* When another card is hovered, let its normal hover styles take over. */
+.wf-steps__list--interactive:has(> .group:not(.is-active):hover) > .is-active {
+	border-color: #f3f4f6;
+	box-shadow: 3px 2px 13.3px rgba(0, 0, 0, 0.04);
+}
+.wf-steps__list--interactive:has(> .group:not(.is-active):hover) > .is-active > .bg-brand-gradient {
+	opacity: 0;
+}
+.wf-steps__list--interactive:has(> .group:not(.is-active):hover) > .is-active h3 {
+	color: #032b3c;
+}
+.wf-steps__list--interactive:has(> .group:not(.is-active):hover) > .is-active p {
+	color: #4d4d4d;
+	font-weight: 300;
+}

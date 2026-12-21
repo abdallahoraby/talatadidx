@@ -54,7 +54,7 @@ $fields  = array(
 if ( 'dark' === get_sub_field( 'layout' ) ) :
 	$is_contact_page = is_page( 'contact-us' );
 	if ( $is_contact_page ) {
-		$band = array( 'class' => 'band', 'style' => '--band-pt:64px;--band-pb:0px;' );
+		$band = array( 'class' => 'band contact-message', 'style' => '--band-pt:96px;--band-pb:64px;' );
 	}
 	$gradient = 'bg-[linear-gradient(160deg,#032B3C_0%,#3D7E96_150%)] min-[1024px]:bg-[linear-gradient(-70.5deg,#032B3C_-12.3%,#3D7E96_155.5%)]';
 	$eyebrow = get_sub_field( 'eyebrow' );
@@ -76,8 +76,8 @@ if ( 'dark' === get_sub_field( 'layout' ) ) :
 	$d_input = 'w-full rounded-xl border border-[#DBE3EB] bg-[#F5F7FA] px-4 text-[15px] font-normal text-primary-950 placeholder:text-[#8C99A6] transition-colors focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20';
 	$d_order = array( $fields[0], $fields[3], $fields[1], $fields[2] );
 	?>
-	<section class="<?php echo esc_attr( $band['class'] . ( $is_contact_page ? '' : ' ' . $gradient ) ); ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-12 xl:gap-20 xl:px-20<?php echo $is_contact_page ? esc_attr( ' overflow-hidden rounded-[32px] py-10 md:py-14 xl:py-20 ' . $gradient ) : ''; ?>">
+	<section class="<?php echo esc_attr( $band['class'] . ' ' . $gradient ); ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 md:px-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-12 xl:gap-20 xl:px-20">
 			<div class="flex flex-col gap-6 min-[1024px]:w-[400px] min-[1024px]:flex-none xl:w-[480px]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $eyebrow ) : ?>
 					<p class="text-sm font-bold uppercase leading-[1.4] text-[#66D1ED]"><?php echo esc_html( $eyebrow ); ?></p>
@@ -114,8 +114,8 @@ if ( 'dark' === get_sub_field( 'layout' ) ) :
 					<p class="text-sm font-semibold text-white/75"><?php esc_html_e( 'Follow us', 'threeddx' ); ?></p>
 					<div class="flex items-center gap-3">
 						<?php foreach ( $socials as $social ) : ?>
-							<a href="<?php echo esc_url( $social['url'] ); ?>" class="flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
-								<span class="h-3.5 w-3.5"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<a href="<?php echo esc_url( $social['url'] ); ?>" class="flex <?php echo $is_contact_page ? 'contact-social' : 'h-9 w-9'; ?> items-center justify-center rounded-full text-white transition-colors hover:bg-white/10" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( threeddx_social_label( $social['platform'] ) ); ?>">
+								<span class="<?php echo $is_contact_page ? 'h-6 w-6' : 'h-3.5 w-3.5'; ?>"><?php echo threeddx_social_icon( $social['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							</a>
 						<?php endforeach; ?>
 					</div>

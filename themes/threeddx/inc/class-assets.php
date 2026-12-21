@@ -48,6 +48,22 @@ class Threeddx_Assets {
 			(string) filemtime( get_template_directory() . $thumbnail_styles )
 		);
 
+		if ( is_page( array( 'implant-supported-restorations', 'magnetix-guided-surgery', 'temporary-restorations-immediate-transitional', 'final-restorations', 'photogrammetry' ) ) ) {
+			wp_add_inline_style(
+				'threeddx-style',
+				'.site-main [data-video-play].absolute > span { width: clamp(64px, 8vw, 96px); height: auto; aspect-ratio: 1; border-radius: 50%; background: white; }
+				.site-main [data-video-play].absolute > span > svg { width: 36%; height: 36%; }'
+			);
+		}
+
+		$layout_styles = '/assets/page-layout.css';
+		wp_enqueue_style(
+			'threeddx-page-layout',
+			get_template_directory_uri() . $layout_styles,
+			array( 'threeddx-style' ),
+			(string) filemtime( get_template_directory() . $layout_styles )
+		);
+
 		$compare_styles = '/assets/compare-slider.css';
 		wp_enqueue_style(
 			'threeddx-compare-slider',

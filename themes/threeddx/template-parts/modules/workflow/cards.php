@@ -11,6 +11,10 @@
 
 $badge            = get_sub_field( 'badge_workflow' );
 $heading          = get_sub_field( 'heading_workflow' );
+// Let the pathway heading wrap naturally on narrow screens.
+if ( is_page( 'temporary-restorations-immediate-transitional' ) && $heading ) {
+	$heading = preg_replace( '/<br\s*\/?>/i', ' ', $heading );
+}
 $subheading       = get_sub_field( 'subheading_workflow' );
 $description      = get_sub_field( 'description_workflow' );
 $background_image = get_sub_field( 'background_image_workflow' );
@@ -66,7 +70,7 @@ $themes = array(
 		<div class="relative z-10">
 
 			<?php if ( $badge || $heading || $subheading || $description ) : ?>
-				<div class="mx-auto mb-10 <?php echo $batch2 ? '' : 'max-w-[759px]'; ?> text-center"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<div class="mx-auto mb-10 <?php echo ( $batch2 || is_page( 'temporary-restorations-immediate-transitional' ) ) ? '' : 'max-w-[759px]'; ?> text-center"<?php echo threeddx_motion( array( 'y' => 24, 'delay' => 100, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 					<?php if ( $badge ) : ?>
 						<span class="inline-flex items-center rounded-[40px] border border-white/[0.12] bg-white/[0.08] px-[13px] py-[9px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-white backdrop-blur-md">

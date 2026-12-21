@@ -1,4 +1,5 @@
 <?php
+$is_magnetix = is_page( 'magnetix-guided-surgery' );
 $intro_badge      = get_sub_field('intro_badge');
 $intro_heading    = get_sub_field('intro_heading');
 $intro_subheading = get_sub_field('intro_subheading');
@@ -113,7 +114,7 @@ $image_after  = get_sub_field('image_after');
 
     <!-- Before/After Comparison Image -->
     <?php if (!empty($image_before) && !empty($image_after)): ?>
-      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl xl:h-[641px] lg:rounded-[32px]" data-compare-slider>
+      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl <?php echo $is_magnetix ? 'compare-slider--magnetix' : 'xl:h-[641px] lg:rounded-[32px]'; ?>" data-compare-slider>
 
         <!-- Before Image (Base Layer): shown at its own aspect ratio (no fixed height, no object-fit),
              and it sizes the slider; the After overlay fills that same box. -->
@@ -141,7 +142,7 @@ $image_after  = get_sub_field('image_after');
 
         <!-- Divider Handle -->
         <div
-          class="compare-handle absolute inset-y-0 z-20<?php if ( is_page( 'magnetix-guided-surgery' ) ) : ?> compare-handle--single<?php endif; ?>"
+          class="compare-handle absolute inset-y-0 z-20<?php if ( $is_magnetix ) : ?> compare-handle--single<?php endif; ?>"
           data-compare-handle
           role="slider"
           tabindex="0"
@@ -157,12 +158,14 @@ $image_after  = get_sub_field('image_after');
           </span>
         </div>
 
+        <?php if ( ! $is_magnetix ) : ?>
         <span class="absolute bottom-6 left-6 z-20 flex h-10 items-center rounded-[32px] bg-primary-950 px-[17px] text-base font-semibold tracking-[0.577px] text-white backdrop-blur-sm md:text-xl lg:bottom-[46px] lg:left-10">
           Before
         </span>
         <span class="absolute bottom-6 right-6 z-20 flex h-10 items-center rounded-[32px] bg-primary-500 px-[17px] text-base font-semibold tracking-[0.577px] text-white backdrop-blur-sm md:text-xl lg:bottom-[46px] lg:right-10">
           After
         </span>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
 
@@ -184,6 +187,14 @@ $image_after  = get_sub_field('image_after');
     --split: 50%;
     touch-action: none;
     cursor: ew-resize;
+  }
+  .compare-slider--magnetix {
+    aspect-ratio: 16 / 9;
+    max-width: 960px;
+  }
+  .compare-slider--magnetix .compare-before {
+    height: 100%;
+    object-fit: cover;
   }
   .compare-slider.is-dragging {
     user-select: none;
@@ -225,7 +236,7 @@ $image_after  = get_sub_field('image_after');
     /* Figma crops each photo inside the 1152 x 641 slider (Slider pre 1 / post 1):
        the left photo at 1428 x 1066 from (-218, -105), the right one at
        1148 x 765 from (12, -44). Both keep their own aspect ratio. */
-    .compare-slider .compare-after-img {
+    .compare-slider:not(.compare-slider--magnetix) .compare-after-img {
       inset: auto;
       left: -218.4px;
       top: -104.6px;
@@ -234,7 +245,7 @@ $image_after  = get_sub_field('image_after');
       max-width: none;
       object-fit: fill;
     }
-    .compare-slider .compare-before {
+    .compare-slider:not(.compare-slider--magnetix) .compare-before {
       position: absolute;
       left: 11.7px;
       top: -43.7px;
