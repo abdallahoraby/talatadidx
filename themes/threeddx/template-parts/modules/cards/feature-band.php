@@ -40,13 +40,17 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 ?>
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> relative isolate overflow-hidden bg-primary-950 font-sans text-white [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<?php // Figma 2026-12: the picture is the band's visible crop, exported as is (Scanning 764x713 at x 651, y 10, lightened; Kits 689x389 at x 736, y 6). ?>
+	<?php
+	// Figma 2026-12: the picture is the band's visible crop, exported as is (Scanning 764x713 at x 651, y 10, lightened; Kits 689x389 at x 736, y 6).
+	// Kits: 47.85% of the band, but never wider than Figma's 689px and kept 16px in from the right of a 1440 frame.
+	// The columns stop growing at max-w-7xl, so a picture that kept scaling with the screen ran into the right kit column.
+	?>
 	<?php if ( ! empty( $image['url'] ) ) : ?>
-		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] md:right-auto <?php echo $choice ? 'md:left-[51.11%] md:top-[6px] md:w-[47.85%] md:aspect-[689/389]' : 'md:left-[45.21%] md:top-[10px] md:w-[53.06%] md:aspect-[764/713] mix-blend-lighten'; ?> object-cover" loading="lazy" aria-hidden="true">
+		<img src="<?php echo esc_url( $image['url'] ); ?>" alt="" class="pointer-events-none absolute -z-10 max-w-none opacity-40 md:opacity-100 right-[-30%] top-0 w-[120%] <?php echo $choice ? 'md:right-[max(16px,calc((100%_-_1440px)/2_+_16px))] md:top-[6px] md:w-[min(47.85%,689px)] md:aspect-[689/389]' : 'md:right-auto md:left-[45.21%] md:top-[10px] md:w-[53.06%] md:aspect-[764/713] mix-blend-lighten'; ?> object-cover" loading="lazy" aria-hidden="true">
 	<?php endif; ?>
 
-	<?php // Figma 2026-12: copy 600px wide; the kit columns start 113px under the subtitle (Kits 9123:50280). ?>
-	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-5 md:gap-[68px]' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
+	<?php // Figma 2026-12: copy 600px wide; the kit columns start 113px under the subtitle (44px padding + 69px gap, Kits 9123:50331). 40px when stacked. ?>
+	<div class="mx-auto flex max-w-7xl flex-col <?php echo $choice ? 'gap-10 md:gap-[69px]' : 'gap-10'; ?> px-4 sm:px-6 md:px-10 xl:px-20">
 		<div class="flex max-w-[600px] flex-col items-start gap-4<?php echo $choice ? ' md:w-[46%] md:py-11' : ''; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( $badge ) : ?>
 				<span class="inline-flex items-center rounded-[40px] border border-primary-500/30 px-3 py-[7px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-[#BCE7FE] backdrop-blur-[2px]"><?php echo esc_html( $badge ); ?></span>
@@ -76,7 +80,7 @@ $capabilities = is_array( $capabilities ) ? array_values( $capabilities ) : arra
 				<?php if ( $caps_label ) : ?>
 					<p class="text-xl font-bold leading-[1.4]"><?php echo esc_html( $caps_label ); ?></p>
 				<?php endif; ?>
-				<div class="grid gap-8 min-[1024px]:gap-0 <?php echo $choice ? 'md:grid-cols-[616fr_664fr] md:gap-0' : 'min-[1024px]:grid-cols-[411fr_459fr_411fr]'; ?>"<?php echo threeddx_reveal_group( 'item', '', $choice ? false : null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the two-choice kits have no hover ring (Aia, 2026-11-17). ?>>
+				<div class="grid <?php echo $choice ? 'gap-10 md:grid-cols-[616fr_664fr] md:gap-0' : 'gap-8 min-[1024px]:gap-0 min-[1024px]:grid-cols-[411fr_459fr_411fr]'; ?>"<?php echo threeddx_reveal_group( 'item', '', $choice ? false : null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the two-choice kits have no hover ring (Aia, 2026-11-17). ?>>
 					<?php foreach ( $capabilities as $i => $cap ) : ?>
 						<?php
 						// Figma columns: 411 / 459 / 411 — rules between them, 48px inside each rule.
