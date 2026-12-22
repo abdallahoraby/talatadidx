@@ -146,7 +146,17 @@ $button_class = function ( $style ) {
 
 		<?php if ( ! empty( $paragraphs ) ) : ?>
 			<?php // 760, not Figma's 759: Chrome sets a few Figma lines (Scanning 9123:50130) 0.8px wider, and they would wrap one word early. ?>
-			<div class="mt-5 max-w-[760px] space-y-[22.4px]<?php echo is_page( '3d-printing-solutions' ) ? ' min-[1024px]:min-h-[130px]' : ''; ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php
+			// Figma reserves room under the copy before the buttons: 3D Printing 130px; Chairside 99px
+			// (8630:8671: the 268px text block minus breadcrumb, heading and gaps), then the 32px gap.
+			$lead_min_h = '';
+			if ( is_page( '3d-printing-solutions' ) ) {
+				$lead_min_h = ' min-[1024px]:min-h-[130px]';
+			} elseif ( is_page( 'chairside-assistance' ) ) {
+				$lead_min_h = ' min-[1024px]:min-h-[99px]';
+			}
+			?>
+			<div class="mt-5 max-w-[760px] space-y-[22.4px]<?php echo esc_attr( $lead_min_h ); ?>"<?php echo $copy_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo threeddx_motion( array( 'y' => 24, 'delay' => 480, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $paragraphs as $index => $paragraph ) : ?>
 					<?php if ( ! empty( $paragraph['text'] ) ) : ?>
 						<p class="<?php echo ( $lead_large && 0 === $index ) ? 'text-[18px] md:text-xl' : 'text-base tracking-[-0.16px]'; ?> font-medium leading-[1.4] text-white">
@@ -172,7 +182,7 @@ $button_class = function ( $style ) {
 				</ul>
 			<?php endif; ?>
 
-			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6<?php echo is_page( 'chairside-assistance' ) ? ' chairside-actions' : ''; ?>">
+			<div class="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
 
 				<?php if ( ! empty( $button['link']['url'] ) ) : ?>
 					<?php

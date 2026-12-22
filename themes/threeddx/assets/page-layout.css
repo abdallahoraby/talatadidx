@@ -22,11 +22,6 @@
 .route-card .route-list-copy {
 	padding-block: 3px;
 }
-@media (min-width: 1024px) {
-	.page-hero .chairside-actions {
-		margin-top: 48px;
-	}
-}
 
 /* When another card is hovered, let its normal hover styles take over. */
 .wf-steps__list--interactive:has(> .group:not(.is-active):hover) > .is-active {

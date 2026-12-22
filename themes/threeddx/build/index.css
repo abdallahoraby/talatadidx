@@ -5093,6 +5093,10 @@ video {
     min-height: 130px;
   }
 
+  .min-\[1024px\]\:min-h-\[99px\] {
+    min-height: 99px;
+  }
+
   .min-\[1024px\]\:min-h-\[var\(--row-h\)\] {
     min-height: var(--row-h);
   }
