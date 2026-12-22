@@ -60,11 +60,12 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 		<?php if ( $heading || $paras ) : ?>
 			<div class="grid gap-4 lg:gap-11 <?php echo $photo ? 'min-[1024px]:grid-cols-2' : 'lg:grid-cols-2'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $heading ) : ?>
-					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
+					<?php // Figma's columns are 618px (Guided Surgery Kits 9580:18013); past 1440 the container keeps widening, so cap them to keep Figma's line breaks. ?>
+					<h2 class="max-w-[618px] text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
 				<?php endif; ?>
 				<?php if ( $paras ) : ?>
-					<?php // 1px over the column: Chrome sets Figma's 618px lines a fraction wider, so they would wrap one word early. ?>
-					<div class="flex flex-col gap-7 text-lg leading-[1.4] md:text-xl xl:-mr-px <?php echo $stacked ? 'font-medium text-[#4D4D4D]' . ( $options ? ' xl:min-h-[186px]' : '' ) : 'font-light text-[#525252] ' . ( $photo ? 'xl:min-h-[246px]' : 'xl:min-h-[188px]' ); ?>">
+					<?php // 1px over the column (619px cap): Chrome sets Figma's 618px lines a fraction wider, so they would wrap one word early. ?>
+					<div class="flex max-w-[619px] flex-col gap-7 text-lg leading-[1.4] md:text-xl xl:-mr-px <?php echo $stacked ? 'font-medium text-[#4D4D4D]' . ( $options ? ' xl:min-h-[186px]' : '' ) : 'font-light text-[#525252] ' . ( $photo ? 'xl:min-h-[246px]' : 'xl:min-h-[188px]' ); ?>">
 						<?php foreach ( $paras as $p ) : ?>
 							<p><?php echo esc_html( $p ); ?></p>
 						<?php endforeach; ?>
