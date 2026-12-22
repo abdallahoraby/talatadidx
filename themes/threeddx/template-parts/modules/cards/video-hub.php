@@ -31,8 +31,16 @@ if ( ! $stage_poster && ! empty( $videos[0]['thumbnail']['url'] ) ) {
 	$stage_poster = $videos[0]['thumbnail'];
 }
 
-$play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center rounded-[20px] bg-primary-100 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] transition-transform duration-300 group-hover:scale-105">
-	<svg class="h-6 w-6 text-primary-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4.98963C5 4.01846 5 3.53288 5.20249 3.26521C5.37889 3.03202 5.64852 2.88772 5.9404 2.8703C6.27544 2.85029 6.67946 3.11964 7.48752 3.65835L18.0031 10.6687C18.6708 11.1138 19.0046 11.3364 19.1209 11.6169C19.2227 11.8622 19.2227 12.1378 19.1209 12.3831C19.0046 12.6636 18.6708 12.8862 18.0031 13.3313L7.48752 20.3417C6.67946 20.8804 6.27544 21.1497 5.9404 21.1297C5.64852 21.1123 5.37889 20.968 5.20249 20.7348C5 20.4671 5 19.9815 5 19.0104V4.98963Z"/></svg>
+/*
+ * Play button, shared by the large player and the cards (Figma 8630:9780 / 3904:8724):
+ * a 70px white circle with the cyan "play" icon, over a 98px "Play Pulse" ring
+ * (white 30%, 4px background blur).
+ */
+$play_button = '<span class="vh-play relative flex h-[98px] w-[98px] items-center justify-center transition-transform duration-300 group-hover:scale-105">
+	<span class="absolute inset-0 rounded-full bg-white/30 backdrop-blur-[4px]" aria-hidden="true"></span>
+	<span class="relative flex h-[70px] w-[70px] items-center justify-center rounded-full bg-white">
+		<svg class="h-6 w-6 text-primary-500" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.48752 20.3417L18.0031 13.3313C18.6708 12.8862 19.0046 12.6636 19.1209 12.3831C19.2227 12.1378 19.2227 11.8622 19.1209 11.6169C19.0046 11.3364 18.6708 11.1138 18.0031 10.6687L7.48752 3.65835C6.67946 3.11964 6.27544 2.85029 5.9404 2.8703C5.64852 2.88772 5.37889 3.03202 5.20249 3.26521C5 3.53288 5 4.01846 5 4.98963V19.0104C5 19.9815 5 20.4671 5.20249 20.7348C5.37889 20.968 5.64852 21.1123 5.9404 21.1297C6.27544 21.1497 6.67946 20.8804 7.48752 20.3417Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+	</span>
 </span>';
 ?>
 
@@ -129,9 +137,7 @@ $play_button = '<span class="flex h-[68px] w-[70px] items-center justify-center 
 							</span>
 						<?php endif; ?>
 
-						<span class="vh-play relative flex h-[70px] w-[70px] items-center justify-center rounded-[20px] bg-primary-200 transition-transform duration-300 group-hover:scale-105">
-							<svg class="h-6 w-6 text-primary-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4.98963C5 4.01846 5 3.53288 5.20249 3.26521C5.37889 3.03202 5.64852 2.88772 5.9404 2.8703C6.27544 2.85029 6.67946 3.11964 7.48752 3.65835L18.0031 10.6687C18.6708 11.1138 19.0046 11.3364 19.1209 11.6169C19.2227 11.8622 19.2227 12.1378 19.1209 12.3831C19.0046 12.6636 18.6708 12.8862 18.0031 13.3313L7.48752 20.3417C6.67946 20.8804 6.27544 21.1497 5.9404 21.1297C5.64852 21.1123 5.37889 20.968 5.20249 20.7348C5 20.4671 5 19.9815 5 19.0104V4.98963Z"/></svg>
-						</span>
+						<?php echo $play_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 						<?php // Shown instead of the play button while this card is the one in the large player. ?>
 						<span class="vh-now absolute bottom-3 left-3 items-center gap-2 rounded-full bg-primary-500 px-3 py-1 text-xs font-semibold text-white">
