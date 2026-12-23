@@ -118,6 +118,11 @@ function threeddx_av4_tokens( $html ) {
 		if ( '' === $href || '#' === $href[0] || preg_match( '#^(?!https?://)[a-z][a-z0-9+.-]*:#i', $href ) ) {
 			continue;
 		}
+		// Links within the site open in the same tab, unless the editor chose a new one.
+		if ( ! threeddx_is_external_url( $href ) && '_blank' !== strtolower( $link->getAttribute( 'target' ) ) ) {
+			$link->removeAttribute( 'target' );
+			continue;
+		}
 		$rel = preg_split( '/\s+/', strtolower( $link->getAttribute( 'rel' ) ), -1, PREG_SPLIT_NO_EMPTY );
 		$rel = array_diff( $rel, array( 'opener' ) );
 		$link->setAttribute( 'target', '_blank' );
