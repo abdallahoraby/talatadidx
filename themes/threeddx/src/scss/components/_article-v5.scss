@@ -214,6 +214,19 @@
 	@media (min-width: 1024px) { width: 54.45%; }
 }
 
+// Posts bring photos of any shape: the one beside the text keeps its own proportions, so
+// its sides are not cut, and one on its own stays under 480px tall. The Figma page (All-on-X
+// guide) keeps the boxes above.
+.single-post .av5 {
+	.av5-media-img {
+		aspect-ratio: auto;
+
+		img { height: auto; }
+	}
+
+	.av4-figure img { width: auto; max-width: min(100%, 960px); max-height: 480px; }
+}
+
 // Photos side by side under the intro text; stacked on phones.
 .av5-intro-row {
 	display: grid;
