@@ -46,8 +46,7 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="
 						$url   = $video['link']['url'] ?? '';
 						$title = $video['title'] ?? '';
 						$image = $video['image'] ?? array();
-						$embed = ! ( $webinars_page && false !== strpos( $url, 'x_CmUlV7mOY' ) );
-						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer"' . ( $embed ? ' data-vg-video' : '' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
+						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 						?>
 						<article class="flex flex-col gap-6">
 							<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[624/351] overflow-hidden rounded-3xl bg-primary-950 [&:has(img)]:bg-transparent">

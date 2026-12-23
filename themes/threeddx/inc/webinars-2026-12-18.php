@@ -108,7 +108,7 @@ function threeddx_webinars_2026_12_18() {
 		for ( $i = 0; $i < $featured_count; $i++ ) {
 			$title = get_post_meta( $page->ID, "{$featured_base}_{$i}_title", true );
 			if ( $norm( $title ) === $norm( $list[0][0] ) ) {
-				update_post_meta( $page->ID, "{$featured_base}_{$i}_link", array( 'title' => $title, 'url' => $list[0][3], 'target' => '_blank' ) );
+				update_post_meta( $page->ID, "{$featured_base}_{$i}_link", array( 'title' => $title, 'url' => $list[0][3], 'target' => '' ) );
 				update_post_meta( $page->ID, "_{$featured_base}_{$i}_link", 'field_featured_videos_video_link' );
 				$log[] = 'Updated the Featured Michael Pikos video link.';
 				break;
