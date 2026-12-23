@@ -550,3 +550,36 @@
 }
 
 .av4-raw { font-size: 18px; font-weight: 300; line-height: 1.6; }
+
+// Tables from the WordPress editor (classic or block): lines around every cell and room
+// between the columns. A wide table scrolls sideways in its own box on small screens.
+.av4-raw:has(> table),
+.av4 .wp-block-table { overflow-x: auto; }
+
+.av4 table {
+	width: 100%;
+	border-collapse: collapse;
+	background: #fff;
+	color: #3b3b3b;
+	font-size: 16px;
+	line-height: 1.5;
+	@media (min-width: 768px) { font-size: 17px; }
+
+	th,
+	td {
+		min-width: 150px;
+		padding: 14px 16px;
+		border: 1px solid #c9dfec;
+		text-align: left;
+		vertical-align: top;
+		@media (min-width: 768px) { padding: 16px 24px; }
+	}
+
+	// The heading row: the editor's own header row, or the first row when there is none.
+	th,
+	> :first-child > tr:first-child > td {
+		background: #f0f7fc;
+		color: #032b3d;
+		font-weight: 600;
+	}
+}
