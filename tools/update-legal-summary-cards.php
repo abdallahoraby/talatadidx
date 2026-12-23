@@ -6,9 +6,18 @@
  * Run on the WordPress server:
  *   docker cp tools/update-legal-summary-cards.php threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root eval-file /tmp/update-legal-summary-cards.php
+ * If WP-CLI is not installed, use:
+ *   docker exec threeddx_app php /tmp/update-legal-summary-cards.php
  *
  * Only empty or Lorem ipsum card descriptions are updated.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	if ( 'cli' !== PHP_SAPI ) {
+		exit;
+	}
+	require_once '/var/www/html/wp-load.php';
+}
 
 $summaries = array(
 	'privacy-policy'       => array(
@@ -26,7 +35,7 @@ $summaries = array(
 foreach ( $summaries as $slug => $copy ) {
 	$page = get_page_by_path( $slug );
 	if ( ! $page ) {
-		WP_CLI::warning( "Page not found: $slug" );
+		echo "Warning: Page not found: $slug\n";
 		continue;
 	}
 
@@ -44,7 +53,7 @@ foreach ( $summaries as $slug => $copy ) {
 
 			$matched[] = $title;
 			if ( ! empty( trim( $card['text'] ) ) && false === stripos( $card['text'], 'Lorem ipsum' ) ) {
-				WP_CLI::log( "$slug: $title already contains content." );
+				echo "$slug: $title already contains content.\n";
 				continue;
 			}
 
@@ -52,15 +61,16 @@ foreach ( $summaries as $slug => $copy ) {
 			$key = "page_builder_{$row_index}_cards_{$card_index}_text";
 			update_post_meta( $page->ID, $key, $copy[ $title ] );
 			if ( get_post_meta( $page->ID, $key, true ) !== $copy[ $title ] ) {
-				WP_CLI::error( "Could not update $slug: $title" );
+				fwrite( STDERR, "Could not update $slug: $title\n" );
+				exit( 1 );
 			}
-			WP_CLI::log( "$slug: updated $title." );
+			echo "$slug: updated $title.\n";
 		}
 	}
 
 	foreach ( array_diff( array_keys( $copy ), $matched ) as $title ) {
-		WP_CLI::warning( "$slug: card not found: $title" );
+		echo "Warning: $slug: card not found: $title\n";
 	}
 }
 
-WP_CLI::success( 'Legal summary card update complete.' );
+echo "Legal summary card update complete.\n";

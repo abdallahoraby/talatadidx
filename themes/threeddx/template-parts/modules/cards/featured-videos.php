@@ -20,6 +20,9 @@
 $heading = get_sub_field( 'heading' );
 $videos  = array_values( (array) get_sub_field( 'videos' ) );
 $band    = threeddx_band();
+$webinars_page = is_page( 'webinars-articles' );
+$image_hover = $webinars_page ? '' : ' transition-transform duration-700 ease-out group-hover:scale-105';
+$play_hover  = $webinars_page ? '' : ' transition-transform duration-300 group-hover:scale-110';
 
 $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11.231 30.513 27.005 19.997c1.001-.668 1.502-1.002 1.676-1.423a1.5 1.5 0 0 0 0-1.149c-.174-.42-.675-.754-1.676-1.422L11.231 5.488c-1.212-.808-1.818-1.212-2.32-1.182a1.5 1.5 0 0 0-1.107.592C7.5 5.3 7.5 6.028 7.5 7.484v21.032c0 1.456 0 2.185.304 2.586a1.5 1.5 0 0 0 1.107.592c.502.03 1.108-.374 2.32-1.181Z" stroke="#00A1D5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ?>
@@ -43,12 +46,13 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="
 						$url   = $video['link']['url'] ?? '';
 						$title = $video['title'] ?? '';
 						$image = $video['image'] ?? array();
-						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
+						$embed = ! ( $webinars_page && false !== strpos( $url, 'x_CmUlV7mOY' ) );
+						$tag   = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer"' . ( $embed ? ' data-vg-video' : '' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 						?>
 						<article class="flex flex-col gap-6">
 							<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[624/351] overflow-hidden rounded-3xl bg-primary-950 [&:has(img)]:bg-transparent">
 								<?php if ( ! empty( $video['image']['url'] ) ) : ?>
-									<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+									<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover<?php echo esc_attr( $image_hover ); ?>" loading="lazy">
 								<?php endif; ?>
 								<span class="video-thumbnail-overlay<?php echo ! empty( $video['cover_text'] ) ? ' video-thumbnail-overlay--scrim' : ''; ?>" aria-hidden="true"></span>
 								<?php if ( ! empty( $video['cover_text'] ) ) : ?>
@@ -56,7 +60,7 @@ $play_icon = '<svg class="h-9 w-9" viewBox="0 0 36 36" fill="none" aria-hidden="
 								<?php endif; ?>
 								<span class="vg-play pointer-events-none absolute top-[6.54%] flex h-12 w-12 items-center justify-center md:h-[72px] md:w-[72px] <?php echo 0 === $i % 2 ? 'right-[6.73%]' : 'right-[2.4%]'; ?>" aria-hidden="true">
 									<span class="absolute -inset-[20%] rounded-full bg-white/30 backdrop-blur-[4px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
-									<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-6 [&_svg]:w-6 md:[&_svg]:h-9 md:[&_svg]:w-9"><?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white [&_svg]:h-6 [&_svg]:w-6 md:[&_svg]:h-9 md:[&_svg]:w-9<?php echo esc_attr( $play_hover ); ?>"><?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</span>
 							</<?php echo $url ? 'a' : 'div'; ?>>
 							<div class="flex flex-col gap-3 text-white">

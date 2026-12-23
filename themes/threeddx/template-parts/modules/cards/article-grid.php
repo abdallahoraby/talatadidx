@@ -120,11 +120,12 @@ $arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:tran
 					$url   = $a['link']['url'] ?? '';
 					$label = ( $a['link']['title'] ?? '' ) ?: __( 'Explore more', 'threeddx' );
 					$title = $a['title'] ?? '';
+					$fit_image = is_page( 'webinars-articles' ) && false !== strpos( $url, 'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know' );
 					?>
 					<article class="group relative flex flex-col gap-5 xl:min-h-[411px]">
-						<div class="relative aspect-[400/260] overflow-hidden rounded-[20px] bg-neutral-100">
+						<div class="relative aspect-[400/260] overflow-hidden rounded-[20px] <?php echo $fit_image ? 'bg-white' : 'bg-neutral-100'; ?>">
 							<?php if ( ! empty( $a['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $a['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $a['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+								<img src="<?php echo esc_url( $a['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $a['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full <?php echo $fit_image ? 'object-contain' : 'object-cover transition-transform duration-700 ease-out group-hover:scale-105'; ?>" loading="lazy">
 							<?php endif; ?>
 							<?php if ( ! empty( $a['badge'] ) ) : ?>
 								<span class="absolute left-5 top-5 flex min-w-[99px] items-center justify-center rounded-[56px] bg-white/20 p-2.5 text-sm font-bold leading-[1.4] text-white backdrop-blur-[2px]"><?php echo esc_html( $a['badge'] ); ?></span>

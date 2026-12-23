@@ -225,7 +225,7 @@ function threeddx_article_v5_admin_page() {
 		),
 		'threeddx_webinars_run' => array(
 			'title' => 'Webinars & Articles: all 18 previous webinars',
-			'text'  => 'Sets "Previous Webinars" to the 18 webinars of the 3ddx.com list: updates the wording of the 6 already there (their covers stay) and adds the other 12.',
+			'text'  => 'Sets Previous Webinars to the 18 cards in the Figma design, updates the topic filters, descriptions and video links, imports the original covers for webinars 7–18, and corrects the artwork on the Zirconia vs. Acrylic article card.',
 			'run'   => 'threeddx_webinars_2026_12_18',
 			'done'  => 'threeddx_webinars_2026_12_18_done',
 		),

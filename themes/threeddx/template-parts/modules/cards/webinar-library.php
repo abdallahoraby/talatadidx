@@ -28,6 +28,16 @@ $topics   = array_values( array_filter( array_map( fn( $t ) => trim( $t['name'] 
 $webinars = array_values( (array) get_sub_field( 'webinars' ) );
 $per_page = max( 1, (int) get_sub_field( 'per_page' ) ?: 6 );
 $band     = threeddx_band();
+$webinars_page = is_page( 'webinars-articles' );
+$image_hover = $webinars_page ? '' : ' transition-transform duration-700 ease-out group-hover:scale-105';
+$play_hover  = $webinars_page ? '' : ' transition-transform duration-300 group-hover:scale-110';
+// The second and third pages use the Figma poster gradient over the standard overlay.
+$poster_tints = array(
+	6 => '#032b3d, #00a1d5', 7 => '#014a6b, #032b3d', 8 => '#00668c, #4fc7eb',
+	9 => '#032b3d, #ed7321', 10 => '#00a1d5, #014a6b', 11 => '#0a3347, #0085b3',
+	12 => '#032b3d, #00a1d5', 13 => '#032b3d, #00a1d5', 14 => '#00668c, #4fc7eb',
+	15 => '#032b3d, #ed7321', 16 => '#00a1d5, #014a6b', 17 => '#0a3347, #0085b3',
+);
 $pages    = max( 1, (int) ceil( count( $webinars ) / $per_page ) );
 // Workflow Hub "Workflow Videos" (Figma 9123:52394): white band, a 1280x544
 // feature video 48px over the cards, no tabs, no pager, title-only cards.
@@ -73,11 +83,11 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 			$f_tag = $f_url ? 'a href="' . esc_url( $f_url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: video title. */ __( 'Play video: %s', 'threeddx' ), ( $feature['title'] ?? '' ) . ( $feature['subtitle'] ?? '' ) ) ) . '"' : 'div';
 			?>
 			<<?php echo $f_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[4/3] overflow-hidden rounded-[28px] bg-[#032B3D] md:aspect-[1280/544]"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<img src="<?php echo esc_url( $feature_image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $feature_image, $feature['title'] ?? '' ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+				<img src="<?php echo esc_url( $feature_image['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $feature_image, $feature['title'] ?? '' ) ); ?>" class="absolute inset-0 h-full w-full object-cover<?php echo esc_attr( $image_hover ); ?>" loading="lazy">
 				<span class="video-thumbnail-overlay video-thumbnail-overlay--scrim" aria-hidden="true"></span>
 				<span class="vg-play pointer-events-none absolute left-1/2 top-[42%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:top-1/2 md:h-[120px] md:w-[120px]" aria-hidden="true">
 					<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
-					<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110 [&_svg]:h-10 [&_svg]:w-10 md:[&_svg]:h-[60px] md:[&_svg]:w-[60px]"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white [&_svg]:h-10 [&_svg]:w-10 md:[&_svg]:h-[60px] md:[&_svg]:w-[60px]<?php echo esc_attr( $play_hover ); ?>"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</span>
 				<span class="absolute bottom-5 left-5 right-5 text-[0px] leading-none text-white md:bottom-7 md:left-7 md:right-auto md:w-[572px]">
 					<span class="text-2xl font-bold leading-[1.1] md:text-[32px]"><?php echo esc_html( $feature['title'] ?? '' ); ?></span><span class="text-base font-light leading-[1.4] text-white/70 md:text-xl"><?php echo esc_html( $feature['subtitle'] ?? '' ); ?></span>
@@ -109,17 +119,21 @@ $disc  = 'flex h-12 w-12 items-center justify-center rounded-full text-base font
 						);
 					}
 					$tags   = implode( ' ', array_map( $slug, array_filter( array_map( 'trim', ( is_array( $w['topics'] ?? null ) ? $w['topics'] : explode( ',', (string) ( $w['topics'] ?? '' ) ) ) ) ) ) );
-					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" data-vg-video aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
+					$embed = ! ( $webinars_page && false !== strpos( $url, 'x_CmUlV7mOY' ) );
+					$cover  = $url ? 'a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer"' . ( $embed ? ' data-vg-video' : '' ) . ' aria-label="' . esc_attr( sprintf( /* translators: %s: webinar title. */ __( 'Play video: %s', 'threeddx' ), $title ) ) . '"' : 'div';
 					?>
 					<article class="flex flex-col gap-4 [&[hidden]]:hidden<?php echo $has_text ? ' xl:h-[451px]' : ''; ?>" data-wl-item data-topics="<?php echo esc_attr( $tags ); ?>"<?php echo $i >= $per_page ? ' hidden' : ''; ?>>
 						<<?php echo $cover; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="group relative block aspect-[411/231] flex-none overflow-hidden rounded-[20px] bg-[#032B3D]">
 							<?php if ( ! empty( $w['image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy"<?php echo empty( $w['image']['yt'] ) ? '' : ' onerror="this.remove()"'; // A blocked YouTube thumbnail leaves the plain navy cover. ?>>
+								<img src="<?php echo esc_url( $w['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $w['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover<?php echo esc_attr( $image_hover ); ?>" loading="lazy"<?php echo empty( $w['image']['yt'] ) ? '' : ' onerror="this.remove()"'; // A blocked YouTube thumbnail leaves the plain navy cover. ?>>
 							<?php endif; ?>
 							<span class="video-thumbnail-overlay" aria-hidden="true"></span>
+							<?php if ( $webinars_page && isset( $poster_tints[ $i ] ) ) : ?>
+								<span class="pointer-events-none absolute inset-0" style="opacity:.5;background:linear-gradient(135deg,<?php echo esc_attr( $poster_tints[ $i ] ); ?>)" aria-hidden="true"></span>
+							<?php endif; ?>
 							<span class="vg-play pointer-events-none absolute left-1/2 top-[31.8%] flex h-14 w-14 -translate-x-1/2 items-center justify-center" aria-hidden="true">
 								<span class="absolute -inset-[19.6%] rounded-full bg-white/30 backdrop-blur-[8px]"></span><span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
-								<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white<?php echo esc_attr( $play_hover ); ?>"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							</span>
 							<?php if ( ! empty( $w['presenter'] ) ) : ?>
 								<span class="pointer-events-none absolute bottom-5 left-5 max-w-[calc(100%-40px)] rounded-full border border-white/30 bg-white/20 px-3 py-2 text-sm font-medium leading-[1.4] text-white backdrop-blur-[8px] [filter:drop-shadow(0_4px_8px_rgba(0,0,0,0.12))]"><?php echo esc_html( $w['presenter'] ); ?></span>
