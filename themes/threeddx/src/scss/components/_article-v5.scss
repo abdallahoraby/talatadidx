@@ -274,8 +274,9 @@
 		transition: background-color 0.25s ease;
 	}
 
-	// The orange number starts on the first card and moves to the card under the pointer.
-	&:first-child &__index { background: var(--av5-orange); }
+	// Interactive workflows start on the first card; the All-on-X workflow highlights delivery.
+	.av5-steps:not(.av5-steps--static) &:first-child &__index,
+	.av5-steps--static &:last-child &__index { background: var(--av5-orange); }
 
 	p {
 		font-size: 15px;
