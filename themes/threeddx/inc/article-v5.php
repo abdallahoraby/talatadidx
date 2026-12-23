@@ -19,6 +19,8 @@
  *    numbered, with the first number orange by default;
  *  - "tiles": a list on its own: eyebrow and heading (380px) left, 2-up
  *    check tiles right (the first and last tinted);
+ *  - "refs": a "References" list: a low band, small heading over a compact
+ *    numbered list in two columns;
  *  - "case": a section with subheads: tinted band, eyebrow, heading and lead;
  *    the first subhead with a photo becomes a white card, the other subheads
  *    a column beside it (short name lists become chips), step photos (list
@@ -117,7 +119,7 @@ function threeddx_av5_chk() {
  *
  * @param array  $h      Heading token.
  * @param string $layout Band layout.
- * @param string $size   'lg' (40px) or 'md' (36px).
+ * @param string $size   'lg' (40px), 'md' (36px) or 'sm' (28px).
  * @return string
  */
 function threeddx_av5_heading( $h, $layout, $size = 'lg' ) {
@@ -176,6 +178,9 @@ function threeddx_av5_layout( $s, $last, $cta ) {
 	}
 	if ( false !== strpos( $sig, 'i' ) ) {
 		return 'plain';
+	}
+	if ( preg_match( '/^references?$/i', $s['h']['text'] ) && preg_match( '/^l+$/', $sig ) ) {
+		return 'refs';
 	}
 	if ( $terms && preg_match( '/^p+l{2,3}$/', $sig ) ) {
 		return 'options';
@@ -251,6 +256,13 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 				$tiles .= '<li class="av5-tile' . ( $tint ? ' is-tint' : '' ) . '">' . threeddx_av5_chk() . '<span>' . threeddx_av4_li_text( $it ) . '</span></li>';
 			}
 			return '<section class="av5-band"><div class="av5-split av5-split--top"><div class="av5-col av5-col--narrow">' . threeddx_av5_heading( $h, $layout, 'md' ) . '</div><ul class="av5-tiles">' . $tiles . '</ul></div></section>';
+
+		case 'refs':
+			$refs = '';
+			foreach ( $items as $it ) {
+				$refs .= '<li><span>' . threeddx_av4_li_text( $it ) . '</span></li>';
+			}
+			return '<section class="av5-band av5-band--refs">' . threeddx_av5_heading( $h, $layout, 'sm' ) . '<ol class="av5-refs">' . $refs . '</ol></section>';
 
 		case 'columns':
 			$cols = '';

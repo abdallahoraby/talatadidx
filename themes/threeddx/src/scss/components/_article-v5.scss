@@ -334,6 +334,43 @@
 	&.is-tint { background: var(--av5-tint); }
 }
 
+// References: a low band with a compact numbered list. The article grid under it has the
+// same tint and its own space on top, so a tinted band needs none below.
+
+.av5-band--refs {
+	padding-block: 40px;
+
+	@media (min-width: 768px) { padding-block: 48px; }
+
+	&.av5-band--tint:last-child { padding-bottom: 0; }
+
+	.av5-h2 { margin-bottom: 20px; font-size: 24px; @media (min-width: 768px) { font-size: 28px; } }
+}
+
+.av5-refs {
+	display: grid;
+	gap: 12px 48px;
+	margin-block: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: ref;
+
+	@media (min-width: 1024px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+	li {
+		display: flex;
+		gap: 12px;
+		min-width: 0;
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.5;
+		counter-increment: ref;
+
+		&::before { content: counter(ref) '.'; flex: none; min-width: 18px; color: var(--av5-cyan); font-weight: 600; }
+		> span { min-width: 0; overflow-wrap: anywhere; }
+	}
+}
+
 // Case study -------------------------------------------------------------
 
 .av5-case-head { gap: 20px; }
