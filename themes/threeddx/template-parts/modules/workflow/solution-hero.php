@@ -21,6 +21,11 @@ $lead_box         = (bool) get_sub_field( 'lead_box' );
 $full_bleed       = (bool) get_sub_field( 'full_bleed' );
 $button           = get_sub_field( 'button' );
 $secondary_button = get_sub_field( 'secondary_button' );
+
+if ( is_page( 'faq' ) && ! empty( $button['link'] ) ) {
+	$button['link']['url']    = '#get-in-touch';
+	$button['link']['target'] = '_self';
+}
 $bg_image         = get_sub_field( 'background_image' );
 $corner_class     = threeddx_corner_class( get_sub_field( 'corner_rounding' ) );
 // Batch 2 (Crowns & Bridges, Figma 7518:40437): the copy column is 759px wide with a 130px minimum height.
