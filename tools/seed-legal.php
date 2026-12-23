@@ -4,8 +4,9 @@
  * /privacy-policy/, Terms and Conditions (10350:14754) at /terms-and-conditions/ and License
  * (10350:15001) at /license/. Run with:
  *   docker cp tools/seed-lib.php threeddx_app:/tmp/ ; docker cp tools/seed-legal.php threeddx_app:/tmp/
+ *   docker cp tools/old-site-legal.json threeddx_app:/tmp/
  *   docker exec threeddx_app wp --allow-root --user=1 eval-file /tmp/seed-legal.php
- * Idempotent. The legal text is still Lorem ipsum in Figma and is copied as is.
+ * Idempotent. Privacy and terms sections use the reference legal content.
  */
 
 require_once __DIR__ . '/seed-lib.php';
@@ -17,6 +18,16 @@ $list = "- Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n- Sed do ei
 $two  = "$p1\n$p2";
 $lst  = "$p1\n$list\n$p2";
 $hero = seed_media( 'batch5/legal/hero.jpg', 'Dental clinic' );
+$legal_reference   = json_decode( file_get_contents( __DIR__ . '/old-site-legal.json' ), true );
+$privacy_reference = array_column( $legal_reference['privacy'], 'text', 'heading' );
+$terms_sections    = array_map(
+	fn( $section ) => array(
+		'heading'   => $section['heading'],
+		'toc_label' => '',
+		'text'      => $section['text'],
+	),
+	$legal_reference['terms']
+);
 
 $legal_hero = fn( $title ) => array(
 	'acf_fc_layout'    => 'cards_centered-hero',
@@ -35,7 +46,7 @@ $sections = function ( $items, $numbered_headings ) use ( $two, $lst ) {
 		$out[] = array(
 			'heading'   => $numbered_headings ? ( $i + 1 ) . '. ' . $title : $title,
 			'toc_label' => '',
-			'text'      => $item[1] ? $lst : $two,
+			'text'      => $item[2] ?? ( $item[1] ? $lst : $two ),
 		);
 	}
 	return $out;
@@ -50,7 +61,15 @@ $pages = array(
 				'acf_fc_layout' => 'cards_legal-body',
 				'design'        => 'sidebar',
 				'toc_title'     => 'On this page',
-				'sections'      => $sections( array( array( 'Introduction', 0 ), array( 'Information We Collect', 1 ), array( 'How We Use Information', 0 ), array( 'Sharing & Disclosure', 1 ), array( 'Data Security', 0 ), array( 'Your Rights', 1 ), array( 'Contact Us', 0 ) ), true ),
+				'sections'      => $sections( array(
+					array( 'Introduction', 0 ),
+					array( 'Information We Collect', 1, preg_replace( '/^[a-k]\\)\\s*/m', '- ', $privacy_reference['Types of personal data we process'] ) ),
+					array( 'How We Use Information', 0 ),
+					array( 'Sharing & Disclosure', 1 ),
+					array( 'Data Security', 0, $privacy_reference['Security measures used to protect the personal data'] ),
+					array( 'Your Rights', 1, $privacy_reference['Data Subject Rights'] ),
+					array( 'Contact Us', 0 ),
+				), true ),
 			) + $band( 96, 96 ),
 		),
 		'Privacy Policy | 3DDX',
@@ -64,7 +83,7 @@ $pages = array(
 				'acf_fc_layout' => 'cards_legal-body',
 				'design'        => 'numbered',
 				'toc_title'     => 'On this page',
-				'sections'      => $sections( array( array( 'Acceptance of Terms', 0 ), array( 'Use of Services', 1 ), array( 'Accounts & Access', 0 ), array( 'Orders & Payments', 1 ), array( 'Intellectual Property', 0 ), array( 'Limitation of Liability', 1 ), array( 'Contact Us', 0 ) ), false ),
+				'sections'      => $terms_sections,
 			) + $band( 96, 96 ),
 		),
 		'Terms and Conditions | 3DDX',
