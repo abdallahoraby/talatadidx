@@ -409,7 +409,7 @@ function threeddx_av5_case( $s ) {
  * @param string $html   Content after the_content.
  * @param array  $button Conclusion CTA button { url, title, target }.
  * @param bool   $lead   A lead is printed above (the excerpt): no lead paragraph from the text.
- * @return array { intro: string, photo: string, bands: string }
+ * @return array { intro: string, photo: string, row: string, bands: string }
  */
 function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 	$html   = preg_replace( '/\[\/?vc_[^\]]*\]/', '', (string) $html );
@@ -457,7 +457,9 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 
 	// Intro: the first photo beside the text, the first paragraph as the lead. A subhead
 	// or list before the first h2 stays too ("What is Freehand Implant Placement?").
+	// Photos the editor placed side by side make a row under the text.
 	$photo = '';
+	$row   = '';
 	$text  = '';
 	$first = ! $lead;
 	$list  = array();
@@ -466,6 +468,12 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 			if ( ! $photo ) {
 				$photo = threeddx_av4_img( $t, '', '(min-width: 1280px) 560px, 100vw' );
 			}
+		} elseif ( 'image-row' === $t['t'] ) {
+			$photos = '';
+			foreach ( $t['images'] as $image ) {
+				$photos .= threeddx_av4_img( $image, '', '(min-width: 1280px) 630px, (min-width: 768px) 50vw, 100vw' );
+			}
+			$row .= '<div class="av5-intro-row">' . $photos . '</div>';
 		} elseif ( 'p' === $t['t'] ) {
 			$text .= '<p class="' . ( $first ? 'av5-lead' : 'av5-p' ) . '">' . wp_kses_post( $t['html'] ) . '</p>';
 			$first = false;
@@ -512,6 +520,7 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 	return array(
 		'intro' => $text,
 		'photo' => $photo,
+		'row'   => $row,
 		'bands' => $bands,
 	);
 }
