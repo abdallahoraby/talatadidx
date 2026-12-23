@@ -19,6 +19,8 @@
  *    numbered, with the first number orange by default;
  *  - "tiles": a list on its own: eyebrow and heading (380px) left, 2-up
  *    check tiles right (the first and last tinted);
+ *  - "nested": numbered steps, some with their own points: navy band, heading
+ *    over 2-up numbered cards, each step's points inside its card;
  *  - "refs": a "References" list: a low band, small heading over a compact
  *    numbered list in two columns;
  *  - "case": a section with subheads: tinted band, eyebrow, heading and lead;
@@ -182,6 +184,9 @@ function threeddx_av5_layout( $s, $last, $cta ) {
 	if ( preg_match( '/^references?$/i', $s['h']['text'] ) && preg_match( '/^l+$/', $sig ) ) {
 		return 'refs';
 	}
+	if ( preg_match( '/^l+$/', $sig ) && $tok[0]['ol'] && empty( $tok[0]['sub'] ) && array_filter( array_column( $tok, 'sub' ) ) ) {
+		return 'nested';
+	}
 	if ( $terms && preg_match( '/^p+l{2,3}$/', $sig ) ) {
 		return 'options';
 	}
@@ -256,6 +261,27 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 				$tiles .= '<li class="av5-tile' . ( $tint ? ' is-tint' : '' ) . '">' . threeddx_av5_chk() . '<span>' . threeddx_av4_li_text( $it ) . '</span></li>';
 			}
 			return '<section class="av5-band"><div class="av5-split av5-split--top"><div class="av5-col av5-col--narrow">' . threeddx_av5_heading( $h, $layout, 'md' ) . '</div><ul class="av5-tiles">' . $tiles . '</ul></div></section>';
+
+		case 'nested':
+			$steps = array();
+			foreach ( $tok as $t ) {
+				if ( empty( $t['sub'] ) ) {
+					$steps[] = array( 'html' => preg_replace( '#<strong>\s*</strong>#', '', $t['html'] ), 'points' => '' );
+				} else {
+					$steps[ count( $steps ) - 1 ]['points'] .= '<li>' . wp_kses_post( $t['html'] ) . '</li>';
+				}
+			}
+			$cards = '';
+			foreach ( $steps as $i => $step ) {
+				// A step's opening bold words are its title.
+				$title = preg_match( '#^<strong>(.+?)</strong>\s*(.*)$#us', $step['html'], $m ) ? $m[1] : '';
+				$text  = $title ? $m[2] : $step['html'];
+				$cards .= '<li class="av5-nstep"><span class="av5-nstep__index" aria-hidden="true">' . ( $i + 1 ) . '</span><div class="av5-nstep__body">'
+					. ( $title ? '<h3 class="av5-nstep__title">' . wp_kses_post( $title ) . '</h3>' : '' )
+					. ( '' !== trim( $text ) ? '<p>' . wp_kses_post( $text ) . '</p>' : '' )
+					. ( $step['points'] ? '<ul>' . $step['points'] . '</ul>' : '' ) . '</div></li>';
+			}
+			return '<section class="av5-band av5-band--navy"><div class="av5-col">' . threeddx_av5_heading( $h, 'steps' ) . '</div><ol class="av5-nsteps">' . $cards . '</ol></section>';
 
 		case 'refs':
 			$refs = '';

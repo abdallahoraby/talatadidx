@@ -158,7 +158,8 @@ function threeddx_av4_tokens( $html ) {
 			foreach ( $n->getElementsByTagName( 'li' ) as $li ) {
 				$inline = threeddx_av4_inline( $li );
 				if ( '' !== wp_strip_all_tags( $inline ) ) {
-					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag );
+					// 'sub': an item of a list inside another item.
+					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag, 'sub' => ! $li->parentNode->isSameNode( $n ) );
 				}
 				$imgs( $li, false );
 			}
