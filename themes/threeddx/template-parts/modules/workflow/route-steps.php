@@ -55,6 +55,9 @@ $rounded     = $compact || ( $b3 && 'rounded' === get_sub_field( 'card_style' ) 
 // Digital Design (Figma 9123:47598): a roomier finale, 56px in from the sides, its route curving in.
 $wide_finale = $rounded && ! $compact;
 $header_w    = $b3 ? ( (int) get_sub_field( 'header_width' ) ?: 640 ) : 0;
+// Match the AI Planning checklist feature's shared content container.
+$align_ai    = is_page( '3ddx-ai-planning' );
+$gutters     = $align_ai ? 'px-4 sm:px-6 md:px-10 xl:px-20' : 'px-4 md:px-10 xl:px-20';
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
 
@@ -75,8 +78,8 @@ if ( $solid_bg ) {
 	$bg_class = 'bg-gradient-to-b from-primary-50 to-white';
 }
 ?>
-<section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] . ( $b3 ? ' [font-optical-sizing:none]' : '' ) ); ?> px-4 py-16 font-sans md:px-10 xl:px-20" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="mx-auto max-w-[1280px]">
+<section class="route-steps <?php echo esc_attr( $bg_class . ' ' . $band['class'] . ( $b3 ? ' [font-optical-sizing:none]' : '' ) . ( $align_ai ? '' : ' ' . $gutters ) ); ?> py-16 font-sans" style="<?php echo esc_attr( $band['style'] . '--row-h:' . $row_h . 'px' ); ?>"<?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="mx-auto <?php echo esc_attr( $align_ai ? 'max-w-7xl ' . $gutters : 'max-w-[1280px]' ); ?>">
 
 		<?php if ( $header_split && ( $heading || $description ) ) : ?>
 			<?php // 618px columns 44px apart, a 227px box in Figma, 32px above the route (195 + the 64px gap here); the lead is 20/30 #3B3B3B and the subtitle 24/1.2 bold cyan, 28px under it. ?>
@@ -177,7 +180,7 @@ if ( $solid_bg ) {
 						</li>
 						<?php continue; ?>
 					<?php endif; ?>
-					<li class="route-step <?php echo $card_left ? 'route-step--card-left' : 'route-step--card-right'; ?> grid min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]">
+					<li class="route-step <?php echo $card_left ? 'route-step--card-left' : 'route-step--card-right'; ?> grid min-[1024px]:min-h-[var(--row-h)] xl:h-[var(--row-h)] xl:grid-rows-[var(--row-h)] min-[1024px]:grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)] min-[1024px]:items-center xl:grid-cols-[520px_240px_520px]<?php echo $align_ai ? ' justify-between' : ''; ?>">
 
 						<?php // Route piece and dot, centre column (hidden on phones). ?>
 						<div class="relative hidden self-stretch min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:block" aria-hidden="true">
