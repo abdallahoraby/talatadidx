@@ -29,7 +29,7 @@ $webinars = array_values( (array) get_sub_field( 'webinars' ) );
 $per_page = max( 1, (int) get_sub_field( 'per_page' ) ?: 6 );
 $band     = threeddx_band();
 $webinars_page = is_page( 'webinars-articles' );
-$image_hover = $webinars_page ? '' : ' transition-transform duration-700 ease-out group-hover:scale-105';
+$image_hover = $webinars_page ? ' no-hover-zoom' : ' transition-transform duration-700 ease-out group-hover:scale-105';
 $play_hover  = $webinars_page ? '' : ' transition-transform duration-300 group-hover:scale-110';
 // The second and third pages use the Figma poster gradient over the standard overlay.
 $poster_tints = array(
