@@ -895,6 +895,8 @@ video {
   aspect-ratio: 406/343;
 }.aspect-\[411\/231\] {
   aspect-ratio: 411/231;
+}.aspect-\[440\/603\] {
+  aspect-ratio: 440/603;
 }.aspect-\[460\/420\] {
   aspect-ratio: 460/420;
 }.aspect-\[500\/540\] {
@@ -1351,6 +1353,8 @@ video {
   max-width: 367px;
 }.max-w-\[380px\] {
   max-width: 380px;
+}.max-w-\[440px\] {
+  max-width: 440px;
 }.max-w-\[441px\] {
   max-width: 441px;
 }.max-w-\[460px\] {
