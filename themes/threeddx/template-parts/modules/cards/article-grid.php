@@ -42,7 +42,13 @@ if ( 'latest' === get_sub_field( 'source' ) ) {
 // Hand-picked cards on an article page (the Article Template's "Continue
 // exploring", Figma 11105:15161): a card for the article being read gives way
 // to the newest other article, so the row always shows three different ones.
-if ( 'latest' !== get_sub_field( 'source' ) && is_singular( 'post' ) && $articles ) {
+foreach ( $articles as &$article ) {
+	if ( ! empty( $article['link']['url'] ) ) {
+		$article['link']['url'] = threeddx_all_on_x_url( $article['link']['url'] );
+	}
+}
+unset( $article );
+if ( 'latest' !== get_sub_field( 'source' ) && ( is_singular( 'post' ) || is_page( 'all-on-x-guide' ) ) && $articles ) {
 	$current  = untrailingslashit( get_permalink( get_queried_object_id() ) );
 	$shown    = array();
 	$articles = array_values(
@@ -64,7 +70,7 @@ if ( 'latest' !== get_sub_field( 'source' ) && is_singular( 'post' ) && $article
 			if ( count( $articles ) >= $wanted ) {
 				break;
 			}
-			if ( in_array( untrailingslashit( get_permalink( $p ) ), $shown, true ) ) {
+			if ( untrailingslashit( get_permalink( $p ) ) === $current || in_array( untrailingslashit( get_permalink( $p ) ), $shown, true ) ) {
 				continue;
 			}
 			$thumb      = get_post_thumbnail_id( $p );
@@ -120,7 +126,13 @@ $arrow = '<svg class="h-6 w-6 transition-transform duration-300 group-hover:tran
 					$url   = $a['link']['url'] ?? '';
 					$label = ( $a['link']['title'] ?? '' ) ?: __( 'Explore more', 'threeddx' );
 					$title = $a['title'] ?? '';
-					$fit_image = is_page( 'webinars-articles' ) && false !== strpos( $url, 'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know' );
+					$fit_image = 'full-arch-zirconia-vs-acrylic-hybrids-what-dentists-need-to-know' === basename( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+					if ( $fit_image ) {
+						$a['image'] = array(
+							'url' => get_theme_file_uri( 'assets/figma-2026-12/photos/article-card-zirconia-vs-acrylic-corrected.png' ),
+							'alt' => __( 'Zirconia versus acrylic hybrid: Strength, Esthetics, Maintenance', 'threeddx' ),
+						);
+					}
 					?>
 					<article class="group relative flex flex-col gap-5 xl:min-h-[411px]">
 						<div class="relative aspect-[400/260] overflow-hidden rounded-[20px] <?php echo $fit_image ? 'bg-white' : 'bg-neutral-100'; ?>">

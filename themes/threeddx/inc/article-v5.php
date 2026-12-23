@@ -16,7 +16,7 @@
  *    text and check bullets right;
  *  - "steps": a workflow list ("Term – text" items) with a photo: navy band,
  *    eyebrow and heading beside the photo (697x385), then one card per step,
- *    numbered, the last number orange;
+ *    numbered, with the first number orange by default;
  *  - "tiles": a list on its own: eyebrow and heading (380px) left, 2-up
  *    check tiles right (the first and last tinted);
  *  - "case": a section with subheads: tinted band, eyebrow, heading and lead;
@@ -241,7 +241,7 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 				$cards .= '<li class="av5-step"><span class="av5-step__index">' . ( $i + 1 ) . '</span><p><strong>' . esc_html( $t[0] ) . '</strong> – ' . wp_kses_post( $t[1] ) . '</p></li>';
 			}
 			return '<section class="av5-band av5-band--navy"><div class="av5-split av5-split--top"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_paras( $tok, 'av5-p av5-p--on-navy' ) . '</div>'
-				. ( $imgs ? '<div class="av5-steps-img">' . threeddx_av4_img( $imgs[0], '', '(min-width: 1280px) 697px, 100vw' ) . '</div>' : '' ) . '</div><ol class="av5-steps">' . $cards . '</ol></section>';
+		. ( $imgs ? '<div class="av5-steps-img">' . threeddx_av4_img( $imgs[0], '', '(min-width: 1280px) 697px, 100vw' ) . '</div>' : '' ) . '</div><ol class="av5-steps' . ( is_page( 'all-on-x-guide' ) ? ' av5-steps--static' : '' ) . '">' . $cards . '</ol></section>';
 
 		case 'tiles':
 			$tiles = '';

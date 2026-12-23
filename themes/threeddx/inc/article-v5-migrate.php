@@ -65,9 +65,10 @@ function threeddx_av5_import_media( $rel, $alt, &$log ) {
 /**
  * Run the update.
  *
- * @return array|WP_Error Log lines, or an error (nothing changed).
+ * @param bool $guide_only Update only the canonical guide page.
+ * @return array|WP_Error Log lines, or an error.
  */
-function threeddx_article_v5_migrate() {
+function threeddx_article_v5_migrate( $guide_only = false ) {
 	$log   = array();
 	$media = function ( $rel, $alt ) use ( &$log ) {
 		return threeddx_av5_import_media( $rel, $alt, $log );
@@ -100,9 +101,16 @@ function threeddx_article_v5_migrate() {
 	);
 	$ids = array();
 	foreach ( $photos as $file => $alt ) {
-		$ids[ $file ] = $media( $dir . $file, $alt );
+		if ( 'guided-surgery-plan.jpg' === $file ) {
+			$ids[ $file ] = $media( 'figma-2026-12/photos/guided-surgery-solutions-validate.jpg', 'Clinician reviewing a full-arch guided implant plan' );
+		} else {
+			$ids[ $file ] = $media( $dir . $file, $alt );
+		}
 	}
 	$hero = $media( $dir . 'hero.jpg', '' );
+	if ( $guide_only && ( ! $hero || in_array( 0, $ids, true ) ) ) {
+		return new WP_Error( 'av5', 'Article media could not be imported. The guide content was not changed.' );
+	}
 
 	$html = file_get_contents( get_template_directory() . '/assets/' . $dir . 'all-on-x-guide.html' );
 	$html = preg_replace_callback(
@@ -155,6 +163,10 @@ function threeddx_article_v5_migrate() {
 		$set_meta( $guide->ID, $k, get_post_meta( $template->ID, $k, true ) );
 	}
 	$log[] = ( "All-on-X Guide page {$guide->ID}: V5 text, design, header photo, rows 2-3 from the Article Template." );
+	if ( $guide_only ) {
+		update_option( 'threeddx_article_v5_backup', $backup, false );
+		return $log;
+	}
 
 	// 3. Article Template.
 	$set_meta( $template->ID, 'page_builder_1_design', 'v5' );

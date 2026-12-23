@@ -60,10 +60,14 @@ $arrow = '<svg class="h-[18px] w-[18px] transition-transform duration-300 group-
 								<img src="<?php echo esc_url( $video['image']['url'] ); ?>" alt="<?php echo esc_attr( threeddx_image_alt( $video['image'], $title ) ); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
 							<?php endif; ?>
 							<span class="video-thumbnail-overlay" aria-hidden="true"></span>
-							<span class="vg-play pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center" aria-hidden="true">
-								<span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
-								<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-							</span>
+							<?php if ( is_page( 'workflow-hub' ) ) : ?>
+								<?php get_template_part( 'template-parts/components/workflow-play' ); ?>
+							<?php else : ?>
+								<span class="vg-play pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center" aria-hidden="true">
+									<span class="vg-pulse absolute inset-0 rounded-full bg-white"></span>
+									<span class="relative flex h-full w-full items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-110"><?php echo $play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								</span>
+							<?php endif; ?>
 						</<?php echo $url ? 'a' : 'div'; ?>>
 						<?php if ( ! empty( $pdf['url'] ) ) : ?>
 							<a href="<?php echo esc_url( $pdf['url'] ); ?>" class="group inline-flex items-center justify-center gap-2.5 rounded-full border border-primary-500 px-4 py-[11px] text-base font-medium leading-[1.4] tracking-[-0.16px] text-primary-500 shadow-[0_8px_32px_rgba(4,135,179,0.2)] transition-colors hover:bg-primary-500 hover:text-white"<?php echo ! empty( $pdf['target'] ) ? ' target="' . esc_attr( $pdf['target'] ) . '" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $pdf['title'] ); ?><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>

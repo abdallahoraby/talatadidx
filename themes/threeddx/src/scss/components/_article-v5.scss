@@ -420,8 +420,8 @@
 
 // Key considerations -----------------------------------------------------
 
-.av5-steps:has(.av5-step:hover) .av5-step__index { background: var(--av5-cyan); }
-.av5-steps:has(.av5-step:hover) .av5-step:hover .av5-step__index { background: var(--av5-orange); }
+.av5-steps:not(.av5-steps--static):has(.av5-step:hover) .av5-step__index { background: var(--av5-cyan); }
+.av5-steps:not(.av5-steps--static):has(.av5-step:hover) .av5-step:hover .av5-step__index { background: var(--av5-orange); }
 
 .av5-columns {
 	display: grid;
