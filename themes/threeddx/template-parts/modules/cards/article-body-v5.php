@@ -50,6 +50,7 @@ $parts   = threeddx_article_v5( $v5_html, $v5_btn, (bool) $lead );
 				<div class="av5-intro-img"><?php echo $parts['photo']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php endif; ?>
 		</div>
+		<?php echo $parts['row']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from filtered content. ?>
 	</section>
 	<?php echo $parts['bands']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from filtered content. ?>
 </div>
