@@ -48,22 +48,6 @@
 	@media (min-width: 768px) { font-size: 30px; }
 }
 
-.av4-h2.av4-key-differences-heading {
-	color: #032b3d;
-}
-
-.av4 .av4-key-differences-list {
-	list-style: decimal outside;
-	padding-inline-start: 1.25em;
-	font-size: 18px;
-	line-height: 1.6;
-}
-
-.av4 .av4-key-differences-list ul {
-	list-style: disc outside;
-	padding-inline-start: 1.25em;
-}
-
 .av4-h3 {
 	color: #032b3d;
 	font-size: 20px;
@@ -372,6 +356,20 @@
 	ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: disc; }
 	li { font-size: 15px; font-weight: 300; line-height: 1.5; color: #3b3b3b; }
 	li::marker { color: #109ed9; }
+}
+
+// Groups two by two with a photo beside them.
+.av4-groups-media {
+	display: grid;
+	gap: 32px;
+	align-items: center;
+
+	@media (min-width: 1024px) {
+		grid-template-columns: minmax(0, 1fr) 400px;
+		gap: 48px;
+
+		.av4-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
 }
 
 // Photo row: product shots side by side, each whole (contain) in an equal white card

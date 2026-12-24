@@ -145,15 +145,6 @@ function threeddx_av4_tokens( $html ) {
 			continue;
 		}
 		$tag = strtolower( $n->nodeName );
-		if ( 'ol' === $tag && is_single( 'all-on-x-vs-all-on-4-key-differences-in-full-arch-implantology-explained' ) ) {
-			$previous = end( $tokens );
-			if ( 'h' === ( $previous['t'] ?? '' ) && false !== strpos( $previous['text'], 'Key Differences: All-on-X vs All-on-4' ) ) {
-				$tokens[ count( $tokens ) - 1 ]['class'] = 'av4-key-differences-heading';
-				$n->setAttribute( 'class', 'av4-key-differences-list' );
-				$tokens[] = array( 't' => 'key-differences-list', 'html' => $doc->saveHTML( $n ) );
-				continue;
-			}
-		}
 		if ( preg_match( '/^h([1-6])$/', $tag, $hm ) ) {
 			$text = trim( html_entity_decode( wp_strip_all_tags( $n->textContent ), ENT_QUOTES, 'UTF-8' ) );
 			if ( '' !== $text ) {
@@ -172,7 +163,7 @@ function threeddx_av4_tokens( $html ) {
 				$inline = threeddx_av4_inline( $li );
 				if ( '' !== wp_strip_all_tags( $inline ) ) {
 					// 'sub': an item of a list inside another item.
-					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag, 'sub' => $own || ! $li->parentNode->isSameNode( $n ), 'name' => $name );
+					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag, 'sub' => $own || ! $li->parentNode->isSameNode( $n ), 'name' => $name || ( $li->parentNode->isSameNode( $n ) && $li->getElementsByTagName( 'li' )->length > 0 ) );
 				}
 				$imgs( $li, false );
 			}
@@ -214,7 +205,7 @@ function threeddx_av4_tokens( $html ) {
 	$top    = $multi ? min( $multi ) : ( $levels ? min( $levels ) : 2 );
 	foreach ( $tokens as &$t ) {
 		if ( 'h' === $t['t'] ) {
-			$t['t'] = isset( $t['class'] ) || $t['lvl'] <= $top ? 'h2' : 'h3';
+			$t['t'] = $t['lvl'] <= $top ? 'h2' : 'h3';
 		}
 	}
 	unset( $t );
@@ -375,12 +366,19 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 				$j++;
 			}
 			if ( count( $groups ) > 1 ) {
-				$out .= '<ol class="av4-groups">';
+				// One photo right after the groups goes beside them.
+				$beside = 'img' === ( $tok[ $j ]['t'] ?? '' ) && 'img' !== ( $tok[ $j + 1 ]['t'] ?? '' );
+				$out   .= $beside ? '<div class="av4-groups-media">' : '';
+				$out   .= '<ol class="av4-groups">';
 				foreach ( $groups as $n => $g ) {
 					$out .= '<li class="av4-group"><p class="av4-group__name"><span aria-hidden="true">' . ( $n + 1 ) . '</span>' . wp_kses_post( $g['name'] ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'wp_kses_post', $g['items'] ) ) . '</li></ul></li>';
 				}
 				$out .= '</ol>';
-				$i    = $j - 1;
+				if ( $beside ) {
+					$out .= '<div class="av4-figure">' . threeddx_av4_img( $tok[ $j ], '', '(min-width: 1280px) 400px, 100vw' ) . '</div></div>';
+					$j++;
+				}
+				$i = $j - 1;
 				continue;
 			}
 		}
@@ -473,17 +471,6 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 
 		if ( 'h3' === $t['t'] ) {
 			$out .= '<h3 class="av4-h3">' . wp_kses_post( $t['html'] ) . '</h3>';
-			continue;
-		}
-
-		if ( 'key-differences-list' === $t['t'] ) {
-			$list = wp_kses_post( $t['html'] );
-			if ( 'img' === ( $tok[ $i + 1 ]['t'] ?? '' ) ) {
-				$i++;
-				$out .= '<div class="av4-media"><div class="av4-media__text">' . $list . '</div><div class="av4-media__img">' . threeddx_av4_img( $tok[ $i ], '', '(min-width: 1280px) 560px, 100vw' ) . '</div></div>';
-			} else {
-				$out .= $list;
-			}
 			continue;
 		}
 
