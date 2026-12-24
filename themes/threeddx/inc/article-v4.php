@@ -159,12 +159,20 @@ function threeddx_av4_tokens( $html ) {
 			if ( '' !== $text ) {
 				$tokens[] = array( 't' => 'h', 'lvl' => (int) $hm[1], 'html' => threeddx_av4_inline( $n ), 'text' => $text );
 			}
+			// The old blog put many photos in a heading tag of their own: they stay, where they were.
+			$imgs( $n, false );
 		} elseif ( in_array( $tag, array( 'ul', 'ol' ), true ) ) {
+			// "1. Name" as a list of one, then a bullet list: the bullets belong to that name.
+			$next = $n->nextElementSibling;
+			$prev = $n->previousElementSibling;
+			$one  = fn( $e ) => $e && 'ol' === strtolower( $e->nodeName ) && 1 === $e->getElementsByTagName( 'li' )->length;
+			$name = $one( $n ) && $next && 'ul' === strtolower( $next->nodeName );
+			$own  = 'ul' === $tag && $one( $prev );
 			foreach ( $n->getElementsByTagName( 'li' ) as $li ) {
 				$inline = threeddx_av4_inline( $li );
 				if ( '' !== wp_strip_all_tags( $inline ) ) {
 					// 'sub': an item of a list inside another item.
-					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag, 'sub' => ! $li->parentNode->isSameNode( $n ) );
+					$tokens[] = array( 't' => 'li', 'html' => $inline, 'ol' => 'ol' === $tag, 'sub' => $own || ! $li->parentNode->isSameNode( $n ), 'name' => $name );
 				}
 				$imgs( $li, false );
 			}
@@ -224,7 +232,16 @@ function threeddx_av4_tokens( $html ) {
  */
 function threeddx_av4_img( $img, $class, $sizes = '(min-width: 1280px) 960px, 100vw', $size = 'large' ) {
 	if ( $img['id'] && wp_attachment_is_image( $img['id'] ) ) {
-		return wp_get_attachment_image( $img['id'], $size, false, array( 'class' => $class, 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $img['alt'] ) );
+		$attr = array( 'class' => $class, 'loading' => 'lazy', 'sizes' => $sizes, 'alt' => $img['alt'] );
+		$meta = wp_get_attachment_metadata( $img['id'] );
+		if ( ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) {
+			// The photo's own width and shape, so the CSS never enlarges or cuts it.
+			if ( false !== strpos( $class, 'stepcard__img' ) && abs( $meta['width'] / $meta['height'] / 1.75 - 1 ) > 0.08 ) {
+				$attr['class'] .= ' is-whole';
+			}
+			$attr['style'] = sprintf( '--w:%dpx;--r:%s', $meta['width'], number_format( $meta['width'] / $meta['height'], 3, '.', '' ) );
+		}
+		return wp_get_attachment_image( $img['id'], $size, false, $attr );
 	}
 	return '<img src="' . esc_url( $img['src'] ) . '" alt="' . esc_attr( $img['alt'] ) . '" class="' . esc_attr( $class ) . '" loading="lazy">';
 }
@@ -345,6 +362,29 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 			}
 		}
 
+		// Named groups (two or more names, each with its own points): one card each.
+		if ( 'li' === $t['t'] && ! empty( $t['name'] ) ) {
+			$groups = array();
+			$j      = $i;
+			while ( $j < $k && 'li' === $tok[ $j ]['t'] && ( ! empty( $tok[ $j ]['name'] ) || ! empty( $tok[ $j ]['sub'] ) ) ) {
+				if ( ! empty( $tok[ $j ]['name'] ) ) {
+					$groups[] = array( 'name' => $tok[ $j ]['html'], 'items' => array() );
+				} else {
+					$groups[ count( $groups ) - 1 ]['items'][] = $tok[ $j ]['html'];
+				}
+				$j++;
+			}
+			if ( count( $groups ) > 1 ) {
+				$out .= '<ol class="av4-groups">';
+				foreach ( $groups as $n => $g ) {
+					$out .= '<li class="av4-group"><p class="av4-group__name"><span aria-hidden="true">' . ( $n + 1 ) . '</span>' . wp_kses_post( $g['name'] ) . '</p><ul><li>' . implode( '</li><li>', array_map( 'wp_kses_post', $g['items'] ) ) . '</li></ul></li>';
+				}
+				$out .= '</ol>';
+				$i    = $j - 1;
+				continue;
+			}
+		}
+
 		if ( 'li' === $t['t'] ) {
 			// Gather the list, a photo inside it, and "Term – text" paragraphs that carry on its pattern.
 			$items = array();
@@ -363,7 +403,8 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 				}
 				$j++;
 			}
-			if ( ! $img && $j < $k && 'img' === $tok[ $j ]['t'] && ! $tok[ $j ]['text'] ) {
+			// Two or more photos after the list make a row of their own under it.
+			if ( ! $img && $j < $k && 'img' === $tok[ $j ]['t'] && ! $tok[ $j ]['text'] && 'img' !== ( $tok[ $j + 1 ]['t'] ?? '' ) ) {
 				$img = $tok[ $j ];
 				$j++;
 			}
@@ -408,7 +449,7 @@ function threeddx_av4_run( $tok, $heading, $sub, $intro ) {
 				$run++;
 			}
 			if ( $run > 1 ) {
-				$out .= '<div class="av4-gallery av4-gallery--' . min( $run, 3 ) . '">';
+				$out .= '<div class="av4-gallery av4-gallery--' . ( 4 === $run ? 4 : min( $run, 3 ) ) . '">';
 				for ( $g = 0; $g < $run; $g++ ) {
 					$out .= '<figure class="av4-gallery__item">' . threeddx_av4_img( $tok[ $i + $g ], '', '(min-width: 1280px) 416px, (min-width: 768px) 33vw, 100vw' ) . '</figure>';
 				}

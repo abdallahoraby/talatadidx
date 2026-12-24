@@ -367,7 +367,7 @@ function threeddx_av5_case( $s ) {
 	$column  = '';
 	$grid    = '';
 	$results = '';
-	foreach ( array_slice( $s['runs'], 1 ) as $r ) {
+	foreach ( array_slice( $s['runs'], 1 ) as $n_run => $r ) {
 		$sub = $r['sub']['text'];
 		$tok = $r['tok'];
 
@@ -413,7 +413,8 @@ function threeddx_av5_case( $s ) {
 			}
 		}
 		$only = array_unique( array_column( $tok, 't' ) );
-		if ( $img && ! $card && ! array_diff( $only, array( 'p', 'img' ) ) && 1 === count( array_filter( $tok, fn( $t ) => 'img' === $t['t'] ) ) ) {
+		// Only the first sub-section: a later one would jump ahead of those before it.
+		if ( $img && 0 === $n_run && ! array_diff( $only, array( 'p', 'img' ) ) && 1 === count( array_filter( $tok, fn( $t ) => 'img' === $t['t'] ) ) ) {
 			$card = '<div class="av5-casecard">' . threeddx_av4_img( $img, '', '(min-width: 1280px) 591px, 100vw' ) . '<h3 class="av5-h3">' . wp_kses_post( $r['sub']['html'] ) . '</h3>' . threeddx_av5_paras( $tok, 'av5-p av5-p--sm' ) . '</div>';
 			continue;
 		}
