@@ -23,6 +23,8 @@
  *    over 2-up numbered cards, each step's points inside its card;
  *  - "refs": a "References" list: a low band, small heading over a compact
  *    numbered list in two columns;
+ *  - "topics": a subhead of a long section, set as its own band (see
+ *    threeddx_av5_split()): bold names, each with its text, as cards;
  *  - "case": a section with subheads: tinted band, eyebrow, heading and lead;
  *    the first subhead with a photo becomes a white card, the other subheads
  *    a column beside it (short name lists become chips), step photos (list
@@ -148,6 +150,43 @@ function threeddx_av5_paras( $tok, $class = 'av5-p' ) {
 }
 
 /**
+ * Text of a part that is only a bold name ("Risk Management and Legal Protection"), or ''.
+ *
+ * @param array $t Token.
+ * @return string
+ */
+function threeddx_av5_name( $t ) {
+	if ( ! in_array( $t['t'], array( 'p', 'li' ), true ) || ! preg_match( '#^<strong>([^<]+)</strong>$#', trim( $t['html'] ), $m ) ) {
+		return '';
+	}
+	return trim( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) );
+}
+
+/**
+ * Posts: a section with three or more subheads is too long for one band, so each subhead
+ * gets its own. Numbered subheads ("1. ...") are one list and stay together.
+ *
+ * @param array $s Section { h, runs }.
+ * @return array Sections.
+ */
+function threeddx_av5_split( $s ) {
+	$subs = array_slice( $s['runs'], 1 );
+	if ( ! is_singular( 'post' ) || count( $subs ) < 3 || ! $s['runs'][0]['tok'] || array_filter( $subs, fn( $r ) => preg_match( '/^\d+[.)]/', $r['sub']['text'] ) ) ) {
+		return array( $s );
+	}
+	$out = array( array( 'h' => $s['h'], 'runs' => array( $s['runs'][0] ) ) );
+	for ( $i = 0, $k = count( $subs ); $i < $k; $i++ ) {
+		$own = array( 'h' => $subs[ $i ]['sub'], 'runs' => array( array( 'sub' => null, 'tok' => $subs[ $i ]['tok'] ) ), 'split' => true );
+		// A subhead with nothing under it leads the next one.
+		if ( ! $subs[ $i ]['tok'] && $i + 1 < $k ) {
+			$own['runs'][] = $subs[ ++$i ];
+		}
+		$out[] = $own;
+	}
+	return $out;
+}
+
+/**
  * Pick a band layout from what the section holds.
  *
  * @param array $s     Section { h, runs }.
@@ -163,6 +202,9 @@ function threeddx_av5_layout( $s, $last, $cta ) {
 		return 'case';
 	}
 	$tok   = $s['runs'][0]['tok'];
+	if ( ! empty( $s['split'] ) && count( array_filter( $tok, 'threeddx_av5_name' ) ) > 1 ) {
+		return 'topics';
+	}
 	$items = array_column( array_filter( $tok, fn( $t ) => 'li' === $t['t'] ), 'html' );
 	$terms = $items && ! in_array( null, array_map( 'threeddx_av4_term', $items ), true );
 	// The order of the parts decides: a layout that moves parts apart is used only
@@ -174,6 +216,10 @@ function threeddx_av5_layout( $s, $last, $cta ) {
 	}
 	if ( 1 === substr_count( $sig, 'i' ) && $terms && count( $items ) >= 3 && preg_match( '/^p*l+p?$/', $bare ) && preg_match( '/workflow|process|step|protocol|how it works/i', $s['h']['text'] ) ) {
 		return 'steps';
+	}
+	// Named groups with a photo: cards beside it (V4 helpers).
+	if ( false !== strpos( $sig, 'i' ) && count( array_filter( array_column( $tok, 'name' ) ) ) > 1 ) {
+		return 'plain';
 	}
 	if ( 1 === substr_count( $sig, 'i' ) && preg_match( '/^p*l+p*$/', $bare ) ) {
 		return 'media';
@@ -224,6 +270,33 @@ function threeddx_av5_band( $s, $layout, $ctx ) {
 				$cards .= '<div class="av5-option"><span class="av5-option__accent' . ( $i % 2 ? ' is-orange' : '' ) . '" aria-hidden="true"></span><p class="av5-option__title">' . esc_html( $t[0] ) . '</p><p class="av5-option__text">' . wp_kses_post( $t[1] ) . '</p></div>';
 			}
 			return '<section class="av5-band av5-band--tint"><div class="av5-split av5-split--top"><div class="av5-col">' . threeddx_av5_heading( $h, $layout ) . threeddx_av5_paras( $tok ) . '</div><div class="av5-col av5-options">' . $cards . '</div></div></section>';
+
+		case 'topics':
+			$before = array();
+			$topics = array();
+			foreach ( $tok as $t ) {
+				$name = threeddx_av5_name( $t );
+				if ( $name ) {
+					$topics[] = array( 'name' => $name, 'tok' => array() );
+				} elseif ( 'img' !== $t['t'] ) {
+					if ( $topics ) {
+						$topics[ count( $topics ) - 1 ]['tok'][] = $t;
+					} else {
+						$before[] = $t;
+					}
+				}
+			}
+			$cards = '';
+			$long  = false;
+			foreach ( $topics as $topic ) {
+				$long   = $long || count( array_filter( $topic['tok'], fn( $t ) => 'li' === $t['t'] ) ) > 3;
+				$cards .= '<div class="av5-topic"><h3 class="av5-topic__name">' . esc_html( $topic['name'] ) . '</h3>' . threeddx_av5_flow( $topic['tok'], $topic['name'] ) . '</div>';
+			}
+			$photos = '';
+			foreach ( $imgs as $img ) {
+				$photos .= '<figure class="av5-figure">' . threeddx_av4_img( $img, '', '(min-width: 1280px) 616px, 100vw' ) . '</figure>';
+			}
+			return '<section class="av5-band"><div class="av5-plain">' . threeddx_av5_heading( $h, $layout, 'md' ) . threeddx_av5_flow( $before, $h['text'], 'av5-p' ) . '<div class="av5-topics' . ( $long ? ' av5-topics--long' : '' ) . '">' . $cards . '</div>' . $photos . '</div></section>';
 
 		case 'media':
 			$before = array();
@@ -488,6 +561,13 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 			$cur['runs'][] = array( 'sub' => $t, 'tok' => array() );
 			continue;
 		}
+		// A bold line used as a heading: "References", or a new subject after named groups.
+		$name = is_singular( 'post' ) ? threeddx_av5_name( $t ) : '';
+		if ( $name && 'p' === $t['t'] && ( preg_match( '/^references?$/i', $name ) || array_filter( array_column( $cur['runs'][ count( $cur['runs'] ) - 1 ]['tok'], 'name' ) ) ) ) {
+			$sections[] = $cur;
+			$cur        = array( 'h' => array( 't' => 'h2', 'html' => esc_html( $name ), 'text' => $name ), 'runs' => array( array( 'sub' => null, 'tok' => array() ) ) );
+			continue;
+		}
 		$cur['runs'][ count( $cur['runs'] ) - 1 ]['tok'][] = $t;
 	}
 	if ( $cur ) {
@@ -526,6 +606,8 @@ function threeddx_article_v5( $html, $button = array(), $lead = false ) {
 			}
 		}
 	}
+
+	$sections = array_merge( array(), ...array_map( 'threeddx_av5_split', $sections ) );
 
 	$ctx   = array( 'cta' => $cta, 'button' => $button );
 	$bands = '';

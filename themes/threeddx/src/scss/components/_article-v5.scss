@@ -253,12 +253,54 @@
 	}
 }
 
+// "Top 5 Freehand" rows: photos lower than their text, both from the top, so the gaps
+// between the rows are equal.
+.single-post .av5 .av5-mediarow {
+	.av5-mediarow__img { --h: 280px; }
+
+	@media (min-width: 1024px) { align-items: flex-start; }
+}
+
+// Phones: the photo after its text, not over the heading.
+.single-post .av5-media-img {
+	@media (max-width: 1023px) { order: 1; }
+}
+
+// Topic cards.
+.av5-topics {
+	display: grid;
+	gap: 16px;
+
+	@media (min-width: 768px) { &:not(&--long) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+	// A long list inside a card runs in two columns.
+	&--long .av5-checks {
+		@media (min-width: 1024px) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+	}
+}
+
+.av5-topic {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px;
+	border: 1px solid var(--av5-line);
+	border-radius: 20px;
+	background: #fff;
+
+	&__name { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--av5-navy); }
+}
+
+.single-post .av5 .av5-topics + .av5-figure { --h: 320px; }
+
 // Posts are plain text sections: less air over and under each than the Figma page.
-.single-post .av5-band:not(.av5-band--refs) {
+.single-post .av5-band {
 	padding-block: 40px;
 
 	@media (min-width: 768px) { padding-block: 48px; }
 	@media (min-width: 1280px) { padding-block: 64px; }
+
+	&--refs.av5-band--tint:last-child { padding-bottom: 0; }
 }
 
 // Photos side by side under the intro text; stacked on phones.
@@ -446,7 +488,7 @@
 
 	@media (min-width: 768px) { padding-block: 48px; }
 
-	&.av5-band--tint:last-child { padding-bottom: 0; }
+
 
 	.av5-h2 { margin-bottom: 20px; font-size: 24px; @media (min-width: 768px) { font-size: 28px; } }
 }
