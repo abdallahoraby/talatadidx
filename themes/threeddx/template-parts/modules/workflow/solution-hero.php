@@ -46,8 +46,12 @@ $page_title     = get_the_title( get_queried_object_id() );
 $is_article    = threeddx_is_article_view();
 $heading_line_1 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_1 );
 $heading_line_2 = str_replace( '{title}', esc_html( $page_title ), (string) $heading_line_2 );
-if ( is_page( 'company' ) && 0 === strpos( $heading_line_1, 'Market leader in ' ) ) {
-	$heading_line_1 = '<span class="text-primary-500">Market leader</span>' . substr( $heading_line_1, strlen( 'Market leader' ) );
+if ( is_page( 'company' ) ) {
+	$heading_line_1 = preg_replace(
+		'/\b(supporting dental(?:\s*<br\b[^>]*>\s*|\s+)professionals since 2005\.)/i',
+		'<span class="text-primary-500">$1</span>',
+		$heading_line_1
+	);
 }
 if ( ! $heading_line_1 && ! $heading_line_2 && is_singular( 'post' ) ) {
 	$heading_line_1 = esc_html( $page_title );
