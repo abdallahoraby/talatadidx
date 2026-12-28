@@ -8,7 +8,7 @@
  * icon chip 24px over a 24/1.2 bold navy line.
  *
  * "Dark" design, B2B Solutions "Why Partner with 3DDX?" (Figma 10082:13921):
- * a navy #032B3C band, a centred 48/1.2 bold white heading 48px over centred
+ * a teal-to-navy band with decorative rings, a centred 48/1.2 bold white heading 48px over centred
  * rows of 410px white cards (24px apart, 24px corners, 32px padding, 240px
  * tall at 1440): a 48px chip with a 24px icon, then 16px apart a 20/1.4
  * medium navy title and a light 16/1.4 #525252 line.
@@ -29,6 +29,10 @@ $dark    = 'dark' === $design;
 $outline = 'outline' === $design;
 $cards   = array_values( array_filter( (array) get_sub_field( 'cards' ), fn( $c ) => ! empty( $c['title'] ) ) );
 $band    = threeddx_band();
+$b2b_background = $dark && is_page( 'b2b-solutions' );
+if ( $b2b_background ) {
+	$band['style'] .= 'position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(to bottom right,#10677A,#032B3C 68%);';
+}
 $icon    = function ( $name ) use ( $dark, $outline ) {
 	$dir  = get_template_directory() . '/assets/';
 	$file = $dir . 'batch4/icons/why-' . sanitize_file_name( $name ) . '.svg';
@@ -45,6 +49,14 @@ $icon    = function ( $name ) use ( $dark, $outline ) {
 ?>
 
 <section class="<?php echo esc_attr( $band['class'] ); ?> <?php echo $dark ? 'bg-primary-950' : 'bg-white'; ?> font-sans [font-optical-sizing:none]"<?php echo $band['style'] ? ' style="' . esc_attr( $band['style'] ) . '"' : ''; ?><?php echo threeddx_motion_section( 0.15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php if ( $b2b_background ) : ?>
+		<svg aria-hidden="true" focusable="false" viewBox="0 0 440 440" fill="none" stroke="#A8E7ED" stroke-opacity=".28" style="position:absolute;right:0;bottom:0;z-index:-1;width:min(65%,440px);height:auto;pointer-events:none">
+			<circle cx="440" cy="440" r="160" vector-effect="non-scaling-stroke" />
+			<circle cx="440" cy="440" r="240" vector-effect="non-scaling-stroke" />
+			<circle cx="440" cy="440" r="320" vector-effect="non-scaling-stroke" />
+			<circle cx="440" cy="440" r="400" vector-effect="non-scaling-stroke" />
+		</svg>
+	<?php endif; ?>
 	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:gap-12 md:px-10 xl:px-20">
 		<?php if ( $heading ) : ?>
 			<?php if ( $dark ) : ?>
