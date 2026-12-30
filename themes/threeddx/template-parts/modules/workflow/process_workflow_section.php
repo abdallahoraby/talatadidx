@@ -294,7 +294,9 @@ $image_after  = get_sub_field('image_after');
       object-fit: fill;
     }
   }
+  /* Above the handle's ::before/::after divider lines, which would otherwise paint over it. */
   .compare-handle-dot {
+    z-index: 1;
     position: absolute;
     top: 50%;
     left: 50%;

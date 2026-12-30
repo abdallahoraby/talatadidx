@@ -128,11 +128,32 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 				<?php if ( ! empty( $secondary_images ) ) : ?>
 					<div class="flex gap-4">
 						<?php foreach ( $secondary_images as $i => $image ) : ?>
-							<div class="h-[160px] min-w-0 overflow-hidden rounded-2xl shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:h-[218px]" style="flex: <?php echo esc_attr( count( $secondary_images ) > 1 ? $secondary_flex[ $i ] : '1 1 0%' ); ?>">
+							<?php
+							// Tiles exported from Figma with their 3px 2px 15px shadow (Elite-system-2.png, Temp-1.png)
+							// are the 218px-tall tile plus 30px of transparent bleed: 12px left, 18px right,
+							// 13px top, 17px bottom. Blow such a file up past the frame so the bleed is clipped
+							// and the tile fills it edge to edge, as in Figma (8630:9168).
+							$img_w    = (int) ( $image['width'] ?? 0 );
+							$img_h    = (int) ( $image['height'] ?? 0 );
+							$has_bleed = 248 === $img_h && $img_w > 30;
+							$bleed_css = '';
+							if ( $has_bleed ) {
+								$tile_w    = $img_w - 30;
+								$bleed_css = sprintf(
+									'position:absolute;max-width:none;left:%1$.3f%%;top:%2$.3f%%;width:%3$.3f%%;height:%4$.3f%%;',
+									-12 / $tile_w * 100,
+									-13 / 218 * 100,
+									$img_w / $tile_w * 100,
+									248 / 218 * 100
+								);
+							}
+							?>
+							<div class="relative h-[160px] min-w-0 overflow-hidden rounded-2xl shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:h-[218px]" style="flex: <?php echo esc_attr( count( $secondary_images ) > 1 ? $secondary_flex[ $i ] : '1 1 0%' ); ?>">
 								<img
 									src="<?php echo esc_url( $image['url'] ); ?>"
 									alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"
 									class="no-hover-zoom block h-full w-full object-cover"
+									<?php echo $bleed_css ? 'style="' . esc_attr( $bleed_css ) . '"' : ''; ?>
 									loading="lazy"
 								>
 							</div>
