@@ -10,7 +10,7 @@
  * Figma (2846:24858, at 1440px): 64px card padding, 32px radius, 1px #BCE7FE
  * border; text column fills the row beside a 513px image column, 40px apart.
  * Images are cropped to fixed frames: 513x254 on top, then 191x218 and
- * 305x218 side by side, 16px apart, each with a 16px radius and 1px border.
+ * 305x218 side by side, 16px apart, each with a 16px radius and no border.
  *
  * @package threeddx
  */
@@ -115,7 +115,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 			<!-- Image Grid -->
 			<div class="flex flex-col gap-4">
 				<?php if ( ! empty( $image_main['url'] ) ) : ?>
-					<div class="aspect-[513/254] overflow-hidden rounded-2xl border border-[#BCE7FE] bg-neutral-100">
+					<div class="aspect-[513/254] overflow-hidden rounded-2xl bg-neutral-100">
 						<img
 							src="<?php echo esc_url( $image_main['url'] ); ?>"
 							alt="<?php echo esc_attr( threeddx_image_alt( $image_main, $heading ) ); ?>"
@@ -128,7 +128,7 @@ $secondary_flex = array( '191 1 0%', '305 1 0%' );
 				<?php if ( ! empty( $secondary_images ) ) : ?>
 					<div class="flex gap-4">
 						<?php foreach ( $secondary_images as $i => $image ) : ?>
-							<div class="h-[160px] min-w-0 overflow-hidden rounded-2xl border border-[#BCE7FE] bg-neutral-100 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:h-[218px]" style="flex: <?php echo esc_attr( count( $secondary_images ) > 1 ? $secondary_flex[ $i ] : '1 1 0%' ); ?>">
+							<div class="h-[160px] min-w-0 overflow-hidden rounded-2xl bg-neutral-100 shadow-[3px_2px_15px_rgba(0,0,0,0.06)] md:h-[218px]" style="flex: <?php echo esc_attr( count( $secondary_images ) > 1 ? $secondary_flex[ $i ] : '1 1 0%' ); ?>">
 								<img
 									src="<?php echo esc_url( $image['url'] ); ?>"
 									alt="<?php echo esc_attr( threeddx_image_alt( $image, $heading ) ); ?>"

@@ -156,10 +156,11 @@ $button_class = function ( $style ) {
 		<?php if ( ! empty( $paragraphs ) ) : ?>
 			<?php // 760, not Figma's 759: Chrome sets a few Figma lines (Scanning 9123:50130) 0.8px wider, and they would wrap one word early. ?>
 			<?php
-			// Figma reserves room under the copy before the buttons: 3D Printing 130px; Chairside 99px
-			// (8630:8671: the 268px text block minus breadcrumb, heading and gaps), then the 32px gap.
+			// Figma reserves room under the copy before the buttons: 3D Printing and Guided Surgery Kits
+			// (9123:50287 "p.lead") 130px; Chairside 99px (8630:8671: the 268px text block minus
+			// breadcrumb, heading and gaps), then the 32px gap.
 			$lead_min_h = '';
-			if ( is_page( '3d-printing-solutions' ) ) {
+			if ( is_page( array( '3d-printing-solutions', 'guided-surgery-kits' ) ) ) {
 				$lead_min_h = ' min-[1024px]:min-h-[130px]';
 			} elseif ( is_page( 'chairside-assistance' ) ) {
 				$lead_min_h = ' min-[1024px]:min-h-[99px]';

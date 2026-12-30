@@ -114,7 +114,7 @@ $image_after  = get_sub_field('image_after');
 
     <!-- Before/After Comparison Image -->
     <?php if (!empty($image_before) && !empty($image_after)): ?>
-      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl <?php echo $is_magnetix ? 'compare-slider--magnetix' : 'xl:h-[641px] lg:rounded-[32px]'; ?>" data-compare-slider>
+      <div class="compare-slider relative mx-auto overflow-hidden rounded-3xl lg:rounded-[32px] <?php echo $is_magnetix ? 'compare-slider--magnetix' : 'xl:h-[641px]'; ?>" data-compare-slider>
 
         <!-- Before Image (Base Layer): shown at its own aspect ratio (no fixed height, no object-fit),
              and it sizes the slider; the After overlay fills that same box. -->
@@ -188,9 +188,11 @@ $image_after  = get_sub_field('image_after');
     touch-action: none;
     cursor: ew-resize;
   }
+  /* Figma (8630:9714): the slider spans the full 1152px content width, the same
+     row as the stepper above it, at 1152 x 641. */
   .compare-slider--magnetix {
-    aspect-ratio: 16 / 9;
-    max-width: 960px;
+    width: 100%;
+    aspect-ratio: 1152 / 641;
   }
   .compare-slider--magnetix .compare-before {
     height: 100%;

@@ -106,15 +106,22 @@ $bg_url = ! empty( $background_image['url'] ) ? $background_image['url'] : null;
 								<div class="flex flex-1 flex-col items-start gap-6">
 									<?php if ( ! empty( $case_study['icon']['url'] ) ) : ?>
 										<span class="flex flex-shrink-0 items-center justify-center rounded-2xl border border-[#F3F4F6] bg-white p-[15px]">
-											<img
-												src="<?php echo esc_url( $case_study['icon']['url'] ); ?>"
-												alt="<?php echo esc_attr( $case_study['icon']['alt'] ?? '' ); ?>"
-												<?php // Figma 8630:9677: a 24px icon in a 15px-padded box, on every page. ?>
-												width="24"
-												height="24"
-												class="h-6 w-6 object-contain"
-												loading="lazy"
-											>
+											<?php if ( 0 === strpos( wp_basename( $case_study['icon']['url'] ), 'icon-attach-orange' ) ) : ?>
+												<?php // The uploaded icon-attach-orange.png is an 81x85 white-backed PNG whose glyph fills only ~38x46 of it, so at 24px it shrank to ~12x14. Draw Figma's file icon (8630:9679) inline instead: a ~20x24 glyph in the 24px frame. ?>
+												<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="#F2701D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+													<path d="M14 2.27V6.4c0 .56 0 .84.109 1.054a1 1 0 0 0 .437.437C14.76 8 15.04 8 15.6 8h4.13M16 13H8m8 4H8m2-8H8m6-7H8.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C4 4.28 4 5.12 4 6.8v10.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C6.28 22 7.12 22 8.8 22h6.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C20 19.72 20 18.88 20 17.2V8l-6-6Z"/>
+												</svg>
+											<?php else : ?>
+												<img
+													src="<?php echo esc_url( $case_study['icon']['url'] ); ?>"
+													alt="<?php echo esc_attr( $case_study['icon']['alt'] ?? '' ); ?>"
+													<?php // Figma 8630:9677: a 24px icon in a 15px-padded box, on every page. ?>
+													width="24"
+													height="24"
+													class="h-6 w-6 object-contain"
+													loading="lazy"
+												>
+											<?php endif; ?>
 										</span>
 									<?php endif; ?>
 

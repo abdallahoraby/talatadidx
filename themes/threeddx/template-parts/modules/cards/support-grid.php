@@ -64,7 +64,8 @@ $arrow     = '<svg class="h-6 w-6 flex-none" viewBox="0 0 24 24" fill="none" ari
 		<?php if ( $heading || $paras ) : ?>
 			<div class="grid gap-4 lg:gap-11 <?php echo $photo ? 'min-[1024px]:grid-cols-2' : 'lg:grid-cols-2'; ?>"<?php echo threeddx_motion( array( 'y' => 24, 'duration' => 600 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php if ( $heading ) : ?>
-					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]"><?php echo wp_kses_post( $heading ); ?></h2>
+					<?php // Stacked (Guided Surgery Kits, Figma 9580:18016): Figma's 618px box wraps the heading onto three lines ("Designed Around the / Demands of Guided / Surgery"); Chrome sets the text a touch narrower and fits it on two, so cap it at 600px. ?>
+					<h2 class="text-[32px] font-bold !leading-[1.2] tracking-[-0.03em] text-primary-950 md:text-[40px] xl:text-[48px]<?php echo $stacked && ! $options ? ' xl:max-w-[600px]' : ''; ?>"><?php echo wp_kses_post( $heading ); ?></h2>
 				<?php endif; ?>
 				<?php if ( $paras ) : ?>
 					<?php // 1px over the column: Chrome sets Figma's 618px lines a fraction wider, so they would wrap one word early. ?>
