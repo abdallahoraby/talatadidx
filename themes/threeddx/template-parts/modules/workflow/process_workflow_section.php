@@ -142,7 +142,7 @@ $image_after  = get_sub_field('image_after');
 
         <!-- Divider Handle -->
         <div
-          class="compare-handle absolute inset-y-0 z-20<?php if ( $is_magnetix ) : ?> compare-handle--single<?php endif; ?>"
+          class="compare-handle absolute inset-y-0 z-20"
           data-compare-handle
           role="slider"
           tabindex="0"
@@ -194,9 +194,34 @@ $image_after  = get_sub_field('image_after');
     width: 100%;
     aspect-ratio: 1152 / 641;
   }
+  /* Figma (8630:9755) crops both photos inside the 1152 x 641 slider; the
+     percentages keep that framing at every width. The left (yellow) photo
+     is drawn at 1847 x 1380 from (-254, -293); the right (white) one at
+     1245 x 830 from (-93, -95). */
   .compare-slider--magnetix .compare-before {
-    height: 100%;
-    object-fit: cover;
+    position: absolute;
+    left: -8.07%;
+    top: -14.82%;
+    width: 108.07%;
+    height: 129.49%;
+    max-width: none;
+    object-fit: fill;
+  }
+  .compare-slider--magnetix .compare-after-img {
+    inset: auto;
+    left: -22.05%;
+    top: -45.64%;
+    width: 160.38%;
+    height: 215.29%;
+    max-width: none;
+    object-fit: fill;
+  }
+  /* Figma starts the MagnetiX split in the middle, with its handle 13.5px under centre. */
+  .compare-slider.compare-slider--magnetix {
+    --split: 50%;
+  }
+  .compare-slider--magnetix .compare-handle-dot {
+    top: calc(50% + 13.5px);
   }
   .compare-slider.is-dragging {
     user-select: none;
@@ -211,22 +236,33 @@ $image_after  = get_sub_field('image_after');
     transform: translateX(-50%);
     cursor: ew-resize;
   }
-  .compare-handle--single {
+  /* MagnetiX (Figma 8630:9755): the divider is two 3px #00B4D8 -> #0077B6 lines at every width. */
+  .compare-slider--magnetix .compare-handle {
+    width: 7px;
+    background: none;
+  }
+  .compare-slider--magnetix .compare-handle::before,
+  .compare-slider--magnetix .compare-handle::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
     width: 3px;
     background: linear-gradient(180deg, #00b4d8 0%, #0077b6 100%);
   }
+  .compare-slider--magnetix .compare-handle::before { left: 0; }
+  .compare-slider--magnetix .compare-handle::after { right: 0; }
   /* Figma (8630:9712) at 1440: the split starts 450px into the 1152px slider, and the
      divider is two 3px #00B4D8 -> #0077B6 lines, 4px apart. */
   @media (min-width: 1440px) {
     .compare-slider {
       --split: 39.0625%;
     }
-    .compare-handle:not(.compare-handle--single) {
+    .compare-handle {
       width: 7px;
       background: none;
     }
-    .compare-handle:not(.compare-handle--single)::before,
-    .compare-handle:not(.compare-handle--single)::after {
+    .compare-handle::before,
+    .compare-handle::after {
       content: '';
       position: absolute;
       inset-block: 0;
