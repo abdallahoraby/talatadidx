@@ -57,6 +57,8 @@ $wide_finale = $rounded && ! $compact;
 $header_w    = $b3 ? ( (int) get_sub_field( 'header_width' ) ?: 640 ) : 0;
 // Match the AI Planning checklist feature's shared content container.
 $align_ai    = is_page( '3ddx-ai-planning' );
+// Veneers (Figma 8039:17647): checklist items 8px apart with no extra padding around their text.
+$veneers     = is_page( 'veneers' );
 $gutters     = $align_ai ? 'px-4 sm:px-6 md:px-10 xl:px-20' : 'px-4 md:px-10 xl:px-20';
 
 $steps = is_array( $steps ) ? array_values( $steps ) : array();
@@ -230,7 +232,7 @@ if ( $solid_bg ) {
 									<?php endif; ?>
 									<?php if ( $list_items ) : ?>
 										<?php // Two columns fill top to bottom, as in Figma (3 + 3), 6px apart. ?>
-										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 && ! $compact ? '-mt-0.5 grid gap-2' : ( $compact ? 'grid gap-2' : 'grid gap-[6px]' ) ); ?>">
+										<ul class="<?php echo $two_cols ? '-mb-[6px] gap-x-[6px] min-[480px]:columns-2 min-[1024px]:columns-1 xl:columns-2' : ( $b3 && ! $compact ? '-mt-0.5 grid gap-2' : ( $compact || $veneers ? 'grid gap-2' : 'grid gap-[6px]' ) ); ?>">
 											<?php foreach ( $list_items as $item ) : ?>
 												<?php // Batch 1/2 (Figma 'List'): 6px from the 20px check to its text. ?>
 												<li class="flex <?php echo $b3 ? 'gap-3' : 'gap-1.5'; ?><?php echo $two_cols ? ' mb-[6px] break-inside-avoid' : ''; ?>">
@@ -238,7 +240,7 @@ if ( $solid_bg ) {
 														<span class="flex h-5 w-5 items-center justify-center rounded-[10px] bg-primary-100 text-primary-500"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 													</span>
 													<?php // <strong> picks out a lead-in (Veneers "Shape, Proportions & Symmetry — …"). ?>
-													<span class="text-base leading-[1.4] tracking-[-0.16px] <?php echo $b3 ? '[&_strong]:font-semibold [&_strong]:text-neutral-900' : '[&_strong]:font-bold'; ?> <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' . ( $rounded ? ' py-[3px]' : '' ) : 'route-list-copy font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
+													<span class="text-base leading-[1.4] tracking-[-0.16px] <?php echo $b3 ? '[&_strong]:font-semibold [&_strong]:text-neutral-900' : '[&_strong]:font-bold'; ?> <?php echo $compact ? 'py-[3px] font-medium text-[#3B3B3B]' : ( $b3 ? 'font-light text-[#3B3B3B]' . ( $rounded ? ' py-[3px]' : '' ) : ( $veneers ? '' : 'route-list-copy ' ) . 'font-medium text-[#333333]' ); ?>"><?php echo wp_kses( $item['text'] ?? '', array( 'strong' => array() ) ); ?></span>
 												</li>
 											<?php endforeach; ?>
 										</ul>
