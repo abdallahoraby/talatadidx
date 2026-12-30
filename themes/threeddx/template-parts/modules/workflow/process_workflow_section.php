@@ -236,9 +236,10 @@ $image_after  = get_sub_field('image_after');
     transform: translateX(-50%);
     cursor: ew-resize;
   }
-  /* MagnetiX (Figma 8630:9755): the divider is two 3px #00B4D8 -> #0077B6 lines at every width. */
+  /* MagnetiX (Figma 8630:9755): the divider is two 3px lines 2px apart (8px across) at every
+     width, each fading from #0077B6 at the top to #00B4D8 at the bottom. */
   .compare-slider--magnetix .compare-handle {
-    width: 7px;
+    width: 8px;
     background: none;
   }
   .compare-slider--magnetix .compare-handle::before,
@@ -247,7 +248,7 @@ $image_after  = get_sub_field('image_after');
     position: absolute;
     inset-block: 0;
     width: 3px;
-    background: linear-gradient(180deg, #00b4d8 0%, #0077b6 100%);
+    background: linear-gradient(180deg, #0077b6 0%, #00b4d8 100%);
   }
   .compare-slider--magnetix .compare-handle::before { left: 0; }
   .compare-slider--magnetix .compare-handle::after { right: 0; }
