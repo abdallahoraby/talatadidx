@@ -288,6 +288,7 @@ function setup( list ) {
 		pin.k = -1;
 		if ( ! on ) {
 			pin.on = false;
+			pin.track.style.marginTop = '';
 			pin.track.style.height = '';
 			pin.win.style.top = '';
 			pin.win.style.height = '';
@@ -311,6 +312,10 @@ function setup( list ) {
 		pin.offsets = ext.map( ( [ a, b ] ) => Math.round( ( scale * ( PAD_TOP + ( ( room - ( b - a ) ) / 2 ) - a ) ) - mt ) );
 		list.style.setProperty( '--pin-scale', scale.toFixed( 4 ) );
 
+		// The offsets cancel the list's top margin (the "Space Above the Route"
+		// setting, 64px on Digital Design), which would leave the first card
+		// PAD_TOP under the header; keep that space above the window instead.
+		pin.track.style.marginTop = mt + 'px';
 		pin.track.style.height = ( winH + ( pin.per * ( groups.length - 1 ) ) ) + 'px';
 		pin.win.style.top = pin.top + 'px';
 		pin.win.style.height = winH + 'px';
@@ -378,7 +383,9 @@ function compact( list ) {
 		const anchor = list.closest( '.route-pin-track' ) || list;
 		const before = anchor.previousElementSibling;
 		if ( before ) {
-			const clash = before.getBoundingClientRect().bottom + GAP - boxOf( 0 ).top;
+			// At least the route's own top margin ("Space Above the Route"), not just GAP.
+			const space = Math.max( GAP, parseFloat( getComputedStyle( list ).marginTop ) || 0 );
+			const clash = before.getBoundingClientRect().bottom + space - boxOf( 0 ).top;
 			if ( clash > 0 ) {
 				list.style.paddingTop = Math.ceil( clash ) + 'px';
 			}

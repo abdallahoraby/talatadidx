@@ -111,7 +111,8 @@ $check = '<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true
 										<ul class="flex flex-wrap gap-x-1 gap-y-2">
 											<?php foreach ( $tags as $tag_index => $tag ) : ?>
 												<li class="flex items-center gap-1 text-sm font-medium leading-[1.4]">
-													<span class="rounded-[40px] border border-primary-300 px-[10px] py-1 text-primary-800"><?php echo esc_html( $tag['text'] ); ?></span>
+													<?php // Figma "Glassy" chips (9123:47093): a lighter frosted fill over the #DDF3FE panel, 4px blur. ?>
+													<span class="rounded-[40px] border border-primary-300 bg-white/50 px-[10px] py-1 text-primary-800 backdrop-blur-sm"><?php echo esc_html( $tag['text'] ); ?></span>
 													<?php if ( $tag_index < count( $tags ) - 1 ) : ?>
 														<span class="text-[#525252]" aria-hidden="true">→</span>
 													<?php endif; ?>

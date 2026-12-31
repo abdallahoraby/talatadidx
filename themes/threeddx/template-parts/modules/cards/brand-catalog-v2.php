@@ -113,7 +113,8 @@ $media_block = function () use ( $video, $poster, $icons, $heading, $sprint, $us
 // puts SprintRay's 39px in from the photo edge and 158px down the card,
 // Shining's 24px in and 13px under the photo's middle); $name_gap: 16 or 20.
 $track = function ( $products, $two, $radius, $mode, $name_gap = 16 ) use ( $arrow, $sprint, $use_cover_image, $link_target ) {
-	$image_background = $use_cover_image && ! $sprint ? 'bg-white' : 'bg-neutral-100';
+	// 3D Printing: every product photo, SprintRay's included, sits on white.
+	$image_background = $use_cover_image ? 'bg-white' : 'bg-neutral-100';
 	$cards = '';
 	// Figma (2026-12): a row of more than 3 shows 355px cards (321px photos in 16px padding + 1px border); photos are 16px round unless the group is set to round images (24px, the SprintRay resins row) running past the edge, with a prev/next pair over its top right.
 	$many = count( $products ) > 3;
