@@ -1135,12 +1135,12 @@ video {
   min-height: 0.25rem;
 }.min-h-7 {
   min-height: 1.75rem;
+}.min-h-\[182px\] {
+  min-height: 182px;
 }.min-h-\[188px\] {
   min-height: 188px;
 }.min-h-\[208px\] {
   min-height: 208px;
-}.min-h-\[214px\] {
-  min-height: 214px;
 }.min-h-\[220px\] {
   min-height: 220px;
 }.min-h-\[24px\] {
