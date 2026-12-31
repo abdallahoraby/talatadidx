@@ -1451,6 +1451,8 @@ video {
   }
 }.animate-marquee {
   animation: marquee 30s linear infinite;
+}.cursor-grab {
+  cursor: grab;
 }.cursor-pointer {
   cursor: pointer;
 }.select-none {
@@ -6258,6 +6260,12 @@ video {
   --tw-shadow: 3px 2px 13.3px rgba(0,0,0,0.1);
   --tw-shadow-colored: 3px 2px 13.3px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}.\[\&\.is-dragging\]\:cursor-grabbing.is-dragging {
+  cursor: grabbing;
+}.\[\&\.is-dragging\]\:select-none.is-dragging {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }.\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
   display: none;
 }.\[\&\:has\(img\)\]\:bg-transparent:has(img) {
