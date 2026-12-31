@@ -8,7 +8,7 @@
  * bold navy name. Partner URLs are used as link destinations.
  *
  * "Scroll" (Educational Partners, Figma 9123:52816): a 380px intro (40/1.1
- * heading, 24px over a 20/1.4 light #3B3B3B text) beside a row of 214px cards,
+ * heading, 24px over a 20/1.4 light #3B3B3B text) beside a row of 182px cards,
  * 16px apart, that scrolls sideways, 64px apart.
  *
  * "Marquee" (Industry Partners, Figma 9123:52883): #F0F9FF band, the heading
@@ -36,7 +36,7 @@ $card = function ( $p, $hidden = false ) use ( $marquee ) {
 	$url  = $p['url'] ?? '';
 	$href = $url ? ( preg_match( '#^https?://#', $url ) ? $url : 'https://' . $url ) : '';
 	$tag  = $href ? 'a href="' . esc_url( $href ) . '" target="_blank" rel="noopener noreferrer"' : 'div';
-	$out  = '<' . $tag . ' class="group flex w-[260px] flex-none flex-col gap-3 rounded-[20px] border border-[#BCE7FE] bg-white p-5 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(3,43,61,0.08)] ' . ( $marquee ? 'h-[192px]' : 'min-h-[214px]' ) . '"' . ( $hidden ? ' aria-hidden="true" tabindex="-1"' : '' ) . '>';
+	$out  = '<' . $tag . ' class="group flex w-[260px] flex-none flex-col gap-3 rounded-[20px] border border-[#BCE7FE] bg-white p-5 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(3,43,61,0.08)] ' . ( $marquee ? 'h-[192px]' : 'min-h-[182px]' ) . '"' . ( $hidden ? ' aria-hidden="true" tabindex="-1"' : '' ) . '>';
 	$out .= '<span class="flex h-[84px] w-full flex-none items-center justify-center overflow-hidden rounded-xl bg-[#F0F9FF]">';
 	if ( ! empty( $p['logo']['url'] ) ) {
 		$out .= '<img src="' . esc_url( $p['logo']['url'] ) . '" alt="" class="h-[52px] w-[140px] object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" loading="lazy">';
@@ -89,14 +89,9 @@ $card = function ( $p, $hidden = false ) use ( $marquee ) {
 				<?php if ( $intro ) : ?>
 					<p class="text-lg font-light leading-[1.4] text-[#3B3B3B] md:text-xl"><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
-				<?php if ( count( $partners ) > 1 ) : ?>
-					<div class="flex gap-3" data-carousel-controls>
-						<button type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#BCE7FE] text-primary-950" data-carousel-prev aria-label="<?php esc_attr_e( 'Previous partners', 'threeddx' ); ?>">←</button>
-						<button type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#BCE7FE] text-primary-950" data-carousel-next aria-label="<?php esc_attr_e( 'Next partners', 'threeddx' ); ?>">→</button>
-					</div>
-				<?php endif; ?>
 			</div>
-			<div class="-mx-4 flex min-w-0 flex-1 gap-4 overflow-x-auto px-4 md:mx-0 md:px-0" data-carousel-track tabindex="0" role="region" aria-label="<?php echo esc_attr( $heading ); ?>">
+			<?php // Figma: the row scrolls sideways with no scrollbar and no arrows (swipe, trackpad or keyboard). ?>
+			<div class="no-scrollbar -mx-4 flex min-w-0 flex-1 gap-4 overflow-x-auto px-4 md:mx-0 md:px-0" tabindex="0" role="region" aria-label="<?php echo esc_attr( $heading ); ?>">
 				<?php foreach ( $partners as $p ) : ?>
 					<?php echo $card( $p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endforeach; ?>
