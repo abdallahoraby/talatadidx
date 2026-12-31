@@ -34,6 +34,7 @@ import initPromoFilters from './components/promo-filters';
 import initPartnershipTabs from './components/partnership-tabs';
 import initDemoBooking from './components/demo-booking';
 import initRouteDraw from './components/route-draw';
+import initDragScroll from './components/drag-scroll';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	initNavigation();
@@ -63,6 +64,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initPartnershipTabs();
 	initDemoBooking();
 	initRouteDraw();
+	initDragScroll();
 	initScrollReveal();
 	initCardOutline();
 	initServiceHub();

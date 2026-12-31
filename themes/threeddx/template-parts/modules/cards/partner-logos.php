@@ -90,8 +90,8 @@ $card = function ( $p, $hidden = false ) use ( $marquee ) {
 					<p class="text-lg font-light leading-[1.4] text-[#3B3B3B] md:text-xl"><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
 			</div>
-			<?php // Figma: the row scrolls sideways with no scrollbar and no arrows (swipe, trackpad or keyboard). ?>
-			<div class="no-scrollbar -mx-4 flex min-w-0 flex-1 gap-4 overflow-x-auto px-4 md:mx-0 md:px-0" tabindex="0" role="region" aria-label="<?php echo esc_attr( $heading ); ?>">
+			<?php // Figma: the row scrolls sideways with no scrollbar and no arrows (swipe, trackpad, keyboard, or click-and-drag with a mouse: src/js/components/drag-scroll.js). ?>
+			<div class="no-scrollbar -mx-4 flex min-w-0 flex-1 cursor-grab gap-4 overflow-x-auto px-4 md:mx-0 md:px-0 [&.is-dragging]:cursor-grabbing [&.is-dragging]:select-none" data-drag-scroll tabindex="0" role="region" aria-label="<?php echo esc_attr( $heading ); ?>">
 				<?php foreach ( $partners as $p ) : ?>
 					<?php echo $card( $p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endforeach; ?>
